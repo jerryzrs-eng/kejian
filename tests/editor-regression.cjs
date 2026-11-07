@@ -6,7 +6,7 @@ const path=require('node:path');
 const http=require('node:http');
 const os=require('node:os');
 const {chromium}=require('playwright');
-const source=path.join(__dirname,'../circuit/闭合电路动态分析课件_20261107-2255.html');
+const source=process.env.COURSEWARE_FILE||path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.1.html');
 let exported='';
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url.startsWith('/copy')?exported:fs.readFileSync(source));});
 (async()=>{
