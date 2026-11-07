@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
-const source=path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.2.html');
+const source=path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.3.html');
 let copy='';
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(req.url.startsWith('/copy')?copy:fs.readFileSync(source));});
 (async()=>{
@@ -42,7 +42,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  await p.reload();while(await p.locator('#ptitle').textContent()!=='电路一：最简串联')await p.locator('#bNext').click();assert.equal((await model()).stepTitles[sceneId],'电流表示数');assert((await model()).sceneSteps.includes(sceneId));check('刷新保留步骤名称、右侧步骤及联动');
  await p.locator('#bMore').click();await p.locator('#tScene').click();await step(sceneId);await p.locator('#scSelection').selectOption(ammeter.id);
  const previewDir=path.resolve(__dirname,'../../previews');fs.mkdirSync(previewDir,{recursive:true});await p.screenshot({path:path.join(previewDir,'courseware-v1.2-timeline.png')});
- const download=p.waitForEvent('download');await action('save');const d=await download;assert.equal(d.suggestedFilename(),'闭合电路动态分析课件_v1.2-副本.html');copy=fs.readFileSync(await d.path(),'utf8');
+ const download=p.waitForEvent('download');await action('save');const d=await download;assert.equal(d.suggestedFilename(),'闭合电路动态分析课件_v1.3-副本.html');copy=fs.readFileSync(await d.path(),'utf8');
  const fresh=await browser.newContext(),q=await fresh.newPage();q.on('pageerror',e=>errors.push(e.message));await q.goto(url+'/copy');while(await q.locator('#ptitle').textContent()!=='电路一：最简串联')await q.locator('#bNext').click();
  let saved=JSON.parse(await q.locator('.slide.active').getAttribute('data-editor-model'));assert.equal(saved.stepTitles[sceneId],'电流表示数');assert(saved.sceneSteps.includes(sceneId));assert.equal(saved.scene.objects.find(o=>o.id===ammeter.id).rule.show,sceneId);check('独立副本在全新浏览器上下文恢复新编排');
  // An intentionally created scene step remains valid even before adding an object.
