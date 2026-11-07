@@ -1,11 +1,12 @@
-// Codex — v1.1 right-side scene integration tests; no solver internals are modified.
+// Codex — right-side scene integration tests; no solver internals are modified.
 // CHROMIUM_PATH=/usr/bin/chromium node tests/scene-regression.cjs
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
-const source=path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.1.html');
+const source=process.env.COURSEWARE_FILE||path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.2.html');
+const version=path.basename(source).match(/v(\d+\.\d+)/)[1];
 let copy='';
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(req.url.startsWith('/copy')?copy:fs.readFileSync(source));});
 (async()=>{
@@ -69,14 +70,14 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  const after=await active().locator('.ltable .num').allTextContents();assert.notDeepEqual(after,numbers);
  assert.equal(Number(await active().locator('tr[data-row=R0] td[data-q=I] .num').textContent()),0.4);check('课堂标注不截获点击，调阻后计算值仍正确');
  await p.reload();await go('电路一：最简串联');assert.equal((await config()).objects.length,12);check('刷新恢复讲解元素及规则');
- await open();const dl=p.waitForEvent('download');await action('save');const downloaded=await dl;assert.equal(downloaded.suggestedFilename(),'闭合电路动态分析课件_v1.1-副本.html');copy=fs.readFileSync(await downloaded.path(),'utf8');
+ await open();const dl=p.waitForEvent('download');await action('save');const downloaded=await dl;assert.equal(downloaded.suggestedFilename(),'闭合电路动态分析课件_v'+version+'-副本.html');copy=fs.readFileSync(await downloaded.path(),'utf8');
  const fresh=await browser.newContext({viewport:{width:1280,height:720}}),q=await fresh.newPage();q.on('pageerror',e=>errors.push(e.message));await q.goto(url+'/copy');
  while(await q.locator('#ptitle').textContent()!=='电路一：最简串联')await q.locator('#bNext').click();
  assert.equal(JSON.parse(await q.locator('.slide.active').getAttribute('data-editor-model')).scene.objects.length,12);
  await q.locator('#bMore').click();await q.locator('#tScene').click();await q.locator('#scSelection').selectOption(text.id);
  const box=await q.locator('.slide.active [data-object="'+text.id+'"]').boundingBox(),anchor=await q.locator('.slide.active svg.circ').boundingBox();
  assert(Math.abs((box.x-anchor.x)/anchor.width-moved.x)<.01);assert(Math.abs(box.width/anchor.width-moved.w)<.01);
- await q.screenshot({path:path.join(require('node:os').tmpdir(),'courseware-v1.1-editor.png')});check('导出后在全新上下文、1280×720 恢复锚定位置和规则');
+ await q.screenshot({path:path.join(require('node:os').tmpdir(),'courseware-v'+version+'-editor.png')});check('导出后在全新上下文、1280×720 恢复锚定位置和规则');
  await q.locator('#scInspector [data-sc=done]').click();while(await q.locator('#ptitle').textContent()!=='归纳与推广')await q.locator('#bNext').click();await q.locator('#bMore').click();await q.locator('#tScene').click();await q.locator('#scSelection').selectOption('region-0');await q.locator('[data-rule=show]').selectOption('s1');await q.locator('#scInspector [data-sc=preview]').click();await q.locator('#scStep').selectOption('s1');assert(await q.locator('.slide.active .nreg').first().isVisible());
  await q.locator('#scInspector [data-sc=done]').click();while(await q.locator('#ptitle').textContent()!=='结论与适用条件')await q.locator('#bNext').click();await q.locator('#bMore').click();await q.locator('#tScene').click();await q.locator('#scSelection').selectOption('power-0');await q.locator('[data-rule=show]').selectOption('s1');await q.locator('#scInspector [data-sc=preview]').click();await q.locator('#scStep').selectOption('s1');assert(await q.locator('.slide.active #sp-pr').isVisible());check('原有虚线框及功率图可提前出现，覆盖原生步骤时机');
  await fresh.close();assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);check('无运行异常或外部资源请求');
