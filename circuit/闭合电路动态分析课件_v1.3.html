@@ -376,7 +376,7 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 #edTools{display:none;position:absolute;left:30px;top:8px;width:850px;z-index:20;background:var(--paper);border-bottom:2px solid var(--line);padding:4px;font-size:24px}
 #edTools.show{display:block}
 .edrow{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
-#edTools button,#edTools select,#edPanel button,#edPanel select{font:inherit;min-height:44px;padding:4px 10px;background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+#edTools button,#edTools select,#edPanel button,#edPanel select,#edPanel input{font:inherit;min-height:44px;padding:4px 10px;background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:8px}
 #edTools button:hover,#edPanel button:hover{background:var(--btnh)}
 #edTools button[aria-pressed=true]{outline:2px solid var(--focus)}
 #edStatus{font-size:20px;color:var(--ink2)}
@@ -390,6 +390,19 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .left .chip-inc,.left .chip-dec,.left .chip-self{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere}
 .left .ed-no-number>.no{display:none}.left .ed-no-number>div{display:block;width:100%}
 .left .ed-no-number{display:block}
+
+/* 正文折叠框 */
+.ed-fold{border:1px solid var(--line);border-radius:10px;margin:.45em 0;background:var(--card)}
+.ed-fold-head{display:flex;align-items:center;gap:.25em;padding:.15em .4em;min-height:54px}
+.ed-fold-title{flex:1;min-width:0;font-weight:700;cursor:pointer;outline:none}
+.ed-fold-title:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ed-fold-toggle{flex:none;width:54px;height:50px;border:0;background:transparent;font-size:30px}
+.ed-fold-body{border-top:1px solid var(--line);padding:.35em .6em;overflow-wrap:anywhere}
+.ed-fold-body[hidden]{display:none!important}
+.ed-fold[data-fold-hidden]{visibility:hidden!important;pointer-events:none}
+.ed-fold-body>p:first-child{margin-top:0}.ed-fold-body>p:last-child{margin-bottom:0}
+.left.editing .ed-fold-title{cursor:text}
+.ed-text-step{margin:.4em 0}
 
 /* v1.3 讲解层 — Codex */
 .sc-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
@@ -953,8 +966,8 @@ function applyStep(reveal){
   $$('[data-step]',sl).forEach(function(e){var on=+e.getAttribute('data-step')<=st;e.classList.toggle('on',on);if(on&&+e.getAttribute('data-step')===st&&e.closest('.left')) last=e;});
   var ts=sl.getAttribute('data-tagstep');
   if(ts!==null) labs(cur).forEach(function(L){setTags(L,st>=+ts);});
-  if(reveal&&last){var box=$('.left',sl);if(box&&box.contains(last)){var b=last.offsetTop+last.offsetHeight+20;if(b>box.scrollTop+box.clientHeight) box.scrollTop=b-box.clientHeight;}}
-  renderFooter();
+  if(reveal&&last){var box=$('.left',sl);if(box&&box.contains(last)){var focus=last.matches('.ed-fold')?last:$('.ed-fold',last),b=focus?focus.offsetTop+$('.ed-fold-head',focus).offsetHeight+20:last.offsetTop+last.offsetHeight+20;if(b>box.scrollTop+box.clientHeight) box.scrollTop=b-box.clientHeight;}}
+  edFoldGate(sl);renderFooter();
 }
 function go(i,s){
   if(i<0||i>=slides.length) return;
@@ -1235,7 +1248,7 @@ function fxCommit(){
   var html='<span class="fm'+(fxBlock?' eq':'')+'" contenteditable="false" data-src="'+fxEsc(src)+'">'+fxHTML(src,false)+'</span>';
   if(tgt&&tgt.parentNode){var t=document.createElement('div');t.innerHTML=html;
     ['style','data-font-style','data-script'].forEach(function(k){if(tgt.hasAttribute(k))t.firstChild.setAttribute(k,tgt.getAttribute(k));});
-    tgt.parentNode.replaceChild(t.firstChild,tgt);edRecord();return;}
+    var updated=t.firstChild;tgt.parentNode.replaceChild(updated,tgt);editing.focus();edPlaceAfter(updated);edRecord();return;}
   var range=fxInsertRange(),box=document.createElement('div');box.innerHTML=html;var nw=box.firstChild;
   // insertHTML rewrites nested fraction spans in contenteditable; keep the rendered DOM intact.
   range.deleteContents();range.insertNode(nw);
@@ -1294,18 +1307,18 @@ var edModels=[],edBase=[],edRange=null,edHistory=[],edPos=0,edPanelMode='',edPen
 var tools=document.createElement('div');tools.id='edTools';
 tools.innerHTML='<div class="edrow"><button data-cmd="bold" title="加粗 / 取消加粗"><b>粗体</b></button><button data-cmd="italic" title="斜体 / 取消斜体"><i>斜体</i></button><button data-cmd="superscript">上标</button><button data-cmd="subscript">下标</button><button data-act="undo">撤销</button><button data-act="redo">重做</button></div>'+
  '<div class="edrow"><select aria-label="文字颜色" data-choice="color"><option value="">文字颜色</option><option value="var(--ink)">正文色</option><option value="var(--inc)">红色</option><option value="var(--dec)">蓝色</option><option value="var(--self)">紫色</option></select><select aria-label="圆角标签" data-choice="chip"><option value="">圆角标签</option><option value="chip-inc">红色标签</option><option value="chip-dec">蓝色标签</option><option value="chip-self">紫色标签</option><option value="remove">移除标签</option></select><select aria-label="段落卡片" data-choice="card"><option value="">段落卡片</option><option value="card">灰底卡片</option><option value="card key">重点卡片</option><option value="remove">移除卡片</option></select><button data-act="circle">圆形序号</button><button data-act="clear">清除格式</button></div>'+
- '<div class="edrow"><button data-act="paragraph">段落</button><button data-act="steps">步骤</button><button data-act="formula">公式</button><button data-act="save">保存副本</button><button data-act="done">完成</button><span id="edStatus" role="status">编辑中</span></div>';
+ '<div class="edrow"><button data-act="paragraph">段落</button><button data-act="steps">步骤</button><button data-act="formula">公式</button><button data-act="fold">折叠框</button><button data-act="save">保存副本</button><button data-act="done">完成</button><span id="edStatus" role="status">编辑中</span></div>';
 stage.appendChild(tools);
 var panel=document.createElement('div');panel.id='edPanel';panel.setAttribute('role','region');panel.setAttribute('aria-label','正文编辑设置');stage.appendChild(panel);
 function edLeft(i){return $('.left',slides[i]);}
 function edJSON(v){return JSON.parse(JSON.stringify(v));}
-function edHTML(i){var c=edLeft(i).cloneNode(true);$$('.on',c).forEach(function(e){e.classList.remove('on');});return c.innerHTML;}
+function edHTML(i){var c=edLeft(i).cloneNode(true);$$('.on',c).forEach(function(e){e.classList.remove('on');});edFoldNormalize(c);return c.innerHTML;}
 function edSnap(){return {html:edHTML(cur),model:edJSON(edModels[cur]),editorStep:st?edModels[cur].order[st-1]:'start'};}
 function edRemember(){var s=window.getSelection();if(editing&&s.rangeCount&&editing.contains(s.getRangeAt(0).commonAncestorContainer))edRange=s.getRangeAt(0).cloneRange();}
 function edFocus(){if(!editing)return;editing.focus();var s=window.getSelection();s.removeAllRanges();if(edRange&&editing.contains(edRange.commonAncestorContainer)){s.addRange(edRange);}else{var r=document.createRange();r.selectNodeContents(editing);r.collapse(false);s.addRange(r);} }
 function edPersist(){var v=edSnap();try{localStorage.setItem('sjbz_editor2_'+DOC+'_'+cur,JSON.stringify(v));$('#edStatus').textContent='已暂存';}catch(e){$('#edStatus').textContent='暂存失败，请保存副本';} }
 function edRecord(){edSync(cur);var s=edSnap();if(JSON.stringify(s)!==JSON.stringify(edHistory[edPos])){edHistory=edHistory.slice(0,edPos+1);edHistory.push(s);if(edHistory.length>120)edHistory.shift();edPos=edHistory.length-1;}edPersist();edRemember();}
-function edUndo(delta){var p=edPos+delta;if(p<0||p>=edHistory.length)return;edPos=p;var s=edHistory[p];editing.innerHTML=s.html;edModels[cur]=edJSON(s.model);if(s.editorStep)st=s.editorStep==='start'?0:Math.max(0,edModels[cur].order.indexOf(s.editorStep)+1);edRange=null;edSync(cur);edPersist();if(edPanelMode==='steps')edSteps();}
+function edUndo(delta){var p=edPos+delta;if(p<0||p>=edHistory.length)return;edPos=p;var s=edHistory[p];editing.innerHTML=s.html;edFoldPrepare(editing,true);edModels[cur]=edJSON(s.model);if(s.editorStep)st=s.editorStep==='start'?0:Math.max(0,edModels[cur].order.indexOf(s.editorStep)+1);edRange=null;edSync(cur);edPersist();if(edPanelMode==='steps')edSteps();else if(edPanelMode==='fold'){var f=editing.querySelector('[data-fold-id="'+edFoldId+'"]');if(f)edFoldPanel(f);else{panel.classList.remove('show');edPanelMode='';edFoldId=null;}}}
 function edInit(){slides.forEach(function(sl,i){
  var L=edLeft(i),m;try{m=JSON.parse(sl.getAttribute('data-editor-model'));}catch(e){}
  if(!m){var nums=Array.from(new Set($$('[data-step]',sl).map(function(e){return +e.dataset.step;}))).sort(function(a,b){return a-b;});m={order:nums.map(function(n){return 's'+n;}),links:{},tag:sl.hasAttribute('data-tagstep')?'s'+sl.dataset.tagstep:null};nums.forEach(function(n){m.links['s'+n]='s'+n;});}
@@ -1313,7 +1326,7 @@ function edInit(){slides.forEach(function(sl,i){
  $$('[data-step]',$('.right',sl)).forEach(function(e){e.dataset.editorLink='s'+e.dataset.step;});
  edModels[i]=m;edBase[i]={html:L.innerHTML,model:edJSON(m)};
  try{var sv=JSON.parse(load('editor2_'+DOC+'_'+i));if(sv&&sv.html!=null&&sv.model){L.innerHTML=sv.html;edModels[i]=sv.model;}}catch(e){}
- edSync(i);
+ edFoldPrepare(L,true);edSync(i);
  });}
 function edSync(i){var sl=slides[i],m=edModels[i];
  $$('[data-editor-id]',edLeft(i)).forEach(function(e){var n=m.order.indexOf(e.dataset.editorId)+1;e.dataset.step=n;var no=$(':scope > .no > b',e);if(no)no.textContent=n;});
@@ -1322,8 +1335,8 @@ function edSync(i){var sl=slides[i],m=edModels[i];
  if(i===cur){st=Math.min(st,m.order.length);applyStep(false);}}
 maxStep=function(i){return edModels[i]?edModels[i].order.length:0;};
 var edOldStart=startEdit;
-startEdit=function(){if(editing)return;edOldStart();if(!editing)return;setSpot(false);stage.classList.add('ed-open');tools.classList.add('show');edRange=null;edHistory=[edSnap()];edPos=0;edPersist();};
-function edClose(){if(!editing)return;edRecord();var L=editing;L.removeAttribute('contenteditable');L.classList.remove('editing');editing=null;stage.classList.remove('ed-open');tools.classList.remove('show');$('#editBar').classList.remove('show');panel.classList.remove('show');edPanelMode='';edRange=null;edPending=null;applyStep(false);}
+startEdit=function(){if(editing)return;edOldStart();if(!editing)return;setSpot(false);stage.classList.add('ed-open');tools.classList.add('show');edRange=null;edFoldPrepare(editing,true);edHistory=[edSnap()];edPos=0;edPersist();};
+function edClose(){if(!editing)return;edRecord();var L=editing;L.removeAttribute('contenteditable');L.classList.remove('editing');editing=null;edFoldPrepare(L,true);stage.classList.remove('ed-open');tools.classList.remove('show');$('#editBar').classList.remove('show');panel.classList.remove('show');edPanelMode='';edRange=null;edPending=null;applyStep(false);}
 function edEmpty(id){var nodes=$$('[data-editor-id]',editing).filter(function(e){return e.dataset.editorId===id;});return !nodes.some(function(e){var c=e.cloneNode(true);$$('.no',c).forEach(function(n){n.remove();});return c.textContent.replace(/[\s\u200b\u00a0]/g,'')||c.querySelector('.fm,svg,img,canvas');});}
 finishEdit=function(){if(!editing)return true;var empty=edModels[cur].order.filter(function(id){return edEmpty(id)&&(edModels[cur].keepEmpty||[]).indexOf(id)<0;});if(empty.length){edPanelMode='empty';panel.innerHTML='<h3>本页有 '+empty.length+' 个空步骤</h3><p>空步骤可能仍联动右侧图示。删除时，图示及揭晓时机将并入下一步；末步则并入前一步。</p><button data-act="dropEmpty">删除空步骤并完成</button><button data-act="keepEmpty">保留空步骤并完成</button><button data-act="cancelEmpty">继续编辑</button>';panel.classList.add('show');return false;}edClose();return true;};
 restoreOrig=function(){if(editing)edClose();var b=edBase[cur];edLeft(cur).innerHTML=b.html;edModels[cur]=edJSON(b.model);unstore('edit_'+DOC+'_'+cur);unstore('editor2_'+DOC+'_'+cur);edSync(cur);};
@@ -1431,7 +1444,7 @@ function edParagraph(){edRemember();edPanelMode='paragraph';panel.innerHTML='<h3
  '<label>缩进 <select data-para="indent"><option value="">请选择</option><option value="left">左缩进两字</option><option value="first">首行缩进两字</option><option value="hang">悬挂缩进两字</option><option value="none">清除缩进</option></select></label></div>'+
  '<button data-act="removeNumber">移除序号及占位</button><button data-act="bullet">项目符号</button><button data-act="numbered">编号列表</button><button data-act="closePanel">收起</button>';panel.classList.add('show');}
 function edPara(type,v){if(!v)return;edSelectedBlocks().forEach(function(b){if(type==='indent'){b.style.paddingLeft=v==='left'||v==='hang'?'2em':'0';b.style.marginLeft='0';b.style.textIndent=v==='first'?'2em':v==='hang'?'-2em':'0';if(v==='none'){var walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);var n=walker.nextNode();if(n)n.textContent=n.textContent.replace(/^[\s\u3000\u00a0]+/,'');}}else b.style[type]=v;});edRecord();}
-function edSteps(){edPanelMode='steps';var m=edModels[cur];panel.innerHTML='<h3>本页步骤</h3><p>删除步骤：关联图示及揭晓时机并入下一步；末步并入前一步。可撤销。</p><div id="edStepList"></div><button data-act="appendStep">末尾新增步骤</button><button data-act="closePanel">收起</button>';var list=$('#edStepList');m.order.forEach(function(id,i){var row=document.createElement('div');row.className='edstep';row.dataset.id=id;var text=document.createElement('span');var node=$$('[data-editor-id]',editing).find(function(e){return e.dataset.editorId===id;});text.textContent=(i+1)+'. '+((m.stepTitles&&m.stepTitles[id])||(edEmpty(id)?'（空步骤）':node?node.textContent.trim().slice(0,26):'仅右侧演示'));row.appendChild(text);[['locate','定位'],['up','↑'],['down','↓'],['insert','＋'],['delete','删除']].forEach(function(a){var b=document.createElement('button');b.dataset.stepAction=a[0];b.textContent=a[1];b.title={up:'上移',down:'下移',insert:'在后面新增步骤'}[a[0]]||a[1];row.appendChild(b);});list.appendChild(row);});panel.classList.add('show');}
+function edSteps(){edPanelMode='steps';var m=edModels[cur];panel.innerHTML='<h3>本页步骤</h3><button data-act="splitHere">从光标拆为下一步</button><button data-act="paragraphStep">选中段落设为步骤</button><p>删除步骤：关联图示及揭晓时机并入下一步；末步并入前一步。可撤销。</p><div id="edStepList"></div><button data-act="appendStep">末尾新增步骤</button><button data-act="closePanel">收起</button>';var list=$('#edStepList');m.order.forEach(function(id,i){var row=document.createElement('div');row.className='edstep';row.dataset.id=id;var text=document.createElement('span');var node=$$('[data-editor-id]',editing).find(function(e){return e.dataset.editorId===id;});text.textContent=(i+1)+'. '+((m.stepTitles&&m.stepTitles[id])||(edEmpty(id)?'（空步骤）':node?node.textContent.trim().slice(0,26):'仅右侧演示'));row.appendChild(text);[['locate','定位'],['up','↑'],['down','↓'],['insert','＋'],['delete','删除']].forEach(function(a){var b=document.createElement('button');b.dataset.stepAction=a[0];b.textContent=a[1];b.title={up:'上移',down:'下移',insert:'在后面新增步骤'}[a[0]]||a[1];row.appendChild(b);});list.appendChild(row);});panel.classList.add('show');}
 function edNew(after){var m=edModels[cur],id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),i=m.order.indexOf(after);m.order.splice(i+1,0,id);var e=document.createElement('div');e.className='item step';e.dataset.editorId=id;e.innerHTML='<span class="no"><b></b></span><div>新步骤</div>';var prev=$$('[data-editor-id]',editing).filter(function(n){return m.order.indexOf(n.dataset.editorId)<=i;}).pop();if(prev)prev.after(e);else editing.appendChild(e);edSync(cur);edRange=null;}
 function edDelete(id){var m=edModels[cur],i=m.order.indexOf(id);if(i<0)return;var target=m.order[i+1]||m.order[i-1]||null;Object.keys(m.links).forEach(function(k){if(m.links[k]===id)m.links[k]=target;});if(m.tag===id)m.tag=target;m.order.splice(i,1);$$('[data-editor-id]',editing).filter(function(e){return e.dataset.editorId===id;}).forEach(function(e){e.remove();});edRange=null;edSync(cur);}
 function edMove(id,d){var m=edModels[cur],i=m.order.indexOf(id),j=i+d;if(j<0||j>=m.order.length)return;var other=m.order[j],nodes=$$('[data-editor-id]',editing),a=nodes.find(function(e){return e.dataset.editorId===id;}),b=nodes.find(function(e){return e.dataset.editorId===other;});if(a&&b){var aa=nodes.filter(function(e){return e.dataset.editorId===id;});if(d<0)aa.forEach(function(e){b.before(e);});else{var bb=nodes.filter(function(e){return e.dataset.editorId===other;}).pop();aa.forEach(function(e){bb.after(e);bb=e;});}}m.order.splice(i,1);m.order.splice(j,0,id);edSync(cur);edRange=null;}
@@ -1442,16 +1455,18 @@ function edAction(a){if(!editing)return;
  if(a==='closePanel'||a==='cancelEmpty'){panel.classList.remove('show');edPanelMode='';edPending=null;return;}
  if(a==='keepEmpty'||a==='dropEmpty'){if(a==='keepEmpty')edModels[cur].keepEmpty=edModels[cur].order.filter(edEmpty);if(a==='dropEmpty')edModels[cur].order.slice().filter(edEmpty).forEach(edDelete);var pending=edPending;edClose();if(pending)pending();return;}
  if(a==='appendStep'){edNew(edModels[cur].order.slice(-1)[0]);edRecord();edSteps();return;}
- if(a==='formula'){edFocus();openFx(null);return;}
+ if(a==='formula'){edFormulaAction();return;}
+ if(a==='splitHere'){edSplitHere();return;}if(a==='paragraphStep'){edParagraphStep();return;}
+ if(a==='fold'){edFoldInsert();return;}if(a.indexOf('fold')===0){edFoldAction(a);return;}
  edFocus();
  if(a==='circle'){var el=edEl(),b=el.closest('.ed-circle,.no b');if(b&&editing.contains(b)){edUnwrap(b);}else{var s=window.getSelection();if(s.isCollapsed){document.execCommand('insertHTML',false,'<span class="ed-circle">1</span>\u200b');}else if(s.toString().length>3){toast('圆形序号请使用 1–3 个字符');return;}else edWrap('span',{'class':'ed-circle'});}}
  if(a==='clear'){var part=edFormulaSelection(true),sel=window.getSelection();if(sel.isCollapsed){toast('请先选中文字');return;}edApplying=true;try{edRemoveChip();if(!part.only)document.execCommand('removeFormat');part.forms.forEach(function(f){f.innerHTML=fxHTML(f.getAttribute('data-src')||'',false);f.style.color='var(--ink)';f.style.fontWeight='400';f.style.fontStyle='normal';f.removeAttribute('data-font-style');f.removeAttribute('data-script');});}finally{edApplying=false;}edButtons();}
  if(a==='removeNumber'){var el=edEl(),item=el.closest('.item');if(item&&editing.contains(item)){var no=$(':scope > .no',item);if(no)no.remove();item.classList.add('ed-no-number');}else{var circle=el.closest('.ed-circle,.no');if(circle)circle.remove();}}
  if(a==='bullet'||a==='numbered')document.execCommand(a==='bullet'?'insertUnorderedList':'insertOrderedList');
  edRecord();}
-[tools,panel].forEach(function(box){box.addEventListener('pointerdown',function(e){if(!e.target.closest('input,select'))e.preventDefault();edRemember();});box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.cmd){edCommand(b.dataset.cmd);}else if(b.dataset.stepAction){var id=b.closest('[data-id]').dataset.id,a=b.dataset.stepAction;if(a==='delete')edDelete(id);if(a==='up'||a==='down')edMove(id,a==='up'?-1:1);if(a==='insert')edNew(id);if(a==='locate'){var n=$$('[data-editor-id]',editing).find(function(e){return e.dataset.editorId===id;});if(n){n.scrollIntoView({block:'center'});var r=document.createRange();r.selectNodeContents(n);r.collapse(false);window.getSelection().removeAllRanges();window.getSelection().addRange(r);edRemember();}}edRecord();edSteps();}else edAction(b.dataset.act);});box.addEventListener('change',function(e){if(e.target.dataset.choice)edChoice(e.target.dataset.choice,e.target.value);if(e.target.dataset.para)edPara(e.target.dataset.para,e.target.value);e.target.selectedIndex=0;edFocus();});});
+[tools,panel].forEach(function(box){box.addEventListener('pointerdown',function(e){if(!e.target.closest('input,select'))e.preventDefault();edRemember();});box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.cmd){edCommand(b.dataset.cmd);}else if(b.dataset.stepAction){var id=b.closest('[data-id]').dataset.id,a=b.dataset.stepAction;if(a==='delete')edDelete(id);if(a==='up'||a==='down')edMove(id,a==='up'?-1:1);if(a==='insert')edNew(id);if(a==='locate'){var n=$$('[data-editor-id]',editing).find(function(e){return e.dataset.editorId===id;});if(n){n.scrollIntoView({block:'center'});var r=document.createRange();r.selectNodeContents(n);r.collapse(false);window.getSelection().removeAllRanges();window.getSelection().addRange(r);edRemember();}}edRecord();edSteps();}else edAction(b.dataset.act);});box.addEventListener('change',function(e){if(e.target.dataset.choice)edChoice(e.target.dataset.choice,e.target.value);if(e.target.dataset.para)edPara(e.target.dataset.para,e.target.value);if(e.target.dataset.choice||e.target.dataset.para){e.target.selectedIndex=0;edFocus();}});});
 document.addEventListener('selectionchange',function(){edRemember();edButtons();});
-document.addEventListener('input',function(e){if(editing&&!edApplying&&editing.contains(e.target)){edRecord();}});
+document.addEventListener('input',function(e){if(editing&&!edApplying&&editing.contains(e.target)){var f=e.target.closest&&e.target.closest('.ed-fold');if(f){edFoldPaint(f,f.classList.contains('is-open'));var title=$('#edFoldTitle');if(title&&edPanelMode==='fold'&&edFoldId===f.dataset.foldId)title.value=$('.ed-fold-title',f).textContent;}edRecord();}});
 document.addEventListener('paste',function(e){if(!editing||!editing.contains(e.target))return;e.preventDefault();edFocus();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));edRecord();});
 window.addEventListener('beforeunload',function(){if(editing)edPersist();});
 /* 右侧讲解层与步骤联动 v1.3 — Codex。
@@ -1585,7 +1600,7 @@ function scTimelineMarkup(){
 function scCloneStep(source){
  var m=edModels[cur],cfg=scConfig(cur),title=scStepTitle(source),nodes=$$('[data-editor-id]',editing).filter(function(n){return n.dataset.editorId===source;});
  var id=scCreateSceneStep(),last=nodes[nodes.length-1];
- if(nodes.length){m.sceneSteps=m.sceneSteps.filter(function(s){return s!==id;});nodes.forEach(function(n){var clone=n.cloneNode(true);clone.dataset.editorId=id;last.after(clone);last=clone;});}
+ if(nodes.length){m.sceneSteps=m.sceneSteps.filter(function(s){return s!==id;});nodes.forEach(function(n){var clone=n.cloneNode(true);clone.dataset.editorId=id;edFoldRenew(clone);last.after(clone);edFoldPrepare(clone,false);last=clone;});}
  (m.stepTitles||(m.stepTitles={}))[id]=title+'（副本）';
  cfg.objects.filter(function(o){return o.rule.show===source;}).forEach(function(o){var clone=edJSON(o);clone.id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);clone.rule.show=id;if(clone.rule.hide===source)clone.rule.hide=id;cfg.objects.push(clone);});
  cfg.views.filter(function(v){return v.step===source;}).forEach(function(v){var clone=edJSON(v);clone.step=id;cfg.views.push(clone);});
@@ -1725,9 +1740,182 @@ exportCopy=function(){if(scMode)scCloseMode();if(editing){edPending=function(){e
  d.querySelector('meta[name="sjbz-doc"]').content='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  var blob=new Blob(['<!DOCTYPE html>\n'+d.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='闭合电路动态分析课件_v1.3-副本.html';a.click();setTimeout(function(){URL.revokeObjectURL(u);},1500);toast('已保存副本到浏览器下载目录');};
 // 导航必须尊重空步骤处理结果，不能在确认前继续翻页。
-go=function(i,s){if(i<0||i>=slides.length)return;edPending=function(){go(i,s);};if(!finishEdit())return;edPending=null;hideMenu();if(spotOn)setSpot(false);labs(cur).forEach(stopSweep);slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');st=s==='end'?maxStep(i):0;var box=edLeft(cur);box.scrollTop=s==='end'?box.scrollHeight:0;applyStep(false);drawInk();closeTray();closeToc();};
+go=function(i,s){if(i<0||i>=slides.length)return;edPending=function(){go(i,s);};if(!finishEdit())return;edPending=null;hideMenu();if(spotOn)setSpot(false);labs(cur).forEach(stopSweep);slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');st=s==='end'?maxStep(i):0;var box=edLeft(cur);edFoldPrepare(box,true);box.scrollTop=s==='end'?box.scrollHeight:0;applyStep(false);drawInk();closeTray();closeToc();};
 next=function(){edPending=function(){next();};if(!finishEdit())return;edPending=null;if(st<maxStep(cur)){st++;applyStep(true);}else go(cur+1,0);};
 prev=function(){edPending=function(){prev();};if(!finishEdit())return;edPending=null;if(st>0){st--;applyStep(false);}else if(cur>0)go(cur-1,'end');};
+
+/* 正文结构编辑：公式转换、步骤拆分与折叠框。 */
+function edId(prefix){return prefix+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function edNodeEl(n){return n.nodeType===1?n:n.parentElement;}
+function edRangeNow(){edFocus();var s=getSelection();return s.rangeCount&&editing.contains(s.getRangeAt(0).commonAncestorContainer)?s.getRangeAt(0).cloneRange():null;}
+function edContent(e){return !!(e.textContent.replace(/[\s\u200b]/g,'')||e.querySelector('.fm,.fr,.ed-fold,img,svg'));}
+function edSetRange(r){var s=getSelection();s.removeAllRanges();s.addRange(r);edRange=r.cloneRange();}
+function edSelectNode(e){var r=document.createRange();r.selectNode(e);edSetRange(r);}
+function edStepBody(e){return e.classList.contains('item')?e.querySelector(':scope > div'):e;}
+function edStepOwner(n){var e=edNodeEl(n).closest('[data-editor-id]');return e&&editing.contains(e)?e:null;}
+function edNewStepId(after){var m=edModels[cur],id=edId('n');m.order.splice(after+1,0,id);return id;}
+function edMarkStep(e,id){e.dataset.editorId=id;e.classList.add('step');return e;}
+function edCleanIds(root){$$('[id]',root).forEach(function(n){if(document.getElementById(n.id)!==n)n.removeAttribute('id');});}
+function edShell(e){var shell=e.cloneNode(false);shell.removeAttribute('id');if(e.classList.contains('item')){var no=e.querySelector(':scope > .no');if(no)shell.appendChild(no.cloneNode(true));shell.appendChild(edStepBody(e).cloneNode(false));}return shell;}
+function edStepIndexAt(e){var all=$$('[data-editor-id]',editing),before=all.filter(function(n){return !!(n.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING);});return before.length?edModels[cur].order.indexOf(before[before.length-1].dataset.editorId):-1;}
+function edAtomic(r){
+ ['start','end'].forEach(function(side){var n=r[side+'Container'],el=edNodeEl(n),a=el.closest('.ed-fold,.fm,.fr,.sq,.chip-inc,.chip-dec,.chip-self,.ed-circle');
+  if(a&&editing.contains(a)){var outer=a.parentElement.closest('.ed-fold,.fm,.fr,.sq,.chip-inc,.chip-dec,.chip-self,.ed-circle');while(outer&&editing.contains(outer)){a=outer;outer=a.parentElement.closest('.ed-fold,.fm,.fr,.sq,.chip-inc,.chip-dec,.chip-self,.ed-circle');}r[side==='start'?'setStartBefore':'setEndAfter'](a);}
+ });return r;
+}
+function edFollowing(owner){
+ var id=owner.dataset.editorId,nodes=$$('[data-editor-id]',editing),index=nodes.indexOf(owner),last=index;
+ nodes.forEach(function(e,i){if(i>index&&e.dataset.editorId===id)last=i;});
+ if(nodes.slice(index,last+1).some(function(e){return e.dataset.editorId!==id;}))return null;
+ return nodes.slice(index+1,last+1);
+}
+function edFinishStructure(e,id){
+ st=edModels[cur].order.indexOf(id)+1;edRange=null;edFoldPrepare(editing,false);edSync(cur);
+ var r=document.createRange();r.selectNodeContents(edStepBody(e));r.collapse(true);edSetRange(r);edRecord();
+ e.scrollIntoView({block:'nearest'});if(edPanelMode==='steps')edSteps();
+}
+function edSplitHere(){
+ var r=edRangeNow();if(!r||!r.collapsed){toast('请将光标放在要拆分的位置');return;}
+ var el=edNodeEl(r.startContainer);if(el.closest('.no,.kicker,.title')){toast('请在正文中设置拆分位置');return;}
+ var atomic=el.closest('.ed-fold,.fm,.fr,.sq,.chip-inc,.chip-dec,.chip-self,.ed-circle');
+ if(atomic){atomic=atomic.closest('.ed-fold')||atomic;r.setStartBefore(atomic);r.collapse(true);}
+ var owner=edStepOwner(r.startContainer),block=owner||edNodeEl(r.startContainer).closest('p,.lem,.card,.lead,.hint');
+ if(!block||!editing.contains(block)){toast('请在正文段落中设置拆分位置');return;}
+ var body=edStepBody(block),following=owner?edFollowing(owner):[];if(!following){toast('此步骤正文不连续，请先调整步骤');return;}
+ if(!body.contains(r.startContainer)&&body!==r.startContainer){toast('请在步骤正文内拆分');return;}
+ var prefix=r.cloneRange();prefix.selectNodeContents(body);prefix.setEnd(r.startContainer,r.startOffset);
+ var tail=r.cloneRange();tail.setEnd(body,body.childNodes.length);
+ if(!edContent(prefix.cloneContents())||(!edContent(tail.cloneContents())&&!following.length)){toast('请在正文中间拆分，避免生成空步骤');return;}
+ var after=owner?edModels[cur].order.indexOf(owner.dataset.editorId):edStepIndexAt(block),id=edNewStepId(after),shell=edShell(block);
+ edStepBody(shell).appendChild(tail.extractContents());block.after(shell);edCleanIds(shell);edMarkStep(shell,id);following.forEach(function(n){edMarkStep(n,id);});edFinishStructure(shell,id);
+}
+function edBlocksForStep(){
+ var r=edRangeNow();if(!r)return [];
+ var fold=edNodeEl(r.commonAncestorContainer).closest('.ed-fold');if(fold)return [fold];
+ if(r.collapsed)return [];
+ var list=$$('p,.lem,.card,.lead,.hint,.route,.ed-fold',editing).filter(function(e){
+  if(!r.intersectsNode(e)||e.closest('.ed-fold-body,.ed-fold-head'))return false;
+  var pre=document.createRange(),post=document.createRange();pre.selectNodeContents(e);post.selectNodeContents(e);
+  if(e.contains(r.startContainer)){pre.setEnd(r.startContainer,r.startOffset);if(edContent(pre.cloneContents()))return false;}
+  if(e.contains(r.endContainer)){post.setStart(r.endContainer,r.endOffset);if(edContent(post.cloneContents()))return false;}
+  return true;
+ });
+ list=list.filter(function(e){return !list.some(function(p){return p!==e&&p.contains(e);});});
+ return list;
+}
+function edAssignBlocks(blocks,target){
+ if(!blocks.length||!blocks.some(edContent)){toast('请选中完整的连续段落，或将光标放在折叠框标题内');return null;}
+ var first=blocks[0],last=blocks[blocks.length-1],owner=edStepOwner(first),endOwner=edStepOwner(last);
+ if(owner!==endOwner||blocks.some(function(e){return edStepOwner(e)!==owner;})||first.parentNode!==last.parentNode){toast('请在同一步骤内选取连续段落');return null;}
+ if(owner&&(target===owner.dataset.editorId||first===owner&&last===owner&&target==='new')){edSelectNode(first);return first;}
+ var following=owner?edFollowing(owner):[];if(!following){toast('此步骤正文不连续，请先调整步骤');return null;}
+ var old=owner&&owner.dataset.editorId,body=owner&&edStepBody(owner),index=owner?edModels[cur].order.indexOf(old):edStepIndexAt(first),suffix=null,prefixExists=false;
+ var bundle=document.createElement('div');bundle.className='ed-text-step';
+ if(owner&&first!==owner){
+  if(!body.contains(first)){toast('请选中步骤正文内的段落');return null;}
+  var cut=document.createRange();cut.setStartAfter(last);cut.setEnd(body,body.childNodes.length);var tail=cut.extractContents();
+  if(edContent(tail)){suffix=edShell(owner);edStepBody(suffix).appendChild(tail);owner.after(suffix);edCleanIds(suffix);}
+  cut.setStartBefore(first);cut.setEndAfter(last);bundle.appendChild(cut.extractContents());owner.after(bundle);
+  prefixExists=edContent(body);if(!prefixExists)owner.remove();
+ }else{
+  first.before(bundle);blocks.forEach(function(e){bundle.appendChild(e);});
+  if(owner){owner.classList.remove('step','on');owner.removeAttribute('data-editor-id');owner.removeAttribute('data-step');}
+ }
+ var id=target;
+ if(target==='new')id=old&&!prefixExists?old:edNewStepId(index);
+ if(id==='start'){bundle.classList.remove('step');}else edMarkStep(bundle,id);
+ if(target==='new'&&old&&(suffix||following.length)){
+  var tailId=edNewStepId(edModels[cur].order.indexOf(id));if(suffix)edMarkStep(suffix,tailId);following.forEach(function(n){edMarkStep(n,tailId);});
+ }else if(old&&!prefixExists&&target!=='new'&&!suffix&&!following.length){
+  // Keep any original diagram timing as a scene-only step rather than silently moving its links.
+  var m=edModels[cur],scene=m.scene||{},linked=m.tag===old||$$('[data-editor-link]',$('.right',slides[cur])).some(function(n){return m.links[n.dataset.editorLink]===old;})||(scene.objects||[]).some(function(o){return o.rule.show===old||o.rule.hide===old;})||(scene.views||[]).some(function(v){return v.step===old;})||Object.keys(scene.rules||{}).some(function(k){return scene.rules[k].show===old||scene.rules[k].hide===old;});
+  if(linked)(m.sceneSteps||(m.sceneSteps=[])).push(old);else m.order.splice(m.order.indexOf(old),1);
+ }
+ edFinishStructure(bundle,id==='start'?null:id);return bundle;
+}
+function edParagraphStep(){edAssignBlocks(edBlocksForStep(),'new');}
+function edFormulaSource(node){
+ if(node.nodeType===3)return node.data.replace(/\u200b/g,'');if(node.nodeType!==1&&node.nodeType!==11)return '';
+ if(node.nodeType===1&&node.matches('.fm'))return node.getAttribute('data-src')||'';
+ if(node.nodeType===1&&node.tagName==='BR')return '\n';
+ var text=Array.from(node.childNodes).map(edFormulaSource).join('');
+ if(node.nodeType===1&&(node.tagName==='SUB'||node.tagName==='SUP'))return (node.tagName==='SUB'?'_':'^')+'{'+text+'}';
+ return text;
+}
+function edFormulaBalanced(src){var stack=[],quote=false,pairs={')':'(',']':'[','}':'{'};for(var c of src){if(c==='\"'){quote=!quote;continue;}if(quote)continue;if('([{'.indexOf(c)>=0)stack.push(c);else if(pairs[c]&&stack.pop()!==pairs[c])return false;}return !quote&&!stack.length&&!/[_^\/=+*−-]\s*$/.test(src);}
+function edFormulaAction(){
+ var r=edRangeNow();if(!r)return;var forms=$$('.fm',editing).filter(function(f){return !r.collapsed&&r.intersectsNode(f);});
+ if(forms.length===1){var f=forms[0],fragment=r.cloneContents();$$('.fm',fragment).forEach(function(e){e.remove();});if(!fragment.textContent.replace(/[\s\u200b]/g,'')){openFx(f);return;}}
+ if(forms.length===1&&forms[0].contains(r.startContainer)&&forms[0].contains(r.endContainer)){openFx(forms[0]);return;}
+ if(r.collapsed){openFx(null);return;}
+ var frag=r.cloneContents(),src=edFormulaSource(frag).trim(),simple=edFormulaBalanced(src)&&!edNodeEl(r.commonAncestorContainer).closest('.fr,.sq')&&!frag.querySelector('div,p,h1,h2,h3,br,.fr,.ed-fold,button')&&!!src&&src.length<=240&&/^[A-Za-z0-9\u0370-\u03ff_^{}/().\[\]\s=+*−×·±<>!~:,'"√→⇒⇔≠≥≤≈°′-]+$/.test(src)&&/[A-Za-z\u0370-\u03ff]/.test(src);
+ if(!simple){openFx(null);$('#fxIn').value=src;fxPreview();return;}
+ var sample=r.startContainer;if(sample.nodeType===1&&sample.childNodes[r.startOffset])sample=sample.childNodes[r.startOffset];while(sample.firstChild)sample=sample.firstChild;var start=edNodeEl(sample),style=getComputedStyle(start),fm=document.createElement('span');fm.className='fm';fm.contentEditable='false';fm.dataset.src=src;fm.innerHTML=fxHTML(src,false);
+ var color='var(--ink)',parent=start;while(parent&&parent!==editing){if(parent.style.color){color=parent.style.color;break;}var match=parent.className&&String(parent.className).match(/(?:^|\s)(?:chip-)?(inc|dec|self)(?:\s|$)/);if(match){color='var(--'+match[1]+')';break;}parent=parent.parentElement;}fm.style.color=color;fm.style.fontWeight=style.fontWeight;
+ if(style.fontStyle==='italic'){fm.style.fontStyle='italic';fm.setAttribute('data-font-style','');}
+ r.deleteContents();r.insertNode(fm);edPlaceAfter(fm);edRecord();
+}
+
+/* Fold defaults are document data; .is-open is temporary presentation state. */
+var edFoldId=null;
+function edFolds(root){return (root.matches&&root.matches('.ed-fold')?[root]:[]).concat($$('.ed-fold',root));}
+function edFoldPaint(f,open){
+ var title=$(':scope > .ed-fold-head > .ed-fold-title',f),button=$(':scope > .ed-fold-head > .ed-fold-toggle',f),body=$(':scope > .ed-fold-body',f);if(!title||!button||!body)return;
+ if(!open&&body.contains(document.activeElement))button.focus();
+ f.classList.toggle('is-open',open);body.hidden=!open;button.textContent=open?'▾':'▸';
+ [title,button].forEach(function(e){e.setAttribute('aria-expanded',String(open));e.setAttribute('aria-controls',body.id);});button.setAttribute('aria-label',(open?'折叠':'展开')+'：'+title.textContent);
+}
+function edFoldGate(root){edFolds(root).forEach(function(f){var sl=f.closest('.slide'),index=slides.indexOf(sl),owner=f.closest('[data-editor-id]'),m=edModels&&edModels[index],step=owner?(m?m.order.indexOf(owner.dataset.editorId)+1:+owner.dataset.step):0,show=!!editing&&editing.contains(f)||step<=(sl===slides[cur]?st:0);f.toggleAttribute('data-fold-hidden',!show);f.inert=!show;});}
+function edFoldPrepare(root,reset){edFolds(root).forEach(function(f){
+ if(!f.dataset.foldId)f.dataset.foldId=edId('f');var title=$('.ed-fold-title',f),body=$('.ed-fold-body',f),button=$('.ed-fold-toggle',f);if(!title||!body||!button)return;
+ title.id='fold-title-'+f.dataset.foldId;body.id='fold-body-'+f.dataset.foldId;
+ var active=!!editing&&editing.contains(f);title.setAttribute('contenteditable',active?'true':'false');title.setAttribute('role','button');title.tabIndex=active?-1:0;button.contentEditable='false';
+ edFoldPaint(f,reset?f.dataset.defaultOpen==='true':f.classList.contains('is-open'));
+ });edFoldGate(root);}
+function edFoldNormalize(root){edFoldPrepare(root,true);edFolds(root).forEach(function(f){var title=$('.ed-fold-title',f);title.contentEditable='false';title.tabIndex=0;f.removeAttribute('data-fold-hidden');f.removeAttribute('inert');});}
+function edFoldRenew(root){edFolds(root).forEach(function(f){f.dataset.foldId=edId('f');});edFoldPrepare(root,true);}
+function edFoldToggle(f){if(!f||f.inert)return;var y=f.getBoundingClientRect().top,box=f.closest('.left');edFoldPaint(f,!f.classList.contains('is-open'));if(box)box.scrollTop+=(f.getBoundingClientRect().top-y)/S;}
+function edFoldCurrent(r){
+ var f=edNodeEl(r.commonAncestorContainer).closest('.ed-fold');if(f)return f;
+ var list=edFolds(editing).filter(function(n){return !r.collapsed&&r.intersectsNode(n);}),frag=r.cloneContents();$$('.ed-fold',frag).forEach(function(n){n.remove();});return list.length===1&&!frag.textContent.trim()?list[0]:null;
+}
+function edFoldPanel(f){
+ edFoldId=f.dataset.foldId;edPanelMode='fold';var owner=edStepOwner(f),current=owner?owner.dataset.editorId:'start';
+ panel.innerHTML='<h3>折叠框</h3><div class="edfields"><label>标题 <input id="edFoldTitle" value="'+fxEsc($('.ed-fold-title',f).textContent)+'"></label><label>默认状态 <select id="edFoldDefault"><option value="false">默认折叠</option><option value="true">默认展开</option></select></label><label>所属步骤 <select id="edFoldStep"><option value="start">进入本页</option>'+edModels[cur].order.map(function(id,i){return '<option value="'+id+'">第 '+(i+1)+' 步</option>';}).join('')+'</select></label></div><button data-act="foldSelect">选中整个框体</button><button data-act="foldContent">编辑内容</button><button data-act="foldOwn">设为独立步骤</button><button data-act="foldAssign">加入所选步骤</button><button data-act="closePanel">收起设置</button>';
+ $('#edFoldDefault').value=f.dataset.defaultOpen||'false';$('#edFoldStep').value=current;panel.classList.add('show');
+}
+function edFoldInsert(){
+ var r=edRangeNow();if(!r)return;var existing=edFoldCurrent(r);if(existing){edFoldPanel(existing);return;}
+ var startOwner=edStepOwner(r.startContainer),endOwner=edStepOwner(r.endContainer);if(startOwner!==endOwner){toast('请在同一步骤内插入折叠框');return;}
+ if(!r.collapsed)edAtomic(r);
+ if(r.cloneContents().querySelector('.ed-fold,[data-editor-id]')){toast('折叠框不能嵌套或跨步骤插入');return;}
+ var f=document.createElement('section');f.className='ed-fold';f.dataset.foldId=edId('f');f.dataset.defaultOpen='false';
+ f.innerHTML='<div class="ed-fold-head"><span class="ed-fold-title">补充说明</span><button type="button" class="ed-fold-toggle" contenteditable="false"></button></div><div class="ed-fold-body"></div>';
+ var body=$('.ed-fold-body',f);if(!r.collapsed)body.appendChild(r.extractContents());else body.innerHTML='<p>在这里输入内容</p>';
+ var block=edNodeEl(r.startContainer).closest('p,.lem,.lead,.hint,.route,.card');
+ if(block&&editing.contains(block)&&!block.closest('.ed-fold')){
+  var tail=r.cloneRange();tail.setEnd(block,block.childNodes.length);var after=block.cloneNode(false);after.removeAttribute('id');after.appendChild(tail.extractContents());block.after(f);if(block.dataset.editorId)edMarkStep(f,block.dataset.editorId);if(edContent(after))f.after(after);if(!edContent(block))block.remove();
+ }else if(startOwner&&edStepBody(startOwner).contains(r.startContainer)){var container=edStepBody(startOwner),rest=r.cloneRange();rest.setEnd(container,container.childNodes.length);var restNodes=rest.extractContents();container.appendChild(f);container.appendChild(restNodes);edCleanIds(container);}
+ else r.insertNode(f);
+ edFoldPrepare(f,true);edSelectNode(f);edRecord();edFoldPanel(f);
+}
+function edFoldAction(action){
+ var f=edFoldId&&editing.querySelector('[data-fold-id="'+edFoldId+'"]');if(!f)return;
+ if(action==='foldSelect'){edSelectNode(f);return;}
+ if(action==='foldContent'){edFoldPaint(f,true);var r=document.createRange();r.selectNodeContents($('.ed-fold-body',f));r.collapse(true);editing.focus();edSetRange(r);return;}
+ if(action==='foldOwn'||action==='foldAssign'){var target=action==='foldOwn'?'new':$('#edFoldStep').value;edAssignBlocks([f],target);edFoldPanel(f);}
+}
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.ed-fold');if(!f)return;
+ if(e.target.closest('.ed-fold-toggle')||!editing&&e.target.closest('.ed-fold-head')){e.preventDefault();edFoldToggle(f);}
+});
+window.addEventListener('keydown',function(e){var target=e.target.closest&&e.target.closest('.ed-fold-title,.ed-fold-toggle');if(!target||editing&&target.classList.contains('ed-fold-title'))return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();edFoldToggle(target.closest('.ed-fold'));}
+},true);
+panel.addEventListener('change',function(e){if(!editing||edPanelMode!=='fold')return;var f=editing.querySelector('[data-fold-id="'+edFoldId+'"]');if(!f)return;
+ if(e.target.id==='edFoldTitle')$('.ed-fold-title',f).textContent=e.target.value||'补充说明';
+ if(e.target.id==='edFoldDefault')f.dataset.defaultOpen=e.target.value;
+ edFoldPrepare(f,e.target.id==='edFoldDefault');edRecord();
+});
 
 window.addEventListener('keydown',function(e){
   var k=e.key;
