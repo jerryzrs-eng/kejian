@@ -41,12 +41,12 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  await select('.slide.active .lead');await p.keyboard.insertText('递减');await select('.slide.active .lead');await p.locator('[data-choice=chip]').selectOption('chip-dec');
  await active().locator('.lead .chip-dec').evaluate(el=>{let r=document.createRange();r.selectNodeContents(el);r.collapse(false);let s=getSelection();s.removeAllRanges();s.addRange(r);});
  await p.keyboard.press('Enter');await p.keyboard.insertText('框外正文');assert.equal(await active().locator('.chip-dec').filter({hasText:'框外正文'}).count(),0);assert((await active().locator('.left').textContent()).includes('框外正文'));check('标签末尾 Enter 在框外输入');
- await choose('#edTools [data-act=done]');assert(await p.locator('#edPanel').isVisible());await choose('#edPanel [data-act=dropEmpty]');assert.equal(await p.locator('#dots .dot').count(),1);check('完成编辑时显式处理空步骤');
+ await choose('#edTools [data-act=done]');assert(!(await p.locator('#edPanel').isVisible()));assert.equal(await p.locator('#dots .dot').count(),2);check('完成编辑不根据正文空白自动删除步骤');
  await goto('电路二：最简并联');await edit();
  // Clear only step 2 body: the numbered wrapper is still present.
- await select('.slide.active .left [data-editor-id=s2] > div');await p.keyboard.press('Backspace');await choose('#edTools [data-act=done]');assert(await p.locator('#edPanel').isVisible());await choose('#edPanel [data-act=dropEmpty]');assert.equal(await p.locator('#dots .dot').count(),4);
+ await select('.slide.active .left [data-editor-id=s2] > div');await p.keyboard.press('Backspace');await choose('#edTools [data-act=done]');assert(!(await p.locator('#edPanel').isVisible()));assert.equal(await p.locator('#dots .dot').count(),5);await edit();await choose('#edTools [data-act=steps]');await p.locator('.edstep').nth(1).locator('[data-step-action=delete]').click();await choose('#edTools [data-act=done]');assert.equal(await p.locator('#dots .dot').count(),4);
  assert.equal(await active().getAttribute('data-tagstep'),'3');check('清空第二步后删除：五步变四步，揭晓时机同步');
- await edit();await choose('#edTools [data-act=steps]');await p.locator('.edstep').first().locator('[data-step-action=down]').click();assert.equal(await active().locator('.left [data-editor-id]').first().getAttribute('data-editor-id'),'s3');
+ await edit();await choose('#edTools [data-act=steps]');await p.locator('.edstep').first().locator('[data-step-action=down]').click();assert.equal(JSON.parse(await active().getAttribute('data-editor-model')).order[0],'s3');assert.equal(await active().locator('.left [data-editor-id]').first().getAttribute('data-editor-id'),'s1');
  await choose('#edTools [data-act=undo]');assert.equal(await active().locator('.left [data-editor-id]').first().getAttribute('data-editor-id'),'s1');
  await p.locator('.edstep').first().locator('[data-step-action=insert]').click();assert.equal(await p.locator('.edstep').count(),5);
  await p.locator('.edstep').nth(1).locator('[data-step-action=delete]').click();assert.equal(await p.locator('.edstep').count(),4);check('新增、删除、重排步骤及结构撤销');
@@ -70,7 +70,7 @@ const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/ht
  const rect=await q.locator('#edTools').boundingBox(),left=await q.locator('.slide.active .left').boundingBox();assert(rect.y+rect.height<=left.y+2);check('1280×720 编辑工具栏不遮挡正文');
  await q.locator('#edTools [data-act=steps]').click();while(await q.locator('.edstep').count())await q.locator('.edstep').first().locator('[data-step-action=delete]').click();await q.locator('#edTools [data-act=done]').click();assert.equal(await q.locator('#dots .dot').count(),0);assert.equal(await q.locator('.slide.active .right .nreg:not(.on)').count(),0);check('删除全部步骤：无空白点击，右侧图示仍可见');
  const r=await fresh.newPage();r.on('pageerror',e=>errors.push(e.message));await r.goto(url);
- await r.locator('.slide.active .left').click({button:'right',position:{x:30,y:30}});await r.getByRole('button',{name:'编辑本页文字',exact:true}).click();await r.locator('#edTools [data-act=done]').click();await r.locator('[data-act=keepEmpty]').click();await r.locator('#bNext').click();assert.equal(await r.locator('#edPanel').isVisible(),false);assert.equal(await r.locator('#dots .dot').count(),2);check('明确保留空步骤后，课堂翻页不重复询问');
+ await r.locator('.slide.active .left').click({button:'right',position:{x:30,y:30}});await r.getByRole('button',{name:'编辑本页文字',exact:true}).click();await r.locator('#edTools [data-act=done]').click();assert.equal(await r.locator('#edPanel').isVisible(),false);await r.locator('#bNext').click();assert.equal(await r.locator('#edPanel').isVisible(),false);assert.equal(await r.locator('#dots .dot').count(),2);check('空白内容不决定步骤是否存在，课堂翻页不触发自动删步');
  await fresh.close();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);check('全程无 JavaScript 运行错误或外部资源请求');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
