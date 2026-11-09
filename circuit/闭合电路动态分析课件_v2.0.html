@@ -66,7 +66,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 i{font-family:"Times New Roman",Georgia,serif;font-style:italic;padding:0 .03em}
 button{font-family:inherit;color:var(--ink);cursor:pointer;outline:none}
-button:focus-visible{box-shadow:0 0 0 3px var(--dec)}
 
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper);overflow:hidden}
 #slides{position:absolute;left:0;top:0;width:1920px;height:1008px}
@@ -141,7 +140,6 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .rval .rv{display:inline-block;min-width:2.2em;text-align:right;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
 .rarw{display:inline-block;width:1em;color:var(--ink2);font-weight:700}
 .sbtn{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:32px;line-height:1;flex:none}
-.sbtn:active{background:var(--btn)}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:64px;background:transparent;margin:0 16px;touch-action:none}
 input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--paper);
@@ -192,7 +190,6 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .prow{display:flex;align-items:center;height:60px}
 .pl{width:70px;font-size:30px}
 .pb{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:28px;flex:none}
-.pb:active{background:var(--btn)}
 .pv{width:110px;text-align:center;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:28px}
 .pu{width:44px;margin-left:10px;color:var(--ink2);font-size:26px}
 .pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
@@ -219,7 +216,6 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 /* 隐藏行、联动高亮 */
 .ltable td.hd{width:60px}
 .hb{width:44px;height:36px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:24px;opacity:.5;padding:0}
-.hb:active{background:var(--btn);opacity:1}
 .ltable tr.hid{display:none}
 .ltable td.nm{cursor:pointer}
 .fc0{--fc:var(--c0);--fcb:var(--c0b);--fcs:var(--c0s)}
@@ -262,7 +258,6 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 #cmenu{position:absolute;display:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:35;width:280px}
 #cmenu.open{display:block}
 #cmenu button{display:block;width:100%;text-align:left;height:54px;font-size:24px;border:none;background:transparent;padding:0 18px;border-radius:8px}
-#cmenu button:active,#cmenu button:hover{background:var(--btn)}
 #cmenu .sep{height:1px;background:var(--line);margin:6px 4px}
 #cmenu .red{color:var(--inc);font-weight:700} #cmenu .blue{color:var(--dec);font-weight:700}
 /* 电流动画默认关闭 */
@@ -301,7 +296,6 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .fxrow .tl{width:84px;color:var(--ink2)}
 .fxrow button{height:50px;min-width:50px;padding:0 12px;margin:0 8px 0 0;border-radius:10px;border:1px solid var(--line);background:var(--btn);
   font-size:26px;font-family:"Times New Roman","Microsoft YaHei",serif}
-.fxrow button:active{background:var(--btnh)}
 .fxhelp{color:var(--ink2);line-height:1.65;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
 .fxhelp code{font-family:Consolas,"Courier New",monospace;color:var(--ink);background:var(--card);padding:0 .25em;border-radius:4px}
 .fxfoot{display:flex;align-items:center;margin-top:14px}
@@ -317,6 +311,15 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .spot-on #spotlight{display:block}
 #spotRect{position:absolute;display:none;border:3px solid #777;box-shadow:0 0 0 2500px rgba(190,190,190,.65);pointer-events:none}
 
+/* 白板复用 #ink 和底栏，课件内容只隐藏，不增删课件页。 */
+#boardSurface{display:none;position:absolute;inset:0;background:#fff;z-index:9;}
+.board-mode #boardSurface{display:block;}
+.board-mode #slides{visibility:hidden;}
+.board-mode #ink{--ink:#18202b;--pen-red:#e03131;--pen-blue:#1864ab;}
+#bBoardExit[hidden]{display:none;}
+.board-mode #penTools{display:flex;}
+.board-mode #bar .bc{display:none;}
+.board-mode #bar .bl{max-width:180px;}
 /* ---------- 底部工具栏 ---------- */
 #bar{position:absolute;left:0;bottom:0;width:1920px;height:72px;background:var(--bar);border-top:1px solid var(--line);
   display:flex;align-items:center;padding:0 22px;z-index:20;transition:transform .3s ease;font-size:24px}
@@ -324,19 +327,20 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 #bar .bl{flex:1;max-width:560px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:var(--ink2)}
 #bar .bc{position:absolute;left:50%;top:9px;transform:translateX(-50%);display:flex;align-items:center}
 #bar .bc .bb{margin:0 4px}
+.nav-step{display:inline-flex;align-items:center;justify-content:center;gap:10px;}
+.nav-step svg,.mini-btn svg{display:block;width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 #bar .br{flex:1;display:flex;align-items:center;justify-content:flex-end}
 .bb{height:54px;min-width:54px;padding:0 20px;font-size:24px;border-radius:12px;border:none;background:transparent;margin-left:8px;white-space:nowrap}
-.bb:active{background:var(--btnh)}
 .bb.prim{background:var(--btn);min-width:170px;font-weight:700}
 .bb.on{background:var(--ink);color:var(--paper)}
 #pg{font-weight:700;color:var(--ink);margin-right:16px}
 #ptitle{margin-right:16px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin:0 4px}
 .dot.on{background:var(--ink)}
-#bar .icon-btn{width:48px;min-width:48px;height:48px;padding:9px;margin-left:4px;display:inline-flex;align-items:center;justify-content:center}
-#bar .icon-btn svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .icon-btn{width:48px;min-width:48px;height:48px;padding:10px;margin-left:4px;display:inline-flex;align-items:center;justify-content:center}
+#bar .icon-btn svg{display:block;width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bar .icon-btn.thick svg{stroke-width:4}
-#penTools .icon-btn{padding:9px;margin-left:4px}
+#penTools .icon-btn{padding:10px;margin-left:4px}
 #penTools{display:none;align-items:center;margin-right:6px;padding-right:6px;border-right:1px solid var(--line)}
 .pen-on #penTools{display:flex}
 .sw{width:42px;height:42px;border-radius:50%;border:4px solid transparent;margin-left:8px;padding:0;background-clip:content-box}
@@ -349,9 +353,9 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .trow2 .bb{background:var(--btn);margin-left:0;margin-right:10px}
 #fsv{display:inline-block;width:58px;text-align:center;font-weight:700}
 .keys{color:var(--ink2);line-height:1.5;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-#handle{position:absolute;right:16px;bottom:10px;width:64px;height:44px;border-radius:12px;border:1px solid var(--line);
-  background:var(--bar);opacity:.55;display:none;z-index:20;font-size:24px}
-#handle.show{display:block}
+#miniNav{position:absolute;right:16px;bottom:10px;z-index:20;display:flex;gap:8px;}
+#miniNav[hidden]{display:none;}
+.mini-btn{display:inline-flex;align-items:center;justify-content:center;width:64px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--bar);opacity:.7;}
 #black{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;z-index:40;display:none}
 #black.show{display:block}
 #toc{position:absolute;left:50%;top:50%;width:820px;margin-left:-410px;transform:translateY(-55%);background:var(--paper);
@@ -360,7 +364,6 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 #toc h3{margin:0 0 10px;font-size:30px}
 #toc button{display:block;width:100%;text-align:left;font-size:28px;height:62px;border:none;background:transparent;border-radius:10px;padding:0 16px}
 #toc button.cur{background:var(--btn);font-weight:700}
-#toc button:active{background:var(--btnh)}
 
 /* ================= v2 对象层（文本框 / 形状 / 图片） ================= */
 :root{--hly:rgba(250,204,21,.38);--fs-title:45px}
@@ -394,7 +397,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 /* ================= v2 编辑模式 ================= */
 #stage.edit-mode{background:var(--bg)}
 .edit-mode #slides{background:var(--paper);box-shadow:0 6px 30px rgba(0,0,0,.18)}
-.edit-mode #bar,.edit-mode #handle,.edit-mode #ink,.edit-mode #spotlight{display:none!important}
+.edit-mode #bar,.edit-mode #miniNav,.edit-mode #ink,.edit-mode #spotlight{display:none!important}
 .edit-mode .right{pointer-events:none}
 .edit-mode .layer .obj{pointer-events:auto;cursor:move}
 .edit-mode .layer .obj[data-kind="line"],.edit-mode .layer .obj[data-kind="arrow"]{pointer-events:none}
@@ -426,11 +429,9 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #ribbon .rl{color:var(--ink2);margin-right:6px;font-size:19px}
 #ribbon .sp{flex:1}
 #ribbon button{height:40px;min-width:40px;padding:0 10px;margin:0 2px;border:1px solid transparent;border-radius:8px;background:transparent;font-size:21px;line-height:1}
-#ribbon button:hover:not(:disabled){background:var(--btn);border-color:var(--line)}
 #ribbon button:disabled{opacity:.32;cursor:default}
 #ribbon button.on{background:var(--btn);border-color:var(--ink2)}
 #ribbon button.pri{background:#2f7de1;color:#fff;font-weight:700;padding:0 18px}
-#ribbon button.pri:hover{background:#2468c2!important}
 #ribbon button.pri2{background:var(--ink);color:var(--paper);font-weight:700;padding:0 18px}
 #ribbon button.sw2{min-width:30px;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--line);margin:0 3px}
 #ribbon #rPg{min-width:76px;text-align:center;font-weight:700}
@@ -469,7 +470,6 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #pop .pt{color:var(--ink2);font-size:18px;margin:4px 4px 6px}
 #pop .pr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 #pop button{height:42px;min-width:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--btn);font-size:20px}
-#pop button:hover{background:var(--btnh)}
 #pop button.sw3{width:42px;padding:0;border-radius:50%}
 #pop button.wide{display:block;width:100%;text-align:left;margin-bottom:4px}
 #pop button.on{outline:3px solid #2f7de1}
@@ -479,6 +479,36 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #notice button{height:42px;padding:0 18px;border-radius:8px;border:none;font-size:21px;font-weight:700;background:var(--paper);color:var(--ink)}
 #notice button.ghost{background:transparent;color:var(--paper);border:1px solid var(--paper)}
 #bEdit{font-weight:700}
+
+/* 统一按钮状态：只改变绘制，不改变尺寸、字重、边框宽度或位置。 */
+#stage button{transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;}
+#stage button:is(.on,.sel,.cur,[aria-pressed="true"],[aria-expanded="true"]){box-shadow:inset 0 0 0 2px currentColor;}
+@media (hover:hover) and (pointer:fine){
+  #stage button:not(:disabled):not([aria-disabled="true"]):hover{box-shadow:inset 0 0 0 100px rgba(127,127,127,.14),inset 0 0 0 2px currentColor;}
+}
+#stage button:not(:disabled):not([aria-disabled="true"]):active{box-shadow:inset 0 0 0 100px rgba(127,127,127,.25),inset 0 2px 4px rgba(0,0,0,.3),inset 0 0 0 2px currentColor;}
+#stage button:focus-visible{outline:3px solid var(--dec);outline-offset:3px;}
+#stage button:disabled,#stage button[aria-disabled="true"]{opacity:.42;cursor:not-allowed;box-shadow:none;}
+#stage button:disabled{filter:grayscale(.6);}
+#stage button[aria-busy="true"]{opacity:.8;cursor:progress;}
+.save-button,.busy-button{position:relative;white-space:nowrap;}
+:is(.save-button,.busy-button)[aria-busy="true"] .button-label{visibility:hidden;}
+:is(.save-button,.busy-button)[aria-busy="true"]::after{content:"";position:absolute;left:50%;top:50%;width:.85em;height:.85em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;transform:translate(-50%,-50%);animation:button-spin .8s linear infinite;pointer-events:none;}
+@keyframes button-spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+/* 给会切换文字的控件和状态文字预留固定空间。 */
+#bar .bc .bb.prim{width:170px;flex:none;}
+.bSweep{width:180px;white-space:nowrap;}
+#ribbon #rSize{width:76px;flex:none;}
+#ribbon #rDirty{display:inline-block;width:162px;flex:none;white-space:nowrap;}
+@media (prefers-reduced-motion:reduce){
+  #stage button{transition:none;}
+  :is(.save-button,.busy-button)[aria-busy="true"]::after{animation:none;}
+}
+@media (forced-colors:active){
+  #stage button:is(.on,.sel,.cur,[aria-pressed="true"],[aria-expanded="true"]){outline:2px solid Highlight;outline-offset:-3px;}
+  #stage button:focus-visible{outline:3px solid Highlight;outline-offset:3px;}
+  #stage button:disabled{color:GrayText;opacity:1;}
+}
 
 </style>
 <meta name="author" content="Codex">
@@ -632,16 +662,18 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 
 </div><!-- /slides -->
 
+<div id="boardSurface" aria-hidden="true"></div>
 <canvas id="ink"></canvas>
 <div id="spotlight"><div id="spotRect"></div></div>
 
 <div id="bar">
   <div class="bl"><span id="pg">1 / 8</span><span id="ptitle"></span><span id="dots"></span></div>
   <div class="bc">
-    <button class="bb prim" id="bPrev">◀ 上一步</button>
-    <button class="bb prim" id="bNext">下一步 ▶</button>
+    <button class="bb prim nav-step" id="bPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg><span>上一步</span></button>
+    <button class="bb prim nav-step" id="bNext" title="下一步" aria-label="下一步"><span>下一步</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
   </div>
   <div class="br">
+    <button class="bb" id="bBoardExit" hidden>退出白板</button>
     <div id="penTools">
       <button class="sw sel" data-c="red" title="红笔"></button>
       <button class="sw" data-c="blue" title="蓝笔"></button>
@@ -651,26 +683,31 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
       <button class="bb icon-btn" id="bUndo" title="撤销笔迹" aria-label="撤销笔迹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"></path><path d="M4 12h10a6 6 0 0 1 6 6"></path></svg></button>
       <button class="bb icon-btn" id="bClear" title="清空笔迹" aria-label="清空笔迹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path></svg></button>
     </div>
-    <button class="bb icon-btn" id="bSpot" aria-pressed="false" title="聚光灯" aria-label="聚光灯"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3 2"></rect><path d="M8 9h8v6H8z"></path></svg></button>
-    <button class="bb icon-btn" id="bPen" aria-pressed="false" title="批注" aria-label="批注"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 12-12-3-3L5 16zM14 7l3 3"></path></svg></button>
-    <button class="bb icon-btn" id="bEdit" aria-pressed="false" title="编辑课件（文本框、形状、动画）" aria-label="编辑课件（文本框、形状、动画）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
-    <button class="bb icon-btn" id="bMore" title="更多" aria-label="更多"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg></button>
+    <button class="bb icon-btn" id="bSpot" aria-pressed="false" title="聚光灯" aria-label="聚光灯"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4-4 5 5-4 4zM9 13l2 4M13 9l6 5"></path><ellipse cx="16" cy="18" rx="5" ry="3"></ellipse></svg></button>
+    <button class="bb icon-btn" id="bPen" aria-pressed="false" title="笔迹标记（P）" aria-label="笔迹标记（P）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 10-10 4 4L8 18l-5 1 1-5zM12 6l4 4"></path><path d="M10 21c2-3 4 1 6-1s3-2 5-1"></path></svg></button>
+    <button class="bb icon-btn busy-button" id="tFull" aria-pressed="false" title="进入全屏（F11）" aria-label="进入全屏（F11）"><svg class="button-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"></path></svg></button>
+    <button class="bb icon-btn" id="bEdit" aria-pressed="false" title="编辑课件（文本框、形状、动画）" aria-label="编辑课件（文本框、形状、动画）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 7h10M15 11h2M15 15h2"></path><rect x="7" y="11" width="4" height="6" rx=".5"></rect></svg></button>
+    <button class="bb icon-btn" id="bMore" title="更多" aria-label="更多"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19.5" cy="12" r="1.7"></circle></g></svg></button>
   </div>
 </div>
-<button id="handle" title="显示工具栏">︿</button>
+<div id="miniNav" role="group" aria-label="收起后的演示导航" hidden>
+  <button class="mini-btn" id="miniPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+  <button class="mini-btn" id="miniNext" title="下一步" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+  <button class="mini-btn" id="handle" title="显示工具栏" aria-label="显示工具栏" aria-controls="bar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></button>
+</div>
 <div id="tray">
-  <div class="trow2"><span class="tl">放映</span><button class="bb" id="tFull">全屏</button><button class="bb" id="tBlack">黑屏</button></div>
+  <div class="trow2"><span class="tl">放映</span><button class="bb" id="tBlack">黑屏</button><button class="bb" id="tBoard" aria-pressed="false">白板</button></div>
   <div class="trow2"><span class="tl">页面</span><button class="bb" id="tToc">目录</button><button class="bb" id="tTheme">深色</button></div>
   <div class="trow2"><span class="tl">电流动画</span><button class="bb" id="tFlow">已关闭</button></div>
-  <div class="trow2"><span class="tl">课件</span><button class="bb" id="tEdit">编辑课件</button><button class="bb" id="tSave">保存</button></div>
+  <div class="trow2"><span class="tl">课件</span><button class="bb" id="tEdit">编辑课件</button><button class="bb save-button" id="tSave"><span class="button-label">保存</span></button></div>
   <div class="trow2"><span class="tl">工具栏</span><button class="bb" id="tHide">隐藏工具栏</button></div>
-  <div class="keys">翻页笔或 PgUp/PgDn、↑↓←→ 翻页<br>F 全屏　B 黑屏　P 批注　E 橡皮<br>Ctrl+Z 撤销笔迹　H 隐藏工具栏　Ctrl+S 保存</div>
+  <div class="keys">翻页笔或 PgUp/PgDn、↑↓←→ 翻页<br>F / F11 全屏　B 黑屏　P 笔迹　E 橡皮<br>Ctrl+Z 撤销笔迹　H 隐藏工具栏　Ctrl+S 保存</div>
 </div>
 <div id="toc"><h3>目录</h3><div id="tocList"></div></div>
 <div id="black"></div>
 <div id="modal"><div class="mbox"><h3 id="mTitle">确认</h3><p id="mText"></p>
   <div class="mbtns"><button id="mCancel">取消</button><button id="mOk">确定</button></div></div></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="notice"><span id="nText"></span><button id="nYes">恢复</button><button id="nNo" class="ghost">丢弃</button></div>
 <div id="fx"><div class="fxbox">
   <div class="fxhead"><span style="margin-left:0;font-size:30px;font-weight:700;color:var(--ink)" id="fxTitle">插入公式</span><span>边输入边预览，按 Enter 确认，Esc 取消</span></div>
@@ -691,7 +728,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
     <div class="rg"><span class="rl">插入</span><button data-c="text">文本框</button><button data-c="shapeMenu">形状 ▾</button><button data-c="image">图片</button><button data-c="formula">公式</button></div>
     <div class="rg"><button data-c="undo" title="撤销（Ctrl+Z）">↶ 撤销</button><button data-c="redo" title="重做（Ctrl+Y）">↷ 重做</button></div>
     <span class="sp"></span>
-    <div class="rg"><span id="rDirty"></span><button data-c="pane" id="rPane">动画窗格</button><button data-c="play" title="退出编辑，从本页开始放映">▶ 放映本页</button><button data-c="save" class="pri" title="Ctrl+S">保存</button><button data-c="exit" class="pri2">退出编辑</button></div>
+    <div class="rg"><span id="rDirty"></span><button data-c="pane" id="rPane">动画窗格</button><button data-c="play" title="退出编辑，从本页开始放映">▶ 放映本页</button><button data-c="save" class="pri save-button" title="Ctrl+S"><span class="button-label">保存</span></button><button data-c="exit" class="pri2">退出编辑</button></div>
   </div>
   <div class="rrow">
     <div class="rg"><span class="rl">文字</span><button data-c="fsDn" data-need="text" title="减小字号">A−</button><button data-c="sizeMenu" data-need="text" id="rSize" title="字号">30 ▾</button><button data-c="fsUp" data-need="text" title="增大字号">A+</button><button data-c="bold" data-need="text" title="加粗"><b>B</b></button><button data-c="italic" data-need="text" title="倾斜"><i style="font-family:inherit">I</i></button><button data-c="underline" data-need="text" title="下划线"><u>U</u></button><button data-c="sup" data-need="text" title="上标">x²</button><button data-c="sub" data-need="text" title="下标">x₂</button></div>
@@ -985,6 +1022,10 @@ function applyTheme(){if(theme) root.setAttribute('data-theme',theme); else root
   $('#tTheme').textContent=isDark()?'浅色':'深色';drawInk();}
 /* ================= 翻页与动画（由每页的动画列表驱动） ================= */
 var slides=$$('.slide'),cur=0,st=0;
+// 放映显示、画笔和当前笔迹层统一由 presentationAction 管理。
+var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,color:'red',w:4},boardInk:[],returnTo:null};
+function courseControls(){return presentation.mode==='course';}
+function canNavigate(){return courseControls()&&!presentation.black;}
 var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
 function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
 function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
@@ -1003,7 +1044,7 @@ function applyStep(){
   renderFooter();
 }
 function go(i,s){
-  if(i<0||i>=slides.length) return;
+  if(!canNavigate()||i<0||i>=slides.length) return;
   if(E.on) edLeaveSlide();
   hideMenu();if(spotOn) setSpot(false);
   labs(cur).forEach(stopSweep);
@@ -1012,47 +1053,55 @@ function go(i,s){
   applyStep();drawInk();closeTray();closeToc();
   if(E.on) edEnterSlide();
 }
-function next(){if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
-function prev(){if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
+function next(){if(!canNavigate()) return;if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
+function prev(){if(!canNavigate()) return;if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
 function renderFooter(){
+  if(!courseControls()){$('#pg').textContent='白板';$('#ptitle').textContent='';$('#dots').innerHTML='';['#bPrev','#miniPrev','#bNext','#miniNext'].forEach(function(id){$(id).disabled=true;});return;}
   $('#pg').textContent=(cur+1)+' / '+slides.length;$('#ptitle').textContent=slides[cur].getAttribute('data-title')||'';
   var m=maxStep(cur),h='';for(var k=1;k<=m;k++) h+='<span class="dot'+(k<=st?' on':'')+'"></span>';$('#dots').innerHTML=h;
-  $('#bPrev').disabled=(cur===0&&st===0);$('#bNext').disabled=(cur===slides.length-1&&st===m);
-  $('#bPrev').style.opacity=$('#bPrev').disabled?.4:1;$('#bNext').style.opacity=$('#bNext').disabled?.4:1;
+  ['#bPrev','#miniPrev'].forEach(function(id){$(id).disabled=(cur===0&&st===0);});
+  ['#bNext','#miniNext'].forEach(function(id){$(id).disabled=(cur===slides.length-1&&st===m);});
 }
 
 /* ================= 批注 ================= */
 var ink=$('#ink'),ctx=ink.getContext('2d'),strokes={},active={};
-var pen={on:false,eraser:false,color:'red',w:4};
+var pen=presentation.pen;
 function inkKey(){return 's'+slides[cur].dataset.sid;}
+function currentInk(value){
+  if(!courseControls()){if(arguments.length) presentation.boardInk=value;return presentation.boardInk;}
+  if(arguments.length) strokes[inkKey()]=value;return strokes[inkKey()];
+}
+function endInkInput(){Object.keys(active).forEach(function(id){try{ink.releasePointerCapture(+id);}catch(e){}});active={};}
+function clearInk(){endInkInput();currentInk([]);drawInk();}
 function resizeInk(){var k=S*(window.devicePixelRatio||1);ink.width=Math.max(1,Math.round(1920*k));ink.height=Math.max(1,Math.round(1008*k));ctx.setTransform(k,0,0,k,0,0);drawInk();}
-function colorOf(c){var v=getComputedStyle(root).getPropertyValue(c==='red'?'--pen-red':c==='blue'?'--pen-blue':'--ink');return (v||'#e03131').trim();}
+function colorOf(c){var v=getComputedStyle(ink).getPropertyValue(c==='red'?'--pen-red':c==='blue'?'--pen-blue':'--ink');return (v||'#e03131').trim();}
 function drawStroke(s){var p=s.pts;if(!p.length) return;ctx.strokeStyle=colorOf(s.c);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
   if(p.length===1){ctx.beginPath();ctx.arc(p[0][0],p[0][1],s.w/2,0,Math.PI*2);ctx.fill();return;}
   ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
   for(var i=1;i<p.length-1;i++){var mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my);}
   ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();}
-function drawInk(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ink.width,ink.height);ctx.restore();(strokes[inkKey()]||[]).forEach(drawStroke);}
+function drawInk(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ink.width,ink.height);ctx.restore();(currentInk()||[]).forEach(drawStroke);}
 function ptOf(e){var r=ink.getBoundingClientRect();return [(e.clientX-r.left)/r.width*1920,(e.clientY-r.top)/r.height*1008];}
-function eraseAt(p){var a=strokes[inkKey()];if(!a) return;var n=a.length;
-  strokes[inkKey()]=a.filter(function(s){var R=24+s.w/2;for(var i=0;i<s.pts.length;i++){var dx=s.pts[i][0]-p[0],dy=s.pts[i][1]-p[1];if(dx*dx+dy*dy<R*R) return false;}return true;});
-  if(strokes[inkKey()].length!==n) drawInk();}
-ink.addEventListener('pointerdown',function(e){if(!pen.on) return;e.preventDefault();try{ink.setPointerCapture(e.pointerId);}catch(x){}
+function eraseAt(p){var a=currentInk();if(!a) return;var n=a.length;
+  currentInk(a.filter(function(s){var R=24+s.w/2;for(var i=0;i<s.pts.length;i++){var dx=s.pts[i][0]-p[0],dy=s.pts[i][1]-p[1];if(dx*dx+dy*dy<R*R) return false;}return true;}));
+  if(currentInk().length!==n) drawInk();}
+ink.addEventListener('pointerdown',function(e){if(!pen.on||presentation.black) return;e.preventDefault();try{ink.setPointerCapture(e.pointerId);}catch(x){}
   var p=ptOf(e);if(pen.eraser){active[e.pointerId]='erase';eraseAt(p);return;}
-  var s={c:pen.color,w:pen.w,pts:[p]};(strokes[inkKey()]=strokes[inkKey()]||[]).push(s);active[e.pointerId]=s;drawStroke(s);});
+  var s={c:pen.color,w:pen.w,pts:[p]};(currentInk()||currentInk([])).push(s);active[e.pointerId]=s;drawStroke(s);});
 ink.addEventListener('pointermove',function(e){var s=active[e.pointerId];if(!s) return;e.preventDefault();
   var evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];
   evs.forEach(function(ev){var p=ptOf(ev);if(s==='erase'){eraseAt(p);return;}var l=s.pts[s.pts.length-1];
     ctx.strokeStyle=colorOf(s.c);ctx.lineWidth=s.w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();s.pts.push(p);});});
 function endPtr(e){if(active[e.pointerId]){var s=active[e.pointerId];delete active[e.pointerId];if(s!=='erase') drawInk();}}
 ink.addEventListener('pointerup',endPtr);ink.addEventListener('pointercancel',endPtr);
-function setPen(on){if(on) setSpot(false);pen.on=on;stage.classList.toggle('pen-on',on);$('#bPen').classList.toggle('on',on);$('#bPen').setAttribute('aria-pressed',String(on));$('#bPen').title=on?'结束批注':'批注';$('#bPen').setAttribute('aria-label',$('#bPen').title);if(!on) setEraser(false);}
-function setEraser(on){pen.eraser=on;stage.classList.toggle('eraser',on);$('#bEraser').classList.toggle('on',on);$('#bEraser').setAttribute('aria-pressed',String(on));}
-function inkUndo(){var a=strokes[inkKey()];if(a&&a.length){a.pop();drawInk();}}
+function setPen(on){presentationAction('pen',on);}
+function setEraser(on){presentationAction('eraser',on);}
+function inkUndo(){var a=currentInk();if(a&&a.length){a.pop();drawInk();}}
 
 /* ================= 矩形聚光灯 ================= */
 var spot=$('#spotlight'),spotRect=$('#spotRect'),spotOn=false,spotBox=null,spotDrag=null;
 function setSpot(on){
+  if(on&&!courseControls()) return;
   if(on&&pen.on) setPen(false);
   spotOn=on;spotDrag=null;spotBox=null;spotRect.style.display='none';
   stage.classList.toggle('spot-on',on);$('#bSpot').classList.toggle('on',on);
@@ -1076,24 +1125,84 @@ $('#bSpot').addEventListener('click',function(){setSpot(!spotOn);});
 /* ================= 工具栏 ================= */
 function closeTray(){$('#tray').classList.remove('open');$('#bMore').classList.remove('on');}
 function closeToc(){$('#toc').classList.remove('open');}
-function toggleFull(){var d=document,el=root,fe=d.fullscreenElement||d.webkitFullscreenElement;
-  if(!fe){var f=el.requestFullscreen||el.webkitRequestFullscreen;if(f) f.call(el);}else{var x=d.exitFullscreen||d.webkitExitFullscreen;if(x) x.call(d);}}
-function setBar(show){$('#bar').classList.toggle('hidden',!show);$('#handle').classList.toggle('show',!show);if(!show) closeTray();}
-function black(on){$('#black').classList.toggle('show',on);}
-function openToc(){var h='';slides.forEach(function(s,i){h+='<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'　'+s.getAttribute('data-title')+'</button>';});
+var fullPending=false;
+function fullElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
+function syncFullUI(){var on=!!fullElement(),b=$('#tFull');
+  $('path',b).setAttribute('d',on?'M3 8h5V3M16 3v5h5M21 16h-5v5M8 21v-5H3':'M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5');b.setAttribute('aria-pressed',String(on));
+  b.title=(on?'退出全屏':'进入全屏')+'（F11）';b.setAttribute('aria-label',b.title);requestAnimationFrame(fit);
+}
+function setFullPending(on){fullPending=on;var b=$('#tFull');
+  if(on){b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');}
+  else{b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');}
+}
+async function toggleFull(){
+  if(fullPending) return;closeTray();
+  var on=!!fullElement(),target=on?document:root,method=on?(document.exitFullscreen||document.webkitExitFullscreen):(root.requestFullscreen||root.webkitRequestFullscreen);
+  var enabled='fullscreenEnabled' in document?document.fullscreenEnabled:document.webkitFullscreenEnabled;
+  if(!method||(!on&&enabled===false)){toast('当前窗口不允许网页全屏，请在浏览器中直接打开课件后重试');return;}
+  setFullPending(true);
+  try{await method.call(target);}
+  catch(err){toast('无法切换网页全屏，请在浏览器中直接打开课件后重试');}
+  finally{setFullPending(false);syncFullUI();}
+}
+document.addEventListener('fullscreenchange',syncFullUI);
+document.addEventListener('webkitfullscreenchange',syncFullUI);
+function setBar(show){presentationAction('bar',show);}
+function black(on){presentationAction('black',on);}
+function exitWhiteboard(){presentationAction('exitBoard');}
+function toggleWhiteboard(){if(courseControls()) presentationAction('enterBoard');else exitWhiteboard();}
+function syncPresentation(){
+  var board=!courseControls();
+  stage.classList.toggle('board-mode',board);stage.classList.toggle('pen-on',pen.on);stage.classList.toggle('eraser',pen.eraser);
+  $('#black').classList.toggle('show',presentation.black);$('#slides').inert=board;
+  $('#bar').classList.toggle('hidden',!presentation.bar);$('#bar').inert=!presentation.bar;
+  $('#miniNav').hidden=presentation.bar;$('#handle').setAttribute('aria-expanded',String(presentation.bar));
+  $('#bBoardExit').hidden=!board;$('#tBoard').classList.toggle('on',board);$('#tBoard').setAttribute('aria-pressed',String(board));
+  ['#bSpot','#bEdit','#tEdit','#tToc','#tFlow'].forEach(function(id){$(id).disabled=board;});
+  $('#bPen').classList.toggle('on',pen.on);$('#bPen').setAttribute('aria-pressed',String(pen.on));
+  $('#bPen').title=pen.on?'结束笔迹标记（P）':'笔迹标记（P）';$('#bPen').setAttribute('aria-label',$('#bPen').title);
+  $('#bEraser').classList.toggle('on',pen.eraser);$('#bEraser').setAttribute('aria-pressed',String(pen.eraser));
+  $('#bWidth').classList.toggle('thick',pen.w!==4);$('#bWidth').title=pen.w===4?'线条粗细（当前：细线）':'线条粗细（当前：粗线）';$('#bWidth').setAttribute('aria-label',$('#bWidth').title);
+  $$('.sw').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===pen.color);b.style.backgroundColor=colorOf(b.getAttribute('data-c'));});
+  renderFooter();
+}
+function presentationAction(action,value){
+  var r=presentation.returnTo;
+  switch(action){
+    case 'enterBoard':
+      if(!courseControls()||E.on) return;endInkInput();
+      presentation.returnTo={cur:cur,st:st,bar:presentation.bar,black:presentation.black,pen:Object.assign({},pen),spot:spotOn,spotBox:spotBox&&Object.assign({},spotBox)};
+      presentation.mode='board';presentation.black=false;presentation.bar=true;setSpot(false);pen.on=true;pen.eraser=false;
+      closeTray();closeToc();hideMenu();break;
+    case 'exitBoard':
+      if(courseControls()||!r) return;endInkInput();presentation.mode='course';cur=r.cur;st=r.st;
+      presentation.black=r.black;presentation.bar=r.bar;Object.assign(pen,r.pen);setSpot(r.spot);
+      if(r.spotBox) showSpot({x:r.spotBox.x,y:r.spotBox.y},{x:r.spotBox.x+r.spotBox.w,y:r.spotBox.y+r.spotBox.h});
+      presentation.returnTo=null;closeTray();break;
+    case 'black':endInkInput();presentation.black=!!value;break;
+    case 'bar':presentation.bar=courseControls()?!!value:true;if(!presentation.bar) closeTray();break;
+    case 'pen':if(value) setSpot(false);pen.on=!!value;if(!value) pen.eraser=false;break;
+    case 'eraser':pen.eraser=!!value;break;
+  }
+  syncPresentation();drawInk();
+}
+function openToc(){if(!courseControls()) return;var h='';slides.forEach(function(s,i){h+='<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'　'+s.getAttribute('data-title')+'</button>';});
   $('#tocList').innerHTML=h;$$('#tocList button').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-i'),0);});});
   $('#toc').classList.add('open');closeTray();}
 
 $('#bPrev').addEventListener('click',prev);$('#bNext').addEventListener('click',next);
+$('#miniPrev').addEventListener('click',prev);$('#miniNext').addEventListener('click',next);
 $('#bPen').addEventListener('click',function(){setPen(!pen.on);});
 $('#bEraser').addEventListener('click',function(){setEraser(!pen.eraser);});
 $('#bUndo').addEventListener('click',inkUndo);
-$('#bClear').addEventListener('click',function(){strokes[inkKey()]=[];drawInk();});
+$('#bClear').addEventListener('click',clearInk);
 $('#bWidth').addEventListener('click',function(){pen.w=pen.w===4?9:4;$('#bWidth').classList.toggle('thick',pen.w!==4);$('#bWidth').title=pen.w===4?'线条粗细（当前：细线）':'线条粗细（当前：粗线）';$('#bWidth').setAttribute('aria-label',$('#bWidth').title);});
 $$('.sw').forEach(function(b){b.style.backgroundColor=colorOf(b.getAttribute('data-c'));
   b.addEventListener('click',function(){pen.color=b.getAttribute('data-c');setEraser(false);$$('.sw').forEach(function(x){x.classList.toggle('sel',x===b);});});});
 $('#bMore').addEventListener('click',function(){var t=$('#tray');t.classList.toggle('open');$('#bMore').classList.toggle('on',t.classList.contains('open'));});
 $('#tFull').addEventListener('click',toggleFull);
+$('#tBoard').addEventListener('click',toggleWhiteboard);
+$('#bBoardExit').addEventListener('click',exitWhiteboard);
 $('#tBlack').addEventListener('click',function(){closeTray();black(true);});
 $('#tToc').addEventListener('click',openToc);
 var FLOW=false;
@@ -1107,6 +1216,20 @@ $('#black').addEventListener('click',function(){black(false);});
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b) b.blur();
   if(!e.target.closest('#tray')&&!e.target.closest('#bMore')) closeTray();
   if(!e.target.closest('#toc')&&!e.target.closest('#tToc')) closeToc();});
+// 加载按钮保留键盘焦点，但所有点击来源（含脚本 click）都不可重复执行。
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;
+  if(b&&b.getAttribute('aria-disabled')==='true'){e.preventDefault();e.stopImmediatePropagation();}},true);
+// 开启、选中与展开状态沿用同一份 class 状态，动态生成的按钮也同步给读屏。
+function syncButtonState(b){
+  if(b.matches('#bPen,#bEraser,#bSpot,#bWidth,.sw,.tb,.bTags,.bSweep,#tFlow,#fxBlock'))
+    b.setAttribute('aria-pressed',String(b.matches('.on,.sel,.thick')));
+  if(b.matches('#bMore,.bParam,#rPane')) b.setAttribute('aria-expanded',String(b.classList.contains('on')));
+  if(b.matches('#tocList button')){if(b.classList.contains('cur')) b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+}
+new MutationObserver(function(changes){changes.forEach(function(m){
+  if(m.type==='attributes'){if(m.target.matches('button')) syncButtonState(m.target);}
+  else Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType!==1) return;if(n.matches('button')) syncButtonState(n);$$('button',n).forEach(syncButtonState);});
+});}).observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 /* ================= 公式：轻量解析器 ================= */
 var FX_SHORT=[['<=>','⇔'],['===','≡'],['=>','⇒'],['->','→'],['<-','←'],['>=','≥'],['<=','≤'],['!=','≠'],['~=','≈'],['+-','±'],['*','×'],['-','−']];
 var FX_OPS='=+−×·±<>≠≥≤≡≈⇒⇔→←↔∝',FX_PUN=',，、;；:：',FX_PH=false;
@@ -1340,25 +1463,35 @@ function buildExport(newRev){
   var m=d.querySelector('meta[name="sjbz-rev"]');if(!m){m=d.createElement('meta');m.setAttribute('name','sjbz-rev');d.head.appendChild(m);}m.setAttribute('content',String(newRev));
   return '<!DOCTYPE html>\n'+d.documentElement.outerHTML;}
 function fileName(){var n=decodeURIComponent(location.pathname.split('/').pop()||'');return /\.html?$/i.test(n)?n:'课件.html';}
-function saved(how){REV++;var m=REVM||document.querySelector('meta[name="sjbz-rev"]');if(!m){m=document.createElement('meta');m.setAttribute('name','sjbz-rev');document.head.appendChild(m);}m.setAttribute('content',String(REV));REVM=m;
-  E.dirty=false;unstore(DKEY);var d=$('#rDirty');if(d) d.textContent='已保存';toast(how);}
-function saveFile(){
-  if(E.ed) stopText(true);commit();
-  var html=buildExport(REV+1);
-  function download(){var blob=new Blob([html],{type:'text/html;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);
-    a.href=u;a.download=fileName();a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.parentNode.removeChild(a);},1500);
-    saved('已下载到浏览器的“下载”文件夹：'+fileName()+'。用它替换原来的课件文件即可');}
-  function write(h){return h.createWritable().then(function(w){return w.write(html).then(function(){return w.close();});}).then(function(){E.handle=h;saved('已保存到 '+h.name);});}
-  if(window.showSaveFilePicker){
-    var p=E.handle?write(E.handle):window.showSaveFilePicker({suggestedName:fileName(),types:[{description:'HTML 课件',accept:{'text/html':['.html','.htm']}}]}).then(write);
-    p.catch(function(err){if(err&&err.name==='AbortError') return;E.handle=null;download();});
-  } else download();
+function saved(how,html){var unchanged=html===buildExport(REV+1);REV++;var m=REVM||document.querySelector('meta[name="sjbz-rev"]');if(!m){m=document.createElement('meta');m.setAttribute('name','sjbz-rev');document.head.appendChild(m);}m.setAttribute('content',String(REV));REVM=m;
+  E.dirty=!unchanged;if(unchanged) unstore(DKEY);else saveDraft();var d=$('#rDirty');if(d) d.textContent=unchanged?'已保存':'有未保存的修改';toast(how+(unchanged?'':'；保存期间的新修改仍需再保存'));}
+var saveBusy=false;
+function setSaveBusy(on){saveBusy=on;$$('.save-button').forEach(function(b){
+  if(on){b.setAttribute('aria-busy','true');b.setAttribute('aria-disabled','true');b.setAttribute('aria-label','正在保存');}
+  else{b.removeAttribute('aria-busy');b.removeAttribute('aria-disabled');b.removeAttribute('aria-label');}
+});}
+async function saveFile(){
+  if(saveBusy) return;setSaveBusy(true);
+  try{
+    if(E.ed) stopText(true);commit();
+    var html=buildExport(REV+1);
+    if(window.showSaveFilePicker){
+      var h=E.handle||await window.showSaveFilePicker({suggestedName:fileName(),types:[{description:'HTML 课件',accept:{'text/html':['.html','.htm']}}]}),w=await h.createWritable();
+      try{await w.write(html);await w.close();}catch(err){try{await w.abort();}catch(abortErr){}throw err;}
+      E.handle=h;saved('已保存到 '+h.name,html);
+    }else{
+      var blob=new Blob([html],{type:'text/html;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(blob);
+      a.href=u;a.download=fileName();a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);
+      saved('已下载到浏览器的“下载”文件夹：'+fileName()+'。用它替换原来的课件文件即可',html);
+    }
+  }catch(err){if(err&&err.name==='AbortError') toast('已取消保存');else{E.handle=null;toast('保存失败，请重试。修改仍保留在当前课件中');}}
+  finally{setSaveBusy(false);}
 }
 
 /* ---------- 进入 / 退出编辑 ---------- */
-function enterEdit(){if(E.on) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();black(false);
+function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();black(false);$('#bEdit').setAttribute('aria-pressed','true');
   E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();}
-function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();
+function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
   E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
@@ -1761,7 +1894,7 @@ $('#bEdit').addEventListener('click',enterEdit);
 /* ================= 动画循环 ================= */
 var lastT=0;
 function loop(t){var dt=lastT?Math.min(0.05,(t-lastT)/1000):0;lastT=t;
-  labs(cur).forEach(function(L){
+  if(courseControls()) labs(cur).forEach(function(L){
     if(L.sweep){L.sweepT+=dt;var ph=(L.sweepT%10)/10,tri=ph<0.5?ph*2:2-ph*2;setR(L,RMIN+(RMAX-RMIN)*tri);}
     if(FLOW) L.flowEls.forEach(function(el,j){var I=Math.abs(L.flows[el.getAttribute('data-b')]||0),v=Math.min(560,150*I);
       L.off[j]=((L.off[j]||0)-v*dt)%28;el.style.strokeDashoffset=L.off[j];});
@@ -1789,12 +1922,21 @@ function edKey(e){var k=e.key,mod=e.ctrlKey||e.metaKey;
 }
 window.addEventListener('keydown',function(e){
   var k=e.key;
+  // F11 使用网页 Fullscreen API；在编辑框和弹窗中也可切换，长按不会来回切换。
+  if(k==='F11'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat) toggleFull();return;}
+  // Tab 聚焦的按钮用原生 Enter / Space 激活，鼠标点击仍 blur，以兼容翻页笔。
+  var keyButton=e.target.closest?e.target.closest('button'):null;
+  if(keyButton&&(k==='Enter'||k===' '||k==='Spacebar')){
+    if(presentation.black){black(false);e.preventDefault();e.stopPropagation();return;}
+    if((!modalOpen()||keyButton.closest('#modal'))&&(!fxOpen()||keyButton.closest('#fx'))) return;
+    e.preventDefault();e.stopPropagation();return;
+  }
   if(modalOpen()){if(k==='Escape'){$('#mCancel').click();e.preventDefault();}else if(k==='Enter'){$('#mOk').click();e.preventDefault();}else if(k!=='Tab'){e.preventDefault();}e.stopPropagation();return;}
   if(fxOpen()){if(k==='Escape'){$('#fxCancel').click();e.preventDefault();}else if(k==='Enter'){fxCommit();e.preventDefault();}return;}
   if(k==='Escape'&&(pop.classList.contains('open')||cm.classList.contains('open'))){closePop();hideMenu();e.preventDefault();return;}
   if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='S')){e.preventDefault();saveFile();return;}
   if(E.on){edKey(e);return;}
-  if($('#black').classList.contains('show')){black(false);e.preventDefault();return;}
+  if(presentation.black){black(false);e.preventDefault();return;}
   if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){inkUndo();e.preventDefault();return;}
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   switch(k){
@@ -1802,7 +1944,7 @@ window.addEventListener('keydown',function(e){
     case 'PageUp':case 'ArrowUp':case 'ArrowLeft':case 'Backspace': prev();break;
     case 'Home': go(0,0);break;
     case 'End': go(slides.length-1,'end');break;
-    case 'F5':case 'f':case 'F': toggleFull();break;
+    case 'F5':case 'f':case 'F': if(!e.repeat) toggleFull();break;
     case 'b':case 'B':case '.': black(true);break;
     case 'p':case 'P': setPen(!pen.on);break;
     case 'e':case 'E': if(!pen.on) setPen(true); setEraser(!pen.eraser);break;
@@ -1826,6 +1968,8 @@ window.addEventListener('resize',fit);
 window.addEventListener('resize',function(){if(E.on) drawOv();});
 if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener) mq.addEventListener('change',applyTheme);}
 fit();applyStep();requestAnimationFrame(loop);
+syncFullUI();syncPresentation();
+$$('button',stage).forEach(syncButtonState);
 checkDraft();
 })();
 
