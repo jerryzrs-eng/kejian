@@ -605,7 +605,7 @@ div.sec{height:164px;margin-bottom:18px}
 .stat svg{display:block;width:960px}
 
 .lab.nov{justify-content:center}
-#secMap{margin-top:54px}
+.secMap{margin-top:54px}
 
 </style>
 <meta name="courseware-version" content="em13-1.0">
@@ -622,7 +622,7 @@ div.sec{height:164px;margin-bottom:18px}
     <p class="lead">凡是用到电的地方，几乎都有磁现象相伴随。</p>
     <p class="lead step" data-step="1">电和磁有怎样的<span class="chip">联系</span>？</p>
   </div>
-  <div class="right" data-acc="dec"><div id="secMap"></div></div>
+  <div class="right" data-acc="dec"><div class="secMap"></div></div>
 </section>
 
 <!-- ========== 2 电流的磁效应 ========== -->
@@ -876,7 +876,7 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光是一种电磁波，可见光只是电磁波中的一小部分。</div></div>
     <div class="card key step" data-step="3">电磁波具有能量；电磁场是<span class="chip">物质</span>存在的一种形式。</div>
   </div>
-  <div class="right" data-acc="inc"><div id="specBox"></div></div>
+  <div class="right" data-acc="inc"><div class="specBox"></div></div>
 </section>
 
 <!-- ========== 19 热辐射 ========== -->
@@ -914,7 +914,7 @@ div.sec{height:164px;margin-bottom:18px}
       <span class="eq"><i>hν</i> = <i>E</i><sub>高</sub> − <i>E</i><sub>低</sub></span></div></div>
     <div class="card key step" data-step="3">能级是分立的，所以原子的发射光谱只有一些分立的亮线。</div>
   </div>
-  <div class="right" data-acc="self"><div id="lvBox"></div></div>
+  <div class="right" data-acc="self"><div class="lvBox"></div></div>
 </section>
 
 <!-- ========== 22 小结 ========== -->
@@ -1452,13 +1452,11 @@ function startSweep(L){var x=L.c.x;L.sweep=true;L.sweepT=(L.x-x.min)/(x.max-x.mi
 function stopSweep(L){if(!L.sweep) return;L.sweep=false;$('.bSweep',L.root).classList.remove('on');$('.bSweep',L.root).textContent='▶ 连续变化';}
 
 /* ================= 静态图与小部件 ================= */
-function buildStatic(){
-  var m=$('#secMap');
-  if(m){[['p2','磁场　磁感线'],['p8','磁感应强度　磁通量'],['p11','电磁感应现象及应用'],['p16','电磁波的发现及应用'],['p19','能量量子化']].forEach(function(a,i){
+function buildStatic(root){
+  $$('.secMap',root).forEach(function(m){[['p2','磁场　磁感线'],['p8','磁感应强度　磁通量'],['p11','电磁感应现象及应用'],['p16','电磁波的发现及应用'],['p19','能量量子化']].forEach(function(a,i){
       m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(i+1)+'</b>'+a[1]+'</button>');});
-    m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=idxOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});}
-  var sp=$('#specBox');
-  if(sp){var s='',X=function(l){return 60+(3-l)*52.5;},up=[1,0,1,0,1,0];
+    m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=idxOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
+  $$('.specBox',root).forEach(function(sp){var s='',X=function(l){return 60+(3-l)*52.5;},up=[1,0,1,0,1,0];
     BANDS.forEach(function(b,i){var x0=X(b[1]),x1=X(b[2]),cx=(x0+x1)/2;
       s+='<g class="band" data-i="'+i+'"><rect x="'+n1(x0)+'" y="150" width="'+n1(x1-x0)+'" height="90"/>'+
         (i===2?'<path class="gy" d="M'+n1(cx)+' 150V112"/>':'')+
@@ -1468,9 +1466,8 @@ function buildStatic(){
     sp.innerHTML='<svg viewBox="0 0 960 430" style="display:block;width:960px;height:430px;margin-top:70px">'+s+'</svg><div class="binfo" style="visibility:hidden"></div>';
     sp.addEventListener('click',function(e){var g=e.target.closest('.band');if(!g) return;var b=BANDS[+g.getAttribute('data-i')],on=!g.classList.contains('on');
       $$('.band',sp).forEach(function(q){q.classList.remove('on');});g.classList.toggle('on',on);
-      var bi=$('.binfo',sp);bi.style.visibility=on?'visible':'hidden';bi.innerHTML='<b>'+b[0]+'</b>　'+b[3]+'<br>'+b[4];});}
-  var lv=$('#lvBox');
-  if(lv){var TR=[['32','3','2',1.89,300,110,210],['21','2','1',10.2,430,210,400],['31','3','1',12.09,560,110,400]],on={};
+      var bi=$('.binfo',sp);bi.style.visibility=on?'visible':'hidden';bi.innerHTML='<b>'+b[0]+'</b>　'+b[3]+'<br>'+b[4];});});
+  $$('.lvBox',root).forEach(function(lv){var TR=[['32','3','2',1.89,300,110,210],['21','2','1',10.2,430,210,400],['31','3','1',12.09,560,110,400]],on={};
     var draw=function(){var s='',XE=function(e){return 200+e*52;};
       [['3',110,'−1.51'],['2',210,'−3.40'],['1',400,'−13.6']].forEach(function(a){
         s+='<path class="wr" d="M200 '+a[1]+'H660"/>'+tx(176,a[1]+13,it('E')+'<tspan font-size="28" dy="8">'+a[0]+'</tspan>','tx',40,'end')+tx(690,a[1]+13,a[2]+' eV','tx',38,'start');});
@@ -1482,8 +1479,12 @@ function buildStatic(){
     lv.innerHTML='<svg viewBox="0 0 960 680" style="display:block;width:960px;height:680px;margin-top:40px"></svg><div class="lvb">'+
       TR.map(function(t){return '<button class="tg2" data-t="'+t[0]+'"><i>E</i><sub>'+t[1]+'</sub> → <i>E</i><sub>'+t[2]+'</sub></button>';}).join('')+'</div>';
     $$('.lvb button',lv).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-t');on[k]=!on[k];b.classList.toggle('on',on[k]);draw();});});
-    draw();}
+    draw();});
 }
+/* 给一页的右侧区域装上交互（启动、复制页面、恢复草稿时共用） */
+function wireRight(sl){var R=$('.right',sl);if(!R) return;if(R.getAttribute('data-acc')) sl.setAttribute('data-acc',R.getAttribute('data-acc'));
+  buildStatic(R);$$('.labhost',R).forEach(function(h){(sl._labs=sl._labs||[]).push(makeLab(h,h.getAttribute('data-lab')));});}
+
 
 /* ================= 舞台缩放 ================= */
 var stage=$('#stage'),S=1;
@@ -1907,7 +1908,7 @@ function edRedo(){if(E.ed) stopText(true);commit();
 function afterHistory(id){if(!id) return;var o=byId(layerOf(),id);if(o&&isText(o)) startText(o,null,'end');}
 function markDirty(){E.dirty=true;saveDraft();var d=$('#rDirty');if(d) d.textContent='有未保存的修改';}
 function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({rev:REV,t:Date.now(),slides:slides.map(function(sl,i){
-    return {sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i))};})}));}
+    return {sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i)),right:sl._dup&&sl._rightTpl?sl._rightTpl.outerHTML:''};})}));}
   catch(e){if(!E.draftWarned){E.draftWarned=true;toast('浏览器暂存空间不足（可能是图片太大），请尽快点“保存”');}}}
 function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}catch(e){}
   if(!d||!d.slides) return;if(d.rev!==REV){unstore(DKEY);return;}
@@ -1916,7 +1917,7 @@ function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}c
   $('#nYes').onclick=function(){$('#notice').classList.remove('show');applyDraft(d);toast('已恢复上次的编辑，记得点“保存”');};
   $('#nNo').onclick=function(){$('#notice').classList.remove('show');unstore(DKEY);};}
 function applyDraft(d){var map={},order=[];slides.forEach(function(sl){map[sl.dataset.sid]=sl;});
-  d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(!x.blank) return;sl=makeBlank(x.sid);}delete map[x.sid];
+  d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(x.right) sl=makeDup(x);else if(x.blank) sl=makeBlank(x.sid);else return;}delete map[x.sid];
     sl.setAttribute('data-title',x.title);order.push({sl:sl,x:x});});
   Object.keys(map).forEach(function(k){labs(slides.indexOf(map[k])).forEach(stopSweep);map[k].parentNode.removeChild(map[k]);});
   order.forEach(function(p){slidesBox.insertBefore(p.sl,ov);});
@@ -2169,6 +2170,18 @@ function makeBlank(sid){var sl=document.createElement('section');sl.className='s
   var l=document.createElement('div');l.className='layer';sl.appendChild(l);sl._anim=[];sl._rightTpl=null;slidesBox.insertBefore(sl,ov);return sl;}
 function addPage(){if(E.ed) stopText(true);commit();var sl=makeBlank();slides[cur].parentNode.insertBefore(sl,slides[cur].nextSibling);slides=$$('.slide',slidesBox);
   var i=slides.indexOf(sl);go(i,0);var o=mkObj('text',76,44,1700);txtOf(o).innerHTML='<h2 class="title">单击此处输入标题</h2>';addObj(o);E.base=snap();saveDraft();markDirty();setSel([o]);toast('已新建空白页');}
+function dupPage(){if(E.ed) stopText(true);commit();var src=slides[cur],sl=document.createElement('section'),map={};
+  sl.className='slide'+(src.classList.contains('blank')?' blank':'');sl.dataset.sid=newSid();sl.setAttribute('data-title',src.getAttribute('data-title')||'');
+  var l=document.createElement('div');l.className='layer';l.innerHTML=cleanHTML(layerOf(cur));sl.appendChild(l);
+  var tpl=src._rightTpl?src._rightTpl.cloneNode(true):null;
+  src.parentNode.insertBefore(sl,src.nextSibling);
+  $$('[data-id]',l).concat(tpl?$$('[data-id]',tpl):[]).forEach(function(e){var n=newId();map[e.dataset.id]=n;e.dataset.id=n;});
+  sl._anim=animOf(cur).map(function(a){return Object.assign({},a,{id:map[a.id]||a.id});});
+  sl._rightTpl=tpl;sl._dup=1;if(tpl) sl.appendChild(tpl.cloneNode(true));
+  slides=$$('.slide',slidesBox);wireRight(sl);var i=slides.indexOf(sl);objs(i).forEach(renderObj);
+  go(i,0);E.base=snap();saveDraft();markDirty();toast('已复制本页，现在是第 '+(i+1)+' 页');}
+function makeDup(x){var sl=makeBlank(x.sid),t=document.createElement('div');if(!x.blank) sl.classList.remove('blank');
+  t.innerHTML=x.right;sl._rightTpl=t.firstElementChild;sl._dup=1;sl.appendChild(sl._rightTpl.cloneNode(true));wireRight(sl);return sl;}
 function movePage(d){var j=cur+d;if(j<0||j>=slides.length) return;if(E.ed) stopText(true);commit();var a=slides[cur],b=slides[j];
   if(d<0) a.parentNode.insertBefore(a,b);else a.parentNode.insertBefore(b,a);slides=$$('.slide',slidesBox);cur=slides.indexOf(a);renderFooter();syncRibbon();markDirty();}
 function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}if(E.ed) stopText(true);commit();
@@ -2225,7 +2238,7 @@ ribbon.addEventListener('click',function(e){var b=e.target.closest('button');if(
 function run(c,v,btn){
   switch(c){
     case 'pgPrev':go(cur-1,0);break;case 'pgNext':go(cur+1,0);break;
-    case 'pageMenu':openPop(btn,'<button class="wide" data-p="addPage">＋ 在后面新建空白页</button><button class="wide" data-p="pgUp">本页前移</button><button class="wide" data-p="pgDown">本页后移</button><button class="wide" data-p="delPage" style="color:var(--inc)">删除本页…</button>');break;
+    case 'pageMenu':openPop(btn,'<button class="wide" data-p="addPage">＋ 在后面新建空白页</button><button class="wide" data-p="dupPage">⧉ 复制本页到下一页</button><button class="wide" data-p="pgUp">本页前移</button><button class="wide" data-p="pgDown">本页后移</button><button class="wide" data-p="delPage" style="color:var(--inc)">删除本页…</button>');break;
     case 'text':insertText();break;
     case 'shapeMenu':openPop(btn,'<div class="pr">'+['rect','round','ellipse','line','arrow'].map(function(k){return '<button data-p="shape" data-v="'+k+'">'+KIND_NAME[k]+'</button>';}).join('')+'</div>');break;
     case 'image':if(E.ed) stopText(true);$('#imgFile').click();break;
@@ -2254,7 +2267,7 @@ function openPop(btn,html){if(pop.classList.contains('open')&&pop._btn===btn){cl
   var r=btn.getBoundingClientRect(),s=stage.getBoundingClientRect(),x=(r.left-s.left)/S,y=(r.bottom-s.top)/S+6;pop.style.left=Math.min(x,1920-pop.offsetWidth-10)+'px';pop.style.top=y+'px';}
 function closePop(){pop.classList.remove('open');pop._btn=null;}
 pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var p=b.getAttribute('data-p'),v=b.getAttribute('data-v');closePop();
-  switch(p){case 'addPage':addPage();break;case 'pgUp':movePage(-1);break;case 'pgDown':movePage(1);break;case 'delPage':delPage();break;
+  switch(p){case 'addPage':addPage();break;case 'dupPage':dupPage();break;case 'pgUp':movePage(-1);break;case 'pgDown':movePage(1);break;case 'delPage':delPage();break;
     case 'shape':insertShape(v);break;case 'size':styleRun('font-size',v+'px');break;case 'hl':styleRun('background-color',v);break;
     case 'chip':chip(v);break;case 'unchip':unchip();break;
     case 'fill':shapeSet('fill',v);break;case 'stroke':shapeSet('stroke',v);break;case 'sw':shapeSet('sw',v);break;case 'dash':shapeSet('dash',v);break;}});
@@ -2431,10 +2444,7 @@ window.addEventListener('keydown',function(e){
 
 /* ================= 启动 ================= */
 prepareRight();
-buildStatic();
-slides.forEach(function(sl){var R=$('.right',sl);if(R&&R.getAttribute('data-acc')) sl.setAttribute('data-acc',R.getAttribute('data-acc'));});
-$$('.labhost').forEach(function(h){var L=makeLab(h,h.getAttribute('data-lab'));
-  var sl=h.closest('.slide');(sl._labs=sl._labs||[]).push(L);});
+slides.forEach(wireRight);
 migrate();
 $$('.obj[data-id]').forEach(function(o){var m=/^o([0-9a-z]+)$/.exec(o.dataset.id);if(m) idc=Math.max(idc,parseInt(m[1],36));});
 applyTheme();
