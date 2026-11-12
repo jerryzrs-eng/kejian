@@ -607,6 +607,23 @@ div.sec{height:164px;margin-bottom:18px}
 .lab.nov{justify-content:center}
 .secMap{margin-top:54px}
 
+/* ---------- 页面缩略图导航 ---------- */
+#bThumbs{display:inline-flex;align-items:center;flex:none;max-width:470px;min-width:0;margin:0 12px 0 -12px;padding:0 14px;color:var(--ink2);overflow:hidden}
+#bThumbs #ptitle{margin-right:0;overflow:hidden;text-overflow:ellipsis}
+#bThumbs.on{color:var(--paper)}
+#bThumbs.on #pg{color:inherit}
+#thumbs{position:absolute;left:14px;bottom:84px;width:412px;max-height:900px;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:10px;display:none;z-index:21;touch-action:pan-y}
+#thumbs.open{display:block}
+#thumbs::-webkit-scrollbar{width:8px}#thumbs::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+#thumbs .ti{position:relative;display:flex;align-items:center;border-radius:10px;padding:8px 10px 8px 0;margin:0 0 2px}
+#thumbs .ti.cur{background:var(--btn)}
+#thumbs>.ti>button{position:absolute;left:0;top:0;width:100%;height:100%;border:none;background:transparent;border-radius:10px;padding:0;margin:0;z-index:1}
+#thumbs .tn{width:52px;flex:none;text-align:center;font-size:24px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#thumbs .tv{position:relative;width:320px;height:168px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+#thumbs .tv .slide{display:block;animation:none;width:1920px;height:1008px;transform:scale(.16667);transform-origin:0 0;pointer-events:none}
+#thumbs .tv .slide *{transition:none!important;animation:none!important}
+
 </style>
 <meta name="courseware-version" content="em13-1.0">
 </head>
@@ -942,7 +959,7 @@ div.sec{height:164px;margin-bottom:18px}
 <div id="spotlight"><div id="spotRect"></div></div>
 
 <div id="bar">
-  <div class="bl"><span id="pg">1 / 22</span><span id="ptitle"></span><span id="dots"></span></div>
+  <div class="bl"><button class="bb" id="bThumbs" aria-expanded="false" title="页面缩略图" aria-label="页面缩略图"><span id="pg">1 / 22</span><span id="ptitle"></span></button><span id="dots"></span></div>
   <div class="bc">
     <button class="bb prim nav-step" id="bPrev" title="上一步" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg><span>上一步</span></button>
     <button class="bb prim nav-step" id="bNext" title="下一步" aria-label="下一步"><span>下一步</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
@@ -978,6 +995,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="trow2"><span class="tl">工具栏</span><button class="bb" id="tHide">隐藏工具栏</button></div>
   <div class="keys">翻页笔或 PgUp/PgDn、↑↓←→ 翻页<br>F / F11 全屏　B 黑屏　P 笔迹　E 橡皮<br>Ctrl+Z 撤销笔迹　H 隐藏工具栏　Ctrl+S 保存</div>
 </div>
+<div id="thumbs"></div>
 <div id="toc"><h3>目录</h3><div id="tocList"></div></div>
 <div id="black"></div>
 <div id="modal"><div class="mbox"><h3 id="mTitle">确认</h3><p id="mText"></p>
@@ -1462,7 +1480,9 @@ function buildStatic(root){
         (i===2?'<path class="gy" d="M'+n1(cx)+' 150V112"/>':'')+
         '<text class="tx cj" x="'+n1(cx)+'" y="'+(up[i]?100:298)+'" text-anchor="middle" font-size="38">'+b[0]+'</text>'+
         '<rect x="'+n1(Math.min(x0,cx-70))+'" y="'+(up[i]?56:150)+'" width="'+n1(Math.max(x1-x0,140))+'" height="'+(up[i]?184:160)+'" style="fill:transparent;stroke:none"/></g>';});
-    s+='<path class="gy" d="M60 366H884"/>'+ah(892,366,0,11,'tg')+'<text class="tg cj" x="60" y="412" font-size="30">波长减小，频率增大</text>';
+    s+='<path class="gy" d="M60 352H896"/>'+ah(904,352,0,11,'tg')+tx(28,404,it('λ')+'/m','tx',34);
+    for(var e=2;e>=-12;e-=2){var xt=X(e);s+='<path class="gy" d="M'+n1(xt)+' 352V366"/>'+
+      '<text class="tx" x="'+n1(xt)+'" y="406" text-anchor="middle" font-size="38">10<tspan font-size="26" dy="-15">'+String(e).replace('-','−')+'</tspan></text>';}
     sp.innerHTML='<svg viewBox="0 0 960 430" style="display:block;width:960px;height:430px;margin-top:70px">'+s+'</svg><div class="binfo" style="visibility:hidden"></div>';
     sp.addEventListener('click',function(e){var g=e.target.closest('.band');if(!g) return;var b=BANDS[+g.getAttribute('data-i')],on=!g.classList.contains('on');
       $$('.band',sp).forEach(function(q){q.classList.remove('on');});g.classList.toggle('on',on);
@@ -1524,11 +1544,11 @@ function go(i,s){
   labs(cur).forEach(stopSweep);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
   st=s==='end'?maxStep(i):0;
-  applyStep();drawInk();closeTray();closeToc();
+  applyStep();drawInk();closeTray();closeToc();closeThumbs();
   if(E.on) edEnterSlide();
 }
-function next(){if(!canNavigate()) return;if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
-function prev(){if(!canNavigate()) return;if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
+function next(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
+function prev(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
 function renderFooter(){
   if(!courseControls()){$('#pg').textContent='白板';$('#ptitle').textContent='';$('#dots').innerHTML='';['#bPrev','#miniPrev','#bNext','#miniNext'].forEach(function(id){$(id).disabled=true;});return;}
   $('#pg').textContent=(cur+1)+' / '+slides.length;$('#ptitle').textContent=slides[cur].getAttribute('data-title')||'';
@@ -1598,6 +1618,16 @@ $('#bSpot').addEventListener('click',function(){setSpot(!spotOn);});
 
 /* ================= 工具栏 ================= */
 function closeTray(){$('#tray').classList.remove('open');$('#bMore').classList.remove('on');}
+function closeThumbs(){var t=$('#thumbs');if(!t.classList.contains('open')) return;t.classList.remove('open');t.innerHTML='';$('#bThumbs').classList.remove('on');}
+function openThumbs(){if(!courseControls()||E.on) return;closeTray();closeToc();var t=$('#thumbs');t.innerHTML='';
+  slides.forEach(function(sl,i){var d=document.createElement('div'),b=document.createElement('button'),c=sl.cloneNode(true);d.className='ti';b.setAttribute('data-i',i);b.title=sl.getAttribute('data-title')||'';if(i===cur){b.className='cur';d.className='ti cur';}
+    c.className='slide'+(sl.classList.contains('blank')?' blank':'');c.removeAttribute('data-sid');
+    $$('.a-hide',c).forEach(function(e){e.classList.remove('a-hide');});$$('.pdrawer',c).forEach(function(e){e.classList.remove('open');});
+    d.innerHTML='<span class="tn">'+(i+1)+'</span><span class="tv"></span>';d.lastChild.appendChild(c);d.appendChild(b);t.appendChild(d);});
+  t.classList.add('open');$('#bThumbs').classList.add('on');
+  var k=t.children[cur];if(k) t.scrollTop=k.offsetTop-(t.clientHeight-k.offsetHeight)/2;}
+$('#bThumbs').addEventListener('click',function(){if($('#thumbs').classList.contains('open')) closeThumbs();else openThumbs();});
+$('#thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var i=+b.getAttribute('data-i');closeThumbs();go(i,0);});
 function closeToc(){$('#toc').classList.remove('open');}
 var fullPending=false;
 function fullElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
@@ -1632,7 +1662,7 @@ function syncPresentation(){
   $('#bar').classList.toggle('hidden',!presentation.bar);$('#bar').inert=!presentation.bar;
   $('#miniNav').hidden=presentation.bar;$('#handle').setAttribute('aria-expanded',String(presentation.bar));
   $('#bBoardExit').hidden=!board;$('#tBoard').classList.toggle('on',board);$('#tBoard').setAttribute('aria-pressed',String(board));
-  ['#bSpot','#bEdit','#tEdit','#tToc','#tFlow'].forEach(function(id){$(id).disabled=board;});
+  ['#bSpot','#bEdit','#tEdit','#tToc','#tFlow','#bThumbs'].forEach(function(id){$(id).disabled=board;});
   $('#bPen').classList.toggle('on',pen.on);$('#bPen').setAttribute('aria-pressed',String(pen.on));
   $('#bPen').title=pen.on?'结束笔迹标记（P）':'笔迹标记（P）';$('#bPen').setAttribute('aria-label',$('#bPen').title);
   $('#bEraser').classList.toggle('on',pen.eraser);$('#bEraser').setAttribute('aria-pressed',String(pen.eraser));
@@ -1647,7 +1677,7 @@ function presentationAction(action,value){
       if(!courseControls()||E.on) return;endInkInput();
       presentation.returnTo={cur:cur,st:st,bar:presentation.bar,black:presentation.black,pen:Object.assign({},pen),spot:spotOn,spotBox:spotBox&&Object.assign({},spotBox)};
       presentation.mode='board';presentation.black=false;presentation.bar=true;setSpot(false);pen.on=true;pen.eraser=false;
-      closeTray();closeToc();hideMenu();break;
+      closeTray();closeToc();closeThumbs();hideMenu();break;
     case 'exitBoard':
       if(courseControls()||!r) return;endInkInput();presentation.mode='course';cur=r.cur;st=r.st;
       presentation.black=r.black;presentation.bar=r.bar;Object.assign(pen,r.pen);setSpot(r.spot);
@@ -1689,7 +1719,8 @@ $('#handle').addEventListener('click',function(){setBar(true);});
 $('#black').addEventListener('click',function(){black(false);});
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b) b.blur();
   if(!e.target.closest('#tray')&&!e.target.closest('#bMore')) closeTray();
-  if(!e.target.closest('#toc')&&!e.target.closest('#tToc')) closeToc();});
+  if(!e.target.closest('#toc')&&!e.target.closest('#tToc')) closeToc();
+  if(!e.target.closest('#thumbs')&&!e.target.closest('#bThumbs')) closeThumbs();});
 // 加载按钮保留键盘焦点，但所有点击来源（含脚本 click）都不可重复执行。
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;
   if(b&&b.getAttribute('aria-disabled')==='true'){e.preventDefault();e.stopImmediatePropagation();}},true);
@@ -1697,8 +1728,8 @@ document.addEventListener('click',function(e){var b=e.target.closest?e.target.cl
 function syncButtonState(b){
   if(b.matches('#bPen,#bEraser,#bSpot,#bWidth,.sw,.tb,.tg2,#tFlow,#fxBlock'))
     b.setAttribute('aria-pressed',String(b.matches('.on,.sel,.thick')));
-  if(b.matches('#bMore,.bParam,#rPane')) b.setAttribute('aria-expanded',String(b.classList.contains('on')));
-  if(b.matches('#tocList button')){if(b.classList.contains('cur')) b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+  if(b.matches('#bMore,.bParam,#rPane,#bThumbs')) b.setAttribute('aria-expanded',String(b.classList.contains('on')));
+  if(b.matches('#tocList button,#thumbs button')){if(b.classList.contains('cur')) b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
 }
 new MutationObserver(function(changes){changes.forEach(function(m){
   if(m.type==='attributes'){if(m.target.matches('button')) syncButtonState(m.target);}
@@ -1963,7 +1994,7 @@ async function saveFile(){
 }
 
 /* ---------- 进入 / 退出编辑 ---------- */
-function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();black(false);$('#bEdit').setAttribute('aria-pressed','true');
+function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
   E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
   E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
@@ -2436,7 +2467,7 @@ window.addEventListener('keydown',function(e){
     case 'p':case 'P': setPen(!pen.on);break;
     case 'e':case 'E': if(!pen.on) setPen(true); setEraser(!pen.eraser);break;
     case 'h':case 'H': setBar($('#bar').classList.contains('hidden'));break;
-    case 'Escape': closeTray();closeToc();if(pen.on) setPen(false);if(spotOn) setSpot(false);break;
+    case 'Escape': closeTray();closeToc();closeThumbs();if(pen.on) setPen(false);if(spotOn) setSpot(false);break;
     default: return;
   }
   e.preventDefault();e.stopPropagation();
