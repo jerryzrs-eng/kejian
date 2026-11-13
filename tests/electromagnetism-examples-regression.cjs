@@ -6,7 +6,7 @@ const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require('playwright');
 
-const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../electromagnetism/电磁感应与电磁波初步课件_v1.1_Codex.html');
+const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../c3.13-electromagnetism/电磁感应与电磁波初步课件_v1.1_Codex.html');
 const full = ['ex-b', 'ex-prism', 'ex-area', 'ex-microwave', 'ex-space', 'ex-energy', 'ex-laser'];
 const interactive = ['ex-loop', 'ex-turn', 'ex-frame'];
 const examples = [...full, ...interactive];
