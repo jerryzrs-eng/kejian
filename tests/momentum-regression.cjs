@@ -38,6 +38,10 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
   await go(p, 'p4'); await setX(-3); assert.equal(await val('p'), -6); assert.equal(await val('ek'), 9);
   await p.locator('.slide.active tr[data-row="p"] td.cell').click(); assert(await p.locator('.slide.active .vgraph').isVisible()); assert(!(await p.locator('.slide.active .vtable').isVisible())); ok('动量为负、动能为正；数据表与函数图像互斥');
 
+  await go(p, 'p9'); const init = await p.locator('.slide.active svg.circ').innerHTML();
+  await p.locator('.slide.active .bX[data-k="go"]').click(); await p.waitForTimeout(3600); assert.equal(await val('p2'), 2);
+  await p.locator('.slide.active .bX[data-k="reset"]').click(); assert.equal(await p.locator('.slide.active svg.circ').innerHTML(), init); assert.equal(await val('p2'), 0); ok('复位回到弹簧压缩、细线未烧断');
+
   await p.locator('#bEdit').click(); const dl = p.waitForEvent('download'); await p.locator('#ribbon [data-c="save"]').click();
   const tmp = path.join(os.tmpdir(), 'momentum-' + Date.now() + '.html'); await (await dl).saveAs(tmp); exported = fs.readFileSync(tmp, 'utf8'); fs.unlinkSync(tmp);
   const q = await ctx.newPage(); watch(q); await q.goto(url + '/copy'); assert.equal(await q.locator('#slides > .slide').count(), 32);
