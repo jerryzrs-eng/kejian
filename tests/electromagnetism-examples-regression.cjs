@@ -1,0 +1,237 @@
+// CHROMIUM_PATH=/usr/bin/chromium node tests/electromagnetism-examples-regression.cjs
+// Exercise the offline courseware through its public controls and rendered DOM.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require('playwright');
+
+const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../electromagnetism/电磁感应与电磁波初步课件_v1.1_Codex.html');
+const full = ['ex-b', 'ex-prism', 'ex-area', 'ex-microwave', 'ex-space', 'ex-energy', 'ex-laser'];
+const interactive = ['ex-loop', 'ex-turn', 'ex-frame'];
+const examples = [...full, ...interactive];
+let exported = '';
+const server = http.createServer((req, res) => {
+  res.setHeader('Content-Type', 'text/html;charset=utf-8');
+  res.end(req.url.startsWith('/copy') ? exported : fs.readFileSync(source));
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true });
+  const errors = [], external = [];
+  const observe = page => {
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('request', r => { if (!r.url().startsWith(url) && !r.url().startsWith('blob:')) external.push(r.url()); });
+  };
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, colorScheme: 'light', acceptDownloads: true });
+  // A headless browser has no native save dialog; use the application's download fallback.
+  await ctx.addInitScript(() => { window.showSaveFilePicker = undefined; });
+  const p = await ctx.newPage();
+  observe(p);
+  const active = page => page.locator('#slides > .slide.active');
+  const check = name => console.log('PASS ' + name);
+  async function go(page, sid) {
+    const index = await page.locator('#slides > .slide').evaluateAll((slides, sid) => slides.findIndex(sl => sl.dataset.sid === sid), sid);
+    assert(index >= 0, 'Missing page ' + sid);
+    await page.locator('#bMore').click();
+    await page.locator('#tToc').click();
+    await page.locator(`#toc [data-i="${index}"]`).click();
+    assert.equal(await active(page).getAttribute('data-sid'), sid);
+  }
+  async function range(page, value) {
+    await active(page).locator('input[type="range"]').evaluate((el, value) => {
+      el.value = String(value);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }, value);
+  }
+  const cell = (page, row) => active(page).locator(`tr[data-row="${row}"] .num`);
+  const hidden = page => active(page).locator('.layer [data-fx].a-hide').evaluateAll(nodes => nodes.map(n => n.dataset.id).sort());
+  async function assertBounds(page, sid) {
+    const issues = await active(page).evaluate(sl => {
+      const b = sl.getBoundingClientRect(), scale = b.width / 1920;
+      return [...sl.querySelectorAll('.layer > .obj')].flatMap(el => {
+        const r = el.getBoundingClientRect();
+        const v = { x: (r.left - b.left) / scale, y: (r.top - b.top) / scale, w: r.width / scale, h: r.height / scale };
+        return v.x < -1 || v.y < -1 || v.x + v.w > 1921 || v.y + v.h > 1009 ? [{ text: el.textContent.trim().slice(0, 60), ...v }] : [];
+      });
+    });
+    assert.deepEqual(issues, [], sid + ' content outside 1920×1008');
+  }
+  async function checkTurn(page) {
+    await go(page, 'ex-turn');
+    assert(await active(page).locator('.vtable').isVisible());
+    assert.equal(await active(page).locator('.vgraph').isVisible(), false);
+    for (const [angle, expected] of [[0, 1], [60, .5], [90, 0]]) {
+      await active(page).locator(`.bX[data-k="${angle}"]`).click();
+      assert.equal(Number(await cell(page, 'Phi').textContent()), expected, 'Phi ratio at ' + angle);
+      assert.equal(Number(await cell(page, 'Sp').textContent()), expected, 'Projected area at ' + angle);
+    }
+    await active(page).locator('tr[data-row="Phi"] td.cell').click();
+    assert(await active(page).locator('.vgraph').isVisible());
+    assert.equal(await active(page).locator('.vtable').isVisible(), false);
+    assert.match(await active(page).locator('.gtitle').textContent(), /磁通量/);
+    assert.equal(await active(page).locator('.vgraph .cv').count(), 1);
+    assert.equal(Number(await active(page).locator('.vgraph .pv').textContent()), 0);
+    await active(page).locator('.tb[data-tab="table"]').click();
+    await active(page).locator('tr[data-row="Sp"] td.cell').click();
+    assert.match(await active(page).locator('.gtitle').textContent(), /投影面积/);
+    assert.equal(await active(page).locator('.vgraph .cv').count(), 1);
+    await active(page).locator('.tb[data-tab="table"]').click();
+  }
+
+  try {
+    await p.goto(url);
+    assert.equal(await p.locator('meta[name="author"]').getAttribute('content'), 'OpenAI Codex');
+    assert.equal(await p.locator('meta[name="courseware-version"]').getAttribute('content'), 'em13-1.1-codex');
+    assert.equal(await p.locator('meta[name="sjbz-doc"]').getAttribute('content'), 'em13-courseware-v1.1-codex');
+    const sids = await p.locator('#slides > .slide').evaluateAll(nodes => nodes.map(n => n.dataset.sid));
+    assert.equal(sids.length, 32);
+    assert.equal(new Set(sids).size, 32);
+    for (let i = 1; i <= 22; i++) assert(sids.includes('p' + i));
+    for (const sid of examples) assert(sids.includes(sid));
+    for (const sid of ['p2', 'p8', 'p11', 'p16', 'p19']) {
+      await go(p, 'p1');
+      await active(p).locator(`.secMap .sec[data-sid="${sid}"]`).click();
+      assert.equal(await active(p).getAttribute('data-sid'), sid);
+    }
+    check('原22页及新增10页标识唯一，封面五节跳转正确');
+
+    for (const sid of examples) {
+      await go(p, sid);
+      const slide = active(p);
+      assert(await slide.locator('.title').isVisible(), sid + ' title');
+      const leads = slide.locator('.layer .lead');
+      assert(await leads.count() > 0, sid + ' has problem statement');
+      for (const lead of await leads.all()) assert(await lead.isVisible(), sid + ' problem statement visible');
+      const steps = await p.locator('#dots .dot').count();
+      assert(steps >= 2, sid + ' has staged solution');
+      const snapshots = [await hidden(p)];
+      assert(snapshots[0].length > 0, sid + ' answers initially hidden');
+      for (let step = 1; step <= steps; step++) {
+        await p.locator('#bNext').click();
+        assert.equal(await active(p).getAttribute('data-sid'), sid);
+        assert.equal(await p.locator('#dots .dot.on').count(), step);
+        const current = await hidden(p);
+        assert(current.length < snapshots[step - 1].length, sid + ' reveals answer at step ' + step);
+        snapshots.push(current);
+      }
+      assert.deepEqual(snapshots.at(-1), [], sid + ' all answers revealed');
+      await assertBounds(p, sid);
+      for (let step = steps - 1; step >= 0; step--) {
+        await p.locator('#bPrev').click();
+        assert.equal(await active(p).getAttribute('data-sid'), sid);
+        assert.deepEqual(await hidden(p), snapshots[step], sid + ' reverse rebuild step ' + step);
+      }
+      if (full.includes(sid)) {
+        assert(await slide.evaluate(el => el.classList.contains('blank')));
+        assert.equal(await slide.locator('.right').count(), 0);
+        assert.equal(await slide.evaluate(el => getComputedStyle(el, '::after').display), 'none');
+      } else assert.equal(await slide.locator('.right .lab').count(), 1);
+    }
+    check('题干默认显示、答案逐步揭示且倒退复原；七个整页无中线，新增页内容在画布内');
+
+    await checkTurn(p);
+    check('0°／60°／90°磁通量与投影比正确，单量函数图与数据表互斥');
+
+    await go(p, 'ex-loop');
+    await active(p).locator('.bTags').click();
+    const before = await active(p).locator('svg.circ').innerHTML();
+    assert.match(await active(p).locator('svg.circ').textContent(), /逆时针/);
+    assert.match(await active(p).locator('svg.circ .tgo').textContent(), /N 极朝向观察者/);
+    assert.equal(await active(p).locator('svg.circ .tgo .xm').count(), 0);
+    await active(p).locator('.bX[data-k="rev"]').click();
+    assert.notEqual(await active(p).locator('svg.circ').innerHTML(), before);
+    assert.match(await active(p).locator('svg.circ').textContent(), /顺时针/);
+    assert.match(await active(p).locator('svg.circ .tgo').textContent(), /N 极背向观察者/);
+    assert.equal(await active(p).locator('svg.circ .tgo .xm').count(), 1);
+    await active(p).locator('.bX[data-k="rev"]').click();
+    assert.equal(await active(p).locator('svg.circ').innerHTML(), before);
+    check('环形电流反向同步改变磁场符号、方向及磁针结论');
+
+    await go(p, 'ex-frame');
+    assert.equal(await active(p).locator('input[type="range"]').getAttribute('min'), '0');
+    assert.equal(await active(p).locator('input[type="range"]').getAttribute('max'), '100');
+    for (const position of [0, 50, 100]) {
+      await range(p, position);
+      await p.waitForTimeout(850);
+      assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'Stationary current at ' + position);
+      assert.equal(Number(await cell(p, 'Phi').textContent()), position === 50 ? 1 : 0);
+    }
+    async function movingCurrent(start, end) {
+      await range(p, start);
+      await p.waitForTimeout(850);
+      let seen = false;
+      for (let position = start + 1; position <= end; position++) {
+        await range(p, position);
+        await p.waitForTimeout(45);
+        seen ||= (await cell(p, 'i').textContent()).trim() === '有';
+      }
+      assert(seen, 'Induced current while moving ' + start + '→' + end);
+    }
+    await movingCurrent(8, 28);
+    await range(p, 40);
+    await p.waitForTimeout(850);
+    for (let position = 41; position <= 55; position++) {
+      await range(p, position);
+      await p.waitForTimeout(35);
+      assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'No current moving entirely inside');
+    }
+    await movingCurrent(65, 85);
+    check('线圈进入和离开时产生电流，完全场内平移及场内外静止时无电流');
+
+    await p.setViewportSize({ width: 1280, height: 720 });
+    for (const sid of examples) {
+      await go(p, sid);
+      const stage = await p.locator('#stage').boundingBox();
+      assert(Math.abs(stage.width - 1280) < 1 && Math.abs(stage.height - 720) < 1);
+      const count = await p.locator('#dots .dot').count();
+      for (let n = 0; n < count; n++) await p.locator('#bNext').click();
+      await assertBounds(p, sid);
+    }
+    check('1280×720等比缩放，例题内容保持在画布内');
+
+    await go(p, 'ex-b');
+    await p.locator('#bEdit').click();
+    const statement = active(p).locator('.obj').filter({ has: p.locator('.lead') }).first();
+    await statement.dblclick();
+    const editor = statement.locator('.txt[contenteditable="true"]');
+    await editor.waitFor();
+    await editor.press('Control+End');
+    await p.keyboard.insertText(' 课堂验算');
+    const download = p.waitForEvent('download');
+    await p.locator('#ribbon [data-c="save"]').click();
+    exported = fs.readFileSync(await (await download).path(), 'utf8');
+    assert(exported.includes('课堂验算'));
+    const fresh = await browser.newContext({ viewport: { width: 1280, height: 720 }, colorScheme: 'light' });
+    const q = await fresh.newPage();
+    observe(q);
+    await q.goto(url + '/copy');
+    assert.equal(await q.locator('#slides > .slide').count(), 32);
+    for (const sid of full) {
+      await go(q, sid);
+      assert(await active(q).evaluate(el => el.classList.contains('blank')));
+      assert.equal(await active(q).evaluate(el => getComputedStyle(el, '::after').display), 'none');
+      assert((await hidden(q)).length > 0, sid + ' exported answer initially hidden');
+    }
+    await go(q, 'ex-b');
+    assert.match(await active(q).locator('.lead').textContent(), /课堂验算/);
+    await checkTurn(q);
+    await go(q, 'ex-loop');
+    await active(q).locator('.bX[data-k="rev"]').click();
+    assert.match(await active(q).locator('svg.circ .tgo').textContent(), /背向观察者/);
+    await go(q, 'ex-frame');
+    await range(q, 50);
+    assert.equal(Number(await cell(q, 'Phi').textContent()), 1);
+    await fresh.close();
+    check('编辑整页后导出，新上下文保留整页样式、修改、步骤和三种交互');
+
+    assert.deepEqual(errors, []);
+    assert.deepEqual(external, []);
+    check('全程无脚本错误及外部资源请求');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
