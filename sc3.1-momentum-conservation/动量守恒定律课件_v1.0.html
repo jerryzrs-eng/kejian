@@ -636,6 +636,8 @@ div.sec{height:164px;margin-bottom:18px}
 .bdy.dk{fill:var(--ink)}
 .whl{fill:var(--paper);stroke:var(--ink);stroke-width:3}
 .tpp{fill:var(--paper)}
+#bar .bl{margin-left:-16px;padding:8px 0 8px 10px}
+#bThumbs{margin-left:0!important}
 .trk{fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round}
 .secMap .sec{height:124px;margin-bottom:18px}
 div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padding-bottom:10px}
@@ -645,6 +647,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .pu{width:auto;min-width:44px;white-space:nowrap}
 .ltable td.nm{line-height:1.2}
 .ltable .fr{font-size:.82em}
+.rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 </style>
 <meta name="courseware-version" content="sc31-momentum-1.0">
 </head>
@@ -1298,7 +1301,7 @@ function tbDraw(P,K,o){
   if(o.cap2) s+=tx(30,ty+122,o.cap2(K),'tx',38,'start');
   return s;}
 function tbT(L){return L.c.x&&L.c.x.time?L.x:(L.st.t||0);}
-function playAct(L){stopSweep(L);L.st.t=0;L.st.run=1;updateLab(L,'btn');}
+function playAct(L,k){stopSweep(L);L.st.t=0;L.st.run=k==='reset'?0:1;updateLab(L,'btn');}
 function playTick(L,dt,T){if(!L.st.run) return;L.st.t=(L.st.t||0)+dt;if(L.st.t>=T){L.st.t=T;L.st.run=0;}updateLab(L,'slide');}
 function tbLab(o){
   var c=Object.assign({h:420,tag:'揭晓规律'},o);
@@ -1414,7 +1417,7 @@ LABS.deriv=tbLab({x:TX,p:{m1:3,m2:1,v1:1,v2:4},
   draw:function(){return {k1:'pB',k2:'pA',n1:'B',n2:'A',arr:'p',force:1,f1:sb('F','2'),f2:sb('F','1'),caps:CAPS,lab:mvlab('2','1')};}});
 
 /* ---- 1.3 弹簧使静止小车分开 ---- */
-LABS.law=tbLab({T:3.4,btns:[{k:'go',label:'▶ 烧断细线',act:1}],p:{m1:1,m2:2},defs:[['m1','<i>m</i><sub>1</sub>','kg',1,4,1],['m2','<i>m</i><sub>2</sub>','kg',1,4,1]],
+LABS.law=tbLab({T:3.4,btns:[{k:'go',label:'▶ 烧断细线',act:1},{k:'reset',label:'<span class="rsi">↺</span> 复位',act:1}],p:{m1:1,m2:2},defs:[['m1','<i>m</i><sub>1</sub>','kg',1,4,1],['m2','<i>m</i><sub>2</sub>','kg',1,4,1]],
   rows:[{k:'p1',name:'<i>m</i><sub>1</sub><i>v</i><sub>1</sub> / (kg·m/s)',cls:'term',rel:'变化',f:f2,sg:1},{k:'p2',name:'<i>m</i><sub>2</sub><i>v</i><sub>2</sub> / (kg·m/s)',cls:'term',rel:'变化',f:f2,sg:1},
         {k:'sum',name:'总动量 / (kg·m/s)',cls:'acc',rel:'不变',f:f2,sg:1}],
   P:function(L){var p=L.p;return {m1:p.m1,m2:p.m2,u1:0,u2:0,mode:'bu',J:Math.sqrt(6/(1/p.m1+1/p.m2)),h1:40+8*p.m1,h2:40+8*p.m2};},
@@ -1431,7 +1434,7 @@ LABS.truck=tbLab({x:TX,graph:['v1','v2','sum'],tag:'',cw:[200,210],
   draw:function(){return {k1:'v1',k2:'v2',n1:sb('m','1'),n2:sb('m','2'),joint:1,axis:1,lab:function(i,K){return K.ph===1?'':i===2?it('v'):i?'':sb('v','1');}};}});
 
 /* ---- 1.4 气垫导轨上的滑块 ---- */
-LABS.track=tbLab({tabs:[['el','弹性碰撞架'],['st','撞针和橡皮泥'],['bu','弹簧弹开']],btns:[{k:'go',label:'▶ 开始',act:1}],p:{m1:0.4,m2:0.2},cw:[190,210],
+LABS.track=tbLab({tabs:[['el','弹性碰撞架'],['st','撞针和橡皮泥'],['bu','弹簧弹开']],btns:[{k:'go',label:'▶ 开始',act:1},{k:'reset',label:'<span class="rsi">↺</span>',title:'复位',act:1}],p:{m1:0.4,m2:0.2},cw:[190,210],
   defs:[['m1','<i>m</i><sub>1</sub>','kg',0.2,0.6,0.1],['m2','<i>m</i><sub>2</sub>','kg',0.2,0.6,0.1]],
   rows:[{k:'v1',name:'<i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'变化',sg:1},{k:'v2',name:'<i>v</i><sub>2</sub> / (m/s)',cls:'term',rel:'变化',sg:1},
         {k:'sum',name:'<i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> / (kg·m/s)',cls:'acc',rel:'不变',sg:1}],
@@ -1441,12 +1444,12 @@ LABS.track=tbLab({tabs:[['el','弹性碰撞架'],['st','撞针和橡皮泥'],['b
   draw:function(L){return {k1:'v1',k2:'v2',n1:sb('m','1'),n2:sb('m','2'),wh:false,joint:L.tab==='st',cord:L.tab==='bu',lab:function(i,K){return K.ph===1?'':i===2?it('v')+'′':L.tab==='bu'?(K.ph?sb('v',i+1):''):vlab(i,K);}};}});
 
 /* ---- 1.4 斜槽末端小球的碰撞 ---- */
-LABS.ramp={h:600,btns:[{k:'a',label:'▶ 单独滚下',act:1},{k:'b',label:'▶ 碰撞',act:1}],p:{m1:30,m2:10},cw:[150,220],tag:'揭晓规律',
+LABS.ramp={h:600,btns:[{k:'a',label:'▶ 单独滚下',act:1},{k:'b',label:'▶ 碰撞',act:1},{k:'reset',label:'<span class="rsi">↺</span> 复位',act:1}],p:{m1:30,m2:10},cw:[150,220],tag:'揭晓规律',
   defs:[['m1','<i>m</i><sub>1</sub>','g',30,50,5],['m2','<i>m</i><sub>2</sub>','g',10,20,5]],
   rows:[{k:'a',name:'<i>m</i><sub>1</sub>·<i>OP</i> / (g·cm)',cls:'acc',rel:'相等',f:f1},{k:'b',name:'<i>m</i><sub>1</sub>·<i>OM</i> + <i>m</i><sub>2</sub>·<i>ON</i> / (g·cm)',cls:'acc',rel:'相等',f:f1}],
   fr:function(L){var p=L.p;return [(p.m1-.9*p.m2)/(p.m1+p.m2),1.9*p.m1/(p.m1+p.m2)];},
   sync:function(L){var s=L.st,k=L.p.m1+'_'+L.p.m2;if(s.pk!==k){s.pk=k;s.da=s.db=0;s.mode='';s.t=0;s.run=0;}},
-  act:function(L,k){stopSweep(L);L.st.mode=k;L.st.t=0;L.st.run=1;updateLab(L,'btn');},
+  act:function(L,k){stopSweep(L);var s=L.st;s.t=0;if(k==='reset'){s.mode='';s.da=s.db=0;s.run=0;}else{s.mode=k;s.run=1;}updateLab(L,'btn');},
   tick:function(L,dt){var s=L.st;if(!s.run) return;s.t+=dt;if(s.t>=2){s.run=0;s['d'+s.mode]=1;}updateLab(L,'slide');},
   calc:function(L){this.sync(L);var s=L.st,f=this.fr(L),p=L.p;return {a:s.da?p.m1*35:'—',b:s.db?p.m1*35*f[0]+p.m2*35*f[1]:'—'};},
   svg:function(L){this.sync(L);var st=L.st,f=this.fr(L),r=14,ey=184,gy=540,H=gy-r-ey,t=st.run?st.t:-1,m=st.mode,s='',g1=m==='b'?f[0]:1;
@@ -1554,7 +1557,7 @@ function makeLab(host,key){
   if(x) h+='<div class="srow"><div class="rval">'+x.name+' = <span class="rv"></span>'+(x.unit?' '+x.unit:'')+'</div>'+
     '<button class="sbtn" data-d="-1">−</button><input type="range" min="'+x.min+'" max="'+x.max+'" step="'+x.step+'"><button class="sbtn" data-d="1">+</button></div>';
   h+='<div class="crow"><div>'+tabs.map(function(t){return '<button class="tb'+(t[0]===L.tab?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div>'+
-    (c.btns||[]).map(function(b){return '<button class="tg2 bX" data-k="'+b.k+'">'+b.label+'</button>';}).join('')+
+    (c.btns||[]).map(function(b){return '<button class="tg2 bX" data-k="'+b.k+'"'+(b.title?' title="'+b.title+'" aria-label="'+b.title+'"':'')+'>'+b.label+'</button>';}).join('')+
     (c.tag?'<button class="tg2 bTags">'+c.tag+'</button>':'')+(x&&!c.noSweep?'<button class="tg2 bSweep">'+(x.time?'▶ 播放':'▶ 连续变化')+'</button>':'')+(c.defs?'<button class="tg2 bParam">参数</button>':'')+'</div></div>';
   if(c.rows){var rows='';
     c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q">?</span>':'')+'</td>'+
