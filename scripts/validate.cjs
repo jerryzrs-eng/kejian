@@ -65,9 +65,9 @@ function validate(requested = 'all') {
     inspectHTML(html, file);
     if (html !== render(manifest)) throw new Error(`Stale build: dist/${manifest.id}.html`);
     // A source manifest may document its historical original; build inputs must
-    // remain in shared/ or this module's src/, never read that original.
+    // remain in shared/ or this module's modules/<id>/src/, never read that original.
     for (const input of [manifest.template, ...manifest.styles, ...manifest.scripts]) {
-      sourcePath(input, value => value.startsWith('shared/') || value.startsWith(`${manifest.id}/src/`));
+      sourcePath(input, value => value.startsWith('shared/') || value.startsWith(`modules/${manifest.id}/src/`));
       if (input === manifest.original) throw new Error(`Build depends on historical original: ${input}`);
     }
     if (manifest.original) {

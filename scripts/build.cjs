@@ -21,10 +21,11 @@ function sourcePath(relative, allowed) {
 }
 function read(relative, allowed) { return fs.readFileSync(sourcePath(relative, allowed), 'utf8'); }
 function manifests() {
-  return fs.readdirSync(ROOT, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.') && fs.existsSync(path.join(ROOT, entry.name, 'src/module.json')))
+  const modulesDir = path.join(ROOT, 'modules');
+  return fs.readdirSync(modulesDir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.') && fs.existsSync(path.join(modulesDir, entry.name, 'src/module.json')))
     .map(entry => {
-      const filename = `${entry.name}/src/module.json`;
+      const filename = `modules/${entry.name}/src/module.json`;
       const manifest = JSON.parse(read(filename));
       if (!ID.test(manifest.id) || manifest.id !== entry.name) throw new Error(`Invalid module id in ${filename}`);
       for (const key of ['template', 'styles', 'scripts']) {
@@ -40,7 +41,7 @@ function manifests() {
 }
 function selected(requested = 'all') {
   const all = manifests();
-  if (!all.length) throw new Error('No */src/module.json manifests found');
+  if (!all.length) throw new Error('No modules/*/src/module.json manifests found');
   if (requested === 'all') return all;
   const module = all.find(item => item.id === requested);
   if (!module) throw new Error(`Unknown module: ${requested}. Available: ${all.map(item => item.id).join(', ')}`);
@@ -66,8 +67,8 @@ function outputPath(id) {
   return filename;
 }
 function render(manifest) {
-  const allowed = item => item.startsWith('shared/') || item.startsWith(`${manifest.id}/src/`);
-  let html = read(manifest.template, item => item.startsWith(`${manifest.id}/src/`));
+  const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
+  let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
   const styles = manifest.styles.map(item => read(item, allowed)).join('\n');
   if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
   const runtime = expandIncludes('shared/core/runtime.js');

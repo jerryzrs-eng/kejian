@@ -38,7 +38,7 @@ function staticContracts() {
     assert(inspectHTML(html, manifest.id));
     snapshots.set(file, html);
     for (const input of [manifest.template, ...manifest.styles, ...manifest.scripts]) {
-      assert(input.startsWith('shared/') || input.startsWith(manifest.id + '/src/'), `构建读取历史原件：${input}`);
+      assert(input.startsWith('shared/') || input.startsWith('modules/' + manifest.id + '/src/'), `构建读取历史原件：${input}`);
       assert.notEqual(input, manifest.original);
     }
   }
@@ -67,7 +67,7 @@ function staticContracts() {
 
 async function scaffoldContract() {
   const id = `sc9.9-framework-test-${process.pid}`;
-  const directory = path.join(ROOT, id), output = path.join(ROOT, 'dist', id + '.html');
+  const directory = path.join(ROOT, 'modules', id), output = path.join(ROOT, 'dist', id + '.html');
   // Never clean or replace paths not created by this test invocation.
   assert(!fs.existsSync(directory) && !fs.existsSync(output), '临时测试模块已存在，请先检查');
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'kejian-new-module-'));
@@ -77,7 +77,7 @@ async function scaffoldContract() {
     created = true;
     const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'src/module.json'), 'utf8'));
     assert.equal(manifest.config.legacyTextSelector, null);
-    assert.deepEqual(manifest.scripts, [`${id}/src/chapter.js`]);
+    assert.deepEqual(manifest.scripts, [`modules/${id}/src/chapter.js`]);
     assert(!manifest.original);
     const templateFile = path.join(directory, 'src/content.html');
     // A future chapter may style and identify a page in its own way. These
@@ -313,7 +313,7 @@ async function componentContracts() {
   try {
     for (const variant of variants) {
       const id = `sc9.9-component-${variant.name}-${process.pid}`;
-      const directory = path.join(ROOT,id), output = path.join(ROOT,'dist',id+'.html');
+      const directory = path.join(ROOT,'modules',id), output = path.join(ROOT,'dist',id+'.html');
       assert(!fs.existsSync(directory) && !fs.existsSync(output), '临时组件模块已存在，请先检查');
       let created = false, context;
       try {

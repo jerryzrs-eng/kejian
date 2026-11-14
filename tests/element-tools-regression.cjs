@@ -1,7 +1,7 @@
 // Codex — v1.3: context entry, quarter turns with upright meter labels, and card height controls.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
-const file=path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.3.html');let copy='';
+const file=path.join(__dirname,'../modules/circuit/闭合电路动态分析课件_v1.3.html');let copy='';
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(req.url.startsWith('/copy')?copy:fs.readFileSync(file));});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url=`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true});const ctx=await browser.newContext({viewport:{width:1280,height:720},acceptDownloads:true,colorScheme:'light'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));

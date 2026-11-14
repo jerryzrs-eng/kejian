@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
-const source=path.join(__dirname,'../circuit/闭合电路动态分析课件_v1.3.html');
+const source=path.join(__dirname,'../modules/circuit/闭合电路动态分析课件_v1.3.html');
 let copy='';
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(req.url.startsWith('/copy')?copy:fs.readFileSync(source));});
 (async()=>{
