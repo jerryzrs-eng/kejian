@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const ROOT = path.resolve(__dirname, '..');
+const legacy = [
+  'editor-regression.cjs', 'element-tools-regression.cjs', 'scene-regression.cjs', 'timeline-regression.cjs',
+  'momentum-regression.cjs', 'vibration-waves-regression.cjs', 'light-regression.cjs', 'electromagnetism-examples-regression.cjs'
+];
+const migrated = [
+  ['momentum-regression.cjs', 'sc3.1-momentum-conservation'],
+  ['vibration-waves-regression.cjs', 'sc3.2-3-vibration-waves'],
+  ['light-regression.cjs', 'sc3.4-light'],
+  ['electromagnetism-examples-regression.cjs', 'c3.13-electromagnetism']
+];
+function run(file, extra = {}) {
+  console.log(`\nTEST ${file}${extra.COURSEWARE_FILE ? ` → ${path.relative(ROOT, extra.COURSEWARE_FILE)}` : ''}`);
+  const env = { ...process.env, ...extra };
+  if (!env.CHROMIUM_PATH && fs.existsSync('/usr/bin/chromium')) env.CHROMIUM_PATH = '/usr/bin/chromium';
+  if (!Object.hasOwn(extra, 'COURSEWARE_FILE')) delete env.COURSEWARE_FILE;
+  const result = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { cwd: ROOT, env, stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`${file} failed (exit ${result.status}${result.signal ? `, ${result.signal}` : ''})`);
+}
+try {
+  const mode = process.argv[2] || '--all';
+  if (process.argv.length > 3 || !['--all', '--legacy', '--migrated'].includes(mode)) throw new Error('Usage: node scripts/test.cjs [--all|--legacy|--migrated]');
+  if (mode !== '--migrated') for (const file of legacy) run(file);
+  if (mode !== '--legacy') {
+    require('./build.cjs').build();
+    require('./validate.cjs').validate();
+    for (const [file, module] of migrated) run(file, { COURSEWARE_FILE: path.join(ROOT, 'dist', `${module}.html`) });
+    for (const file of ['build-regression.cjs', 'framework-regression.cjs']) run(file);
+  }
+  console.log('\nAll requested regression scripts passed.');
+} catch (error) { console.error(`Tests failed: ${error.message}`); process.exitCode = 1; }

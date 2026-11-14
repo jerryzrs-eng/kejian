@@ -1,0 +1,19 @@
+{
+  "name": "kejian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modular offline interactive physics courseware",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "build:one": "node scripts/build.cjs",
+    "validate": "node scripts/validate.cjs",
+    "test": "node scripts/test.cjs --all",
+    "test:legacy": "node scripts/test.cjs --legacy",
+    "test:migrated": "node scripts/test.cjs --migrated",
+    "new": "node scripts/new-module.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
