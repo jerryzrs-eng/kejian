@@ -72,7 +72,7 @@ window.addEventListener('keydown',function(e){
 
 /* ================= 启动 ================= */
 $$('.chip').forEach(function(c){if(c.querySelector('.fr,.sq')) c.classList.add('cb');}); /* chipfix */
-chapter=(config.createChapter||function(){return {};})(Object.assign({$:$,$$:$$,go:go,indexOf:idxOf},Courseware.graphics||{}));
+chapter=(config.createChapter||function(){return {};})(Object.assign({$:$,$$:$$,go:go,indexOf:idxOf,addTool:addTool},Courseware.graphics||{}));
 prepareContent();
 slides.forEach(mountContent);
 migrate();

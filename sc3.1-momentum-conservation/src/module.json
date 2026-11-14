@@ -1,0 +1,111 @@
+{
+  "id": "sc3.1-momentum-conservation",
+  "original": "sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html",
+  "originalSha256": "b3fd87501e28f1ca8718c4b97070bfe98c0199b781bad25c78b2403a34120b32",
+  "template": "sc3.1-momentum-conservation/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "shared/ui/lab-panel.css",
+    "shared/graphics/plot.css",
+    "sc3.1-momentum-conservation/src/styles.css"
+  ],
+  "scripts": [
+    "shared/graphics/primitives.js",
+    "shared/graphics/plot.js",
+    "shared/ui/lab-panel.js",
+    "sc3.1-momentum-conservation/src/chapter.js"
+  ],
+  "config": {
+    "contentSelector": ".right",
+    "legacyTextSelector": ".left",
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--paper)",
+        "白"
+      ],
+      [
+        "var(--hly)",
+        "黄"
+      ],
+      [
+        "var(--inc-bg)",
+        "浅红"
+      ],
+      [
+        "var(--dec-bg)",
+        "浅蓝"
+      ],
+      [
+        "var(--self-bg)",
+        "浅紫"
+      ],
+      [
+        "var(--focus-bg)",
+        "浅绿"
+      ],
+      [
+        "var(--c1b)",
+        "浅橙"
+      ],
+      [
+        "var(--ink)",
+        "黑"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ]
+    ],
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ]
+  }
+}

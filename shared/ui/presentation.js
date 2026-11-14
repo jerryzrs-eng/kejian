@@ -114,3 +114,14 @@ new MutationObserver(function(changes){changes.forEach(function(m){
   if(m.type==='attributes'){if(m.target.matches('button')) syncButtonState(m.target);}
   else Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType!==1) return;if(n.matches('button')) syncButtonState(n);$$('button',n).forEach(syncButtonState);});
 });}).observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+
+// Optional chapter-owned controls. The core does not interpret their state.
+function addTool(options){
+  var row=document.createElement('div');row.className='trow2';
+  var label=document.createElement('span');label.className='tl';label.textContent=options.label||'';
+  var button=document.createElement('button');button.className='bb';button.type='button';
+  if(options.id) button.id=options.id;button.textContent=options.text||'';
+  if(options.onClick) button.addEventListener('click',options.onClick);
+  row.appendChild(label);row.appendChild(button);$('#tray').insertBefore(row,$('#tray .keys'));
+  return button;
+}

@@ -10,7 +10,8 @@
     "shared/ui/editor.css",
     "shared/ui/lab-panel.css",
     "shared/graphics/plot.css",
-    "sc3.4-light/src/styles.css"
+    "sc3.4-light/src/styles.css",
+    "shared/ui/formula-modern.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",

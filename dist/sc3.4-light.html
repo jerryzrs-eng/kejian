@@ -62,14 +62,14 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;outline:none}
 #fxBlock.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #fxOk{background:var(--focus)!important;border-color:var(--focus)!important;color:var(--paper);font-weight:700}
 /* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
-.sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
-.sq .sqs,.sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
+.fm .sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
+.fm .sq .sqs,.fm .sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%}
-.sqb{display:inline-block;border-top:.065em solid currentColor;padding:.06em .1em 0 .06em;line-height:1.25}
-.fr .sq{margin-top:.16em}
-.sq .fr{margin-top:.1em}
-.chip.cb{display:inline-block;padding:.14em .32em;white-space:nowrap}
+.fm .sqb{display:inline-block;border-top:.065em solid currentColor;padding:.06em .1em 0 .06em;line-height:1.25}
+.fm .fr .sq{margin-top:.16em}
+.fm .sq .fr{margin-top:.1em}
+.fm .chip.cb{display:inline-block;padding:.14em .32em;white-space:nowrap}
 
 /* ---------- 批注层 ---------- */
 #ink{position:absolute;left:0;top:0;width:1920px;height:1008px;z-index:10;pointer-events:none;touch-action:none}
@@ -753,6 +753,16 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .sumtight div.sec.s6{min-height:126px;margin-bottom:8px;padding-top:6px;padding-bottom:6px}
 .sumtight .fr{font-size:.86em}
 
+
+/* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
+.sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
+.sq .sqs,.sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.sqb{display:inline-block;border-top:.065em solid currentColor;padding:.06em .1em 0 .06em;line-height:1.25}
+.fr .sq{margin-top:.16em}
+.sq .fr{margin-top:.1em}
+.chip.cb{display:inline-block;padding:.14em .32em;white-space:nowrap}
 
 </style>
 <meta name="courseware-version" content="sc34-light-1.0">
@@ -1587,6 +1597,17 @@ new MutationObserver(function(changes){changes.forEach(function(m){
   else Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType!==1) return;if(n.matches('button')) syncButtonState(n);$$('button',n).forEach(syncButtonState);});
 });}).observe(stage,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 
+// Optional chapter-owned controls. The core does not interpret their state.
+function addTool(options){
+  var row=document.createElement('div');row.className='trow2';
+  var label=document.createElement('span');label.className='tl';label.textContent=options.label||'';
+  var button=document.createElement('button');button.className='bb';button.type='button';
+  if(options.id) button.id=options.id;button.textContent=options.text||'';
+  if(options.onClick) button.addEventListener('click',options.onClick);
+  row.appendChild(label);row.appendChild(button);$('#tray').insertBefore(row,$('#tray .keys'));
+  return button;
+}
+
 /* ================= 公式：轻量解析器 ================= */
 var FX_SHORT=[['<=>','⇔'],['===','≡'],['=>','⇒'],['->','→'],['<-','←'],['>=','≥'],['<=','≤'],['!=','≠'],['~=','≈'],['+-','±'],['*','×'],['-','−']];
 var FX_OPS='=+−×·±<>≠≥≤≡≈⇒⇔→←↔∝',FX_PUN=',，、;；:：',FX_PH=false;
@@ -2331,7 +2352,7 @@ window.addEventListener('keydown',function(e){
 
 /* ================= 启动 ================= */
 $$('.chip').forEach(function(c){if(c.querySelector('.fr,.sq')) c.classList.add('cb');}); /* chipfix */
-chapter=(config.createChapter||function(){return {};})(Object.assign({$:$,$$:$$,go:go,indexOf:idxOf},Courseware.graphics||{}));
+chapter=(config.createChapter||function(){return {};})(Object.assign({$:$,$$:$$,go:go,indexOf:idxOf,addTool:addTool},Courseware.graphics||{}));
 prepareContent();
 slides.forEach(mountContent);
 migrate();
