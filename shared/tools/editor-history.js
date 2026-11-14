@@ -3,6 +3,14 @@ function cleanHTML(node){var c=node.cloneNode(true);
   $$('.a-hide',c).forEach(function(e){e.classList.remove('a-hide');});$$('[data-fx]',c).forEach(function(e){e.removeAttribute('data-fx');});
   $$('[contenteditable="true"]',c).forEach(function(e){e.removeAttribute('contenteditable');});$$('.editing',c).forEach(function(e){e.classList.remove('editing');});
   return c.innerHTML;}
+// Keep chapter-owned section attributes when duplicating, drafting and exporting.
+function pageAttributes(sl){var attrs={};Array.prototype.forEach.call(sl.attributes,function(a){
+  if(a.name!=='data-anim') attrs[a.name]=a.value;
+});attrs['class']=sl.className.split(/\s+/).filter(function(c){return c&&c!=='active';}).join(' ');return attrs;}
+function applyPageAttributes(sl,attrs){if(!attrs) return;
+  Array.prototype.slice.call(sl.attributes).forEach(function(a){sl.removeAttribute(a.name);});
+  Object.keys(attrs).forEach(function(k){sl.setAttribute(k,attrs[k]);});sl.classList.add('slide');
+}
 function snap(i){i=i==null?cur:i;var sl=slides[i];return {sid:sl.dataset.sid,html:cleanHTML(layerOf(i)),anim:JSON.stringify(animOf(i)),title:sl.getAttribute('data-title')||''};}
 function same(a,b){return !!a&&!!b&&a.sid===b.sid&&a.html===b.html&&a.anim===b.anim&&a.title===b.title;}
 function idxOf(sid){for(var i=0;i<slides.length;i++) if(slides[i].dataset.sid===sid) return i;return -1;}
@@ -25,7 +33,7 @@ function edRedo(){if(E.ed) stopText(true);commit();
 function afterHistory(id){if(!id) return;var o=byId(layerOf(),id);if(o&&isText(o)) startText(o,null,'end');}
 function markDirty(){E.dirty=true;saveDraft();var d=$('#rDirty');if(d) d.textContent='有未保存的修改';}
 function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({rev:REV,t:Date.now(),slides:slides.map(function(sl,i){
-    return {sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i)),right:sl._dup&&sl._contentTpl?sl._contentTpl.outerHTML:''};})}));}
+    return {attrs:pageAttributes(sl),sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i)),right:sl._dup&&sl._contentTpl?sl._contentTpl.outerHTML:''};})}));}
   catch(e){if(!E.draftWarned){E.draftWarned=true;toast('浏览器暂存空间不足（可能是图片太大），请尽快点“保存”');}}}
 function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}catch(e){}
   if(!d||!d.slides) return;if(d.rev!==REV){unstore(DKEY);return;}
@@ -35,7 +43,7 @@ function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}c
   $('#nNo').onclick=function(){$('#notice').classList.remove('show');unstore(DKEY);};}
 function applyDraft(d){var map={},order=[];slides.forEach(function(sl){map[sl.dataset.sid]=sl;});
   d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(x.right) sl=makeDup(x);else if(x.blank) sl=makeBlank(x.sid);else return;}delete map[x.sid];
-    sl.setAttribute('data-title',x.title);order.push({sl:sl,x:x});});
+    applyPageAttributes(sl,x.attrs);sl.setAttribute('data-title',x.title);order.push({sl:sl,x:x});});
   Object.keys(map).forEach(function(k){activities(slides.indexOf(map[k])).forEach(stopActivity);map[k].parentNode.removeChild(map[k]);});
   order.forEach(function(p){slidesBox.insertBefore(p.sl,ov);});
   slides=$$('.slide',slidesBox);
@@ -48,8 +56,10 @@ window.addEventListener('beforeunload',function(e){if(E.on) commit();if(E.dirty)
 function buildExport(newRev){
   var d=new DOMParser().parseFromString(PRISTINE,'text/html'),h='\n';
   slides.forEach(function(sl,i){
-    h+='<section class="slide'+(sl.classList.contains('blank')?' blank':'')+'" data-title="'+escA(sl.getAttribute('data-title')||'')+'" data-sid="'+escA(sl.dataset.sid)+'" data-anim="'+escA(JSON.stringify(animOf(i)))+'">\n'+
-      '<div class="layer">'+cleanHTML(layerOf(i))+'</div>\n'+(sl._contentTpl?sl._contentTpl.outerHTML+'\n':'')+'</section>\n\n';});
+    var section=d.createElement('section');applyPageAttributes(section,pageAttributes(sl));
+    section.setAttribute('data-anim',JSON.stringify(animOf(i)));
+    section.innerHTML='<div class="layer">'+cleanHTML(layerOf(i))+'</div>\n'+(sl._contentTpl?sl._contentTpl.outerHTML+'\n':'');
+    h+=section.outerHTML+'\n\n';});
   d.getElementById('slides').innerHTML=h;
   writeInkExport(d);
   var m=d.querySelector('meta[name="sjbz-rev"]');if(!m){m=d.createElement('meta');m.setAttribute('name','sjbz-rev');d.head.appendChild(m);}m.setAttribute('content',String(newRev));

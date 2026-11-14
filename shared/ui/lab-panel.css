@@ -8,9 +8,9 @@
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:64px;background:transparent;margin:0 16px;touch-action:none}
 input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--paper);
-  border:5px solid var(--self);margin-top:-18px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+  border:5px solid var(--self,var(--ink2));margin-top:-18px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
 input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
-input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--paper);border:5px solid var(--self)}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--paper);border:5px solid var(--self,var(--ink2))}
 .crow{display:flex;align-items:center;justify-content:space-between;height:56px}
 .tb,.tg2{height:46px;padding:0 18px;border-radius:23px;border:none;background:var(--btn);font-size:24px;margin-right:10px}
 .tg2{margin-right:0;margin-left:10px;background:transparent;border:2px solid var(--line)}
@@ -45,11 +45,11 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;bac
 .hb{width:44px;height:36px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:24px;opacity:.5;padding:0}
 .ltable tr.hid{display:none}
 .ltable td.nm{cursor:pointer}
-.fc0{--fc:var(--c0);--fcb:var(--c0b);--fcs:var(--c0s)}
-.fc1{--fc:var(--c1);--fcb:var(--c1b);--fcs:var(--c1s)}
-.fc2{--fc:var(--c2);--fcb:var(--c2b);--fcs:var(--c2s)}
-.fc3{--fc:var(--c3);--fcb:var(--c3b);--fcs:var(--c3s)}
-.fc4{--fc:var(--c4);--fcb:var(--c4b);--fcs:var(--c4s)}
+.fc0{--fc:var(--c0,var(--ink));--fcb:var(--c0b,var(--card));--fcs:var(--c0s,var(--line))}
+.fc1{--fc:var(--c1,var(--ink));--fcb:var(--c1b,var(--card));--fcs:var(--c1s,var(--line))}
+.fc2{--fc:var(--c2,var(--ink));--fcb:var(--c2b,var(--card));--fcs:var(--c2s,var(--line))}
+.fc3{--fc:var(--c3,var(--ink));--fcb:var(--c3b,var(--card));--fcs:var(--c3s,var(--line))}
+.fc4{--fc:var(--c4,var(--ink));--fcb:var(--c4b,var(--card));--fcs:var(--c4s,var(--line))}
 .ltable tr.focus td{background:var(--fcb)}
 .lab .ltable tr.focus td.nm{box-shadow:inset 9px 0 0 var(--fc);font-weight:700}
 .ltable tr.flash td{animation:rowflash 1s ease}

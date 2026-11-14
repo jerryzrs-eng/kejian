@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="sjbz-doc" content="circuit-v2-shared">
+<meta name="sjbz-rev" content="0">
+<title>闭合电路动态分析：“串减并增”的推导</title>
+<!-- courseware:styles -->
+<meta name="author" content="Codex">
+<meta name="courseware-version" content="1.3">
+</head>
+<body>
+<div id="stage">
+<div id="slides">
+
+<!-- ========== 1 封面 ========== -->
+<section class="slide" data-title="问题与路线">
+  <div class="left">
+    <div class="kicker">专题课　闭合电路欧姆定律的应用</div>
+    <h1 class="title">闭合电路动态分析<br><br></h1>
+    <p class="lead">电路中只有一个电阻 <i>R</i><sub>p</sub> 的阻值变化，其余元件的电流 <i>I</i>、电压 <i>U</i>、功率 <i>P</i> 怎样随之变化？</p>
+    <div class="step" data-step="1">
+      <div class="route"><span class="no"><b>1</b></span>简单串联电路分析</div>
+      <div class="route"><span class="no"><b>2</b></span>简单并联电路分析</div>
+      <div class="route"><span class="no"><b>3</b></span>简单混联电路分析</div>
+      <div class="route"><span class="no"><b>4</b></span>归纳推广，得到一般结论与适用条件</div>
+    </div>
+    <p class="hint step" data-step="2"><br></p>
+  </div>
+  <div class="right"><div class="thumbs" id="circuitOverview"></div></div>
+</section>
+
+<!-- ========== 2 函数视角 ========== -->
+<section class="slide" data-title="“增”“减”的含义">
+  <div class="left">
+    <div class="kicker">【自主复习】</div><div class="kicker"><span style="font-size: 45px; font-weight: 700; letter-spacing: 0.01em; color: rgb(24, 32, 43);">单调关系“减”“增”</span></div><div class="kicker"></div><div class="item step" data-step="1"><span class="no"><br></span><div>以 <i>R</i><sub>p</sub> 为自变量，任一元件的 <i>I</i>、<i>U</i>、<i>P</i> 记作 <i>Q</i>(<i>R</i><sub>p</sub>)。<br>在定义域内：</div></div>
+    <div class="item step" data-step="2"><span class="no"></span><div><span class="chip-inc">同</span>&nbsp;&nbsp;<i>Q</i>(<i>R</i><sub>p</sub>)&nbsp;<b class="inc">递增</b>：<i>R</i><sub>p</sub> 与 <i>Q</i>&nbsp;<b class="inc">变化同向</b><br>
+      <span class="chip-dec">反</span>&nbsp;&nbsp;<i>Q</i>(<i>R</i><sub>p</sub>)&nbsp;<b class="dec">递减</b>：<i>R</i><sub>p</sub> 与 <i>Q</i>&nbsp;<b class="dec">变化反向</b></div></div>
+    <div class="card step" data-step="4">
+      <div class="lem"><b>数学引理&nbsp;</b></div><div class="lem"><b>1</b>　<i>f</i>(<i>x</i>) = <span class="fr"><span><i>k</i></span><span><i>x</i> + <i>a</i></span></span>　<span class="chip-dec">递减/反向变化</span></div>
+      <div class="lem"><b>2</b>　<i>g</i>(<i>x</i>) = <span class="fr"><span><i>kx</i></span><span><i>x</i> + <i>a</i></span></span> = <i>k</i> − <span class="fr"><span><i>ka</i></span><span><i>x</i> + <i>a</i></span></span>　<span class="chip-inc">递增/同向变化</span></div>
+      <div class="lem"><b>3</b>　<span class="fr"><span>1</span><span><i>R</i><sub>并</sub></span></span> = <span class="fr"><span>1</span><span><i>R</i><sub>1</sub></span></span> + <span class="fr"><span>1</span><span><i>R</i><sub>p</sub></span></span>，<i>R</i><sub>并</sub> 随 <i>R</i><sub>p</sub> <span class="chip-inc">递增/同向变化</span></div>
+      <div class="lem"><b><br></b></div><div class="lem"><b>约定：</b>　关于本课件中的“<b class="dec">反</b>”和“<b class="inc">同</b>”：</div><div class="lem">“<b class="dec">反</b>”指“<span style="color: rgb(31, 95, 191); font-weight: 700; white-space: nowrap; background-color: rgba(31, 95, 191, 0.13);">递减/反向变化</span>”，不一定是反比；</div><div class="lem">“<b class="inc">同</b>”指“<span style="color: rgb(192, 38, 45); font-weight: 700; white-space: nowrap; background-color: rgba(192, 38, 45, 0.12);">递增/同向变化</span>”，不一定是正比。</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="pcard"><div class="pcap"><span class="chip-inc">递增函数</span>　将要证明：与 <i>R</i><sub>p</sub> 并联的量</div><svg class="plot" id="sp-inc" viewBox="0 0 960 400" style="height:400px"></svg></div>
+    <div class="pcard"><div class="pcap"><span class="chip-dec">递减函数</span>　将要证明：与 <i>R</i><sub>p</sub> 串联的量</div><svg class="plot" id="sp-dec" viewBox="0 0 960 400" style="height:400px"></svg></div>
+  </div>
+</section>
+
+<!-- ========== 3 串联 ========== -->
+<section class="slide" data-title="电路一：最简串联" data-tagstep="4">
+  <div class="left">
+    <div class="kicker">电路一　简单串联 R<span class="fm" contenteditable="false" data-src="_{p}"><sub><i>p</i></sub></span>​&nbsp;改变：<span style="font-size: 30px; color: rgb(24, 32, 43);">​</span></div><h2 class="title"></h2><div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>R</i><sub>0</sub>​的电压/电流/功率变化规律<br>电源、<i>R</i><sub>0</sub>、<i>R</i><sub>p</sub> 串联，电流处处相等：
+      <span class="eq"><i>I</i> = <span class="fr"><span><i>E</i></span><span><i>R</i><sub>p</sub> + <i>R</i><sub>0</sub> + <i>r</i></span></span></span>
+      <i>I</i> 随&nbsp;<i>R</i><sub>p</sub>&nbsp;&nbsp;<span class="chip-dec">反向变化&nbsp;</span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2<br><br></b></span><div><b>电压规律</b><i><br><br></i><span class="eq"><i>U</i><sub>0</sub> = <i>IR</i><sub>0</sub>，<i>P</i><sub>0</sub> = <i>I</i><sup>2</sup><i>R</i><sub>0</sub>；　<i>U</i><sub>r</sub> = <i>Ir</i>，<i>P</i><sub>r</sub> = <i>I</i><sup>2</sup><i>r</i></span>
+      都随 <i>I</i> 一起 <span class="chip-dec">反向变化</span></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>变阻器两端电压与路端电压：
+      <span class="eq"><i>U<sub>p</sub></i>&nbsp;=<span class="fm" contenteditable="false" data-src="IR_{p}="><i>IR</i><sub><i>p</i></sub><span class="mo">=</span></span>​&nbsp;<span class="fr"><span><i>E</i></span><span><i>R</i><sub>p</sub> + <i>R</i><sub>0</sub> + <i>r</i></span></span><i>R<span style="font-size: 24px;">p</span></i>　</span><span class="eq"><i>U</i> = <i>E</i> − <i>Ir</i></span>
+      由引理 2 都 <span class="chip-inc">同向变化</span>；变阻器自身电流 <i>I</i><sub>p</sub> = <i>I</i> 递减</div></div>
+    <div class="card key step" data-step="4">与 <i>R</i><sub>p</sub> 串联的 <i>R</i><sub>0</sub>、<i>r</i>，其 <i>I</i>、<i>U</i>、<i>P</i> 都是 <i>R</i><sub>p</sub> 的递减函数，即 “<b class="dec">串反”</b>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="s" data-r="6"></div></div>
+</section>
+
+<!-- ========== 4 并联 ========== -->
+<section class="slide" data-title="电路二：最简并联" data-tagstep="4">
+  <div class="left">
+    <div class="kicker">电路二　简单并联</div>
+    <h2 class="title"></h2><div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>R</i><sub>1</sub> 与 <i>R</i><sub>p</sub> 并联，<i>r</i> 在干路上。由引理 3，<i>R</i><sub>并</sub> 随 <i>R</i><sub>p</sub> <span class="chip-inc">递增</span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>干路 <i>I</i> = <span class="fr"><span><i>E</i></span><span><i>R</i><sub>并</sub> + <i>r</i></span></span>，外层递减、内层递增，复合后 <span class="chip-dec">递减</span>；<i>U</i><sub>r</sub>、<i>P</i><sub>r</sub> 也递减（<i>r</i> 与 <i>R</i><sub>p</sub> 间接串联）</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>并联部分电压即路端电压：
+      <span class="eq"><i>U</i> = <i>E</i> − <i>Ir</i> = <span class="fr"><span><i>ER</i><sub>1</sub></span><span><i>R</i><sub>1</sub> + <i>r</i> + <span class="fr"><span><i>rR</i><sub>1</sub></span><span><i>R</i><sub>p</sub></span></span></span></span></span>
+      <i>R</i><sub>p</sub> 变大，分母变小，<i>U</i> <span class="chip-inc">递增</span></div></div>
+    <div class="item step" data-step="4"><span class="no"><b>4</b></span><div><i>I</i><sub>1</sub> = <span class="fr"><span><i>U</i></span><span><i>R</i><sub>1</sub></span></span>、<i>P</i><sub>1</sub> = <span class="fr"><span><i>U</i><sup>2</sup></span><span><i>R</i><sub>1</sub></span></span> <span class="chip-inc">递增</span>，即 <b class="inc">并增</b>；而 <i>I</i><sub>p</sub> = <i>I</i> − <i>I</i><sub>1</sub> 为“减函数 − 增函数”，<span class="chip-dec">递减</span></div></div>
+    <div class="card step" data-step="5">若 <i>r</i> = 0，则 <i>U</i> ≡ <i>E</i>，<i>R</i><sub>1</sub> 各量不变。用右侧“参数”把 <i>r</i> 调为 0 验证：“并增”要求干路上有电阻。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="p" data-r="6"></div></div>
+</section>
+
+<!-- ========== 5 混联 ========== -->
+<section class="slide" data-title="电路三：最简混联" data-tagstep="5">
+  <div class="left">
+    <div class="kicker">电路三　最简混联</div>
+    <h2 class="title">混联：“串减”“并增”同时成立</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>R</i><sub>1</sub>、<i>r</i> 在干路上，<i>R</i><sub>p</sub> 中的电流全部流过它们，是“串”；<i>R</i><sub>2</sub> 与 <i>R</i><sub>p</sub> 并联，是“并”。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>负载总电阻 <i>R</i> = <i>R</i><sub>1</sub> + <span class="fr"><span><i>R</i><sub>2</sub><i>R</i><sub>p</sub></span><span><i>R</i><sub>2</sub> + <i>R</i><sub>p</sub></span></span> <span class="chip-inc">递增</span>，干路 <i>I</i> = <span class="fr"><span><i>E</i></span><span><i>R</i> + <i>r</i></span></span> <span class="chip-dec">递减</span>，所以 <i>U</i><sub>1</sub>、<i>P</i><sub>1</sub>、<i>U</i><sub>r</sub>、<i>P</i><sub>r</sub> 都递减，即 <b class="dec">串减</b></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>并联部分电压
+      <span class="eq"><i>U</i><sub>并</sub> = <i>E</i> − <i>I</i>(<i>R</i><sub>1</sub> + <i>r</i>)</span>
+      <i>I</i> 递减，<i>U</i><sub>并</sub> <span class="chip-inc">递增</span>，所以 <i>I</i><sub>2</sub>、<i>P</i><sub>2</sub> 都递增，即 <b class="inc">并增</b></div></div>
+    <div class="item step" data-step="4"><span class="no"><b>4</b></span><div>变阻器自身：<i>I</i><sub>p</sub> = <i>I</i> − <i>I</i><sub>2</sub> <span class="chip-dec">递减</span>，<i>U</i><sub>p</sub> = <i>U</i><sub>并</sub> <span class="chip-inc">递增</span>；路端电压 <i>U</i> = <i>E</i> − <i>Ir</i> 递增</div></div>
+    <div class="card key step" data-step="5">同一电路中，<i>R</i><sub>1</sub>、<i>r</i>（串）的量全部递减，<i>R</i><sub>2</sub>（并）的量全部递增。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="m" data-r="6"></div></div>
+</section>
+
+<!-- ========== 6 推广 ========== -->
+<section class="slide" data-title="归纳与推广">
+  <div class="left">
+    <div class="kicker">归纳　从特例到一般</div>
+    <h2 class="title">逐层向外：一条链贯穿始终</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>三个电路有同一条链：<i>R</i><sub>p</sub> 变大，含 <i>R</i><sub>p</sub> 的部分电阻变大，流过它的电流变小，它两端的电压变大。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>任取含 <i>R</i><sub>p</sub> 的一部分电路 <i>N</i>，其余部分（含电源）对 <i>N</i> 可等效为电动势 <i>E</i>′、内阻 <i>r</i>′ 的电源，二者与 <i>R</i><sub>p</sub> 无关，且 <i>r</i>′ &gt; 0。由引理 1、2，<i>I</i><sub>N</sub> 随 <i>R</i><sub>N</sub> 递减，<i>U</i><sub>N</sub> 随 <i>R</i><sub>N</sub> 递增。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>串联电阻相加、并联等效（引理 3）都保持递增，所以每一层的 <i>R</i><sub>N</sub> 都是 <i>R</i><sub>p</sub> 的递增函数。</div></div>
+    <div class="item step" data-step="4"><span class="no"><b>4</b></span><div>与 <i>N</i> 串联的元件，电流就是 <i>I</i><sub>N</sub>，其 <i>I</i>、<i>U</i>、<i>P</i> <span class="chip-dec">递减</span>；与 <i>N</i> 并联的元件，电压就是 <i>U</i><sub>N</sub>，其 <i>I</i>、<i>U</i>、<i>P</i> <span class="chip-inc">递增</span>。</div></div>
+    <div class="card key step" data-step="5"><i>N</i> 从 <i>R</i><sub>p</sub> 本身出发，逐层扩大到整个外电路，每个定值元件都恰好落入“串”或“并”之一，于是得到 <b class="dec">串减</b><b class="inc">并增</b>。</div>
+  </div>
+  <div class="right">
+    <svg class="circ" id="genSvg" viewBox="0 0 960 420" style="width:960px;height:420px;display:block"></svg>
+    <div class="gcap step" data-step="2">紫色虚线框：含 <i>R</i><sub>p</sub> 的部分 <i>N</i><sub>1</sub>、<i>N</i><sub>2</sub>、<i>N</i><sub>3</sub>，由内向外逐层扩大（以电路三为例）</div>
+    <div class="chain step" data-step="2">
+      <div><i>R</i><sub>p</sub>↑　⇒　<i>R</i><sub>N</sub>↑</div>
+      <div class="c1 dec">⇒　<i>I</i><sub>N</sub> = <span class="fr"><span><i>E</i>′</span><span><i>R</i><sub>N</sub> + <i>r</i>′</span></span>↓　与 <i>N</i> 串联者 <i>I</i>、<i>U</i>、<i>P</i> 递减</div>
+      <div class="c1 inc">⇒　<i>U</i><sub>N</sub> = <span class="fr"><span><i>E</i>′<i>R</i><sub>N</sub></span><span><i>R</i><sub>N</sub> + <i>r</i>′</span></span>↑　与 <i>N</i> 并联者 <i>I</i>、<i>U</i>、<i>P</i> 递增</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7 结论 ========== -->
+<section class="slide" data-title="结论与适用条件">
+  <div class="left">
+    <div class="kicker">结论</div>
+    <h2 class="title">串减并增（串反并同）</h2>
+    <div class="card key"><b class="dec">串</b>　与 <i>R</i><sub>p</sub> 直接或间接串联的元件，<i>I</i>、<i>U</i>、<i>P</i> 是 <i>R</i><sub>p</sub> 的递减函数，变化方向与 <i>R</i><sub>p</sub> 相反。<br>
+      <b class="inc">并</b>　与 <i>R</i><sub>p</sub> 直接或间接并联的元件，<i>I</i>、<i>U</i>、<i>P</i> 是 <i>R</i><sub>p</sub> 的递增函数，变化方向与 <i>R</i><sub>p</sub> 相同。</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><b>判断</b>　<i>R</i><sub>p</sub> 中的电流是否全部流过该元件：是，则为串；否，则为并。理想电流表视为导线，理想电压表视为断路，电表示数跟随所测元件。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><b>条件</b>　只有一个电阻变化；电路由串、并联组合而成；干路上有电阻（<i>r</i> ≠ 0），否则与电源直接并联的部分保持不变。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><b>例外</b>　变阻器自身：<i>I</i><sub>p</sub> 递减、<i>U</i><sub>p</sub> 递增，但 <i>P</i><sub>p</sub> 一般不单调，当 <i>R</i><sub>p</sub> 等于其余电路的等效内阻时最大，不能套用本结论。</div></div>
+  </div>
+  <div class="right">
+    <div class="sumgrid">
+      <div class="sum dec"><div class="big">串减</div>串联元件的 <i>I</i>、<i>U</i>、<i>P</i><br>是 <i>R</i><sub>p</sub> 的递减函数<br><i>R</i><sub>p</sub>↑ 则 ↓，<i>R</i><sub>p</sub>↓ 则 ↑</div>
+      <div class="sum inc"><div class="big">并增</div>并联元件的 <i>I</i>、<i>U</i>、<i>P</i><br>是 <i>R</i><sub>p</sub> 的递增函数<br><i>R</i><sub>p</sub>↑ 则 ↑，<i>R</i><sub>p</sub>↓ 则 ↓</div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="pcap">电路一中变阻器的功率（<i>E</i> = 6 V，<i>r</i> = 1 Ω，<i>R</i><sub>0</sub> = 4 Ω）</div>
+      <svg class="plot" id="sp-pr" viewBox="0 0 960 420" style="height:420px"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8 练习 ========== -->
+<section class="slide" data-title="课堂练习" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">练习　用结论判断，再用电路验证</div>
+    <h2 class="title">间接串联与间接并联</h2>
+    <p class="lead">如图，电源内阻 <i>r</i> 不可忽略。变阻器 <i>R</i><sub>p</sub> 的阻值增大时，<i>r</i>、<i>R</i><sub>1</sub>、<i>R</i><sub>2</sub>、<i>R</i><sub>3</sub> 的电流、电压、功率以及路端电压如何变化？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>找“串”：<i>R</i><sub>p</sub> 中的电流全部流过 <i>R</i><sub>3</sub>、<i>R</i><sub>1</sub> 和内阻 <i>r</i>，它们与 <i>R</i><sub>p</sub> 串联（<i>R</i><sub>1</sub>、<i>r</i> 为间接串联）。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>找“并”：<i>R</i><sub>2</sub> 与（<i>R</i><sub>3</sub> + <i>R</i><sub>p</sub>）支路并联，<i>R</i><sub>p</sub> 中的电流不经过 <i>R</i><sub>2</sub>，属间接并联。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>R</i><sub>3</sub>、<i>R</i><sub>1</sub>、<i>r</i> 的 <i>I</i>、<i>U</i>、<i>P</i> <span class="chip-dec">都减小</span>；<i>R</i><sub>2</sub> 的 <i>I</i>、<i>U</i>、<i>P</i> <span class="chip-inc">都增大</span>；路端电压增大。</div></div>
+    <div class="card step" data-step="4">若 <i>R</i><sub>p</sub> 减小，以上结论全部反过来。递增、递减是函数关系，与 <i>R</i><sub>p</sub> 往哪个方向变无关。拖动右侧滑块验证。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="x" data-r="6"></div></div>
+</section>
+
+</div><!-- /slides -->
+<!-- courseware:shell -->
+</div><!-- /stage -->
+<!-- courseware:scripts -->
+</body></html>

@@ -207,7 +207,7 @@ function makeBlank(sid){var sl=document.createElement('section');sl.className='s
 function addPage(){if(E.ed) stopText(true);commit();var sl=makeBlank();slides[cur].parentNode.insertBefore(sl,slides[cur].nextSibling);slides=$$('.slide',slidesBox);
   var i=slides.indexOf(sl);go(i,0);var o=mkObj('text',76,44,1700);txtOf(o).innerHTML='<h2 class="title">单击此处输入标题</h2>';addObj(o);E.base=snap();saveDraft();markDirty();setSel([o]);toast('已新建空白页');}
 function dupPage(){if(E.ed) stopText(true);commit();var src=slides[cur],sl=document.createElement('section'),map={};
-  sl.className='slide'+(src.classList.contains('blank')?' blank':'');sl.dataset.sid=newSid();sl.setAttribute('data-title',src.getAttribute('data-title')||'');
+  applyPageAttributes(sl,pageAttributes(src));sl.dataset.sid=newSid();sl.setAttribute('data-title',src.getAttribute('data-title')||'');
   var l=document.createElement('div');l.className='layer';l.innerHTML=cleanHTML(layerOf(cur));sl.appendChild(l);
   var tpl=src._contentTpl?src._contentTpl.cloneNode(true):null;
   src.parentNode.insertBefore(sl,src.nextSibling);
@@ -217,7 +217,7 @@ function dupPage(){if(E.ed) stopText(true);commit();var src=slides[cur],sl=docum
   slides=$$('.slide',slidesBox);mountContent(sl);var i=slides.indexOf(sl);objs(i).forEach(renderObj);
   go(i,0);E.base=snap();saveDraft();markDirty();toast('已复制本页，现在是第 '+(i+1)+' 页');}
 function makeDup(x){var sl=makeBlank(x.sid),t=document.createElement('div');if(!x.blank) sl.classList.remove('blank');
-  t.innerHTML=x.right;sl._contentTpl=t.firstElementChild;sl._dup=1;sl.appendChild(sl._contentTpl.cloneNode(true));mountContent(sl);return sl;}
+  applyPageAttributes(sl,x.attrs);t.innerHTML=x.right;sl._contentTpl=t.firstElementChild;sl._dup=1;sl.appendChild(sl._contentTpl.cloneNode(true));mountContent(sl);return sl;}
 function movePage(d){var j=cur+d;if(j<0||j>=slides.length) return;if(E.ed) stopText(true);commit();var a=slides[cur],b=slides[j];
   if(d<0) a.parentNode.insertBefore(a,b);else a.parentNode.insertBefore(b,a);slides=$$('.slide',slidesBox);cur=slides.indexOf(a);renderFooter();syncRibbon();markDirty();}
 function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}if(E.ed) stopText(true);commit();

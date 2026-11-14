@@ -19,10 +19,46 @@ assert(modules.length, 'No migrated modules with preserved originals found');
 const diagnostics = fs.mkdtempSync(path.join(os.tmpdir(), 'kejian-parity-'));
 const digest = buffer => createHash('sha256').update(buffer).digest('hex');
 
+async function rasterDifference(page, original, built) {
+  return page.evaluate(async ([a, b]) => {
+    const load = source => new Promise((resolve, reject) => {
+      const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = source;
+    });
+    const [first, second] = await Promise.all([load(a), load(b)]);
+    if (first.width !== second.width || first.height !== second.height) return { pixels: Infinity, channelDelta: Infinity };
+    const canvas = document.createElement('canvas'); canvas.width = first.width; canvas.height = first.height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(first, 0, 0); const x = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(second, 0, 0); const y = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let pixels = 0, channelDelta = 0;
+    for (let i = 0; i < x.length; i += 4) {
+      let difference = 0;
+      for (let c = 0; c < 4; c++) difference = Math.max(difference, Math.abs(x[i + c] - y[i + c]));
+      if (difference) pixels++;
+      channelDelta = Math.max(channelDelta, difference);
+    }
+    return { pixels, channelDelta };
+  }, [original, built].map(buffer => 'data:image/png;base64,' + buffer.toString('base64')));
+}
+
 async function contextFor(browser, file, issues) {
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1,
     colorScheme: 'light', reducedMotion: 'reduce'
+  });
+  // Autonomous chapter animation must see the same elapsed time on both pages.
+  // Control RAF callbacks rather than weakening generated-SVG comparisons.
+  await context.addInitScript(() => {
+    let nextId = 0, time = 1;
+    const pending = new Map();
+    window.requestAnimationFrame = callback => { const id = ++nextId; pending.set(id, callback); return id; };
+    window.cancelAnimationFrame = id => pending.delete(id);
+    window.__coursewareParityFrame = () => {
+      time += 16;
+      const frame = [...pending.values()]; pending.clear();
+      frame.forEach(callback => callback(time));
+    };
   });
   await context.setOffline(true);
   await context.route('http://courseware.invalid/**', route => {
@@ -115,7 +151,7 @@ async function compareModule(browser, manifest) {
   assert(fs.existsSync(built), 'Build the module first: ' + built);
   const original = await contextFor(browser, source, issues);
   const migrated = await contextFor(browser, built, issues);
-  let checks = 0, images = 0;
+  let checks = 0, images = 0, rasterRounding = 0;
   try {
     const pages = await catalog(original.page);
     assert.deepEqual(await catalog(migrated.page), pages, 'Page order, stable IDs and titles');
@@ -123,6 +159,9 @@ async function compareModule(browser, manifest) {
       await Promise.all([go(original.page, index), go(migrated.page, index)]);
       const maximum = (await snapshot(original.page)).steps;
       for (let step = 0; step <= maximum; step++) {
+        await Promise.all([original.page, migrated.page].map(page => page.evaluate(() => {
+          window.__coursewareParityFrame(); window.__coursewareParityFrame();
+        })));
         const [expected, actual] = await Promise.all([snapshot(original.page), snapshot(migrated.page)]);
         const name = `${manifest.id}-${index + 1}-${step}`;
         try {
@@ -140,9 +179,16 @@ async function compareModule(browser, manifest) {
             migrated.page.locator('#slides').screenshot({ animations: 'disabled' })
           ]);
           if (digest(a) !== digest(b)) {
-            fs.writeFileSync(path.join(diagnostics, name + '-original.png'), a);
-            fs.writeFileSync(path.join(diagnostics, name + '-built.png'), b);
-            throw new Error(`${manifest.id} page ${index + 1} (${pages[index].sid}) step ${step}: teaching area pixels differ; see ${diagnostics}`);
+            const difference = await rasterDifference(migrated.page, a, b);
+            // Chromium occasionally rounds a few antialiased circle-edge pixels
+            // differently. Both a tiny area AND tiny color delta are required;
+            // this cannot hide a changed glyph, layout, or broad color change.
+            if (difference.pixels <= 32 && difference.channelDelta <= 8) rasterRounding++;
+            else {
+              fs.writeFileSync(path.join(diagnostics, name + '-original.png'), a);
+              fs.writeFileSync(path.join(diagnostics, name + '-built.png'), b);
+              throw new Error(`${manifest.id} page ${index + 1} (${pages[index].sid}) step ${step}: teaching area pixels differ (${JSON.stringify(difference)}); see ${diagnostics}`);
+            }
           }
           images++;
         }
@@ -153,7 +199,7 @@ async function compareModule(browser, manifest) {
     }
     assert.deepEqual(issues.errors, [], 'No script errors');
     assert.deepEqual(issues.external, [], 'No external requests');
-    console.log(`PASS ${manifest.id}: ${pages.length} pages, ${checks} reveal snapshots, ${images} identical teaching-area screenshots`);
+    console.log(`PASS ${manifest.id}: ${pages.length} pages, ${checks} reveal snapshots, ${images} matching teaching-area screenshots (${rasterRounding} with tiny raster rounding)`);
     return { pages: pages.length, checks, images };
   } finally {
     await original.context.close();

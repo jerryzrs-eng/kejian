@@ -7,7 +7,6 @@ var {$,$$,go,indexOf,fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx,numTxt,f0,plot}=
 /* ================= 通用绘图 ================= */
 var PI2=2*Math.PI,RS='<span class="rsi">↺</span> 复位';
 function f3(v){return v.toFixed(3);}
-function sgn(v){return v>1e-9?'P':v<-1e-9?'M':'Z';}
 function su(s,cj){return '<tspan font-size="68%" dy="10"'+(cj?' class="cj"':'')+'>'+s+'</tspan><tspan dy="-10">​</tspan>';}
 function sb(b,s,cj){return it(b)+su(s,cj);}
 function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
@@ -16,24 +15,10 @@ function arr(x1,y1,x2,y2,c,lab,o){o=o||{};var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*d
   var hs=Math.min(o.hs||15,l*.5),ux=dx/l,uy=dy/l,A=c==='A';
   return '<path class="'+(A?'acs':'a'+c)+'" style="stroke-width:'+(o.w||6)+'" d="M'+n1(x1)+' '+n1(y1)+'L'+n1(x2-ux*hs*1.3)+' '+n1(y2-uy*hs*1.3)+'"/>'+
     ah(x2-ux*hs,y2-uy*hs,Math.atan2(dy,dx)*180/Math.PI,hs,A?'acf':'f'+c)+(lab?tx((x1+x2)/2+(o.lx||0),(y1+y2)/2+(o.ly||0),lab,A?'tA':'t'+c,o.fs||38):'');}
-function vec(x,y,len,lab,o){o=o||{};return arr(x,y,x+len,y,sgn(len),lab,{ly:o.ly||-20,lx:o.lx,hs:o.hs,w:o.w,fs:o.fs});}
-function spr(x0,y0,x1,y1,n,w){n=n||12;w=w||13;var dx=x1-x0,dy=y1-y0,l=Math.sqrt(dx*dx+dy*dy)||1,px=-dy/l,py=dx/l,d='M'+n1(x0)+' '+n1(y0),k,u,q;
-  for(k=0;k<n;k++){u=(k+.5)/n;q=k%2?w:-w;d+='L'+n1(x0+dx*u+px*q)+' '+n1(y0+dy*u+py*q);}
-  return '<path class="wr" style="stroke-width:3" d="'+d+'L'+n1(x1)+' '+n1(y1)+'"/>';}
 function pth(fn,a,b,X,Y,n){var d='',i,u;n=n||120;for(i=0;i<=n;i++){u=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(u))+' '+n1(Y(fn(u)));}return d;}
-function axes(ox,oy,xr,yt,yb,xl,yl,noO){return '<path class="wr" style="stroke-width:3" d="M'+ox+' '+yb+'V'+yt+'M'+ox+' '+oy+'H'+xr+'"/>'+ah(ox,yt-10,-90,12,'ink')+ah(xr+10,oy,0,12,'ink')+
-  tx(ox+24,yt+12,yl,'tx',36,'start')+tx(xr+14,oy+46,xl,'tx',36,'end')+(noO?'':tx(ox-24,oy+13,it('O'),'tx',36));}
 function dash(d){return '<path class="gy dash" d="'+d+'"/>';}
 function dot(x,y,r,c){return '<circle class="'+(c||'ink')+'" cx="'+n1(x)+'" cy="'+n1(y)+'" r="'+(r||8)+'"/>';}
 function dim(x1,x2,y,lab,lc,tc){return '<path class="'+(lc||'gy')+'" d="M'+n1(x1)+' '+(y-11)+'v22M'+n1(x2)+' '+(y-11)+'v22M'+n1(x1)+' '+y+'H'+n1(x2)+'"/>'+tx((x1+x2)/2,y-16,lab,tc||'tx',38);}
-/* 水平弹簧振子：平衡位置在 x = 480 */
-function hosc(x,y,o){o=o||{};var cx=480+x,r=o.r||30;
-  return '<path class="wr thick" d="M70 '+(y-56)+'V'+(y+56)+'"/><path class="gy" d="M70 '+y+'H890"/>'+ah(900,y,0,12,'ink')+tx(930,y+12,it('x'),'tx',38)+spr(74,y,cx-r,y)+
-    '<g class="el" data-el="'+(o.el||'x')+'"><circle class="bdy" cx="'+n1(cx)+'" cy="'+y+'" r="'+r+'"/></g>';}
-function omark(x,y,lab,acc){return '<path class="'+(acc?'acl dash':'gy dash')+'" d="M'+n1(x)+' '+(y-44)+'V'+(y+44)+'"/>'+tx(x,y+86,lab,acc?'tA':'tx',38);}
-function grid(X,ts,y0,y1,yl,f){return ts.map(function(u){return dash('M'+n1(X(u))+' '+y0+'V'+y1)+tx(X(u),yl,f?f(u):u,'tg',30);}).join('');}
-function runT(L,dt){L.st.t=(L.st.t||0)+dt;updateLab(L,'drag');}
-
 /* ================= 光：通用绘图 ================= */
 var D2R=Math.PI/180;
 function th(s){return '<i>θ</i><sub>'+s+'</sub>';}
