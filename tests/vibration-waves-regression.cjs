@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
 const { chromium } = require('playwright');
-const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../sc3.2-3-vibration-waves/机械振动与机械波课件_v1.0.html');
+const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../modules/sc3.2-3-vibration-waves/机械振动与机械波课件_v1.0.html');
 let exported = '';
 const server = http.createServer((req, res) => { res.setHeader('Content-Type', 'text/html;charset=utf-8'); res.end(req.url.startsWith('/copy') ? exported : fs.readFileSync(source)); });
 (async () => {

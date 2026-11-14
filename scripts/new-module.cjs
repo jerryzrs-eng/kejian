@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
-const RESERVED = new Set(['all', 'shared', 'scripts', 'dist', 'tests', 'references', 'docs', 'node-modules']);
+const RESERVED = new Set(['all', 'shared', 'scripts', 'dist', 'tests', 'references', 'docs', 'modules', 'node-modules']);
 const COMPONENTS = new Set(['lab-panel', 'plot']);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -33,13 +33,15 @@ function createModule({ id, title, components = [] }) {
   if (typeof title !== 'string' || !title.trim()) throw new Error('标题不能为空。');
   if (!Array.isArray(components)) throw new Error('可选组件必须为数组。');
   for (const component of components) if (!COMPONENTS.has(component)) throw new Error(`未知可选组件：${component}`);
-  const directory = path.join(ROOT, id);
+  const directory = path.join(ROOT, 'modules', id);
   // mkdir without recursive atomically rejects existing files, directories and
   // symlinks, so initialization can never overwrite existing chapter work.
+  // modules/ is the shared container; create it idempotently before the module.
+  fs.mkdirSync(path.join(ROOT, 'modules'), { recursive: true });
   fs.mkdirSync(directory);
   try {
     fs.mkdirSync(path.join(directory, 'src'));
-    const prefix = `${id}/src/`, safeTitle = escapeHTML(title);
+    const prefix = `modules/${id}/src/`, safeTitle = escapeHTML(title);
     const scripts = [];
     if (components.length) scripts.push('shared/graphics/primitives.js');
     if (components.includes('plot')) scripts.push('shared/graphics/plot.js');
@@ -146,7 +148,7 @@ if (require.main === module) {
   try {
     const parsed = options(process.argv.slice(2));
     createModule(parsed);
-    console.log(`CREATED ${parsed.id}/src/`);
+    console.log(`CREATED modules/${parsed.id}/src/`);
     console.log(`构建：npm run build -- ${parsed.id}`);
     console.log(`验证：npm run validate -- ${parsed.id}`);
     console.log(`离线交付：dist/${parsed.id}.html`);

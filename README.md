@@ -22,14 +22,14 @@ npm run build -- sc3.4-light           # 单章节
 npm run check -- sc3.4-light           # 构建 + 资源、语法、可复现性及原件校验
 ```
 
-开发时修改 `<章节>/src/` 和 `shared/`，然后重新构建。不要修改 `dist/` 或历史 HTML。
+开发时修改 `modules/<章节>/src/` 和 `shared/`，然后重新构建。不要修改 `dist/` 或历史 HTML。
 
 ```text
 shared/core/        舞台、导航、分步、调度与章节接口
 shared/ui/          操作界面、基础样式、可选实验面板
 shared/tools/       批注、聚光灯、公式、对象编辑、草稿与保存
 shared/graphics/    可选 SVG / 数值 / 单变量曲线工具
-<章节>/src/         content.html、styles.css、chapter.js、module.json
+modules/<章节>/src/  content.html、styles.css、chapter.js、module.json
 scripts/            构建、校验、初始化及测试入口
 ```
 

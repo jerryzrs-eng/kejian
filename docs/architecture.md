@@ -4,7 +4,7 @@
 
 `shared/` 提供技术能力，章节提供教学内容和物理意义。核心不认识电路、动量、`LABS`、变量行或表图互斥规则。单一共享操作配置来源于最新光学课件；它不定义教学布局。
 
-构建读取每章 `src/module.json` 的显式依赖，用 Node 内置模块内联 CSS、操作界面和完整脚本，输出 `dist/<章节目录>.html`。构建不会读取历史课件；manifest 的 original / originalSha256 只用于校验原件。产物不含外部资源、运行时 import、CDN 或构建占位符。
+构建读取每章 `modules/<章节目录>/src/module.json` 的显式依赖，用 Node 内置模块内联 CSS、操作界面和完整脚本，输出 `dist/<章节目录>.html`。构建不会读取历史课件；manifest 的 original / originalSha256 只用于校验原件。产物不含外部资源、运行时 import、CDN 或构建占位符。
 
 `shared/core/runtime.js` 是私有运行闭包的装配入口。`/* @include shared/... */` 只在构建阶段展开，分文件按职责维护，在浏览器内不请求任何文件。内部片段有意共享编辑和放映上下文；它们不是供章节调用的独立脚本。章节通过下列 API 连接，不能访问私有全局状态。
 

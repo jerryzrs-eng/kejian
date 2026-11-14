@@ -1,23 +1,17 @@
 {
-  "id": "sc3.4-light",
-  "original": "sc3.4-light/光课件_v1.0.html",
-  "originalSha256": "f5a3dad0fa26aa29758fc22d27a06787ae321930c4bed311dda8e3da64cc8270",
-  "template": "sc3.4-light/src/content.html",
+  "id": "circuit",
+  "original": "modules/circuit/闭合电路动态分析课件_v2.0.html",
+  "originalSha256": "63c6449c8d0dca0378ffef5d3d6652b7449e2564fef88d85234d80ba388b341c",
+  "template": "modules/circuit/src/content.html",
   "styles": [
     "shared/ui/base.css",
     "shared/ui/formula.css",
     "shared/ui/presentation.css",
     "shared/ui/editor.css",
-    "shared/ui/lab-panel.css",
-    "shared/graphics/plot.css",
-    "sc3.4-light/src/styles.css",
-    "shared/ui/formula-modern.css"
+    "modules/circuit/src/styles.css"
   ],
   "scripts": [
-    "shared/graphics/primitives.js",
-    "shared/graphics/plot.js",
-    "shared/ui/lab-panel.js",
-    "sc3.4-light/src/chapter.js"
+    "modules/circuit/src/chapter.js"
   ],
   "config": {
     "contentSelector": ".right",
