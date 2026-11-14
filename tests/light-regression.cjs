@@ -38,6 +38,9 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
 
   await go(p, 'ex-oil-b'); assert.equal(await val('s'), 0.25); await go(p, 'ex-oil-a'); assert.equal(await val('s'), 0); await setX(0.5); assert.equal(await val('s'), 0.25); ok('例题：油深为桶高一半时看到距 B 点 d/4 的 C 点');
 
+  await go(p, 'ex-tank'); await setX(51.4); assert.equal(await txt('st'), '能进入坦克'); assert.equal(await val('x'), 12); await setX(51.6); assert.equal(await txt('st'), '被孔壁挡住');
+  await p.locator('.slide.active .tb[data-tab="e"]').click(); await setX(30.9); assert.equal(await txt('st'), '能进入坦克'); await setX(31.1); assert.equal(await txt('st'), '被孔壁挡住'); ok('坦克观察孔：装玻璃时最大入射角 51.4°，不装玻璃时只有 31°');
+
   await go(p, 't2'); assert.equal(await val('C'), 41.8); await setX(41); assert((await val('r')) > 75); await setX(42); assert.equal(await txt('r'), '—'); await setX(80); assert.equal(await txt('r'), '—');
   await p.locator('.slide.active .bParam').click(); for (let i = 0; i < 9; i++) await param('n', 1); assert.equal(await val('C'), 24.6); ok('临界角：n = 1.5 时 41.8°，超过后没有折射光；n = 2.4 时 24.6°');
   await go(p, 't1'); assert.equal(await p.locator('.slide.active tr[data-row="C"]').isVisible(), false); ok('全反射页先不出现临界角行');

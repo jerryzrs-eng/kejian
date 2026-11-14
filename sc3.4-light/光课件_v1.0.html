@@ -662,8 +662,18 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .tg2 .fr{font-size:.8em} .tg2 .fr>span{line-height:1.05;border-bottom-width:1.5px}
 .rval .fr{font-size:.8em}
 .card.key .eq{margin-bottom:.25em}
-.sumtight div.sec.s6{min-height:126px;margin-bottom:12px;padding-top:6px;padding-bottom:6px}
-.sumtight .fr{font-size:.74em}
+.sumtight div.sec.s6{min-height:126px;margin-bottom:8px;padding-top:6px;padding-bottom:6px}
+.sumtight .fr{font-size:.86em}
+
+/* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
+.sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
+.sq .sqs,.sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.sqb{display:inline-block;border-top:.065em solid currentColor;padding:.06em .1em 0 .06em;line-height:1.25}
+.fr .sq{margin-top:.16em}
+.sq .fr{margin-top:.1em}
+.chip.cb{display:inline-block;padding:.14em .32em;white-space:nowrap}
 </style>
 <meta name="courseware-version" content="sc34-light-1.0">
 </head>
@@ -742,26 +752,16 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="right" data-acc="self"><div class="labhost" data-lab="oil" data-x="0.5"></div></div>
 </section>
 
-<section class="slide blank" data-title="练习：坦克的观察孔" data-sid="ex-tank">
-  <div class="left" style="width:1768px">
+<section class="slide" data-title="练习：坦克的观察孔" data-sid="ex-tank" data-tagstep="3">
+  <div class="left">
     <div class="kicker">第 1 节　练习与应用 4 · 第 89 页</div>
     <h2 class="title">练习：坦克的观察孔</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">为了从坦克内部观察外部的目标，在坦克壁上开了一个孔。坦克壁厚 20 cm，孔的左右两边距离 12 cm，孔内安装一块折射率为 1.52 的玻璃，厚度与坦克的壁厚相同。坦克内的人通过这块玻璃能看到的外界角度范围为多大？</div><svg viewBox="0 0 560 380" style="width:560px;height:380px;flex:none;margin:-30px 10px 0 60px" aria-label="坦克壁上的玻璃观察孔">
-<rect class="gf" x="40" y="90" width="180" height="200"/><rect class="gf" x="340" y="90" width="180" height="200"/>
-<rect class="acb" x="220" y="90" width="120" height="200"/>
-<path class="gy dash" d="M220 20V330M340 20V330"/>
-<path class="wr" d="M134 21L220 90L340 290"/><path class="ink" d="M184 61l-18 -3l11 -14z"/><path class="ink" d="M286 200l-17 -8l15 -9z"/>
-<path class="gy dash" d="M426 21L340 90L220 290"/>
-<path class="gy" d="M220 40A50 50 0 0 0 181 59"/><text class="tx" x="192" y="30" font-size="34" font-style="italic" text-anchor="middle">θ</text><text class="tx" x="204" y="38" font-size="22">1</text>
-<path class="gy" d="M220 150A60 60 0 0 0 251 141"/><text class="tx" x="246" y="186" font-size="34" font-style="italic" text-anchor="middle">θ</text><text class="tx" x="258" y="194" font-size="22">2</text>
-<text class="tg cj" x="430" y="70" font-size="30" text-anchor="middle">坦克外部</text><text class="tg cj" x="430" y="330" font-size="30" text-anchor="middle">坦克内部</text>
-<path class="gy" d="M220 350H340M220 338V362M340 338V362"/><text class="tx" x="280" y="342" font-size="28" text-anchor="middle">12 cm</text>
-<path class="gy" d="M540 90V290M528 90H552M528 290H552"/><text class="tx" x="532" y="200" font-size="28" text-anchor="end">20 cm</text>
-</svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>人眼贴着玻璃内侧的一边，最边缘的光线从外侧的另一边射入　　sin <i>θ</i><sub>2</sub> = <span class="fr"><span>12</span><span><span class="sq"><span class="sqs">√</span><span class="sqb">12<sup>2</sup> + 20<sup>2</sup></span></span></span></span> = 0.514</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>sin <i>θ</i><sub>1</sub> = <i>n</i> sin <i>θ</i><sub>2</sub> = 1.52×0.514 = 0.782　　<i>θ</i><sub>1</sub> ≈ 51.4°</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>两侧对称，能看到的角度范围　2<i>θ</i><sub>1</sub> ≈ <span class="chip">103°</span></div></div>
+    <p class="lead">坦克壁厚 20 cm，壁上的孔左右两边距离 12 cm，孔内安装一块折射率为 1.52、厚度与壁厚相同的玻璃。坦克内的人通过这块玻璃能看到的外界角度范围为多大？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>最边缘的光线从外侧一边射入，恰好到达内侧的另一边<br>sin <i>θ</i><sub>2</sub> = <span class="fr"><span>12</span><span><span class="sq"><span class="sqs">√</span><span class="sqb">12<sup>2</sup> + 20<sup>2</sup></span></span></span></span> = 0.514</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>sin <i>θ</i><sub>1</sub> = 1.52×0.514　<i>θ</i><sub>1</sub> ≈ 51.4°</div></div>
+    <div class="card key step" data-step="3">两侧对称，角度范围　2<i>θ</i><sub>1</sub> ≈ <span class="chip">103°</span></div>
   </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="tank"></div></div>
 </section>
 
 <!-- ========== 4.2 全反射 ========== -->
@@ -1383,6 +1383,20 @@ LABS.oil={h:500,x:{min:0,max:0.5,step:0.01,def:0,dec:2,name:'油的深度',unit:
     s+=(H>0?ray(sx,yb,ox,oy,'A'):'')+ray(ox,oy,740,-10,'I',{at:.6});
     s+=dot(sx,yb,9,'acf')+tx(xl-4,yb+44,it('B'),'tx',38)+tx(390,yb+44,it('C'),'tx',38)+'<path class="gy" d="M390 '+(yb-10)+'v20"/>'+tx(724,72,it('A'),'tx',38);
     return s+'<path class="gy" d="M'+xl+' 50H660M'+xl+' 38v24M660 38v24M240 70V'+yb+'M228 70h24M228 '+yb+'h24"/>'+tx(480,40,it('d'),'tx',36)+tx(210,262,it('d'),'tx',36);}};
+
+/* ---- 练习：坦克的观察孔（俯视图） ---- */
+LABS.tank={h:500,tabs:[['g','装玻璃'],['e','不装玻璃']],x:{min:0,max:80,step:0.1,def:20,dec:1,name:th(1),unit:'°',big:50},tag:'画出视野',cw:[40,230],
+  rows:[{k:'t2',name:'孔内光线与法线的夹角 / °',cls:'term',f:f1},{k:'x',name:'到达内侧时偏过的距离 / cm',cls:'term',f:f1},{k:'st',name:'这条光线',cls:'acc'}],
+  calc:function(L){var n=L.tab==='e'?1:1.52,b=Math.asin(Math.sin(L.x*D2R)/n),x=20*Math.tan(b);return {n:n,t2:b/D2R,x:x,st:x<=12.005?'能进入坦克':'被孔壁挡住',m:Math.asin(Math.min(1,n*Math.sin(Math.atan(.6))))};},
+  svg:function(L,q){var k=14,xl=396,xr=564,yt=130,yb=410,a=L.x*D2R,b=q.t2*D2R,ok=q.x<=12.005,ex=xl+q.x*k,m=q.m,s;
+    s='<rect class="gf" x="60" y="'+yt+'" width="'+(xl-60)+'" height="280"/><rect class="gf" x="'+xr+'" y="'+yt+'" width="'+(860-xr)+'" height="280"/>'+(q.n>1?'<rect class="acb" x="'+xl+'" y="'+yt+'" width="168" height="280"/>':'');
+    s+=tx(80,yt-20,'坦克外部','tg cj',32,'start')+tx(80,yb+44,'坦克内部','tg cj',32,'start')+dash('M'+xl+' 10V'+(yb+60));
+    s+='<g class="tgo"><path class="acl dash" d="M'+n1(xl-150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xl+' '+yt+'M'+n1(xr+150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xr+' '+yt+'"/>'+tx(480,70,(2*m/D2R).toFixed(0)+'°','tA',40)+'</g>';
+    s+=ray(xl-115*Math.sin(a),yt-115*Math.cos(a),xl,yt,'I');
+    if(ok) s+=ray(xl,yt,ex,yb,'A')+ray(ex,yb,ex+70*Math.sin(a),yb+70*Math.cos(a),'A',{at:.7});
+    else s+=ray(xl,yt,xr,yt+168/Math.tan(b),'G')+dot(xr,yt+168/Math.tan(b),8,'fZ');
+    s+='<g class="el" data-el="t2">'+arcA(xl,yt,80,DN,DN-b,'acl')+wedge(xl,yt,100,DN,DN-b)+'</g>'+arcA(xl,yt,56,UP,UP-a);
+    return s+'<path class="gy" d="M'+xl+' '+(yb+30)+'H'+xr+'M'+xl+' '+(yb+18)+'v24M'+xr+' '+(yb+18)+'v24M900 '+yt+'V'+yb+'M888 '+yt+'h24M888 '+yb+'h24"/>'+tx(480,yb+72,'12 cm','tg',30)+tx(880,280,'20 cm','tg',30,'end');}};
 
 /* ---- 4.2 全反射与临界角 ---- */
 function fD(v){return isFinite(v)?v.toFixed(1):'—';}
@@ -2593,6 +2607,7 @@ window.addEventListener('keydown',function(e){
 },true);
 
 /* ================= 启动 ================= */
+$$('.chip').forEach(function(c){if(c.querySelector('.fr,.sq')) c.classList.add('cb');}); /* chipfix */
 prepareRight();
 slides.forEach(wireRight);
 migrate();
