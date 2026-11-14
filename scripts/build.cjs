@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+'use strict';
+// Dependency-free build. Runtime include files share a private closure; chapter
+// scripts communicate with it only through Courseware.start's explicit API.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ROOT = path.resolve(__dirname, '..');
+const ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
+
+function sourcePath(relative, allowed) {
+  if (typeof relative !== 'string' || !relative || path.isAbsolute(relative)) throw new Error(`Expected a repository-relative path: ${relative}`);
+  const absolute = path.resolve(ROOT, relative);
+  const normalized = path.relative(ROOT, absolute).split(path.sep).join('/');
+  if (normalized.startsWith('../') || normalized === '..' || !normalized) throw new Error(`Path leaves repository: ${relative}`);
+  if (allowed && !allowed(normalized)) throw new Error(`Source is outside its allowed directory: ${relative}`);
+  const real = fs.realpathSync(absolute);
+  if (!real.startsWith(ROOT + path.sep)) throw new Error(`Symlink leaves repository: ${relative}`);
+  if (!fs.statSync(real).isFile()) throw new Error(`Expected a file: ${relative}`);
+  return real;
+}
+function read(relative, allowed) { return fs.readFileSync(sourcePath(relative, allowed), 'utf8'); }
+function manifests() {
+  return fs.readdirSync(ROOT, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.') && fs.existsSync(path.join(ROOT, entry.name, 'src/module.json')))
+    .map(entry => {
+      const filename = `${entry.name}/src/module.json`;
+      const manifest = JSON.parse(read(filename));
+      if (!ID.test(manifest.id) || manifest.id !== entry.name) throw new Error(`Invalid module id in ${filename}`);
+      for (const key of ['template', 'styles', 'scripts']) {
+        if (key === 'template' ? typeof manifest[key] !== 'string' : !Array.isArray(manifest[key]) || manifest[key].some(item => typeof item !== 'string')) {
+          throw new Error(`Invalid ${key} in ${filename}`);
+        }
+      }
+      if (!manifest.config || typeof manifest.config !== 'object' || Array.isArray(manifest.config)) throw new Error(`Invalid config in ${filename}`);
+      if (manifest.original != null && typeof manifest.original !== 'string') throw new Error(`Invalid original in ${filename}`);
+      if (manifest.originalSha256 !== undefined && !/^[0-9a-f]{64}$/.test(manifest.originalSha256)) throw new Error(`Invalid originalSha256 in ${filename}`);
+      return manifest;
+    }).sort((a, b) => a.id.localeCompare(b.id, 'en'));
+}
+function selected(requested = 'all') {
+  const all = manifests();
+  if (!all.length) throw new Error('No */src/module.json manifests found');
+  if (requested === 'all') return all;
+  const module = all.find(item => item.id === requested);
+  if (!module) throw new Error(`Unknown module: ${requested}. Available: ${all.map(item => item.id).join(', ')}`);
+  return [module];
+}
+function expandIncludes(relative, stack = []) {
+  if (!relative.startsWith('shared/')) throw new Error(`Runtime includes must be inside shared/: ${relative}`);
+  if (stack.includes(relative)) throw new Error(`Circular runtime include: ${[...stack, relative].join(' -> ')}`);
+  return read(relative, item => item.startsWith('shared/')).replace(/\/\*\s*@include\s+([^\s*]+)\s*\*\//g,
+    (_, child) => expandIncludes(child, [...stack, relative]));
+}
+function substitute(html, marker, replacement) {
+  if (html.split(marker).length !== 2) throw new Error(`Template must contain ${marker} exactly once`);
+  return html.replace(marker, () => replacement);
+}
+function outputPath(id) {
+  if (!ID.test(id)) throw new Error(`Invalid module id: ${id}`);
+  const directory = path.join(ROOT, 'dist');
+  fs.mkdirSync(directory, { recursive: true });
+  if (fs.realpathSync(directory) !== directory) throw new Error('dist/ must not be a symlink');
+  const filename = path.join(directory, `${id}.html`);
+  if (fs.existsSync(filename) && fs.lstatSync(filename).isSymbolicLink()) throw new Error(`Output must not be a symlink: ${filename}`);
+  return filename;
+}
+function render(manifest) {
+  const allowed = item => item.startsWith('shared/') || item.startsWith(`${manifest.id}/src/`);
+  let html = read(manifest.template, item => item.startsWith(`${manifest.id}/src/`));
+  const styles = manifest.styles.map(item => read(item, allowed)).join('\n');
+  if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
+  const runtime = expandIncludes('shared/core/runtime.js');
+  let script = [runtime, ...manifest.scripts.map(item => read(item, allowed)),
+    `Courseware.start(Object.assign(${JSON.stringify(manifest.config)}, {createChapter: Courseware.chapters[${JSON.stringify(manifest.id)}]}));`
+  ].join('\n');
+  new vm.Script(script, { filename: `${manifest.id}.bundle.js` });
+  script = script.replace(/<\/script/gi, '<\\/script');
+  html = substitute(html, '<!-- courseware:styles -->', `<style>\n${styles}\n</style>`);
+  html = substitute(html, '<!-- courseware:shell -->', read('shared/ui/shell.html'));
+  html = substitute(html, '<!-- courseware:scripts -->', `<script>\n${script}\n</script>`);
+  if (/<!--\s*courseware:/.test(html)) throw new Error('Unresolved courseware template marker');
+  const { inspectHTML } = require('./validate.cjs');
+  inspectHTML(html, `${manifest.id}.html`);
+  return html;
+}
+function build(requested = 'all') {
+  return selected(requested).map(manifest => {
+    const html = render(manifest);
+    const filename = outputPath(manifest.id);
+    fs.writeFileSync(filename, html, 'utf8');
+    console.log(`BUILT dist/${manifest.id}.html (${Buffer.byteLength(html)} bytes)`);
+    return filename;
+  });
+}
+if (require.main === module) {
+  try {
+    if (process.argv.length > 3) throw new Error('Usage: node scripts/build.cjs [module-id|all]');
+    build(process.argv[2] || 'all');
+  } catch (error) { console.error(`Build failed: ${error.message}`); process.exitCode = 1; }
+}
+module.exports = { ROOT, ID, sourcePath, read, manifests, selected, expandIncludes, outputPath, render, build };

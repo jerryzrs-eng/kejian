@@ -1,0 +1,106 @@
+{
+  "id": "circuit",
+  "original": "circuit/闭合电路动态分析课件_v2.0.html",
+  "originalSha256": "63c6449c8d0dca0378ffef5d3d6652b7449e2564fef88d85234d80ba388b341c",
+  "template": "circuit/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "circuit/src/styles.css"
+  ],
+  "scripts": [
+    "circuit/src/chapter.js"
+  ],
+  "config": {
+    "contentSelector": ".right",
+    "legacyTextSelector": ".left",
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--paper)",
+        "白"
+      ],
+      [
+        "var(--hly)",
+        "黄"
+      ],
+      [
+        "var(--inc-bg)",
+        "浅红"
+      ],
+      [
+        "var(--dec-bg)",
+        "浅蓝"
+      ],
+      [
+        "var(--self-bg)",
+        "浅紫"
+      ],
+      [
+        "var(--focus-bg)",
+        "浅绿"
+      ],
+      [
+        "var(--c1b)",
+        "浅橙"
+      ],
+      [
+        "var(--ink)",
+        "黑"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ]
+    ],
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ]
+  }
+}

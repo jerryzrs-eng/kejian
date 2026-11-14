@@ -1,0 +1,80 @@
+/* ---------- 批注层 ---------- */
+#ink{position:absolute;left:0;top:0;width:1920px;height:1008px;z-index:10;pointer-events:none;touch-action:none}
+.pen-on #ink{pointer-events:auto;cursor:crosshair}
+.pen-on.eraser #ink{cursor:cell}
+#spotlight{position:absolute;left:0;top:0;width:1920px;height:1008px;z-index:11;display:none;overflow:hidden;touch-action:none;cursor:crosshair}
+.spot-on #spotlight{display:block}
+#spotRect{position:absolute;display:none;border:3px solid #777;box-shadow:0 0 0 2500px rgba(190,190,190,.65);pointer-events:none}
+
+/* 白板复用 #ink 和底栏，课件内容只隐藏，不增删课件页。 */
+#boardSurface{display:none;position:absolute;inset:0;background:#fff;z-index:9;}
+.board-mode #boardSurface{display:block;}
+.board-mode #slides{visibility:hidden;}
+.board-mode #ink{--ink:#18202b;--pen-red:#e03131;--pen-blue:#1864ab;}
+#bBoardExit[hidden]{display:none;}
+.board-mode #penTools{display:flex;}
+.board-mode #bar .bc{display:none;}
+.board-mode #bar .bl{max-width:180px;}
+/* ---------- 底部工具栏 ---------- */
+#bar{position:absolute;left:0;bottom:0;width:1920px;height:72px;background:var(--bar);border-top:1px solid var(--line);
+  display:flex;align-items:center;padding:0 22px;z-index:20;transition:transform .3s ease;font-size:24px}
+#bar.hidden{transform:translateY(100%)}
+#bar .bl{flex:1;max-width:560px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:var(--ink2)}
+#bar .bc{position:absolute;left:50%;top:9px;transform:translateX(-50%);display:flex;align-items:center}
+#bar .bc .bb{margin:0 4px}
+.nav-step{display:inline-flex;align-items:center;justify-content:center;gap:10px;}
+.nav-step svg,.mini-btn svg{display:block;width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#bar .br{flex:1;display:flex;align-items:center;justify-content:flex-end}
+.bb{height:54px;min-width:54px;padding:0 20px;font-size:24px;border-radius:12px;border:none;background:transparent;margin-left:8px;white-space:nowrap}
+.bb.prim{background:var(--btn);min-width:170px;font-weight:700}
+.bb.on{background:var(--ink);color:var(--paper)}
+#pg{font-weight:700;color:var(--ink);margin-right:16px}
+#ptitle{margin-right:16px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin:0 4px}
+.dot.on{background:var(--ink)}
+#bar .icon-btn{width:48px;min-width:48px;height:48px;padding:10px;margin-left:4px;display:inline-flex;align-items:center;justify-content:center}
+#bar .icon-btn svg{display:block;width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .icon-btn.thick svg{stroke-width:4}
+#penTools .icon-btn{padding:10px;margin-left:4px}
+#penTools{display:none;align-items:center;margin-right:6px;padding-right:6px;border-right:1px solid var(--line)}
+.pen-on #penTools{display:flex}
+.sw{width:42px;height:42px;border-radius:50%;border:4px solid transparent;margin-left:8px;padding:0;background-clip:content-box}
+.sw.sel{border-color:var(--ink2)}
+#tray{position:absolute;right:22px;bottom:84px;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:14px 16px;display:none;z-index:21;width:470px;font-size:24px}
+#tray.open{display:block}
+.trow2{display:flex;align-items:center;margin:6px 0}
+.trow2 .tl{width:150px;color:var(--ink2)}
+.trow2 .bb{background:var(--btn);margin-left:0;margin-right:10px}
+#fsv{display:inline-block;width:58px;text-align:center;font-weight:700}
+.keys{color:var(--ink2);line-height:1.5;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+#miniNav{position:absolute;right:16px;bottom:10px;z-index:20;display:flex;gap:8px;}
+#miniNav[hidden]{display:none;}
+.mini-btn{display:inline-flex;align-items:center;justify-content:center;width:64px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--bar);opacity:.7;}
+#black{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;z-index:40;display:none}
+#black.show{display:block}
+#toc{position:absolute;left:50%;top:50%;width:820px;margin-left:-410px;transform:translateY(-55%);background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;z-index:30;display:none}
+#toc.open{display:block}
+#tocList{max-height:744px;overflow-y:auto;touch-action:pan-y}
+#toc h3{margin:0 0 10px;font-size:30px}
+#toc button{display:block;width:100%;text-align:left;font-size:28px;height:62px;border:none;background:transparent;border-radius:10px;padding:0 16px}
+#toc button.cur{background:var(--btn);font-weight:700}
+
+/* ---------- 页面缩略图导航 ---------- */
+#bThumbs{display:inline-flex;align-items:center;flex:none;max-width:470px;min-width:0;margin:0 12px 0 -12px;padding:0 14px;color:var(--ink2);overflow:hidden}
+#bThumbs #ptitle{margin-right:0;overflow:hidden;text-overflow:ellipsis}
+#bThumbs.on{color:var(--paper)}
+#bThumbs.on #pg{color:inherit}
+#thumbs{position:absolute;left:14px;bottom:84px;width:412px;max-height:900px;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:10px;display:none;z-index:21;touch-action:pan-y}
+#thumbs.open{display:block}
+#thumbs::-webkit-scrollbar{width:8px}#thumbs::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+#thumbs .ti{position:relative;display:flex;align-items:center;border-radius:10px;padding:8px 10px 8px 0;margin:0 0 2px}
+#thumbs .ti.cur{background:var(--btn)}
+#thumbs>.ti>button{position:absolute;left:0;top:0;width:100%;height:100%;border:none;background:transparent;border-radius:10px;padding:0;margin:0;z-index:1}
+#thumbs .tn{width:52px;flex:none;text-align:center;font-size:24px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#thumbs .tv{position:relative;width:320px;height:168px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+#thumbs .tv .slide{display:block;animation:none;width:1920px;height:1008px;transform:scale(.16667);transform-origin:0 0;pointer-events:none}
+#thumbs .tv .slide *{transition:none!important;animation:none!important}
+

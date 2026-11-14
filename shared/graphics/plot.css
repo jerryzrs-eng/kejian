@@ -1,0 +1,12 @@
+.plot{display:block;width:960px}
+.plot .ax{stroke:var(--ink);stroke-width:2.5;fill:none}
+.plot .axh{fill:var(--ink)}
+.plot .gr{stroke:var(--line);stroke-width:1.5}
+.plot .tk{fill:var(--ink2);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.plot .al{fill:var(--ink)}
+.plot .cv{stroke:var(--plot-color,var(--ink));fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.plot .gd{stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 6}
+.plot .pv{fill:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:700}
+.plot .nt{font-family:"Microsoft YaHei",sans-serif;font-weight:700}
+
+.plot .pt{fill:var(--plot-color,var(--ink))}
