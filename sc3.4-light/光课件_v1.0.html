@@ -1665,7 +1665,7 @@ function labs(i){return slides[i]._labs||[];}
 function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
 function applyStep(){
   var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
-  list.forEach(function(a,k){var on=E.on||cs[k]<=st;
+  list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
     if(a.id==='@tags'){if(!E.on) labs(cur).forEach(function(L){setTags(L,on);});return;}
     fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
   $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
@@ -1984,7 +1984,7 @@ function prepareRight(){ // 在生成电路之前执行：给右侧静态的分�
     if(R&&!sl.hasAttribute('data-anim')){
       $$('[data-step]',R).forEach(function(e){if(!e.dataset.id) e.dataset.id=newId();
         if(!e.dataset.name) e.dataset.name='右侧 · '+snippet(e);
-        steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:1});e.removeAttribute('data-step');e.classList.remove('step');});
+        steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:1,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});e.removeAttribute('data-step');e.removeAttribute('data-out');e.classList.remove('step');});
     }
     sl._legacy=steps;sl._rightTpl=R?R.cloneNode(true):null;
   });
@@ -2004,19 +2004,21 @@ function migrate(){
       Array.prototype.slice.call(L.children).forEach(function(ch){if(isEmptyEl(ch)) return;var r=ch.getBoundingClientRect();items.push({ch:ch,x:r.left-sr.left,y:r.top-sr.top,w:r.width});});
       items.forEach(function(it){
         var o=mkObj('text',+it.x.toFixed(2),+it.y.toFixed(2),+it.w.toFixed(2)),ds=it.ch.getAttribute('data-step');
-        if(ds!==null){steps.push({id:o.dataset.id,step:+ds,ord:0});it.ch.removeAttribute('data-step');it.ch.classList.remove('step');}
+        if(ds!==null){steps.push({id:o.dataset.id,step:+ds,ord:0,out:it.ch.hasAttribute('data-out')?+it.ch.getAttribute('data-out'):null});it.ch.removeAttribute('data-step');it.ch.classList.remove('step');}
         txtOf(o).appendChild(it.ch);layer.appendChild(o);
         var r2=it.ch.getBoundingClientRect(),dx=it.x-(r2.left-sr.left),dy=it.y-(r2.top-sr.top);
         if(Math.abs(dx)>.01||Math.abs(dy)>.01){o.style.left=+(parseFloat(o.style.left)+dx).toFixed(2)+'px';o.style.top=+(parseFloat(o.style.top)+dy).toFixed(2)+'px';}
       });
-      $$('[data-step]',layer).forEach(function(e){if(!e.dataset.id) e.dataset.id=newId();steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:0});e.removeAttribute('data-step');e.classList.remove('step');});
+      $$('[data-step]',layer).forEach(function(e){if(!e.dataset.id) e.dataset.id=newId();steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:0,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});e.removeAttribute('data-step');e.removeAttribute('data-out');e.classList.remove('step');});
       L.parentNode.removeChild(L);sl.style.display=oldD;sl.style.visibility=oldV;
     }
-    $$('.right [data-step]',sl).forEach(function(e){if(!e.dataset.id) return;steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:2});});
+    $$('.right [data-step]',sl).forEach(function(e){if(!e.dataset.id) return;steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:2,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});});
     if(sl.hasAttribute('data-tagstep')){steps.push({id:'@tags',step:+sl.getAttribute('data-tagstep'),ord:3});sl.removeAttribute('data-tagstep');}
     steps.sort(function(a,b){return a.step-b.step||a.ord-b.ord;});
-    var anim=[],prevStep=null;
-    steps.forEach(function(s){anim.push({id:s.id,fx:'fade',with:s.step===prevStep});prevStep=s.step;});
+    var anim=[],prevStep=null,click=0,byStep={};
+    steps.forEach(function(s){if(s.step!==prevStep)click++;byStep[s.step]=click;prevStep=s.step;});
+    prevStep=null;
+    steps.forEach(function(s){var a={id:s.id,fx:'fade',with:s.step===prevStep};if(s.out!=null)a.out=byStep[s.out];anim.push(a);prevStep=s.step;});
     sl._anim=anim;
   });
 }
