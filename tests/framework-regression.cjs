@@ -146,14 +146,78 @@ async function checkCopiedLab(page) {
   assert(await lab.count(), 'copied page retains its chapter interaction');
   const slider = lab.locator('input[type="range"]').first();
   if (!await slider.count()) return;
-  const change = async end => {
-    await slider.evaluate((input, end) => {
-      input.value = end === 'min' ? input.min : input.max;
+  const change = async value => {
+    await slider.evaluate((input, value) => {
+      input.value = String(value);
       input.dispatchEvent(new Event('input', { bubbles: true }));
-    }, end);
+    }, value);
     return lab.evaluate(el => [...el.querySelectorAll('svg,.num')].map(x => x.outerHTML).join(''));
   };
-  assert.notEqual(await change('min'), await change('max'), 'copied chapter simulation still responds to input');
+  const bounds = await slider.evaluate(input => ({ min: +input.min, max: +input.max }));
+  // Periodic models can have identical states at both endpoints; also sample inside.
+  const snapshots = [];
+  for (const value of [bounds.min, bounds.min + (bounds.max - bounds.min) * .37, bounds.max]) snapshots.push(await change(value));
+  assert(new Set(snapshots).size > 1, 'copied chapter simulation still responds to input');
+}
+
+async function checkLocalKeyboard(page) {
+  await page.evaluate(() => {
+    const fixture = document.createElement('div');
+    fixture.id = 'framework-local-inputs';
+    fixture.style.cssText = 'position:fixed;left:0;top:0;z-index:1000;background:white;color:black';
+    const input = document.createElement('input');
+    input.value = '课堂输入框';
+    const textarea = document.createElement('textarea');
+    textarea.value = '课堂多行输入';
+    const editable = document.createElement('div');
+    editable.contentEditable = 'true';
+    editable.textContent = '课堂可编辑文字';
+    const local = document.createElement('div');
+    local.dataset.courseKeyboard = 'local';
+    const child = document.createElement('span');
+    child.tabIndex = 0;
+    child.textContent = '章节独立键盘控件';
+    local.appendChild(child);
+    fixture.append(input, textarea, editable, local);
+    fixture._keys = [];
+    fixture.addEventListener('keydown', event => fixture._keys.push({ key: event.key, prevented: event.defaultPrevented }));
+    document.body.appendChild(fixture);
+  });
+  try {
+    const before = await state(page);
+    for (const selector of ['input', 'textarea', '[contenteditable="true"]', '[data-course-keyboard="local"] span']) {
+      const target = page.locator('#framework-local-inputs ' + selector);
+      for (const key of ['PageDown', 'PageUp', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'b', 'p', 'e', 'h', 'Space', 'n']) {
+        await target.press(key);
+        assert.deepEqual(await state(page), before, selector + ' owns ' + key);
+        assert.equal(await page.locator('#black').isVisible(), false);
+        assert.equal(await page.locator('#bPen').getAttribute('aria-pressed'), 'false');
+        assert.equal(await page.locator('#bar').evaluate(el => el.classList.contains('hidden')), false);
+      }
+    }
+    const events = await page.locator('#framework-local-inputs').evaluate(el => el._keys);
+    assert.equal(events.length, 56, 'all focused controls received their keyboard events');
+    assert.deepEqual(events.filter(event => event.prevented), [], 'presenter hotkeys leave local keyboard defaults intact');
+  } finally {
+    await page.locator('#framework-local-inputs').evaluate(el => el.remove());
+  }
+}
+
+async function checkLiteralTitle(page, index, title) {
+  await page.locator('#bMore').click();
+  await page.locator('#tToc').click();
+  const entry = page.locator(`#toc [data-i="${index}"]`);
+  assert.equal(await entry.textContent(), (index + 1) + '　' + title);
+  assert.equal(await entry.locator('*').count(), 0, 'contents render the title as text');
+  await entry.click();
+  assert.equal(await page.locator('#ptitle').textContent(), title);
+  await page.locator('#bThumbs').click();
+  const thumbnail = page.locator(`#thumbs button[data-i="${index}"]`);
+  assert.equal(await thumbnail.getAttribute('title'), title);
+  assert.equal(await thumbnail.locator('*').count(), 0, 'thumbnail title does not create HTML');
+  assert.equal(await page.locator('[href="//x.invalid"],[src="//x.invalid"]').count(), 0,
+    'literal title creates no external link or image');
+  await thumbnail.click();
 }
 
 async function checkModule(browser, module) {
@@ -192,6 +256,9 @@ async function checkModule(browser, module) {
     assert.equal((await state(page)).sid, await page.locator('#slides > .slide').nth(1).getAttribute('data-sid'));
     await page.keyboard.press('Home');
     check(`${protocol === 'file' ? 'file://' : 'HTTP mock (file:// unverified)'} offline launch, presenter keys, reveals, contents and thumbnails`);
+
+    await checkLocalKeyboard(page);
+    check('classroom input, textarea, contenteditable and local widgets own their keyboard controls');
 
     await page.keyboard.press('b');
     assert(await page.locator('#black').isVisible());
@@ -254,6 +321,9 @@ async function checkModule(browser, module) {
     assert(interactiveIndex >= 0, 'chapter has an interactive page to exercise copying');
     await go(page, interactiveIndex);
     await page.locator('#bEdit').click();
+    const literalTitle = '<b>标题</b><a href="//x.invalid">链接</a>';
+    await page.locator('#rTitle').fill(literalTitle);
+    await page.locator('#rTitle').press('Enter');
     await page.locator('#ribbon [data-c="text"]').click();
     const marker = '共享框架回归：' + module;
     await page.keyboard.insertText(marker);
@@ -266,6 +336,8 @@ async function checkModule(browser, module) {
     assert.equal(await page.locator('#slides > .slide.active .layer .txt').filter({ hasText: marker }).count(), 1);
     await page.locator('#ribbon [data-c="exit"]').click();
     await checkCopiedLab(page);
+    await checkLiteralTitle(page, interactiveIndex + 1, literalTitle);
+    check('literal HTML-like titles stay text in footer, contents and thumbnails without external links');
     await page.reload();
     await restoreDraft(page);
     assert.equal((await state(page)).count, original.count + 1);
@@ -287,6 +359,7 @@ async function checkModule(browser, module) {
       assert((await inkSnapshot(copy)).pixels > 0, 'export embeds annotations for a fresh browser context');
       await go(copy, duplicateIndex);
       await checkCopiedLab(copy);
+      await checkLiteralTitle(copy, duplicateIndex, literalTitle);
       await copy.locator('#bEdit').click();
       const object = copy.locator('#slides > .slide.active .layer .obj').filter({ hasText: marker });
       await object.dblclick();

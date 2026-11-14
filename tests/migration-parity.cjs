@@ -52,6 +52,7 @@ async function contextFor(browser, file, issues) {
   await context.addInitScript(() => {
     let nextId = 0, time = 1;
     const pending = new Map();
+    const browserFrame = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = callback => { const id = ++nextId; pending.set(id, callback); return id; };
     window.cancelAnimationFrame = id => pending.delete(id);
     window.__coursewareParityFrame = () => {
@@ -59,6 +60,8 @@ async function contextFor(browser, file, issues) {
       const frame = [...pending.values()]; pending.clear();
       frame.forEach(callback => callback(time));
     };
+    // Let the compositor paint the controlled state without advancing physics.
+    window.__coursewareParityPaint = () => new Promise(resolve => browserFrame(() => browserFrame(resolve)));
   });
   await context.setOffline(true);
   await context.route('http://courseware.invalid/**', route => {
@@ -129,6 +132,15 @@ async function snapshot(page) {
       steps: document.querySelectorAll('#dots .dot').length,
       teachingText: normalized([...slide.querySelectorAll('.layer')].map(node => node.textContent).join(' ')),
       objects,
+      staticGraphics: [...slide.querySelectorAll('svg')].filter(svg => !svg.closest('.labhost,.layer')).map(svg => ({
+        html: svg.outerHTML,
+        elements: [svg, ...svg.querySelectorAll('*')].map(element => {
+          const css = getComputedStyle(element);
+          return { tag: element.tagName, bounds: rect(element), fill: css.fill, stroke: css.stroke,
+            strokeWidth: css.strokeWidth, dash: css.strokeDasharray, transform: css.transform,
+            opacity: css.opacity, visibility: css.visibility };
+        })
+      })),
       // Solver output, generated diagrams and graphs, with no physics-specific assumptions.
       experiments: [...slide.querySelectorAll('.labhost')].map(host => ({
         key: host.getAttribute('data-lab'), bounds: rect(host),
@@ -151,7 +163,7 @@ async function compareModule(browser, manifest) {
   assert(fs.existsSync(built), 'Build the module first: ' + built);
   const original = await contextFor(browser, source, issues);
   const migrated = await contextFor(browser, built, issues);
-  let checks = 0, images = 0, rasterRounding = 0;
+  let checks = 0, images = 0, rasterRounding = 0, rasterRetries = 0;
   try {
     const pages = await catalog(original.page);
     assert.deepEqual(await catalog(migrated.page), pages, 'Page order, stable IDs and titles');
@@ -174,17 +186,29 @@ async function compareModule(browser, manifest) {
         }
         checks++;
         if (step === 0 || step === maximum) {
-          const [a, b] = await Promise.all([
-            original.page.locator('#slides').screenshot({ animations: 'disabled' }),
-            migrated.page.locator('#slides').screenshot({ animations: 'disabled' })
-          ]);
-          if (digest(a) !== digest(b)) {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            await Promise.all([original.page, migrated.page].map(page => page.evaluate(() => window.__coursewareParityPaint())));
+            // Retrying a raster sample must never bypass a changed document.
+            if (attempt) {
+              assert.deepEqual(await snapshot(original.page), expected, 'Original stays at the controlled frame during raster retries');
+              assert.deepEqual(await snapshot(migrated.page), expected, 'Migrated document stays identical during raster retries');
+            }
+            const [a, b] = await Promise.all([
+              original.page.locator('#slides').screenshot({ animations: 'disabled' }),
+              migrated.page.locator('#slides').screenshot({ animations: 'disabled' })
+            ]);
+            if (digest(a) === digest(b)) break;
             const difference = await rasterDifference(migrated.page, a, b);
             // Chromium occasionally rounds a few antialiased circle-edge pixels
             // differently. Both a tiny area AND tiny color delta are required;
             // this cannot hide a changed glyph, layout, or broad color change.
-            if (difference.pixels <= 32 && difference.channelDelta <= 8) rasterRounding++;
-            else {
+            if (difference.pixels <= 32 && difference.channelDelta <= 8) { rasterRounding++; break; }
+            // A same-original-vs-original control reproduced SVG circle-edge
+            // compositor jitter. Repaint and resample, with unchanged tolerance.
+            if (attempt < 2) {
+              rasterRetries++;
+              console.log(`RETRY ${manifest.id} page ${index + 1} step ${step}: raster sample ${JSON.stringify(difference)}`);
+            } else {
               fs.writeFileSync(path.join(diagnostics, name + '-original.png'), a);
               fs.writeFileSync(path.join(diagnostics, name + '-built.png'), b);
               throw new Error(`${manifest.id} page ${index + 1} (${pages[index].sid}) step ${step}: teaching area pixels differ (${JSON.stringify(difference)}); see ${diagnostics}`);
@@ -199,7 +223,7 @@ async function compareModule(browser, manifest) {
     }
     assert.deepEqual(issues.errors, [], 'No script errors');
     assert.deepEqual(issues.external, [], 'No external requests');
-    console.log(`PASS ${manifest.id}: ${pages.length} pages, ${checks} reveal snapshots, ${images} matching teaching-area screenshots (${rasterRounding} with tiny raster rounding)`);
+    console.log(`PASS ${manifest.id}: ${pages.length} pages, ${checks} reveal snapshots, ${images} matching teaching-area screenshots (${rasterRounding} with tiny raster rounding; ${rasterRetries} raster retries)`);
     return { pages: pages.length, checks, images };
   } finally {
     await original.context.close();

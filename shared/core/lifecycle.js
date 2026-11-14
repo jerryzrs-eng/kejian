@@ -52,8 +52,8 @@ window.addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='S')){e.preventDefault();saveFile();return;}
   if(E.on){edKey(e);return;}
   if(presentation.black){black(false);e.preventDefault();return;}
-  if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){inkUndo();e.preventDefault();return;}
   if(inField(e.target)||e.target.isContentEditable||(e.target.closest&&e.target.closest('[data-course-keyboard=local]'))) return;
+  if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){inkUndo();e.preventDefault();return;}
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   switch(k){
     case 'PageDown':case 'ArrowDown':case 'ArrowRight':case ' ':case 'Spacebar':case 'N':case 'n': next();break;

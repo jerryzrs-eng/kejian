@@ -18,6 +18,7 @@ function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return 
 function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
 function activities(i){return slides[i]._activities||[];}
 function stopActivity(a){if(a.stop) a.stop();}
+function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
 function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
 function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
 function applyStep(){
@@ -29,15 +30,16 @@ function applyStep(){
   Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
     if(e.getAttribute('data-fx')!==fx[id]) e.setAttribute('data-fx',fx[id]);
     e.classList.toggle('a-hide',!!hide[id]);});
+  activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
   renderFooter();
 }
 function go(i,s){
-  if(!canNavigate()||i<0||i>=slides.length) return;
+  if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
   if(E.on) edLeaveSlide();
   hideMenu();if(spotOn) setSpot(false);
   activities(cur).forEach(stopActivity);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
-  st=s==='end'?maxStep(i):0;
+  st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
   applyStep();drawInk();closeTray();closeToc();closeThumbs();
   if(E.on) edEnterSlide();
 }

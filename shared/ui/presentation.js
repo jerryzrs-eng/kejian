@@ -3,7 +3,7 @@ function closeTray(){$('#tray').classList.remove('open');$('#bMore').classList.r
 function closeThumbs(){var t=$('#thumbs');if(!t.classList.contains('open')) return;t.classList.remove('open');t.innerHTML='';$('#bThumbs').classList.remove('on');}
 function openThumbs(){if(!courseControls()||E.on) return;closeTray();closeToc();var t=$('#thumbs');t.innerHTML='';
   slides.forEach(function(sl,i){var d=document.createElement('div'),b=document.createElement('button'),c=sl.cloneNode(true);d.className='ti';b.setAttribute('data-i',i);b.title=sl.getAttribute('data-title')||'';if(i===cur){b.className='cur';d.className='ti cur';}
-    c.className='slide'+(sl.classList.contains('blank')?' blank':'');c.removeAttribute('data-sid');
+    c.classList.remove('active');c.removeAttribute('data-sid');
     $$('.a-hide',c).forEach(function(e){e.classList.remove('a-hide');});$$('.pdrawer',c).forEach(function(e){e.classList.remove('open');});
     d.innerHTML='<span class="tn">'+(i+1)+'</span><span class="tv"></span>';d.lastChild.appendChild(c);d.appendChild(b);t.appendChild(d);});
   t.classList.add('open');$('#bThumbs').classList.add('on');
@@ -50,6 +50,7 @@ function syncPresentation(){
   $('#bEraser').classList.toggle('on',pen.eraser);$('#bEraser').setAttribute('aria-pressed',String(pen.eraser));
   $('#bWidth').classList.toggle('thick',pen.w!==4);$('#bWidth').title=pen.w===4?'线条粗细（当前：细线）':'线条粗细（当前：粗线）';$('#bWidth').setAttribute('aria-label',$('#bWidth').title);
   $$('.sw').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===pen.color);b.style.backgroundColor=colorOf(b.getAttribute('data-c'));});
+  $$('[data-course-tool]',stage).forEach(function(b){b.disabled=board&&b.dataset.courseTool==='course';});
   renderFooter();
 }
 function presentationAction(action,value){
@@ -72,7 +73,7 @@ function presentationAction(action,value){
   }
   syncPresentation();drawInk();
 }
-function openToc(){if(!courseControls()) return;var h='';slides.forEach(function(s,i){h+='<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'　'+s.getAttribute('data-title')+'</button>';});
+function openToc(){if(!courseControls()) return;var h='';slides.forEach(function(s,i){h+='<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'　'+fxEsc(s.getAttribute('data-title')||'')+'</button>';});
   $('#tocList').innerHTML=h;$$('#tocList button').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-i'),0);});});
   $('#toc').classList.add('open');closeTray();}
 
@@ -120,6 +121,7 @@ function addTool(options){
   var row=document.createElement('div');row.className='trow2';
   var label=document.createElement('span');label.className='tl';label.textContent=options.label||'';
   var button=document.createElement('button');button.className='bb';button.type='button';
+  button.dataset.courseTool=options.courseOnly===false?'always':'course';
   if(options.id) button.id=options.id;button.textContent=options.text||'';
   if(options.onClick) button.addEventListener('click',options.onClick);
   row.appendChild(label);row.appendChild(button);$('#tray').insertBefore(row,$('#tray .keys'));

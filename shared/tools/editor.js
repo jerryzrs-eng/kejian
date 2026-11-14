@@ -222,7 +222,7 @@ function movePage(d){var j=cur+d;if(j<0||j>=slides.length) return;if(E.ed) stopT
   if(d<0) a.parentNode.insertBefore(a,b);else a.parentNode.insertBefore(b,a);slides=$$('.slide',slidesBox);cur=slides.indexOf(a);renderFooter();syncRibbon();markDirty();}
 function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}if(E.ed) stopText(true);commit();
   confirmBox('删除第 '+(cur+1)+' 页？','“'+(slides[cur].getAttribute('data-title')||'')+'”这一页及上面的全部内容都会删除，不能撤销。','删除本页',function(){
-    var sl=slides[cur],sid=sl.dataset.sid;activities(cur).forEach(stopActivity);sl.parentNode.removeChild(sl);slides=$$('.slide',slidesBox);
+    var sl=slides[cur],sid=sl.dataset.sid;activities(cur).forEach(disposeActivity);sl.parentNode.removeChild(sl);slides=$$('.slide',slidesBox);
     E.hist=E.hist.filter(function(h){return h.sid!==sid;});E.fut=E.fut.filter(function(h){return h.sid!==sid;});
     cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
 

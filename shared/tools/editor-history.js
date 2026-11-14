@@ -44,7 +44,7 @@ function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}c
 function applyDraft(d){var map={},order=[];slides.forEach(function(sl){map[sl.dataset.sid]=sl;});
   d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(x.right) sl=makeDup(x);else if(x.blank) sl=makeBlank(x.sid);else return;}delete map[x.sid];
     applyPageAttributes(sl,x.attrs);sl.setAttribute('data-title',x.title);order.push({sl:sl,x:x});});
-  Object.keys(map).forEach(function(k){activities(slides.indexOf(map[k])).forEach(stopActivity);map[k].parentNode.removeChild(map[k]);});
+  Object.keys(map).forEach(function(k){activities(slides.indexOf(map[k])).forEach(disposeActivity);map[k].parentNode.removeChild(map[k]);});
   order.forEach(function(p){slidesBox.insertBefore(p.sl,ov);});
   slides=$$('.slide',slidesBox);
   order.forEach(function(p){var i=slides.indexOf(p.sl);layerOf(i).innerHTML=p.x.html;p.sl._anim=JSON.parse(p.x.anim);objs(i).forEach(renderObj);});
