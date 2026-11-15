@@ -62,10 +62,10 @@ assert(['file', 'http'].includes(protocol));
     console.log('PASS 已有单摆复位：恢复释放前状态，保留比较条件');
 
     await go(p, 'w12'); await p.locator(active + '.bTags').click(); await p.locator(active + 'tr[data-row="fa"] td.nm').click();
-    assert.equal(await run.textContent(), '■ 暂停'); assert.equal(await run.getAttribute('aria-pressed'), 'true');
+    assert.equal(await run.textContent(), '暂停'); assert.equal(await run.getAttribute('aria-pressed'), 'true');
     assert.equal(await p.locator(active + '.bSweep').count(), 0, 'Doppler has no automatic speed scan');
     const step = p.locator(active + '.bX[data-k="step"]');
-    assert.equal(await step.getAttribute('title'), '每次前进 0.1 s');
+    assert.equal(await step.getAttribute('title'), '步进：每次前进 0.1 s');
     const sourceX = () => p.locator(active + 'svg.circ > circle.acf').getAttribute('cx').then(Number);
     for (const speed of [0, 0.5, 0.8]) {
       await setX(speed); await reset.click(); const start = await svg();
@@ -80,7 +80,7 @@ assert(['file', 'http'].includes(protocol));
 
     await setX(0.5); await reset.click(); const dopplerStart = await svg();
     await p.clock.runFor(900); const moving = await svg(); assert.notEqual(moving, dopplerStart);
-    await run.tap(); assert.equal(await run.textContent(), '▶ 继续'); assert.equal(await run.getAttribute('aria-pressed'), 'false');
+    await run.tap(); assert.equal(await run.textContent(), '继续'); assert.equal(await run.getAttribute('aria-pressed'), 'false');
     await p.clock.runFor(900); assert.equal(await svg(), moving, 'pause freezes the source and all wavefronts');
     assert.equal(await p.locator(active + 'input[type=range]').inputValue(), '0.5');
     assert.equal(await p.locator(active + '.bTags').evaluate(el => el.classList.contains('on')), true);
@@ -90,14 +90,14 @@ assert(['file', 'http'].includes(protocol));
     await run.click(); await setX(0.8); const changedWhilePaused = await svg(); await p.clock.runFor(600);
     assert.equal(await svg(), changedWhilePaused, 'manual speed changes do not resume animation');
     assert.equal(await p.locator(active + 'input[type=range]').inputValue(), '0.8'); await setX(0.5);
-    await reset.click(); assert.equal(await svg(), dopplerStart); assert.equal(await run.textContent(), '■ 暂停');
+    await reset.click(); assert.equal(await svg(), dopplerStart); assert.equal(await run.textContent(), '暂停');
     await p.clock.runFor(600); assert.notEqual(await svg(), dopplerStart, 'reset resumes automatic emission');
     console.log('PASS 多普勒暂停：画面冻结，触屏/键盘继续保持进度，调速保持暂停，复位恢复播放');
 
     await reset.click();
     for (let n = 1; n <= 3; n++) {
       await step.click(); assert.equal(await sourceX(), 230 + n * 5.5, '0.1 s advances a source moving at 0.5 wave speed by 5.5 SVG units');
-      assert.equal(await run.textContent(), '▶ 继续'); const snapshot = await svg();
+      assert.equal(await run.textContent(), '继续'); const snapshot = await svg();
       await p.clock.runFor(600); assert.equal(await svg(), snapshot, 'each step remains paused');
     }
     await run.click(); await p.clock.runFor(600); const beforeStep = await sourceX();
@@ -105,7 +105,7 @@ assert(['file', 'http'].includes(protocol));
     const afterStep = await svg(); await p.clock.runFor(600); assert.equal(await svg(), afterStep);
     await setX(0.8); await reset.click(); await step.evaluate((button, count) => { for (let n = 0; n < count; n++) button.click(); }, 53);
     assert.equal(await sourceX(), 696.4); await step.click(); assert.equal(await sourceX(), 230, 'step shares the automatic animation boundary restart');
-    assert.equal(await run.textContent(), '▶ 继续');
+    assert.equal(await run.textContent(), '继续');
     console.log('PASS 多普勒步进：每次 0.1 s，连点及播放中步进均保持暂停，越界规则与自动动画一致');
 
     for (const viewport of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }, { width: 1366, height: 768 }]) {
@@ -135,10 +135,10 @@ assert(['file', 'http'].includes(protocol));
     await go(q, 'w12'); await q.locator(active + '.bX[data-k="reset"]').click();
     assert.equal(await q.locator(active + 'tr[data-row="fa"] .num').textContent(), '1.00');
     const savedRun = q.locator(active + '.bX[data-k="run"]');
-    assert.equal(await savedRun.textContent(), '■ 暂停'); await savedRun.click();
-    assert.equal(await savedRun.textContent(), '▶ 继续'); assert.equal(await savedRun.getAttribute('aria-pressed'), 'false');
+    assert.equal(await savedRun.textContent(), '暂停'); await savedRun.click();
+    assert.equal(await savedRun.textContent(), '继续'); assert.equal(await savedRun.getAttribute('aria-pressed'), 'false');
     assert.equal(await q.locator(active + '.bSweep').count(), 0);
-    await q.locator(active + '.bX[data-k="step"]').click(); assert.equal(await savedRun.textContent(), '▶ 继续');
+    await q.locator(active + '.bX[data-k="step"]').click(); assert.equal(await savedRun.textContent(), '继续');
     assert.deepEqual(errors, []); assert.deepEqual(external, []);
     console.log('PASS 导出副本重开后复位可用，无脚本错误/外部请求；protocol=' + protocol);
   } finally {

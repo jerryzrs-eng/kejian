@@ -348,6 +348,8 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .rval .angle-alt{font-size:28px;color:var(--ink2)}
 .rval .angle-alt .fr{font-size:inherit}
 .labhost[data-lab="phase"] .rval{min-width:400px}
+.doppler-control{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.doppler-control svg{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* 可能的周期：整页文字等宽，给最后一步的分式结果留出底部空间。 */
 .period-exercise .left{width:820px}

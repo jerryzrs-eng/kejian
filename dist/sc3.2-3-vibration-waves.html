@@ -748,6 +748,8 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .rval .angle-alt{font-size:28px;color:var(--ink2)}
 .rval .angle-alt .fr{font-size:inherit}
 .labhost[data-lab="phase"] .rval{min-width:400px}
+.doppler-control{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.doppler-control svg{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* 可能的周期：整页文字等宽，给最后一步的分式结果留出底部空间。 */
 .period-exercise .left{width:820px}
@@ -3029,12 +3031,14 @@ LABS.path={h:420,x:{min:0,max:1.2,step:0.01,def:0.6,dec:2,name:'<i>AP</i>',unit:
       tx(ox,372,it('A'),'tx',38)+tx(X(1.2),372,it('B'),'tx',38)+tx(px,372,it('P'),'tA',38);}};
 
 /* ---- 3.5 多普勒效应 ---- */
+function dopplerLabel(kind,label){var paths={pause:'M8 5v14M16 5v14',play:'M8 5l11 7-11 7z',step:'M4 12h12m-5-5 5 5-5 5M20 5v14'};
+  return '<span class="doppler-control"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[kind]+'"'+(kind==='play'?' fill="currentColor" stroke="none"':'')+'/></svg><span>'+label+'</span></span>';}
 function dopplerRun(L,on){L.st.run=on?1:0;var b=$('.bX[data-k="run"]',L.root);
-  b.classList.toggle('on',!!on);b.textContent=on?'■ 暂停':'▶ 继续';b.setAttribute('aria-pressed',String(!!on));}
+  b.classList.toggle('on',!!on);b.innerHTML=dopplerLabel(on?'pause':'play',on?'暂停':'继续');b.setAttribute('aria-pressed',String(!!on));}
 function advanceDoppler(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;
   if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');}
 LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},noSweep:1,tag:'揭晓规律',cw:[150,200],
-  btns:[{k:'run',label:'■ 暂停',act:1},{k:'step',label:'▷ 步进',title:'每次前进 0.1 s',act:1},{k:'reset',label:RS,act:1}],
+  btns:[{k:'run',label:dopplerLabel('pause','暂停'),act:1},{k:'step',label:dopplerLabel('step','步进'),title:'步进：每次前进 0.1 s',act:1},{k:'reset',label:RS,act:1}],
   init:function(L){dopplerRun(L,true);},
   // 保留波源速度，从起点重新发波；继续沿用本页自动演示。
   act:function(L,k){if(k==='run'){dopplerRun(L,!L.st.run);return;}if(k==='step'){dopplerRun(L,false);advanceDoppler(L,.1);return;}
