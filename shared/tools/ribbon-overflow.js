@@ -33,7 +33,7 @@ function layoutRibbon(){
     if(row.scrollWidth<=row.clientWidth+1) return;
     state.more.hidden=false;
     // Secondary actions collapse first; save and exit remain directly available.
-    var candidates=state.entries.filter(function(item){return !/^(save|exit)$/.test(item.button.dataset.c);})
+    var candidates=state.entries.filter(function(item){return !/^(save|exit|color)$/.test(item.button.dataset.c);})
       .sort(function(a,b){return a.priority-b.priority;});
     for(var i=0;i<candidates.length&&row.scrollWidth>row.clientWidth+1;i++){
       var item=candidates[i];item.hidden=true;item.button.classList.add('r-overflowed');

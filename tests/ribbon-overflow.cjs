@@ -20,6 +20,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   page.on('dialog',d=>d.accept());
   await page.goto(lessonURL(path.resolve('dist',manifest.id+'.html')));
   await page.locator('#bEdit').click();
+  assert.deepEqual(await page.locator('#rColors [data-c="color"]').evaluateAll(buttons=>buttons.map(b=>b.title)),['黑（正文）','紫']);
   for(const viewport of [{width:1920,height:1080},{width:1366,height:768},{width:1280,height:720},{width:960,height:540},{width:800,height:1280}]){
    await page.setViewportSize(viewport);
    for(const fontSize of [21,26,32]){
@@ -40,6 +41,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   await page.addStyleTag({content:'#ribbon button{font-size:21px}'});
   await page.locator('#ribbon').evaluate(el=>{el.style.width='1500px';});await page.waitForTimeout(80);
   await page.locator('#ribbon [data-c="text"]').click();await page.keyboard.insertText('更多菜单持久化验证');
+  await page.locator('#ribbon').evaluate(el=>{el.style.width='1200px';});await page.waitForTimeout(80);
   await page.locator('.slide.active .obj.editing .txt').evaluate(el=>{const range=document.createRange();range.setStart(el.firstChild,0);range.setEnd(el.firstChild,2);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);});
   await page.locator('#rMore1').click();await page.locator('#rOverflow [data-c="sup"]').click();
   assert.equal(await page.locator('.slide.active .obj.editing sup').textContent(),'更多','Menu preserves the text selection');
@@ -51,6 +53,12 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   assert.equal(await page.locator('.slide.active .obj').filter({hasText:'更多菜单持久化验证'}).count(),1,'Delete works from overflow');
   // No selection: the original disabled state must be respected in the menu.
   await page.keyboard.press('Escape');await more.click();assert(await page.locator('#rOverflow [data-c="del"]').isDisabled());await page.keyboard.press('Escape');
+  await page.locator('#ribbon').evaluate(el=>{el.style.width='';});await page.waitForTimeout(80);
+  await page.locator('#ribbon [data-c="text"]').click();await page.keyboard.insertText('颜色验证');await page.keyboard.press('Escape');
+  await page.locator('#rColors [data-c="colorMenu"]').click();
+  assert.equal(await page.locator('#pop [data-p="color"]').count(),5);
+  await page.locator('#pop [data-p="color"][title="蓝"]').click();
+  assert(await page.locator('.slide.active .obj').filter({hasText:'颜色验证'}).locator('[style*="color: var(--dec)"]').count()>0,'Collapsed colors apply to selected text');
   // A submenu must anchor to the visible More button, including touch activation.
   await page.locator('#ribbon').evaluate(el=>{el.style.width='900px';});await page.waitForTimeout(80);
   await page.locator('#rMore0').tap();await page.locator('#rOverflow [data-c="shapeMenu"]').tap();
@@ -62,7 +70,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   const saved=path.join(output,manifest.id+'.html');await (await download).saveAs(saved);
   const fresh=await browser.newContext();await routeDocuments(fresh);const copy=await fresh.newPage();await copy.goto(lessonURL(saved));await copy.locator('#bEdit').click();
   assert.equal(await copy.locator('#rMore1').count(),1);assert.equal(await copy.locator('.slide.active .obj').filter({hasText:'更多菜单持久化验证'}).count(),1);
-  await copy.locator('#rMore1').click();assert(await copy.locator('#rOverflow button').count()>0);await fresh.close();
+  await copy.locator('#ribbon').evaluate(el=>{el.style.width='1200px';});await copy.waitForTimeout(80);await copy.locator('#rMore1').click();assert(await copy.locator('#rOverflow button').count()>0);await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
   console.log('PASS '+manifest.id+': viewport/font/container overflow, keyboard, duplicate/delete, disabled state, offline save/reopen');
   await context.close();
