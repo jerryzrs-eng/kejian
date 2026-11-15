@@ -321,6 +321,20 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .chip-dec{background:var(--editor-blue-bg,rgba(31,95,191,.13));color:var(--editor-blue,#1f5fbf)}
 .chip-self{background:var(--editor-purple-bg,rgba(107,79,187,.13));color:var(--editor-purple,#6b4fbb)}
 
+/* Overflow controls use the same nodes as the ribbon, preserving editor state. */
+#ribbon{width:100%;box-sizing:border-box}
+#ribbon .rrow{min-width:0;gap:0}
+#ribbon .rg{flex:none}
+#ribbon .sp{min-width:0}
+#ribbon .r-more{flex:none;margin-left:auto;border-color:var(--line);background:var(--btn)}
+#ribbon .r-overflowed,#ribbon .r-empty,#ribbon .r-more[hidden]{display:none!important}
+#rOverflow{display:none;position:absolute;z-index:46;width:260px;max-height:850px;overflow-y:auto;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);white-space:normal}
+#rOverflow.open{display:flex;flex-direction:column;gap:4px}
+#ribbon #rOverflow button{flex:none;width:100%;min-height:44px;height:auto;padding:12px;text-align:left;margin:0;white-space:normal}
+#ribbon #rOverflow button.sw2{border-radius:8px;border:2px solid var(--line)}
+
+#ribbon #rOverflow button.sw2::after{content:attr(title);color:var(--ink);background:var(--paper);padding:2px 6px;border-radius:4px}
+
 .lab{position:relative;width:960px;height:100%}
 .lab svg.circ{display:block;width:960px;height:420px}
 .srow{display:flex;align-items:center;height:88px}
@@ -1779,14 +1793,14 @@ async function saveFile(){
 
 /* ---------- 进入 / 退出编辑 ---------- */
 function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
-  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();}
+  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
-  E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
+  closeRibbonMore(false);E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
   apane.classList.toggle('show',E.pane);$('#rPane').classList.toggle('on',E.pane);drawOv();}
 function edEnterSlide(){E.base=snap();setSel([]);applyStep();renderPane();syncRibbon();$('#rTitle').value=slides[cur].getAttribute('data-title')||'';}
-function edLeaveSlide(){if(E.ed) stopText(true);commit();setSel([]);closePop();}
+function edLeaveSlide(){if(E.ed) stopText(true);commit();setSel([]);closePop();closeRibbonMore(false);}
 
 /* ---------- 选择与覆盖层 ---------- */
 function setSel(a){E.sel=a.filter(function(o){return o&&o.isConnected;});drawOv();syncRibbon();markPane();}
@@ -2081,7 +2095,7 @@ function run(c,v,btn){
 function openPop(btn,html){if(pop.classList.contains('open')&&pop._btn===btn){closePop();return;}pop.innerHTML=html;pop._btn=btn;pop.classList.add('open');
   var r=btn.getBoundingClientRect(),s=stage.getBoundingClientRect(),x=(r.left-s.left)/S,y=(r.bottom-s.top)/S+6;pop.style.left=Math.min(x,1920-pop.offsetWidth-10)+'px';pop.style.top=y+'px';}
 function closePop(){pop.classList.remove('open');pop._btn=null;}
-pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var p=b.getAttribute('data-p'),v=b.getAttribute('data-v');closePop();
+pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled) return;var p=b.getAttribute('data-p'),v=b.getAttribute('data-v');closePop();
   switch(p){case 'addPage':addPage();break;case 'dupPage':dupPage();break;case 'pgUp':movePage(-1);break;case 'pgDown':movePage(1);break;case 'delPage':delPage();break;
     case 'shape':insertShape(v);break;case 'size':styleRun('font-size',v+'px');break;case 'hl':styleRun('background-color',v);break;
     case 'chip':chip(v);break;case 'unchip':unchip();break;
@@ -2119,6 +2133,91 @@ document.addEventListener('paste',function(e){if(!E.on||inField(e.target)) retur
   if(text&&text.trim()){textBoxFromPlain(text);return;}
   pasteClip();});
 
+
+/* Responsive ribbon: keep original controls and selection/disabled state intact. */
+var ribbonRows=[],ribbonMore=null;
+var ribbonMenu=document.createElement('div');
+ribbonMenu.id='rOverflow';ribbonMenu.setAttribute('aria-label','更多编辑操作');
+ribbon.appendChild(ribbonMenu);
+$$('.rrow',ribbon).forEach(function(row,index){
+  var entries=$$('button',row).map(function(button){
+    var home=document.createComment('ribbon-control');button.before(home);
+    var command=button.dataset.c;
+    var priority=['front','back','dup','del','sup','sub','clear','alL','alC','alR','pane','play'].indexOf(command);
+    return {button:button,home:home,priority:priority<0?100:priority,hidden:false};
+  });
+  var more=document.createElement('button');more.className='r-more';more.textContent='更多 ⋯';
+  more.id='rMore'+index;more.setAttribute('aria-label',(index?'格式':'页面')+'更多操作');
+  more.setAttribute('aria-expanded','false');more.setAttribute('aria-controls','rOverflow');
+  row.appendChild(more);ribbonRows.push({row:row,more:more,entries:entries});
+});
+function closeRibbonMore(focus){
+  if(!ribbonMore) return;
+  var current=ribbonMore;ribbonMore=null;
+  current.entries.forEach(function(item){item.home.after(item.button);item.button.classList.toggle('r-overflowed',item.hidden);});
+  ribbonMenu.classList.remove('open');current.more.setAttribute('aria-expanded','false');
+  if(focus) current.more.focus({preventScroll:true});
+}
+function layoutRibbon(){
+  if(!E.on) return;
+  closeRibbonMore(false);
+  ribbonRows.forEach(function(state){
+    var row=state.row;
+    state.entries.forEach(function(item){item.hidden=false;item.button.classList.remove('r-overflowed');});
+    $$('.rg',row).forEach(function(group){group.classList.remove('r-empty');});
+    state.more.hidden=true;
+    if(row.scrollWidth<=row.clientWidth+1) return;
+    state.more.hidden=false;
+    // Secondary actions collapse first; save and exit remain directly available.
+    var candidates=state.entries.filter(function(item){return !/^(save|exit)$/.test(item.button.dataset.c);})
+      .sort(function(a,b){return a.priority-b.priority;});
+    for(var i=0;i<candidates.length&&row.scrollWidth>row.clientWidth+1;i++){
+      var item=candidates[i];item.hidden=true;item.button.classList.add('r-overflowed');
+      var group=item.home.parentNode;
+      if(!group.querySelector('button:not(.r-overflowed),input')) group.classList.add('r-empty');
+    }
+  });
+}
+function openRibbonMore(state,keyboard){
+  if(ribbonMore===state){closeRibbonMore(keyboard);return;}
+  closePop();closeRibbonMore(false);ribbonMore=state;
+  state.entries.filter(function(item){return item.hidden;}).forEach(function(item){
+    item.button.classList.remove('r-overflowed');ribbonMenu.appendChild(item.button);
+  });
+  state.more.setAttribute('aria-expanded','true');ribbonMenu.classList.add('open');
+  var rect=state.more.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
+  ribbonMenu.style.left=Math.max(10,Math.min((rect.right-bounds.left)/S-ribbonMenu.offsetWidth,1920-ribbonMenu.offsetWidth-10))+'px';
+  ribbonMenu.style.top=Math.max(6,Math.min((rect.bottom-bounds.top)/S+6,1080-ribbonMenu.offsetHeight-10))+'px';
+  if(keyboard){var first=ribbonMenu.querySelector('button:not(:disabled)');if(first) first.focus({preventScroll:true});}
+}
+ribbon.addEventListener('click',function(event){
+  var button=event.target.closest('button');
+  var state=ribbonRows.find(function(row){return row.more===button;});
+  if(state){event.stopImmediatePropagation();openRibbonMore(state,event.detail===0);return;}
+  if(button&&ribbonMenu.contains(button)){
+    event.stopImmediatePropagation();if(button.disabled) return;
+    var anchor=ribbonMore.more,command=button.dataset.c,value=button.dataset.v;
+    closeRibbonMore(false);run(command,value,anchor);
+  }
+},true);
+ribbonMenu.addEventListener('keydown',function(event){
+  if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRibbonMore(true);return;}
+  if(event.key!=='ArrowDown'&&event.key!=='ArrowUp') return;
+  event.preventDefault();event.stopPropagation();
+  var buttons=$$('button:not(:disabled)',ribbonMenu),index=buttons.indexOf(document.activeElement);
+  if(buttons.length) buttons[(index+(event.key==='ArrowDown'?1:buttons.length-1))%buttons.length].focus();
+});
+window.addEventListener('keydown',function(event){
+  if(event.key==='Escape'&&ribbonMore){event.preventDefault();event.stopImmediatePropagation();closeRibbonMore(true);}
+},true);
+document.addEventListener('pointerdown',function(event){
+  if(ribbonMore&&!ribbonMenu.contains(event.target)&&!ribbonMore.more.contains(event.target)) closeRibbonMore(false);
+},true);
+var ribbonObserver=new ResizeObserver(function(){layoutRibbon();});
+ribbonObserver.observe(ribbon);
+$$('.rrow > .rg',ribbon).forEach(function(group){ribbonObserver.observe(group);});
+if(document.fonts) document.fonts.ready.then(layoutRibbon);
+window.addEventListener('resize',layoutRibbon);
 
 /* ================= 公式：对话框 ================= */
 var fxRange=null,fxTarget=null,fxBlock=false,fxObj=null;

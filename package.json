@@ -17,7 +17,9 @@
     "check": "node scripts/check.cjs",
     "test:parity": "node tests/migration-parity.cjs",
     "test:framework": "node tests/framework-regression.cjs",
-    "test:tools": "node tests/presentation-tools.cjs"
+    "test:tools": "node tests/presentation-tools.cjs",
+    "release": "node scripts/release.cjs",
+    "test:ribbon": "node tests/ribbon-overflow.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

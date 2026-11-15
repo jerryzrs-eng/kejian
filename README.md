@@ -64,3 +64,18 @@ npm run test:framework -- sc3.4-light  # 单章公共操作，默认严格 file:
 ```
 
 已有系统 Chromium 可通过 `CHROMIUM_PATH` 指定。若管理员禁止 `file://`，可以显式使用 `COURSEWARE_PROTOCOL=http npm test`：公共测试通过本地文档拦截、保持浏览器离线，且会标明没有完成直接文件打开验证。不得把此模式当作实机双击验证。构建测试另提供 `node tests/build-regression.cjs --file` 严格入口。
+
+## 编辑工具栏与版本交付
+
+所有章节（含 `npm run new` 创建的新章节）共用自适应编辑工具栏。按实际可用宽度把次要操作收纳到每行右侧“更多 ⋯”，保存、退出编辑保持直接可见。菜单复用原按钮，保留选区及禁用状态；支持触控、Tab/Enter、上下方向键和 Esc 关闭。字体加载、窗口变化后重新测量，不需要逐章维护宽度阈值。
+
+```bash
+npm run check
+npm test
+npm run release                  # 全量构建，并归档各章的新补丁版本
+npm run release -- sc3.4-light    # 只归档指定章节
+```
+
+`dist/<模块ID>.html` 始终提供当前构建；版本成品保存在 `modules/<模块ID>/<章节名>_vX.Y.Z.html`。发布脚本根据已有最高版本递增补丁号（包含 `_Codex` 历史版），以禁止覆盖方式写入，并记录 `courseware-release` 元数据。文档 ID 保持稳定，原教学内容与草稿/批注隔离规则保持兼容。每次运行 release 都会生成一个新版本，历史成品保留。
+
+工具栏回归：`npm run test:ribbon`，覆盖所有章节的窗口/字体/容器宽度、菜单动作、禁用态、键盘操作及离线保存重开。
