@@ -12,7 +12,7 @@ var KIND_NAME={text:'文本框',rect:'矩形',round:'圆角矩形',ellipse:'椭�
 var FX_NAME=[['fade','淡入'],['appear','出现'],['rise','上浮'],['left','左侧飞入'],['zoom','放大']];
 var TXT_COLORS=config.textColors||[['var(--ink)','正文'],['var(--ink2)','次要']];
 var FILLS=config.fills||[['var(--paper)','纸色'],['var(--card)','卡片']];
-var SIZES=config.sizes||[38,40,44,48,54,60,72,96];
+var SIZES=Array.from(new Set([32,34,36].concat(config.sizes||[38,40,44,48,54,60,72,96]))).sort(function(a,b){return a-b;});
 var slidesBox=$('#slides'),ribbon=$('#ribbon'),apane=$('#apane'),pop=$('#pop'),cm=$('#cmenu');
 var ov=document.createElement('div');ov.id='ov';slidesBox.appendChild(ov);
 /* 浏览器会为了显示光标而滚动容器，这里一律复位，避免画面错位 */

@@ -56,6 +56,7 @@
 </div></div>
 <div id="cmenu"></div>
 <div id="pop"></div>
+<div id="rTip" role="tooltip" hidden></div>
 <input type="file" id="imgFile" accept="image/*" style="display:none">
 
 <div id="ribbon">
@@ -69,7 +70,7 @@
   <div class="rrow">
     <div class="rg"><span class="rl">文字</span><button data-c="fsDn" data-need="text" title="减小字号">A−</button><button data-c="sizeMenu" data-need="text" id="rSize" title="字号">40 ▾</button><button data-c="fsUp" data-need="text" title="增大字号">A+</button><button data-c="bold" data-need="text" title="加粗"><b>B</b></button><button data-c="italic" data-need="text" title="倾斜"><i style="font-family:inherit">I</i></button><button data-c="underline" data-need="text" title="下划线"><u>U</u></button><button data-c="sup" data-need="text" title="上标">x²</button><button data-c="sub" data-need="text" title="下标">x₂</button></div>
     <div class="rg" id="rColors"><span class="rl">颜色</span></div>
-    <div class="rg"><button data-c="hlMenu" data-need="text">底色/标签 ▾</button><button data-c="alL" data-need="text" title="左对齐">左齐</button><button data-c="alC" data-need="text" title="居中">居中</button><button data-c="alR" data-need="text" title="右对齐">右齐</button><button data-c="clear" data-need="text" title="清除选中文字的格式">清除格式</button></div>
+    <div class="rg"><button data-c="hlMenu" data-need="text">底色/标签 ▾</button><button class="r-icon" data-c="alL" data-need="text" aria-label="左齐" data-tip="左齐" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></svg></button><button class="r-icon" data-c="alC" data-need="text" aria-label="居中" data-tip="居中" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M7 10h10M4 15h16M7 20h10"/></svg></button><button class="r-icon" data-c="alR" data-need="text" aria-label="右齐" data-tip="右齐" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M10 10h10M4 15h16M10 20h10"/></svg></button><button class="r-icon" data-c="clear" data-need="text" aria-label="清除格式" data-tip="清除格式" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h14M11 4l-3 12M15 13l6 6M21 13l-6 6M4 20h7"/></svg></button></div>
     <div class="rg"><span class="rl">形状</span><button data-c="fillMenu" data-need="shape">填充 ▾</button><button data-c="lineMenu" data-need="line">边框/线条 ▾</button></div>
     <div class="rg"><button data-c="front" data-need="sel">置于顶层</button><button data-c="back" data-need="sel">置于底层</button><button data-c="dup" data-need="sel">复制</button><button data-c="del" data-need="sel">删除</button></div>
     <div class="rg"><button data-c="anim" data-need="sel" title="为选中对象添加“单击出现”动画">＋ 添加动画</button></div>
