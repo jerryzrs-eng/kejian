@@ -2055,7 +2055,7 @@ var RIBBON_COLORS=[TXT_COLORS.find(function(c){return c[0]==='var(--ink)';})||['
   TXT_COLORS.find(function(c){return c[1]==='紫';})||['#6b4fbb','紫']];
 var EXTRA_TEXT_COLORS=TXT_COLORS.filter(function(c){return !RIBBON_COLORS.some(function(primary){return primary[0]===c[0];});});
 (function(){var h='<span class="rl">颜色</span>';RIBBON_COLORS.forEach(function(c){h+='<button class="sw2" data-c="color" data-v="'+escA(c[0])+'" data-need="text" title="'+escA(c[1])+'" style="background:'+escA(c[0])+'"></button>';});
-  if(EXTRA_TEXT_COLORS.length) h+='<button data-c="colorMenu" data-need="text" title="更多文字颜色">更多颜色 ▾</button>';
+  if(EXTRA_TEXT_COLORS.length) h+='<button data-c="colorMenu" data-need="text" title="更多文字颜色" aria-label="展开更多文字颜色"><span aria-hidden="true">▾</span></button>';
   $('#rColors').innerHTML=h;})();
 function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img';});
   $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!hasSel:n==='text'?!txt:n==='shape'?!shp:!ln;});
