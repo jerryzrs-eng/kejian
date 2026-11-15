@@ -356,6 +356,13 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .period-exercise .lead{margin-bottom:.6em}
 .period-exercise .item{margin-bottom:.45em}
 
+/* 本章页数较多：缩略图列表同时容纳 11 页，保留醒目的页码。 */
+#thumbs{width:216px;height:860px;max-height:860px;padding:0 10px}
+#thumbs .ti{height:78px;padding:2px 6px 2px 0;margin-bottom:0}
+#thumbs .tn{width:36px;font-size:20px}
+#thumbs .tv{width:138px;height:73.4px}
+#thumbs .tv .slide{transform:scale(.0708333333333)}
+
 /* ================= 振动与波 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .acl.dash{stroke-dasharray:10 8}

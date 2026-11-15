@@ -756,6 +756,13 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .period-exercise .lead{margin-bottom:.6em}
 .period-exercise .item{margin-bottom:.45em}
 
+/* 本章页数较多：缩略图列表同时容纳 11 页，保留醒目的页码。 */
+#thumbs{width:216px;height:860px;max-height:860px;padding:0 10px}
+#thumbs .ti{height:78px;padding:2px 6px 2px 0;margin-bottom:0}
+#thumbs .tn{width:36px;font-size:20px}
+#thumbs .tv{width:138px;height:73.4px}
+#thumbs .tv .slide{transform:scale(.0708333333333)}
+
 /* ================= 振动与波 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .acl.dash{stroke-dasharray:10 8}
@@ -3022,14 +3029,20 @@ LABS.path={h:420,x:{min:0,max:1.2,step:0.01,def:0.6,dec:2,name:'<i>AP</i>',unit:
       tx(ox,372,it('A'),'tx',38)+tx(X(1.2),372,it('B'),'tx',38)+tx(px,372,it('P'),'tA',38);}};
 
 /* ---- 3.5 多普勒效应 ---- */
-LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},tag:'揭晓规律',cw:[150,200],
-  btns:[{k:'reset',label:RS,act:1}],
+function dopplerRun(L,on){L.st.run=on?1:0;var b=$('.bX[data-k="run"]',L.root);
+  b.classList.toggle('on',!!on);b.textContent=on?'■ 暂停':'▶ 继续';b.setAttribute('aria-pressed',String(!!on));}
+function advanceDoppler(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;
+  if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');}
+LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},noSweep:1,tag:'揭晓规律',cw:[150,200],
+  btns:[{k:'run',label:'■ 暂停',act:1},{k:'step',label:'▷ 步进',title:'每次前进 0.1 s',act:1},{k:'reset',label:RS,act:1}],
+  init:function(L){dopplerRun(L,true);},
   // 保留波源速度，从起点重新发波；继续沿用本页自动演示。
-  act:function(L){stopSweep(L);L.st.t=0;L.st.b=L.x;updateLab(L,'btn');},
+  act:function(L,k){if(k==='run'){dopplerRun(L,!L.st.run);return;}if(k==='step'){dopplerRun(L,false);advanceDoppler(L,.1);return;}
+    L.st.t=0;L.st.b=L.x;dopplerRun(L,true);updateLab(L,'btn');},
   rows:[{k:'fa',name:'乙观测到的频率 / <i>f</i>',cls:'acc',rel:function(L){return L.x?'变大':'不变';},f:f2},{k:'fb',name:'甲观测到的频率 / <i>f</i>',cls:'term',rel:function(L){return L.x?'变小':'不变';},f:f2}],
   calc:function(L){return {fa:1/(1-L.x),fb:1/(1+L.x)};},
-  tick:function(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');},
-  svg:function(L){var t=L.st.t||0,c=110,Te=.55,cy=230,xs=230+L.x*c*t,s='',k,te,r;
+  tick:function(L,dt){if(L.st.run) advanceDoppler(L,dt);},
+  svg:function(L){if(L.st.b!==L.x){L.st.b=L.x;L.st.t=0;}var t=L.st.t||0,c=110,Te=.55,cy=230,xs=230+L.x*c*t,s='',k,te,r;
     function man(x,n,el){return '<g class="el" data-el="'+el+'"><circle class="bdy" cx="'+x+'" cy="'+(cy-20)+'" r="17"/><path class="bdy" d="M'+(x-20)+' '+(cy+46)+'V'+(cy+18)+'a20 20 0 0 1 40 0V'+(cy+46)+'Z"/></g>'+tx(x,cy+96,n,'tx cj',38);}
     for(k=Math.floor(t/Te);k>=0;k--){te=k*Te;r=c*(t-te);if(r>1000) break;if(r>3) s+='<circle class="wr" style="stroke-width:3" cx="'+n1(230+L.x*c*te)+'" cy="'+cy+'" r="'+n1(r)+'"/>';}
     return s+man(60,'甲','fb')+man(900,'乙','fa')+dot(xs,cy,13,'acf')+(L.x?arr(xs+20,cy,xs+20+L.x*110,cy,'A'):'');}};
