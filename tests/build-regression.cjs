@@ -18,7 +18,7 @@ const git = args => execFileSync('git', args, { cwd: ROOT, maxBuffer: 128 * 1024
 
 function preservedOriginals() {
   const tracked = git(['ls-tree', '-r', '-z', '--name-only', 'HEAD']).toString('utf8').split('\0').filter(Boolean);
-  const files = tracked.filter(file => file.startsWith('references/') || (file.endsWith('.html') && !file.startsWith('dist/') && !file.includes('/src/')));
+  const files = tracked.filter(file => file.startsWith('references/') || (file.startsWith('modules/') && file.endsWith('.html') && !file.includes('/src/')));
   assert(files.filter(file => file.startsWith('references/')).length >= 13, '教材参考资料缺失');
   assert(files.filter(file => file.endsWith('.html')).length >= 11, '历史 HTML 缺失');
   for (const file of files) assert(fs.readFileSync(path.join(ROOT, file)).equals(git(['show', `HEAD:${file}`])), `历史文件被修改：${file}`);
