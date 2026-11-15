@@ -11,6 +11,7 @@ function sgn(v){return v>1e-9?'P':v<-1e-9?'M':'Z';}
 function su(s,cj){return '<tspan font-size="68%" dy="10"'+(cj?' class="cj"':'')+'>'+s+'</tspan><tspan dy="-10">​</tspan>';}
 function sb(b,s,cj){return it(b)+su(s,cj);}
 function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+function piFraction(n,d){var a=n,b=d,r;while(b){r=a%b;a=b;b=r;}n/=a;d/=a;var s=(n===1?'':n)+'π';return n===0?'0':d===1?s:FR(s,d);}
 /* 箭头：c 取 P（正方向，红）/ M（负方向，蓝）/ Z（灰）/ A（本页重点色） */
 function arr(x1,y1,x2,y2,c,lab,o){o=o||{};var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy);if(l<3) return '';
   var hs=Math.min(o.hs||15,l*.5),ux=dx/l,uy=dy/l,A=c==='A';
@@ -67,8 +68,8 @@ LABS.desc={h:420,x:{min:0,max:8,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s',t
   svg:function(L,q){var a=L.p.A*14;return hosc(q.x*14,210)+omark(480-a,210,it('M')+'′')+omark(480,210,it('O'))+omark(480+a,210,it('M'))+dim(480,480+a,120,it('A'),'acl','tA');}};
 
 /* ---- 2.2 相位 ---- */
-var PHI=['0',FR('π','4'),FR('π','2'),FR('3π','4'),'π',FR('5π','4'),FR('3π','2'),FR('7π','4'),'2π'];
-LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'相位差 Δ<i>φ</i>',unit:'',big:1,fmt:function(v){return PHI[Math.round(v*4)];}},noSweep:1,
+LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'相位差 Δ<i>φ</i>',unit:'',big:1,
+  fmt:function(v){return piFraction(Math.round(v*4),4)+'<span class="angle-alt">（'+Math.round(v*180)+'°）</span>';}},noSweep:1,
   btns:[{k:'run',label:'▶ 播放',on:'■ 暂停'},{k:'reset',label:RS,act:1}],
   // 只复位释放后的时间，保留用于对比的相位差。
   act:function(L){L.st.t=0;L.st.run=0;var b=$('.bX[data-k="run"]',L.root);b.classList.remove('on');b.textContent=L.c.btns[0].label;updateLab(L,'btn');},
@@ -119,7 +120,9 @@ LABS.energy={h:400,x:{min:0,max:2,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s'
     return hosc(q.x*14,100)+omark(480-a,100,it('Q'))+omark(480,100,it('O'))+omark(480+a,100,it('P'))+bar(250,'动能',q.Ek,'acb','Ek')+bar(326,'势能',q.Ep,'gf','Ep');}};
 
 /* ---- 2.4 单摆的回复力 ---- */
-LABS.small={h:540,x:{min:1,max:40,step:1,def:20,dec:0,name:'<i>θ</i>',unit:'°',big:1},
+LABS.small={h:540,x:{min:1,max:40,step:1,def:20,name:'<i>θ</i>',unit:'',big:1,
+  // 连续变化时保留两位小数，π 分式与显示的角度对应。
+  fmt:function(v){var n=Math.round(v*100);return n/100+'°<span class="angle-alt">（'+piFraction(n,18000)+'）</span>';}},
   rows:[{k:'th',name:'<i>θ</i> / rad',cls:'term',f:f3},{k:'s',name:'sin <i>θ</i>',cls:'term',f:f3},{k:'d',name:'两者相差',cls:'acc'}],
   calc:function(L){var a=L.x*Math.PI/180,s=Math.sin(a);return {th:a,s:s,d:((a-s)/s*100).toFixed(2)+' %'};},
   svg:function(L){var a=L.x*Math.PI/180,sn=Math.sin(a),cs=Math.cos(a),px=400,py=36,l=300,bx=px+l*sn,by=py+l*cs,G=180,s,fx=bx-G*sn*cs,fy=by+G*sn*sn,gx=bx+G*cs*sn,gy=by+G*cs*cs;

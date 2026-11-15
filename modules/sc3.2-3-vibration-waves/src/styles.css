@@ -344,6 +344,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable td.nm{line-height:1.2}
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
+.rval .fr{font-size:30px}
+.rval .angle-alt{font-size:28px;color:var(--ink2)}
+.rval .angle-alt .fr{font-size:inherit}
+.labhost[data-lab="phase"] .rval{min-width:400px}
 
 /* 可能的周期：整页文字等宽，给最后一步的分式结果留出底部空间。 */
 .period-exercise .left{width:820px}
