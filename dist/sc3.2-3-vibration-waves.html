@@ -2794,7 +2794,9 @@ LABS.desc={h:420,x:{min:0,max:8,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s',t
 /* ---- 2.2 相位 ---- */
 var PHI=['0',FR('π','4'),FR('π','2'),FR('3π','4'),'π',FR('5π','4'),FR('3π','2'),FR('7π','4'),'2π'];
 LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'2 比 1 落后',sep:'　',unit:'',big:1,fmt:function(v){return PHI[Math.round(v*4)];}},noSweep:1,
-  btns:[{k:'run',label:'▶ 播放',on:'■ 暂停'}],
+  btns:[{k:'run',label:'▶ 播放',on:'■ 暂停'},{k:'reset',label:RS,act:1}],
+  // 只复位释放后的时间，保留用于对比的相位差。
+  act:function(L){L.st.t=0;L.st.run=0;var b=$('.bX[data-k="run"]',L.root);b.classList.remove('on');b.textContent=L.c.btns[0].label;updateLab(L,'btn');},
   tick:function(L,dt){if(L.st.run){L.st.t=((L.st.t||0)+dt*.35)%2;updateLab(L,'drag');}},
   svg:function(L){var t=L.st.t||0,d=L.x/2,A=120,oy=280,ox=320,X=function(u){return ox+u*280;},Y=function(v){return oy-v;},
       f=function(u){return -A*Math.cos(PI2*u);},g=function(u){return u<d?-A:-A*Math.cos(PI2*(u-d));},s;
@@ -3007,6 +3009,9 @@ LABS.path={h:420,x:{min:0,max:1.2,step:0.01,def:0.6,dec:2,name:'<i>AP</i>',unit:
 
 /* ---- 3.5 多普勒效应 ---- */
 LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},tag:'揭晓规律',cw:[150,200],
+  btns:[{k:'reset',label:RS,act:1}],
+  // 保留波源速度，从起点重新发波；继续沿用本页自动演示。
+  act:function(L){stopSweep(L);L.st.t=0;L.st.b=L.x;updateLab(L,'btn');},
   rows:[{k:'fa',name:'乙观测到的频率 / <i>f</i>',cls:'acc',rel:function(L){return L.x?'变大':'不变';},f:f2},{k:'fb',name:'甲观测到的频率 / <i>f</i>',cls:'term',rel:function(L){return L.x?'变小':'不变';},f:f2}],
   calc:function(L){return {fa:1/(1-L.x),fb:1/(1+L.x)};},
   tick:function(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');},
