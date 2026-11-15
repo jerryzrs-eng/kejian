@@ -344,6 +344,12 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable td.nm{line-height:1.2}
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
+.rval .fr{font-size:30px}
+.rval .angle-alt{font-size:28px;color:var(--ink2)}
+.rval .angle-alt .fr{font-size:inherit}
+.labhost[data-lab="phase"] .rval{min-width:400px}
+.doppler-control{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.doppler-control svg{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* 可能的周期：整页文字等宽，给最后一步的分式结果留出底部空间。 */
 .period-exercise .left{width:820px}
@@ -351,6 +357,13 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .period-exercise .title{margin-bottom:24px}
 .period-exercise .lead{margin-bottom:.6em}
 .period-exercise .item{margin-bottom:.45em}
+
+/* 本章页数较多：缩略图列表同时容纳 11 页，保留醒目的页码。 */
+#thumbs{width:216px;height:860px;max-height:860px;padding:0 10px}
+#thumbs .ti{height:78px;padding:2px 6px 2px 0;margin-bottom:0}
+#thumbs .tn{width:36px;font-size:20px}
+#thumbs .tv{width:138px;height:73.4px}
+#thumbs .tv .slide{transform:scale(.0708333333333)}
 
 /* ================= 振动与波 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}

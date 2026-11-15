@@ -11,6 +11,7 @@ function sgn(v){return v>1e-9?'P':v<-1e-9?'M':'Z';}
 function su(s,cj){return '<tspan font-size="68%" dy="10"'+(cj?' class="cj"':'')+'>'+s+'</tspan><tspan dy="-10">​</tspan>';}
 function sb(b,s,cj){return it(b)+su(s,cj);}
 function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+function piFraction(n,d){var a=n,b=d,r;while(b){r=a%b;a=b;b=r;}n/=a;d/=a;var s=(n===1?'':n)+'π';return n===0?'0':d===1?s:FR(s,d);}
 /* 箭头：c 取 P（正方向，红）/ M（负方向，蓝）/ Z（灰）/ A（本页重点色） */
 function arr(x1,y1,x2,y2,c,lab,o){o=o||{};var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy);if(l<3) return '';
   var hs=Math.min(o.hs||15,l*.5),ux=dx/l,uy=dy/l,A=c==='A';
@@ -67,8 +68,8 @@ LABS.desc={h:420,x:{min:0,max:8,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s',t
   svg:function(L,q){var a=L.p.A*14;return hosc(q.x*14,210)+omark(480-a,210,it('M')+'′')+omark(480,210,it('O'))+omark(480+a,210,it('M'))+dim(480,480+a,120,it('A'),'acl','tA');}};
 
 /* ---- 2.2 相位 ---- */
-var PHI=['0',FR('π','4'),FR('π','2'),FR('3π','4'),'π',FR('5π','4'),FR('3π','2'),FR('7π','4'),'2π'];
-LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'相位差 Δ<i>φ</i>',unit:'',big:1,fmt:function(v){return PHI[Math.round(v*4)];}},noSweep:1,
+LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'相位差 Δ<i>φ</i>',unit:'',big:1,
+  fmt:function(v){return piFraction(Math.round(v*4),4)+'<span class="angle-alt">（'+Math.round(v*180)+'°）</span>';}},noSweep:1,
   btns:[{k:'run',label:'▶ 播放',on:'■ 暂停'},{k:'reset',label:RS,act:1}],
   // 只复位释放后的时间，保留用于对比的相位差。
   act:function(L){L.st.t=0;L.st.run=0;var b=$('.bX[data-k="run"]',L.root);b.classList.remove('on');b.textContent=L.c.btns[0].label;updateLab(L,'btn');},
@@ -119,7 +120,9 @@ LABS.energy={h:400,x:{min:0,max:2,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s'
     return hosc(q.x*14,100)+omark(480-a,100,it('Q'))+omark(480,100,it('O'))+omark(480+a,100,it('P'))+bar(250,'动能',q.Ek,'acb','Ek')+bar(326,'势能',q.Ep,'gf','Ep');}};
 
 /* ---- 2.4 单摆的回复力 ---- */
-LABS.small={h:540,x:{min:1,max:40,step:1,def:20,dec:0,name:'<i>θ</i>',unit:'°',big:1},
+LABS.small={h:540,x:{min:1,max:40,step:1,def:20,name:'<i>θ</i>',unit:'',big:1,
+  // 连续变化时保留两位小数，π 分式与显示的角度对应。
+  fmt:function(v){var n=Math.round(v*100);return n/100+'°<span class="angle-alt">（'+piFraction(n,18000)+'）</span>';}},
   rows:[{k:'th',name:'<i>θ</i> / rad',cls:'term',f:f3},{k:'s',name:'sin <i>θ</i>',cls:'term',f:f3},{k:'d',name:'两者相差',cls:'acc'}],
   calc:function(L){var a=L.x*Math.PI/180,s=Math.sin(a);return {th:a,s:s,d:((a-s)/s*100).toFixed(2)+' %'};},
   svg:function(L){var a=L.x*Math.PI/180,sn=Math.sin(a),cs=Math.cos(a),px=400,py=36,l=300,bx=px+l*sn,by=py+l*cs,G=180,s,fx=bx-G*sn*cs,fy=by+G*sn*sn,gx=bx+G*cs*sn,gy=by+G*cs*cs;
@@ -283,14 +286,22 @@ LABS.path={h:420,x:{min:0,max:1.2,step:0.01,def:0.6,dec:2,name:'<i>AP</i>',unit:
       tx(ox,372,it('A'),'tx',38)+tx(X(1.2),372,it('B'),'tx',38)+tx(px,372,it('P'),'tA',38);}};
 
 /* ---- 3.5 多普勒效应 ---- */
-LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},tag:'揭晓规律',cw:[150,200],
-  btns:[{k:'reset',label:RS,act:1}],
+function dopplerLabel(kind,label){var paths={pause:'M8 5v14M16 5v14',play:'M8 5l11 7-11 7z',step:'M4 12h12m-5-5 5 5-5 5M20 5v14'};
+  return '<span class="doppler-control"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[kind]+'"'+(kind==='play'?' fill="currentColor" stroke="none"':'')+'/></svg><span>'+label+'</span></span>';}
+function dopplerRun(L,on){L.st.run=on?1:0;var b=$('.bX[data-k="run"]',L.root);
+  b.classList.toggle('on',!!on);b.innerHTML=dopplerLabel(on?'pause':'play',on?'暂停':'继续');b.setAttribute('aria-pressed',String(!!on));}
+function advanceDoppler(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;
+  if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');}
+LABS.dopp={h:480,x:{min:0,max:0.8,step:0.05,def:0,dec:2,name:'波源速度',unit:'<i>v</i><sub>波</sub>',big:2},noSweep:1,tag:'揭晓规律',cw:[150,200],
+  btns:[{k:'run',label:dopplerLabel('pause','暂停'),act:1},{k:'step',label:dopplerLabel('step','步进'),title:'步进：每次前进 0.1 s',act:1},{k:'reset',label:RS,act:1}],
+  init:function(L){dopplerRun(L,true);},
   // 保留波源速度，从起点重新发波；继续沿用本页自动演示。
-  act:function(L){stopSweep(L);L.st.t=0;L.st.b=L.x;updateLab(L,'btn');},
+  act:function(L,k){if(k==='run'){dopplerRun(L,!L.st.run);return;}if(k==='step'){dopplerRun(L,false);advanceDoppler(L,.1);return;}
+    L.st.t=0;L.st.b=L.x;dopplerRun(L,true);updateLab(L,'btn');},
   rows:[{k:'fa',name:'乙观测到的频率 / <i>f</i>',cls:'acc',rel:function(L){return L.x?'变大':'不变';},f:f2},{k:'fb',name:'甲观测到的频率 / <i>f</i>',cls:'term',rel:function(L){return L.x?'变小':'不变';},f:f2}],
   calc:function(L){return {fa:1/(1-L.x),fb:1/(1+L.x)};},
-  tick:function(L,dt){var s=L.st;if(s.b!==L.x){s.b=L.x;s.t=0;}s.t=(s.t||0)+dt;if(L.x&&230+L.x*110*s.t>700) s.t=0;updateLab(L,'drag');},
-  svg:function(L){var t=L.st.t||0,c=110,Te=.55,cy=230,xs=230+L.x*c*t,s='',k,te,r;
+  tick:function(L,dt){if(L.st.run) advanceDoppler(L,dt);},
+  svg:function(L){if(L.st.b!==L.x){L.st.b=L.x;L.st.t=0;}var t=L.st.t||0,c=110,Te=.55,cy=230,xs=230+L.x*c*t,s='',k,te,r;
     function man(x,n,el){return '<g class="el" data-el="'+el+'"><circle class="bdy" cx="'+x+'" cy="'+(cy-20)+'" r="17"/><path class="bdy" d="M'+(x-20)+' '+(cy+46)+'V'+(cy+18)+'a20 20 0 0 1 40 0V'+(cy+46)+'Z"/></g>'+tx(x,cy+96,n,'tx cj',38);}
     for(k=Math.floor(t/Te);k>=0;k--){te=k*Te;r=c*(t-te);if(r>1000) break;if(r>3) s+='<circle class="wr" style="stroke-width:3" cx="'+n1(230+L.x*c*te)+'" cy="'+cy+'" r="'+n1(r)+'"/>';}
     return s+man(60,'甲','fb')+man(900,'乙','fa')+dot(xs,cy,13,'acf')+(L.x?arr(xs+20,cy,xs+20+L.x*110,cy,'A'):'');}};
