@@ -16,7 +16,7 @@
 | ui/shell、presentation | 底栏、目录/缩略图、主题、全屏/黑屏/白板；统一基础操作 |
 | tools/ink、ink-storage、spotlight | Pointer 批注、橡皮、撤销、清空、文档/页隔离保存、聚光灯 |
 | tools/formula、formula-dialog | 无在线依赖的公式解析和编辑插入，以光学实现为准 |
-| tools/objects、editor、editor-history | 对象、文字/图片/形状、动画、撤销、复制页、草稿、HTML 保存 |
+| tools/objects、editor、editor-history、ribbon-overflow | 对象、文字/图片/形状、动画、撤销、复制页、草稿、HTML 保存 |
 | ui/base、presentation、editor、formula.css | 操作样式与编辑生成公式；不提供左右栏或章节配色 |
 | ui/formula-modern.css | 可选旧正文公式的现代排版；仅光和波选用，其他旧正文保留原版式 |
 | graphics/primitives.js | 可选数字格式、SVG 文字/箭头和刻度辅助；标签及 class 由调用者给出 |
@@ -90,3 +90,5 @@ const panels = Courseware.createLabPanel({
 正文草稿沿用修订号控制、手动恢复/丢弃；文档 ID 隔离章节，电路新产物使用 `circuit-v2-shared` 避免碰撞 v1.3。笔迹按文档和稳定页 sid 保存，白板单独保存；导出把版本化 JSON 放在 head，确保运行脚本能在首次解析时恢复。更新修订的副本优先于更旧的本地笔迹。
 
 保存重建页面对象、动画及干净内容模板，保留全部公共代码，可在新浏览器上下文再打开、编辑和保存。文件选择器可用时写入选定文件，否则下载副本；取消或失败保留当前修改。本地存储不可用时仍可导出。实验滑杆和播放进度按原课件行为在新打开时从章节初始值开始；不猜测或改动原模型。
+
+`tools/ribbon-overflow.js` 在共享编辑器装配后初始化：原按钮以占位节点记录归属，收纳菜单在 ribbon 内移动按钮，保证统一状态同步仍能访问它们。保存使用启动时捕获的原始内联文档，不序列化运行时菜单或收纳布局。`scripts/release.cjs` 从当前模块源码构建，再以不可覆盖写入归档补丁版；历史 HTML 仍不参与构建。

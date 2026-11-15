@@ -1,13 +1,13 @@
 /* ---------- 进入 / 退出编辑 ---------- */
 function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
-  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();}
+  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
-  E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
+  closeRibbonMore(false);E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
   apane.classList.toggle('show',E.pane);$('#rPane').classList.toggle('on',E.pane);drawOv();}
 function edEnterSlide(){E.base=snap();setSel([]);applyStep();renderPane();syncRibbon();$('#rTitle').value=slides[cur].getAttribute('data-title')||'';}
-function edLeaveSlide(){if(E.ed) stopText(true);commit();setSel([]);closePop();}
+function edLeaveSlide(){if(E.ed) stopText(true);commit();setSel([]);closePop();closeRibbonMore(false);}
 
 /* ---------- 选择与覆盖层 ---------- */
 function setSel(a){E.sel=a.filter(function(o){return o&&o.isConnected;});drawOv();syncRibbon();markPane();}
@@ -258,7 +258,14 @@ apane.addEventListener('change',function(e){var s=e.target.closest('select'),row
   if(s.dataset.f==='fx') a.fx=s.value;else a.with=s.value==='1';commit();applyStep();renderPane();});
 
 /* ---------- 功能区 ---------- */
-(function(){var h='<span class="rl">颜色</span>';TXT_COLORS.forEach(function(c){h+='<button class="sw2" data-c="color" data-v="'+c[0]+'" data-need="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>';});$('#rColors').innerHTML=h;})();
+var RIBBON_COLORS=[TXT_COLORS.find(function(c){return c[0]==='var(--ink)';})||['var(--ink)','黑（正文）'],
+  TXT_COLORS.find(function(c){return c[1]==='紫';})||['#6b4fbb','紫']];
+var EXTRA_TEXT_COLORS=TXT_COLORS.filter(function(c){return !RIBBON_COLORS.some(function(primary){return primary[0]===c[0];});});
+// White is a literal text color, independent of the current paper/theme color.
+if(!EXTRA_TEXT_COLORS.some(function(c){return /^(?:#fff(?:fff)?|white)$/i.test(c[0]);})) EXTRA_TEXT_COLORS.push(['#ffffff','白']);
+(function(){var h='<span class="rl">颜色</span>';RIBBON_COLORS.forEach(function(c){h+='<button class="sw2" data-c="color" data-v="'+escA(c[0])+'" data-need="text" title="'+escA(c[1])+'" style="background:'+escA(c[0])+'"></button>';});
+  if(EXTRA_TEXT_COLORS.length) h+='<button data-c="colorMenu" data-need="text" title="更多文字颜色" aria-label="展开更多文字颜色"><span aria-hidden="true">▾</span></button>';
+  $('#rColors').innerHTML=h;})();
 function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img';});
   $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!hasSel:n==='text'?!txt:n==='shape'?!shp:!ln;});
   $('[data-c="undo"]',ribbon).disabled=!E.hist.length&&same(E.base,snap());$('[data-c="redo"]',ribbon).disabled=!E.fut.length;
@@ -289,6 +296,7 @@ function run(c,v,btn){
     case 'bold':execRun('bold');break;case 'italic':execRun('italic');break;case 'underline':execRun('underline');break;
     case 'sup':execRun('superscript');break;case 'sub':execRun('subscript');break;
     case 'color':styleRun('color',v);break;
+    case 'colorMenu':openPop(btn,'<div class="pt">更多文字颜色</div><div class="pr">'+EXTRA_TEXT_COLORS.map(function(c){return '<button class="sw3" data-p="color" data-v="'+escA(c[0])+'" title="'+escA(c[1])+'" style="background:'+escA(c[0])+'"></button>';}).join('')+'</div>');break;
     case 'hlMenu':openPop(btn,'<div class="pt">文字底色</div><div class="pr"><button data-p="hl" data-v="transparent">无</button>'+FILLS.slice(2,8).map(function(f){return '<button class="sw3" data-p="hl" data-v="'+f[0]+'" title="'+f[1]+'" style="background:'+f[0]+'"></button>';}).join('')+
       '</div><div class="pt">标签（圆角色块，需先选中文字）</div><div class="pr"><button data-p="chip" data-v="chip-inc"><span class="chip-inc">红标签</span></button><button data-p="chip" data-v="chip-dec"><span class="chip-dec">蓝标签</span></button><button data-p="chip" data-v="chip-self"><span class="chip-self">紫标签</span></button><button data-p="unchip">去掉标签</button></div>');break;
     case 'alL':align('left');break;case 'alC':align('center');break;case 'alR':align('right');break;
@@ -302,9 +310,9 @@ function run(c,v,btn){
 function openPop(btn,html){if(pop.classList.contains('open')&&pop._btn===btn){closePop();return;}pop.innerHTML=html;pop._btn=btn;pop.classList.add('open');
   var r=btn.getBoundingClientRect(),s=stage.getBoundingClientRect(),x=(r.left-s.left)/S,y=(r.bottom-s.top)/S+6;pop.style.left=Math.min(x,1920-pop.offsetWidth-10)+'px';pop.style.top=y+'px';}
 function closePop(){pop.classList.remove('open');pop._btn=null;}
-pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var p=b.getAttribute('data-p'),v=b.getAttribute('data-v');closePop();
+pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled) return;var p=b.getAttribute('data-p'),v=b.getAttribute('data-v');closePop();
   switch(p){case 'addPage':addPage();break;case 'dupPage':dupPage();break;case 'pgUp':movePage(-1);break;case 'pgDown':movePage(1);break;case 'delPage':delPage();break;
-    case 'shape':insertShape(v);break;case 'size':styleRun('font-size',v+'px');break;case 'hl':styleRun('background-color',v);break;
+    case 'color':styleRun('color',v);break;case 'shape':insertShape(v);break;case 'size':styleRun('font-size',v+'px');break;case 'hl':styleRun('background-color',v);break;
     case 'chip':chip(v);break;case 'unchip':unchip();break;
     case 'fill':shapeSet('fill',v);break;case 'stroke':shapeSet('stroke',v);break;case 'sw':shapeSet('sw',v);break;case 'dash':shapeSet('dash',v);break;}});
 document.addEventListener('pointerdown',function(e){if(!e.target.closest) return;if(!e.target.closest('#pop')&&!(pop._btn&&pop._btn.contains(e.target))) closePop();if(!e.target.closest('#cmenu')) hideMenu();},true);
