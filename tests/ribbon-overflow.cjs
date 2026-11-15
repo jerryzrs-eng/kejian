@@ -56,9 +56,15 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   await page.locator('#ribbon').evaluate(el=>{el.style.width='';});await page.waitForTimeout(80);
   await page.locator('#ribbon [data-c="text"]').click();await page.keyboard.insertText('颜色验证');await page.keyboard.press('Escape');
   await page.locator('#rColors [data-c="colorMenu"]').click();
-  assert.equal(await page.locator('#pop [data-p="color"]').count(),5);
+  assert.equal(await page.locator('#pop [data-p="color"]').count(),6);
   await page.locator('#pop [data-p="color"][title="蓝"]').click();
   assert(await page.locator('.slide.active .obj').filter({hasText:'颜色验证'}).locator('[style*="color: var(--dec)"]').count()>0,'Collapsed colors apply to selected text');
+  await page.locator('#rColors [data-c="colorMenu"]').click();
+  await page.locator('#pop [data-p="color"][title="白"]').click();
+  const colorObject=page.locator('.slide.active .obj').filter({hasText:'颜色验证'});
+  assert.equal(await colorObject.locator('[style*="color"]').last().evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)','White is applied to text');
+  await page.locator('html').evaluate(el=>el.setAttribute('data-theme','dark'));
+  assert.equal(await colorObject.locator('[style*="color"]').last().evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)','White stays white across themes');
   // A submenu must anchor to the visible More button, including touch activation.
   await page.locator('#ribbon').evaluate(el=>{el.style.width='900px';});await page.waitForTimeout(80);
   await page.locator('#rMore0').tap();await page.locator('#rOverflow [data-c="shapeMenu"]').tap();
@@ -69,6 +75,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   const download=page.waitForEvent('download');await page.locator('#ribbon [data-c="save"]').click();
   const saved=path.join(output,manifest.id+'.html');await (await download).saveAs(saved);
   const fresh=await browser.newContext();await routeDocuments(fresh);const copy=await fresh.newPage();await copy.goto(lessonURL(saved));await copy.locator('#bEdit').click();
+  assert.equal(await copy.locator('.slide.active .obj').filter({hasText:'颜色验证'}).locator('[style*="color"]').last().evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)','White text survives saving and reopening');
   assert.equal(await copy.locator('#rMore1').count(),1);assert.equal(await copy.locator('.slide.active .obj').filter({hasText:'更多菜单持久化验证'}).count(),1);
   await copy.locator('#ribbon').evaluate(el=>{el.style.width='1200px';});await copy.waitForTimeout(80);await copy.locator('#rMore1').click();assert(await copy.locator('#rOverflow button').count()>0);await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);

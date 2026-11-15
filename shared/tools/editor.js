@@ -261,6 +261,8 @@ apane.addEventListener('change',function(e){var s=e.target.closest('select'),row
 var RIBBON_COLORS=[TXT_COLORS.find(function(c){return c[0]==='var(--ink)';})||['var(--ink)','黑（正文）'],
   TXT_COLORS.find(function(c){return c[1]==='紫';})||['#6b4fbb','紫']];
 var EXTRA_TEXT_COLORS=TXT_COLORS.filter(function(c){return !RIBBON_COLORS.some(function(primary){return primary[0]===c[0];});});
+// White is a literal text color, independent of the current paper/theme color.
+if(!EXTRA_TEXT_COLORS.some(function(c){return /^(?:#fff(?:fff)?|white)$/i.test(c[0]);})) EXTRA_TEXT_COLORS.push(['#ffffff','白']);
 (function(){var h='<span class="rl">颜色</span>';RIBBON_COLORS.forEach(function(c){h+='<button class="sw2" data-c="color" data-v="'+escA(c[0])+'" data-need="text" title="'+escA(c[1])+'" style="background:'+escA(c[0])+'"></button>';});
   if(EXTRA_TEXT_COLORS.length) h+='<button data-c="colorMenu" data-need="text" title="更多文字颜色" aria-label="展开更多文字颜色"><span aria-hidden="true">▾</span></button>';
   $('#rColors').innerHTML=h;})();
