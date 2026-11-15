@@ -31,7 +31,7 @@ try {
     require('./build.cjs').build();
     require('./validate.cjs').validate();
     for (const [file, module] of migrated) run(file, { COURSEWARE_FILE: path.join(ROOT, 'dist', `${module}.html`) });
-    for (const file of ['build-regression.cjs', 'framework-regression.cjs', 'presentation-tools.cjs', 'ribbon-overflow.cjs', 'editor-formatting.cjs', 'migration-parity.cjs']) run(file);
+    for (const file of ['build-regression.cjs', 'framework-regression.cjs', 'presentation-tools.cjs', 'ribbon-overflow.cjs', 'editor-formatting.cjs', 'animation-events.cjs', 'migration-parity.cjs']) run(file);
   }
   console.log('\nAll requested regression scripts passed.');
 } catch (error) { console.error(`Tests failed: ${error.message}`); process.exitCode = 1; }

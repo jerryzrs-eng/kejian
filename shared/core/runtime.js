@@ -11,6 +11,7 @@ function store(k,v){try{localStorage.setItem('sjbz_'+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem('sjbz_'+k);}catch(e){return null;}}
 
 
+/* @include shared/core/animation.js */
 /* @include shared/core/deck.js */
 /* @include shared/tools/ink.js */
 /* @include shared/tools/spotlight.js */

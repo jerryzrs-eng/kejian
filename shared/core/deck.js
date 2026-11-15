@@ -13,7 +13,7 @@ var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,
 function courseControls(){return presentation.mode==='course';}
 function canNavigate(){return courseControls()&&!presentation.black;}
 var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
-function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
+function animOf(i){var sl=slides[i];sl._anim=normalizeAnimations(sl._anim||[]);return sl._anim;}
 function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
 function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
 function activities(i){return slides[i]._activities||[];}
@@ -22,15 +22,25 @@ function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
 function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
 function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
 function applyStep(){
-  var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
-  list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
-    if(a.id==='@tags'){if(!E.on) activities(cur).forEach(function(L){if(L.reveal) L.reveal(on);});return;}
-    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
-  $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
-  Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
-    if(e.getAttribute('data-fx')!==fx[id]) e.setAttribute('data-fx',fx[id]);
-    e.classList.toggle('a-hide',!!hide[id]);});
-  activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
+  var sl=slides[cur],list=animOf(cur),cs=clicks(list),states=Object.create(null);
+  // The presence of an entrance determines the initial hidden state.
+  list.forEach(function(event){
+    if(!states[event.id]) states[event.id]={on:true,fx:event.fx||'fade'};
+    if(animationAction(event)==='enter'){states[event.id].on=false;states[event.id].fx=event.fx||'fade';}
+  });
+  // Recompute from the target step, so backwards navigation and jumps are exact.
+  list.forEach(function(event,index){if(cs[index]<=st){
+    states[event.id].on=animationAction(event)!=='exit';
+    states[event.id].fx=event.fx||(animationAction(event)==='exit'?'appear':'fade');
+  }});
+  $$('[data-fx]',sl).forEach(function(element){if(!states[element.getAttribute('data-id')]){element.removeAttribute('data-fx');element.classList.remove('a-hide');}});
+  Object.keys(states).forEach(function(id){var state=states[id];
+    if(id==='@tags'){if(!E.on) activities(cur).forEach(function(activity){if(activity.reveal) activity.reveal(state.on);});return;}
+    var element=byId(sl,id);if(!element) return;
+    if(element.getAttribute('data-fx')!==state.fx) element.setAttribute('data-fx',state.fx);
+    element.classList.toggle('a-hide',!E.on&&!state.on);
+  });
+  activities(cur).forEach(function(activity){if(activity.onStep) activity.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
   renderFooter();
 }
 function go(i,s){

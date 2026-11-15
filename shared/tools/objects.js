@@ -1,7 +1,7 @@
 /* =====================================================================
    v2 编辑器
    数据模型：每页 = 对象层 .layer（文本框/形状/图片，均为 .obj）
-                  + 动画列表 data-anim（[{id,fx,with}]，只引用对象 id）
+                  + 动画列表 data-anim（[{id,fx,with,action?}]，只引用对象 id）
    删除动画不会删除对象；删除对象会同时删掉它的动画。
    章节嵌入内容不参与对象编辑，通过生命周期接口保持交互。
    ===================================================================== */
@@ -70,10 +70,13 @@ function migrate(){
     $$(config.contentSelector?config.contentSelector+' [data-step]':'[data-course-embedded] [data-step]',sl).forEach(function(e){if(!e.dataset.id) return;steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:2,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});});
     if(sl.hasAttribute('data-tagstep')){steps.push({id:'@tags',step:+sl.getAttribute('data-tagstep'),ord:3});sl.removeAttribute('data-tagstep');}
     steps.sort(function(a,b){return a.step-b.step||a.ord-b.ord;});
-    var anim=[],prevStep=null,click=0,byStep={};
-    steps.forEach(function(s){if(s.step!==prevStep)click++;byStep[s.step]=click;prevStep=s.step;});
-    prevStep=null;
-    steps.forEach(function(s){var a={id:s.id,fx:'fade',with:s.step===prevStep};if(s.out!=null)a.out=byStep[s.out];anim.push(a);prevStep=s.step;});
+    var events=[];
+    steps.forEach(function(item,index){
+      events.push({step:item.step,order:index*2,event:{id:item.id,fx:'fade'}});
+      if(item.out!=null&&Number.isFinite(+item.out)) events.push({step:Math.max(item.step+1,+item.out),order:index*2+1,event:{id:item.id,action:'exit',fx:'fade'}});
+    });
+    events.sort(function(a,b){return a.step-b.step||a.order-b.order;});
+    var prevStep=null,anim=events.map(function(item){var event=item.event;event.with=item.step===prevStep;prevStep=item.step;return event;});
     sl._anim=anim;
   });
 }

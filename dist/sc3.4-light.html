@@ -339,6 +339,9 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #rTip{position:absolute;z-index:55;pointer-events:none;padding:8px 12px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:20px;line-height:1.4;white-space:nowrap;box-shadow:var(--shadow)}
 #rTip[hidden]{display:none}
 
+.arow .atype{flex:none;font-size:18px;color:var(--ink2)}
+.arow .atype.exiting{font-weight:700;color:var(--danger,var(--inc,#c0262d))}
+
 .lab{position:relative;width:960px;height:100%}
 .lab svg.circ{display:block;width:960px;height:420px}
 .srow{display:flex;align-items:center;height:88px}
@@ -1343,14 +1346,14 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="rg"><button data-c="hlMenu" data-need="text">底色/标签 ▾</button><button class="r-icon" data-c="alL" data-need="text" aria-label="左齐" data-tip="左齐" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></svg></button><button class="r-icon" data-c="alC" data-need="text" aria-label="居中" data-tip="居中" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M7 10h10M4 15h16M7 20h10"/></svg></button><button class="r-icon" data-c="alR" data-need="text" aria-label="右齐" data-tip="右齐" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M10 10h10M4 15h16M10 20h10"/></svg></button><button class="r-icon" data-c="clear" data-need="text" aria-label="清除格式" data-tip="清除格式" aria-describedby="rTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h14M11 4l-3 12M15 13l6 6M21 13l-6 6M4 20h7"/></svg></button></div>
     <div class="rg"><span class="rl">形状</span><button data-c="fillMenu" data-need="shape">填充 ▾</button><button data-c="lineMenu" data-need="line">边框/线条 ▾</button></div>
     <div class="rg"><button data-c="front" data-need="sel">置于顶层</button><button data-c="back" data-need="sel">置于底层</button><button data-c="dup" data-need="sel">复制</button><button data-c="del" data-need="sel">删除</button></div>
-    <div class="rg"><button data-c="anim" data-need="sel" title="为选中对象添加“单击出现”动画">＋ 添加动画</button></div>
+    <div class="rg"><button data-c="anim" data-need="sel" title="首次添加出现，再次添加消失动画">＋ 添加动画</button></div>
   </div>
 </div>
 <div id="apane">
   <div class="aph"><b>动画窗格</b><button data-a="close" title="关闭">✕</button></div>
-  <div class="apbtns"><button data-a="add">＋ 给选中对象加动画</button><button data-a="play">▶ 放映本页</button></div>
+  <div class="apbtns"><button data-a="add">＋ 添加动画</button><button data-a="play">▶ 放映本页</button></div>
   <div id="alist"></div>
-  <div class="aptip">删除动画只去掉“出现效果”，对象本身保留。数字＝第几次单击出现。</div>
+  <div class="aptip">首次添加出现，再次添加消失；每个对象最多两条。数字＝第几次单击。删除出现会同时移除对应消失，对象保留。</div>
 </div>
 
 
@@ -1369,6 +1372,45 @@ function store(k,v){try{localStorage.setItem('sjbz_'+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem('sjbz_'+k);}catch(e){return null;}}
 
 
+/* Ordered visibility events. Missing action is a legacy entrance event. */
+function animationAction(event){return event.action==='exit'?'exit':'enter';}
+function normalizeAnimations(list){
+  if(!list.some(function(event){return event.out!=null;})) return list;
+  var steps=clicks(list),events=[];
+  list.forEach(function(event,index){
+    var copy=Object.assign({},event);delete copy.out;
+    events.push({event:copy,step:steps[index],order:index*2});
+    if(event.out!=null&&Number.isFinite(+event.out)&&animationAction(event)==='enter'&&!list.some(function(other){return other.id===event.id&&animationAction(other)==='exit';})){
+      events.push({event:{id:event.id,action:'exit',fx:event.fx||'fade'},step:Math.max(steps[index]+1,Math.floor(+event.out)),order:index*2+1});
+    }
+  });
+  events.sort(function(a,b){return a.step-b.step||a.order-b.order;});
+  var previous=null;
+  return events.map(function(item){item.event.with=item.step===0||item.step===previous;previous=item.step;return item.event;});
+}
+function validAnimationOrder(list){
+  var steps=clicks(list),entrances=Object.create(null),exits=Object.create(null);
+  for(var i=0;i<list.length;i++){
+    var event=list[i],id=event.id;
+    if(animationAction(event)==='exit'){
+      if(entrances[id]==null||exits[id]||steps[i]<=entrances[id]) return false;
+      exits[id]=true;
+    }else{
+      if(entrances[id]!=null||exits[id]) return false;
+      entrances[id]=steps[i];
+    }
+  }
+  return true;
+}
+// Removing a group's first row must not merge its remaining rows into the prior click.
+function filterAnimationEvents(list,keep){
+  var steps=clicks(list),previous=null,result=[];
+  list.forEach(function(event,index){if(keep(event,index)){
+    result.push(Object.assign({},event,{with:steps[index]===0||steps[index]===previous}));previous=steps[index];
+  }});
+  return result;
+}
+
 /* ================= 舞台缩放 ================= */
 var stage=$('#stage'),S=1;
 function fit(){var w=window.innerWidth,h=window.innerHeight;S=Math.min(w/1920,h/1080);
@@ -1384,7 +1426,7 @@ var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,
 function courseControls(){return presentation.mode==='course';}
 function canNavigate(){return courseControls()&&!presentation.black;}
 var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
-function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
+function animOf(i){var sl=slides[i];sl._anim=normalizeAnimations(sl._anim||[]);return sl._anim;}
 function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
 function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
 function activities(i){return slides[i]._activities||[];}
@@ -1393,15 +1435,25 @@ function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
 function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
 function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
 function applyStep(){
-  var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
-  list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
-    if(a.id==='@tags'){if(!E.on) activities(cur).forEach(function(L){if(L.reveal) L.reveal(on);});return;}
-    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
-  $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
-  Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
-    if(e.getAttribute('data-fx')!==fx[id]) e.setAttribute('data-fx',fx[id]);
-    e.classList.toggle('a-hide',!!hide[id]);});
-  activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
+  var sl=slides[cur],list=animOf(cur),cs=clicks(list),states=Object.create(null);
+  // The presence of an entrance determines the initial hidden state.
+  list.forEach(function(event){
+    if(!states[event.id]) states[event.id]={on:true,fx:event.fx||'fade'};
+    if(animationAction(event)==='enter'){states[event.id].on=false;states[event.id].fx=event.fx||'fade';}
+  });
+  // Recompute from the target step, so backwards navigation and jumps are exact.
+  list.forEach(function(event,index){if(cs[index]<=st){
+    states[event.id].on=animationAction(event)!=='exit';
+    states[event.id].fx=event.fx||(animationAction(event)==='exit'?'appear':'fade');
+  }});
+  $$('[data-fx]',sl).forEach(function(element){if(!states[element.getAttribute('data-id')]){element.removeAttribute('data-fx');element.classList.remove('a-hide');}});
+  Object.keys(states).forEach(function(id){var state=states[id];
+    if(id==='@tags'){if(!E.on) activities(cur).forEach(function(activity){if(activity.reveal) activity.reveal(state.on);});return;}
+    var element=byId(sl,id);if(!element) return;
+    if(element.getAttribute('data-fx')!==state.fx) element.setAttribute('data-fx',state.fx);
+    element.classList.toggle('a-hide',!E.on&&!state.on);
+  });
+  activities(cur).forEach(function(activity){if(activity.onStep) activity.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
   renderFooter();
 }
 function go(i,s){
@@ -1719,7 +1771,7 @@ function fxHTML(src,ph){FX_PH=!!ph;var h;try{h=fxList(fxParse(src));}catch(err){
 /* =====================================================================
    v2 编辑器
    数据模型：每页 = 对象层 .layer（文本框/形状/图片，均为 .obj）
-                  + 动画列表 data-anim（[{id,fx,with}]，只引用对象 id）
+                  + 动画列表 data-anim（[{id,fx,with,action?}]，只引用对象 id）
    删除动画不会删除对象；删除对象会同时删掉它的动画。
    章节嵌入内容不参与对象编辑，通过生命周期接口保持交互。
    ===================================================================== */
@@ -1788,10 +1840,13 @@ function migrate(){
     $$(config.contentSelector?config.contentSelector+' [data-step]':'[data-course-embedded] [data-step]',sl).forEach(function(e){if(!e.dataset.id) return;steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:2,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});});
     if(sl.hasAttribute('data-tagstep')){steps.push({id:'@tags',step:+sl.getAttribute('data-tagstep'),ord:3});sl.removeAttribute('data-tagstep');}
     steps.sort(function(a,b){return a.step-b.step||a.ord-b.ord;});
-    var anim=[],prevStep=null,click=0,byStep={};
-    steps.forEach(function(s){if(s.step!==prevStep)click++;byStep[s.step]=click;prevStep=s.step;});
-    prevStep=null;
-    steps.forEach(function(s){var a={id:s.id,fx:'fade',with:s.step===prevStep};if(s.out!=null)a.out=byStep[s.out];anim.push(a);prevStep=s.step;});
+    var events=[];
+    steps.forEach(function(item,index){
+      events.push({step:item.step,order:index*2,event:{id:item.id,fx:'fade'}});
+      if(item.out!=null&&Number.isFinite(+item.out)) events.push({step:Math.max(item.step+1,+item.out),order:index*2+1,event:{id:item.id,action:'exit',fx:'fade'}});
+    });
+    events.sort(function(a,b){return a.step-b.step||a.order-b.order;});
+    var prevStep=null,anim=events.map(function(item){var event=item.event;event.with=item.step===prevStep;prevStep=item.step;return event;});
     sl._anim=anim;
   });
 }
@@ -1938,7 +1993,8 @@ function drawOv(){if(!E.on){ov.innerHTML='';return;}var h='',k=E.k||1;
   var list=animOf(cur),cs=clicks(list),sr=slidesBox.getBoundingClientRect(),seen={};
   list.forEach(function(a,i){if(a.id==='@tags'||seen[a.id]) return;seen[a.id]=1;var el=byId(slides[cur],a.id);if(!el) return;var x,y;
     if(el.classList.contains('obj')){var b=box(el);x=b.x;y=b.y;}else{var r=el.getBoundingClientRect();x=(r.left-sr.left)*1920/sr.width;y=(r.top-sr.top)*1008/sr.height;}
-    h+='<div class="bdg'+(cs[i]===0?' auto':'')+'" style="left:'+Math.max(16,x-22)+'px;top:'+Math.max(16,y+4)+'px">'+(cs[i]===0?'自动':cs[i])+'</div>';});
+    var exitIndex=list.findIndex(function(event){return event.id===a.id&&animationAction(event)==='exit';});
+    h+='<div class="bdg'+(cs[i]===0?' auto':'')+'" style="left:'+Math.max(16,x-22)+'px;top:'+Math.max(16,y+4)+'px">'+(cs[i]===0?'自动':cs[i])+(exitIndex>=0?' → '+cs[exitIndex]:'')+'</div>';});
   E.guides.forEach(function(g){h+=g.v!=null?'<div class="gd" style="left:'+g.v+'px;top:0;width:'+(2/k)+'px;height:1008px"></div>':'<div class="gd" style="top:'+g.h+'px;left:0;height:'+(2/k)+'px;width:1920px"></div>';});
   if(E.mq) h+='<div class="mq" style="left:'+E.mq.x+'px;top:'+E.mq.y+'px;width:'+E.mq.w+'px;height:'+E.mq.h+'px"></div>';
   ov.innerHTML=h;}
@@ -2121,7 +2177,7 @@ function insertImageFile(file){if(!file||!/^image\//.test(file.type)) return;var
 $('#imgFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(f) insertImageFile(f);this.value='';});
 function removeObjs(list){if(!list.length) return;var ids={};
   list.forEach(function(o){ids[o.dataset.id]=1;$$('[data-id]',o).forEach(function(x){ids[x.dataset.id]=1;});if(o.parentNode) o.parentNode.removeChild(o);});
-  slides[cur]._anim=animOf(cur).filter(function(a){return !ids[a.id];});
+  slides[cur]._anim=filterAnimationEvents(animOf(cur),function(a){return !ids[a.id];});
   E.sel=E.sel.filter(function(o){return o.isConnected;});renderPane();}
 function delSel(){if(!E.sel.length) return;removeObjs(E.sel.slice());setSel([]);commit();}
 function copySel(){E.clip=E.sel.map(function(o){var c=o.cloneNode(true);c.classList.remove('editing','a-hide');c.removeAttribute('data-fx');return c.outerHTML;});E.clipMark='[课件对象 '+Date.now()+']';}
@@ -2172,35 +2228,60 @@ function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}i
     cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
 
 /* ---------- 动画窗格 ---------- */
+function animationMove(list,index,direction){
+  var target=index+direction;if(target<0||target>=list.length) return null;
+  var next=list.slice(),event=next[index];next[index]=next[target];next[target]=event;
+  return validAnimationOrder(next)?next:null;
+}
+function animationWith(list,index,together){
+  var next=list.slice();next[index]=Object.assign({},next[index],{with:together});
+  return validAnimationOrder(next)?next:null;
+}
 function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h='';
-  list.forEach(function(a,i){var nm=nameOf(a.id),num=cs[i]===0?'<span class="anum auto">自动</span>':(a.with&&i>0?'<span class="anum same" title="与上一项同时">'+cs[i]+'</span>':'<span class="anum">'+cs[i]+'</span>');
-    h+='<div class="arow" data-i="'+i+'"><div class="a1">'+num+'<span class="aname" title="'+escA(nm)+'">'+fxEsc(nm)+'</span></div><div class="a2">'+
-      (a.id==='@tags'?'<span class="fl" style="color:var(--ink2);font-size:18px">—</span>':'<select class="fl" data-f="fx">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
-      '<select data-f="with"><option value="0"'+(a.with?'':' selected')+'>单击时</option><option value="1"'+(a.with?' selected':'')+'>与上一项同时</option></select>'+
-      '<button data-a="up" title="上移">▲</button><button data-a="down" title="下移">▼</button><button data-a="del" class="adel" title="删除这条动画（对象保留）">✕</button></div></div>';});
-  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“＋ 给选中对象加动画”。</div>';
+  list.forEach(function(a,i){var exiting=animationAction(a)==='exit',kind=exiting?'消失':'出现',nm=nameOf(a.id),num=cs[i]===0?'<span class="anum auto">自动</span>':(a.with&&i>0?'<span class="anum same" title="与上一项同时">'+cs[i]+'</span>':'<span class="anum">'+cs[i]+'</span>');
+    h+='<div class="arow" data-i="'+i+'" data-action="'+animationAction(a)+'"><div class="a1">'+num+'<span class="atype'+(exiting?' exiting':'')+'">'+kind+'</span><span class="aname" title="'+escA(nm)+'">'+fxEsc(nm)+'</span></div><div class="a2">'+
+      (a.id==='@tags'||exiting?'<span class="fl"></span>':'<select class="fl" data-f="fx" aria-label="出现效果">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
+      '<select data-f="with" aria-label="触发时机"><option value="0"'+(a.with?'':' selected')+(!animationWith(list,i,false)?' disabled':'')+'>单击时</option><option value="1"'+(a.with?' selected':'')+(!animationWith(list,i,true)?' disabled':'')+'>与上一项同时</option></select>'+
+      '<button data-a="up" title="上移"'+(!animationMove(list,i,-1)?' disabled':'')+'>▲</button><button data-a="down" title="下移"'+(!animationMove(list,i,1)?' disabled':'')+'>▼</button><button data-a="del" class="adel" title="'+(!exiting&&list.some(function(other){return other.id===a.id&&animationAction(other)==='exit';})?'删除出现及对应消失动画（对象保留）':'删除这条动画（对象保留）')+'">✕</button></div></div>';});
+  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中对象，点“添加动画”：首次添加出现，再次添加消失。</div>';
   markPane();drawOv();}
 function markPane(){if(!E.on) return;var ids=E.sel.map(function(o){return o.dataset.id;}),list=animOf(cur);
   $$('#alist .arow').forEach(function(r){var a=list[+r.getAttribute('data-i')];r.classList.toggle('sel',!!a&&ids.indexOf(a.id)>=0);});
   var b=$('.apbtns [data-a="add"]',apane);if(b) b.disabled=!E.sel.length;}
-function addAnim(){if(!E.sel.length){toast('请先选中要加动画的对象');return;}var list=animOf(cur),n=0;
-  objs().filter(function(o){return E.sel.indexOf(o)>=0;}).forEach(function(o){if(list.some(function(a){return a.id===o.dataset.id;})) return;list.push({id:o.dataset.id,fx:'fade',with:n>0});n++;});
-  if(!n){toast('选中的对象已经有动画了，可在动画窗格里修改');}else{commit();renderPane();if(!E.pane){E.pane=true;edLayout();}toast('已添加动画：放映时第 '+maxStep(cur)+' 次单击出现');}}
+function addAnim(){if(!E.sel.length){toast('请先选中要加动画的对象');return;}var list=animOf(cur),n=0,entered=0,exited=0;
+  objs().filter(function(o){return E.sel.indexOf(o)>=0;}).forEach(function(o){
+    var existing=list.filter(function(a){return a.id===o.dataset.id;});if(existing.length>=2||existing.some(function(a){return animationAction(a)==='exit';})) return;
+    var exiting=existing.length===1;
+    list.push({id:o.dataset.id,action:exiting?'exit':'enter',fx:exiting?'appear':'fade',with:n>0});
+    if(exiting) exited++;else entered++;n++;
+  });
+  if(!n){toast('每个对象最多添加一次出现和一次消失动画');return;}
+  commit();applyStep();renderPane();if(!E.pane){E.pane=true;edLayout();}
+  toast('已添加'+(entered?'出现':'')+(entered&&exited?'和':'')+(exited?'消失':'')+'动画');}
 apane.addEventListener('mousedown',function(e){if(!e.target.closest('select')) e.preventDefault();});
 apane.addEventListener('click',function(e){var b=e.target.closest('button');var row=e.target.closest('.arow'),list=animOf(cur);
+  if(b&&b.disabled) return;
   if(b&&b.dataset.a==='close'){E.pane=false;edLayout();return;}
   if(b&&b.dataset.a==='add'){addAnim();return;}
   if(b&&b.dataset.a==='play'){exitEdit();go(cur,0);return;}
   if(!row) return;var i=+row.getAttribute('data-i');
-  if(b){if(b.dataset.a==='del') list.splice(i,1);
-    else if(b.dataset.a==='up'&&i>0){var t=list[i];list[i]=list[i-1];list[i-1]=t;}
-    else if(b.dataset.a==='down'&&i<list.length-1){var u=list[i];list[i]=list[i+1];list[i+1]=u;}
-    else return;commit();applyStep();renderPane();return;}
+  if(b){var next=null;
+    if(b.dataset.a==='del'){
+      var removed=list[i];next=filterAnimationEvents(list,function(event,index){return index!==i&&!(animationAction(removed)==='enter'&&event.id===removed.id);});
+    }else if(b.dataset.a==='up') next=animationMove(list,i,-1);
+    else if(b.dataset.a==='down') next=animationMove(list,i,1);
+    else return;
+    if(!next||!validAnimationOrder(next)){toast('消失必须在出现之后，且不能在同一步');return;}
+    slides[cur]._anim=next;commit();applyStep();renderPane();return;
+  }
   if(e.target.closest('select')) return;
   var a=list[i];if(!a||a.id==='@tags') return;var el=byId(slides[cur],a.id);if(!el) return;
   if(el.classList.contains('obj')&&layerOf().contains(el)) setSel([el]);else{setSel([]);flash(el);}});
-apane.addEventListener('change',function(e){var s=e.target.closest('select'),row=e.target.closest('.arow');if(!s||!row) return;var a=animOf(cur)[+row.getAttribute('data-i')];if(!a) return;
-  if(s.dataset.f==='fx') a.fx=s.value;else a.with=s.value==='1';commit();applyStep();renderPane();});
+apane.addEventListener('change',function(e){var select=e.target.closest('select'),row=e.target.closest('.arow');if(!select||!row) return;
+  var list=animOf(cur),i=+row.getAttribute('data-i'),event=list[i];if(!event) return;
+  if(select.dataset.f==='fx'){if(animationAction(event)==='exit') return;event.fx=select.value;}
+  else{var next=animationWith(list,i,select.value==='1');if(!next){toast('消失必须在出现之后，且不能在同一步');renderPane();return;}slides[cur]._anim=next;}
+  commit();applyStep();renderPane();});
 
 /* ---------- 功能区 ---------- */
 var RIBBON_COLORS=[TXT_COLORS.find(function(c){return c[0]==='var(--ink)';})||['var(--ink)','黑（正文）'],
