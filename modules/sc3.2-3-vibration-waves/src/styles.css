@@ -345,6 +345,13 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 
+/* 可能的周期：整页文字等宽，给最后一步的分式结果留出底部空间。 */
+.period-exercise .left{width:820px}
+.period-exercise .left,.period-exercise .layer .obj{line-height:1.4}
+.period-exercise .title{margin-bottom:24px}
+.period-exercise .lead{margin-bottom:.6em}
+.period-exercise .item{margin-bottom:.45em}
+
 /* ================= 振动与波 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .acl.dash{stroke-dasharray:10 8}

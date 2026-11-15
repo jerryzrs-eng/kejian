@@ -68,7 +68,7 @@ LABS.desc={h:420,x:{min:0,max:8,step:0.01,def:0,dec:2,name:'<i>t</i>',unit:'s',t
 
 /* ---- 2.2 相位 ---- */
 var PHI=['0',FR('π','4'),FR('π','2'),FR('3π','4'),'π',FR('5π','4'),FR('3π','2'),FR('7π','4'),'2π'];
-LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'2 比 1 落后',sep:'　',unit:'',big:1,fmt:function(v){return PHI[Math.round(v*4)];}},noSweep:1,
+LABS.phase={h:560,x:{min:0,max:2,step:0.25,def:0,name:'相位差 Δ<i>φ</i>',unit:'',big:1,fmt:function(v){return PHI[Math.round(v*4)];}},noSweep:1,
   btns:[{k:'run',label:'▶ 播放',on:'■ 暂停'},{k:'reset',label:RS,act:1}],
   // 只复位释放后的时间，保留用于对比的相位差。
   act:function(L){L.st.t=0;L.st.run=0;var b=$('.bX[data-k="run"]',L.root);b.classList.remove('on');b.textContent=L.c.btns[0].label;updateLab(L,'btn');},
