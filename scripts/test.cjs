@@ -30,6 +30,15 @@ try {
   if (mode !== '--legacy') {
     require('./build.cjs').build();
     require('./validate.cjs').validate();
+    for (const name of ['physics', 'sequence', 'browser']) {
+      const file = 'modules/sc2.1-magnetic-forces/tests/' + name + '.cjs';
+      const env = { ...process.env };
+      if (!env.CHROMIUM_PATH && fs.existsSync('/usr/bin/chromium')) env.CHROMIUM_PATH = '/usr/bin/chromium';
+      console.log('\nTEST ' + file);
+      const result = spawnSync(process.execPath, [file], { cwd: ROOT, env, stdio: 'inherit' });
+      if (result.error) throw result.error;
+      if (result.status !== 0) throw new Error('sc2.1 ' + name + ' failed');
+    }
     for (const [file, module] of migrated) run(file, { COURSEWARE_FILE: path.join(ROOT, 'dist', `${module}.html`) });
     for (const file of ['build-regression.cjs', 'framework-regression.cjs', 'presentation-tools.cjs', 'ribbon-overflow.cjs', 'editor-formatting.cjs', 'migration-parity.cjs']) run(file);
   }

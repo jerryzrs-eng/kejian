@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 
 const defaultModules = [
   'circuit', 'sc3.1-momentum-conservation', 'sc3.2-3-vibration-waves',
-  'sc3.4-light', 'c3.13-electromagnetism'
+  'sc3.4-light', 'c3.13-electromagnetism', 'sc2.1-magnetic-forces'
 ];
 const modules = process.argv.slice(2).length ? process.argv.slice(2) : defaultModules;
 const dist = path.resolve(process.env.COURSEWARE_DIST || path.join(__dirname, '../dist'));

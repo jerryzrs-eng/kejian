@@ -1,0 +1,90 @@
+{
+  "id": "sc2.1-magnetic-forces",
+  "template": "modules/sc2.1-magnetic-forces/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "shared/ui/lab-panel.css",
+    "shared/graphics/plot.css",
+    "shared/ui/formula-modern.css",
+    "modules/sc2.1-magnetic-forces/src/styles.css"
+  ],
+  "scripts": [
+    "shared/graphics/primitives.js",
+    "shared/graphics/plot.js",
+    "shared/ui/lab-panel.js",
+    "modules/sc2.1-magnetic-forces/src/models.js",
+    "modules/sc2.1-magnetic-forces/src/inquiry.js",
+    "modules/sc2.1-magnetic-forces/src/chapter.js"
+  ],
+  "config": {
+    "contentSelector": "[data-course-content]",
+    "legacyTextSelector": null,
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ],
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--paper)",
+        "纸色"
+      ],
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--accent-bg)",
+        "浅蓝"
+      ]
+    ]
+  },
+  "checks": [
+    "modules/sc2.1-magnetic-forces/tests/physics.cjs",
+    "modules/sc2.1-magnetic-forces/tests/sequence.cjs"
+  ],
+  "preservedReleases": [
+    {
+      "path": "modules/sc2.1-magnetic-forces/sc2.1-magnetic-forces_v1.0.html",
+      "sha256": "81eaf1f7f81156ae83b90830b4c107250bf81e948ad69e8abe2e5005c11e1b0f"
+    }
+  ]
+}
