@@ -4,6 +4,7 @@
 
 | 章节 | 构建产物 | 页数 |
 | --- | --- | ---: |
+| 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |
 | 动量守恒 | `dist/sc3.1-momentum-conservation.html` | 32 |
 | 机械振动与机械波 | `dist/sc3.2-3-vibration-waves.html` | 47 |
