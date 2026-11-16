@@ -54,10 +54,10 @@
 .lab .slider strong{font-size:38px;font-weight:500;text-align:right;color:var(--ink)}
 .lab .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px}
 .lab .actions label{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--ink2)}
-.lab select,.lab button{font:inherit;font-size:26px;min-height:46px;border:1px solid var(--line);border-radius:24px;background:var(--paper);padding:6px 18px;color:var(--ink)}
-.lab button:hover,.lab select:hover{background:var(--btn)}
-.lab button:focus-visible,.lab select:focus-visible,.lab input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lab button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) select,:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) button{font:inherit;font-size:26px;min-height:46px;border:1px solid var(--line);border-radius:24px;background:var(--paper);padding:6px 18px;color:var(--ink)}
+:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) button:hover,:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) select:hover{background:var(--btn)}
+:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) button:focus-visible,:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) select:focus-visible,:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:is(.magnetic-experiment,:where(.shared-inquiry:not(.visual-prototype)) .lab) button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .lab .result{border-top:2px solid var(--line);padding:15px 4px 0;font-size:40px;line-height:1.5;color:var(--ink);min-height:78px}
 .lab .result .value{color:var(--accent);font-weight:600}
 .lab .result .result-line{display:block;margin-bottom:2px}
@@ -90,3 +90,54 @@
 .shared-inquiry{--plot-color:var(--accent)}
 .shared-inquiry .el{cursor:pointer}
 .shared-inquiry .el.focus{filter:drop-shadow(0 0 7px var(--fc))}
+
+/* Three opt-in samples. Shared components retain their own control styling. */
+.visual-prototype>.lab{display:flex;flex-direction:column;height:932px}
+.visual-prototype svg.circ{height:420px;flex:none}
+.visual-prototype .mv-math{font:italic 42px "Times New Roman",serif}
+.visual-prototype .mv-conditions{height:48px;font-size:30px;line-height:48px;color:var(--ink2)}
+.visual-prototype .srow{height:88px}
+.visual-prototype .rval{width:280px;font-size:38px}
+.visual-prototype .rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
+.visual-prototype .crow{height:56px}
+.visual-prototype .view{position:relative;inset:auto;flex:1;margin-top:16px}
+.visual-prototype .ltable td{height:72px}
+.visual-prototype .ltable td.cell{text-align:right;padding-right:16px;white-space:nowrap}
+.visual-prototype .ltable td.nm{padding-left:16px}
+.visual-prototype .rel{font-size:30px;line-height:44px}
+.visual-prototype .gtitle{height:44px;font-size:30px;line-height:44px}
+.visual-prototype .plot text{font-size:34px}
+.visual-prototype .el.focus{filter:none;stroke:var(--focus)}
+
+.magnetic-visual.lab{display:block;height:932px;--self:var(--accent)}
+.magnetic-visual .mv-context{display:flex;justify-content:space-between;align-items:center;height:40px;font-size:30px;color:var(--ink2)}
+.magnetic-visual .mv-field-key{color:var(--accent);padding-right:16px}
+.magnetic-visual .scene{width:900px;height:520px;background:transparent;border-radius:0;overflow:visible}
+.magnetic-visual .scene text{font-size:38px;fill:var(--ink);stroke:var(--paper);stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.magnetic-visual .scene .mv-math{font:italic 42px "Times New Roman",serif}
+.magnetic-visual .scene .mv-caption{font-size:30px;fill:var(--ink2)}
+.magnetic-visual .scene .mv-blue{fill:var(--accent)}
+.magnetic-visual .scene .mv-red{fill:var(--current)}
+.magnetic-visual .mv-field{opacity:.20}
+.magnetic-visual .controls{display:grid;gap:0;margin:8px 0 16px}
+.magnetic-visual .slider{grid-template-columns:300px 56px minmax(0,1fr) 56px;gap:16px;min-height:72px;font-size:38px;color:var(--ink)}
+.magnetic-visual .slider>span{white-space:nowrap}
+.magnetic-visual .slider strong{font-size:38px;font-weight:400;font-variant-numeric:tabular-nums}
+.magnetic-visual .mv-unit{font-size:30px;color:var(--ink2)}
+.magnetic-visual .slider .sbtn{width:56px;height:56px;font-size:32px;background:var(--paper)}
+.magnetic-visual button{min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:24px;background:var(--paper);font-size:26px;color:var(--ink)}
+.magnetic-visual button:hover{background:var(--btn)}
+.magnetic-visual button:focus-visible,.magnetic-visual input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.magnetic-visual .mv-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.magnetic-visual [data-action=play]{background:var(--btn)}
+.magnetic-visual [data-action=play][aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.magnetic-visual .result{display:flex;align-items:center;justify-content:space-between;height:80px;min-height:80px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:0 20px;font-size:40px}
+.magnetic-visual .result .value{font-size:44px;font-weight:500;font-variant-numeric:tabular-nums}
+.magnetic-visual .lab-note{font-size:30px;line-height:44px;margin-top:16px;white-space:nowrap}
+.magnetic-visual .mv-legend{height:40px;display:flex;justify-content:flex-end;align-items:center;gap:28px;font-size:30px;color:var(--ink2)}
+.magnetic-visual .mv-legend>span{display:flex;align-items:center;gap:12px}
+.magnetic-visual .mv-swatch{width:36px;border-top:4px solid var(--accent)}
+.magnetic-visual .mv-swatch.reference{border-color:var(--ink2)}
+.magnetic-visual[data-visual=mass] .scene{height:480px}
+
+.visual-prototype .lab .sbtn{padding:1px 6px}
