@@ -4,6 +4,7 @@
 
 | 章节 | 构建产物 | 页数 |
 | --- | --- | ---: |
+| 交变电流 | `dist/sc2.3-alternating-current.html` | 36 |
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |
 | 动量守恒 | `dist/sc3.1-momentum-conservation.html` | 32 |
