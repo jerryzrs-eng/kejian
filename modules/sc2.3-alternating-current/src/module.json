@@ -13,6 +13,8 @@
     "shared/graphics/primitives.js",
     "shared/ui/lab-panel.js",
     "modules/sc2.3-alternating-current/src/physics.js",
+    "modules/sc2.3-alternating-current/src/applications.js",
+    "modules/sc2.3-alternating-current/src/extension.js",
     "modules/sc2.3-alternating-current/src/chapter.js"
   ],
   "config": {

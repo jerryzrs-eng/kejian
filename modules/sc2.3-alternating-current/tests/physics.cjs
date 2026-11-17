@@ -23,3 +23,10 @@ assert.equal(p.sample(90).ab,'B → A');assert.equal(p.sample(270).ab,'A → B')
 for(const k of ['N','B','S','omega'])close(p.sample(61,{...params,[k]:2*params[k]}).e,2*p.sample(61,params).e);
 for(const t of [0,.1,.4,.9,1])close(p.wave('battery',t),.68);
 console.log('PASS AC model: cardinal positions, Faraday derivative, right-hand directions, antiparallel LEDs, amplitude scaling');
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/applications.js'),'utf8'),sandbox);
+const app=sandbox.Courseware.acApplications;
+close(app.stepHeat(1),2.8);close(app.stepHeat(.2),.2);close(app.stepHeat(.5),1.4);close(app.sineHeat(1),2);
+for(let n1=400;n1<=1200;n1+=100)for(let n2=200;n2<=1000;n2+=100){const t=app.transformer(6,n1,n2,60);close(t.U1*t.I1,t.U2*t.I2);close(t.I1/t.I2,n2/n1);assert(t.U2<=15);}
+close(app.line(200000,1100,.05).drop,100/11);close(app.line(200000,11000,.05).drop,10/11);
+const design=app.design();close(design.I,25);close(design.drop,200);close(design.U2,4000);close(design.U3,3800);close(design.stepUp,1/16);close(design.stepDown,190/11);close(design.I4*220,95000);
+console.log('PASS applications: heat equivalence, transformer energy, voltage drop, hydroelectric design');

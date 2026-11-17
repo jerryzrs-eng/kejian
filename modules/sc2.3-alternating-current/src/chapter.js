@@ -217,7 +217,9 @@ const definitions={
   btns:[reset],tag:'显示图像',init:init3D,act:resetLab,svg:L=>{waveform(L);return generator(L,true);}}
 };
 const panels=Courseware.createLabPanel({definitions,helpers:api});
+const extension=Courseware.createACExtension(api);
 return {mount(slide){
+ const extra=extension.mount(slide);if(extra)return extra;
  const host=$('.labhost',slide);if(!host)return [];
  const key=host.dataset.lab,L=panels.mount(host,key),activity=panels.activity(L);
  L.range.setAttribute('aria-label',key==='scope'?'观察进度':'线圈转过的角度');

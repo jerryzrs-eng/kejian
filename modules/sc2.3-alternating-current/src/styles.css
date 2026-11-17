@@ -302,3 +302,12 @@ svg .tx:not(.cj),svg .tB:not(.cj),svg .tI:not(.cj){font-style:italic}
 .ac-plot text tspan[baseline-shift]{font-style:normal}
 
 #stage:not(.flow-on) .ac-particle{display:none}
+/* 36页课件一次完整显示9张缩略图，沿用原导航外观。 */
+#thumbs{width:272px;max-height:900px;padding:8px}
+#thumbs .ti{height:96px;padding:0 6px 0 0;margin-bottom:2px}
+#thumbs .tn{width:52px;font-size:24px}
+#thumbs .tv{width:178px;height:94px}
+#thumbs .tv .slide{transform:scale(.0927)}
+.extension-host .fm{font-size:40px}
+
+.extension-host .tx{font-style:normal}
