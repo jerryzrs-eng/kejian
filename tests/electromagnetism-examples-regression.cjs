@@ -90,8 +90,10 @@ const server = http.createServer((req, res) => {
     assert.equal(await p.locator('meta[name="courseware-version"]').getAttribute('content'), 'em13-' + family[1] + '-codex');
     assert.equal(await p.locator('meta[name="sjbz-doc"]').getAttribute('content'), 'em13-courseware-v1.1-codex');
     const sids = await p.locator('#slides > .slide').evaluateAll(nodes => nodes.map(n => n.dataset.sid));
-    assert.equal(sids.length, 32);
-    assert.equal(new Set(sids).size, 32);
+    const pageCount=Number(family[1].split('.')[1])>=3?34:32;
+    if(pageCount===34) assert.deepEqual(sids.slice(1,5),['p2','p2-rod','p2-wires','p3']);
+    assert.equal(sids.length, pageCount);
+    assert.equal(new Set(sids).size, pageCount);
     for (let i = 1; i <= 22; i++) assert(sids.includes('p' + i));
     for (const sid of examples) assert(sids.includes(sid));
     for (const sid of ['p2', 'p8', 'p11', 'p16', 'p19']) {
@@ -211,7 +213,7 @@ const server = http.createServer((req, res) => {
     const q = await fresh.newPage();
     observe(q);
     await q.goto(url + '/copy');
-    assert.equal(await q.locator('#slides > .slide').count(), 32);
+    assert.equal(await q.locator('#slides > .slide').count(), pageCount);
     for (const sid of full) {
       await go(q, sid);
       assert(await active(q).evaluate(el => el.classList.contains('blank')));

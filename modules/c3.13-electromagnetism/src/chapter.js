@@ -118,16 +118,23 @@ LABS.mag={h:620,tabs:[['ndl','小磁针'],['line','磁感线']],
 
 /* ---- 直线电流 ---- */
 LABS.wire={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
-  svg:function(L){var up=!L.st.rev,s='',cx=190,k,cy,t,a,sg=up?1:-1;
-    [180,310,440].forEach(function(cy){s+='<path class="fl" d="M'+(cx-126)+' '+cy+'A126 34 0 0 1 '+(cx+126)+' '+cy+'"/>';});
-    s+='<path class="wr thick" d="M'+cx+' 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>';
-    [180,310,440].forEach(function(cy){s+='<path class="fl" d="M'+(cx-126)+' '+cy+'A126 34 0 0 0 '+(cx+126)+' '+cy+'"/>';
-      t=62*Math.PI/180;a=Math.atan2(-34*Math.cos(t),126*Math.sin(t))*180/Math.PI;
-      s+='<g class="tgo">'+ah(cx+sg*126*Math.cos(t),cy+34*Math.sin(t),sg>0?a:180-a,13,'fa')+'</g>';});
-    s+=ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42);
-    var ox=690,oy=310;
-    [56,108,170,240].forEach(function(r){s+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+r+'"/>';
-      s+='<g class="tgo">'+ah(ox,oy-r,up?180:0,13,'fa')+ah(ox,oy+r,up?0:180,13,'fa')+'</g>';});
+  // For a long straight wire B varies as 1/r. Equal flux through successive
+  // radial strips of equal axial length gives a geometric sequence of radii.
+  radii:Array.from({length:4},(_,i)=>240*Math.pow(0.6,3-i)),
+  svg:function(L){var up=!L.st.rev,cx=190,cy=310,ox=690,oy=310;
+    var rear='',front='',sideMarks='',top='',topMarks='';
+    for(const r of this.radii){
+      const rx=r*.70,ry=rx*.44;
+      const arc='M'+n1(cx-rx)+' '+cy+'A'+n1(rx)+' '+n1(ry)+' 0 0 ';
+      rear+='<path class="fl" d="'+arc+'1 '+n1(cx+rx)+' '+cy+'"/>';
+      front+='<path class="fl" d="'+arc+'0 '+n1(cx+rx)+' '+cy+'"/>';
+      const t=Math.PI/4,angle=Math.atan2(-ry*Math.cos(t),rx*Math.sin(t))*180/Math.PI;
+      sideMarks+=ah(cx+rx*Math.cos(t),cy+ry*Math.sin(t),angle+(up?0:180),9,'fa');
+      top+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+n1(r)+'"/>';
+      topMarks+=ah(ox,oy-r,up?180:0,12,'fa')+ah(ox,oy+r,up?0:180,12,'fa');
+    }
+    var s=rear+'<path class="wr thick" d="M190 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>'+front+
+      ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42)+top+'<g class="tgo">'+sideMarks+topMarks+'</g>';
     s+=curSym(ox,oy,22,up);L.flows={m:2};return s;}};
 
 /* ---- 环形电流、通电螺线管（过轴线的截面） ---- */

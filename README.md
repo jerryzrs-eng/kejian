@@ -11,7 +11,7 @@
 | 动量守恒 | `dist/sc3.1-momentum-conservation.html` | 32 |
 | 机械振动与机械波 | `dist/sc3.2-3-vibration-waves.html` | 47 |
 | 光 | `dist/sc3.4-light.html` | 31 |
-| 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 32 |
+| 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 34 |
 
 基础操作与编辑功能以光学 v1.0 为准。章节布局、教学配色、数值模型、图表和例题各自维护。
 

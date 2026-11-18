@@ -48,6 +48,32 @@ const {chromium} = require('playwright');
       assert.equal(await model(),before,sid+' switches without losing the experiment state');
     }
 
+    await go('p2-rod');
+    assert.equal(await page.locator('#dots .dot').count(),0);
+    const rodPath=svg.locator('path.wr.thick').first(),rest=await rodPath.getAttribute('d');
+    const restX=await rodPath.evaluate(p=>p.getPointAtLength(0).x);
+    const rodMoves=direction=>page.waitForFunction(({x,direction})=>{
+      const p=document.querySelector('.slide.active .circ path.wr.thick');
+      return direction*(p.getPointAtLength(0).x-x)>25;
+    },{x:restX,direction});
+    await press('power');await rodMoves(1);
+    await press('rev');await rodMoves(-1);
+    await press('power');
+    await page.waitForFunction(d=>document.querySelector('.slide.active .circ path.wr.thick').getAttribute('d')===d,rest);
+    await orbit();assert.notEqual(await rodPath.getAttribute('d'),rest);
+
+    await go('p2-wires');
+    assert.equal(await page.locator('#dots .dot').count(),0);
+    const waitForSpacing=direction=>page.waitForFunction(direction=>{
+      const wires=[...document.querySelectorAll('.slide.active .circ path.wr.thick')];
+      const x=wires.map(p=>p.getPointAtLength(p.getTotalLength()/2).x);
+      const gap=x[1]-x[0],rest=wires[1].getPointAtLength(0).x-wires[0].getPointAtLength(0).x;
+      return direction ? direction*(gap-rest)>40 : Math.abs(gap-rest)<.1;
+    },direction);
+    await press('power');await waitForSpacing(-1);
+    await slide.locator('[data-tab="opposite"]').click();await waitForSpacing(1);
+    await press('power');await waitForSpacing(0);
+
     // Compare the area of the displayed projection with its numerical reading, from two cameras.
     await go('ex-turn');
     async function projectionArea() {
@@ -95,12 +121,31 @@ const {chromium} = require('playwright');
     }
 
     await go('p6');
-    const ring=await svg.locator('.fl').first().getAttribute('d');
-    const tip=()=>svg.locator('.tgo polygon').first().getAttribute('transform');
-    const initial=await tip();await press('rev');
-    assert.equal(await svg.locator('.fl').first().getAttribute('d'),ring);
-    const angle=t=>Number(t.match(/rotate\(([^)]+)\)/)[1])*Math.PI/180;
-    assert(Math.cos(angle(await tip())-angle(initial))<-.95,'field tangent reverses');
+    function checkRings(radii){
+      assert.equal(radii.length,4);
+      const gaps=radii.slice(1).map((r,i)=>r-radii[i]);
+      assert(gaps[0]>0 && gaps[1]>gaps[0] && gaps[2]>gaps[1],'field lines thin out with radius');
+    }
+    const arcRadii=()=>svg.locator('path.fl').evaluateAll(paths=>paths.map(p=>p.getBBox().width/2));
+    const arrowAngles=()=>svg.locator('.tgo polygon').evaluateAll(tips=>tips.map(p=>p.transform.baseVal.getItem(1).angle));
+    for(const flat of [false,true]){
+      if(flat) await press('flat');
+      const arcs=await arcRadii();
+      assert.equal(arcs.length,8);
+      const radii=arcs.slice(0,4);
+      checkRings(radii);
+      assert.deepEqual(arcs.slice(4),radii);
+      if(flat){
+        const plan=await svg.locator('circle.fl').evaluateAll(c=>c.map(p=>p.r.baseVal.value));
+        checkRings(plan);
+        for(let i=0;i<4;i++) assert(Math.abs(radii[i]/radii[3]-plan[i]/plan[3])<.001);
+      }
+      const before=await arrowAngles();await press('rev');
+      assert.deepEqual(await arcRadii(),arcs);
+      const after=await arrowAngles();
+      assert.equal(after.length,flat?12:8);
+      after.forEach((angle,i)=>assert(Math.cos((angle-before[i])*Math.PI/180)<-.999,'field tangent reverses'));
+    }
     await go('p7');await slide.locator('.tb[data-tab="sol"]').click();
     const poles=()=>svg.locator('text.tN').getAttribute('x');
     const n=Number(await poles());await press('rev');assert(Number(await poles())<n);
