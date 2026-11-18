@@ -116,6 +116,105 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   }
   install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
 
+  // Fig. 13.1-2 and Fig. 13.1-3. Approach the new position smoothly when the
+  // supply changes, including reversal or disconnection during movement.
+  const power={k:'power',label:'通电',on:'断电'};
+  function settle(L,dt,target){
+    const previous=L.st.deflection||0;
+    if(previous===target) return;
+    const next=target+(previous-target)*Math.exp(-6*dt);
+    L.st.deflection=Math.abs(next-target)<.001?target:next;
+    update(L,'drag');
+  }
+
+  // Each pole is one half of the extruded C-shaped magnet. Draw its side walls
+  // from far to near before the front face; the rod crosses the open air gap.
+  function horseshoePole(P,upper,camera){
+    const sign=upper?1:-1, cls='space-pole '+(upper?'south':'north'), depth=44;
+    const arc=(r,t)=>[-90+r*Math.cos(t),sign*r*Math.sin(t)];
+    const outer=samples(20,t=>arc(113,t),Math.PI/2,Math.PI);
+    const inner=samples(20,t=>arc(65,t),Math.PI,Math.PI/2);
+    const tipTop=[154,sign*113],tipBottom=[154,sign*65];
+    const outline=[tipTop,...outer,...inner,tipBottom];
+    const edges=[[tipTop,outer[0]],outer,[outer[20],inner[0]],inner,[inner[20],tipBottom],[tipBottom,tipTop]];
+    const xyz=(p,z)=>[p[0],p[1],z];
+    const eyeX=-Math.sin(camera.yaw)*Math.cos(camera.pitch),eyeY=Math.sin(camera.pitch);
+    const walls=[];
+    for(const edge of edges){
+      const visible=[];
+      for(let i=1;i<edge.length;i++){
+        const p=edge[i-1],q=edge[i];
+        if(sign*(eyeX*(q[1]-p[1])-eyeY*(q[0]-p[0]))<=0) continue;
+        if(!visible.length) visible.push(p);
+        visible.push(q);
+      }
+      if(!visible.length) continue;
+      const face=[...visible.map(p=>xyz(p,-depth)),...visible.slice().reverse().map(p=>xyz(p,depth))];
+      walls.push({depth:visible.reduce((sum,p)=>sum+eyeX*p[0]+eyeY*p[1],0)/visible.length,
+        face:path(P,face,cls+' cap',true)});
+    }
+    return walls.sort((a,b)=>a.depth-b.depth).map(w=>w.face).join('')
+      +path(P,outline.map(p=>xyz(p,depth)),cls,true)
+      +label(P,[-30,sign*89,depth],upper?'S':'N','space-pole-letter',0,12,38);
+  }
+  function suspendedRod(L){
+    const P=project(L.st,480,366),live=L.st.power,sign=L.st.rev?-1:1;
+    const angle=.26*(L.st.deflection||0),length=269,x0=62;
+    const x=x0+length*Math.sin(angle),y=length*(1-Math.cos(angle));
+    const rod=z=>[x,y,z],anchor=z=>[x0,length,z];
+    function suspension(z){
+      const [ax,ay]=P(anchor(z));
+      let s=path(P,[anchor(z),rod(z)],'wr');
+      if(live) s+=flow(P,z>0?[anchor(z),rod(z)]:[rod(z),anchor(z)]);
+      return s+'<circle class="gf" cx="'+n1(ax)+'" cy="'+n1(ay)+'" r="7"/>'
+        +label(P,anchor(z),z*sign>0?'+':'−','tx',0,-18);
+    }
+    function segment(start,end){
+      const line=[rod(start),rod(end)];
+      const betweenContacts=[rod(Math.min(start,158)),rod(Math.max(end,-158))];
+      return path(P,line,'wr thick')+(live?flow(P,betweenContacts):'');
+    }
+    L.flows={m:live?sign*2:0};
+    let s='';
+    if(Math.abs(L.st.deflection||0)>.015)
+      s+=path(P,[[x0,0,192],[x0,0,-192]],'gy dash');
+    s+=suspension(-158)+segment(-44,-192)+horseshoePole(P,false,L.st)
+      +segment(44,-44)+horseshoePole(P,true,L.st)+suspension(158)+segment(192,44);
+    if(live){
+      const along=t=>[x0+t*(x-x0),length+t*(y-length),-158];
+      s+=head(P,along(.28+sign*.15),along(.28),'cf',14)+label(P,along(.28),it('I'),'tI',27,6);
+    }
+    return s;
+  }
+  labs.suspendedRod={h:600,btns:[power,{k:'rev',label:'电流反向'}],
+    init(L){svgCamera(L.svg,L.st,[-.72,.35,-.99,-.50,.22,.45],()=>update(L,'drag'),()=>true);},
+    svg:suspendedRod,tick(L,dt){settle(L,dt,L.st.power?(L.st.rev?-1:1):0);}};
+
+  function parallelWires(L){
+    const live=L.st.power,opposite=L.tab==='opposite',P=([x,y])=>[x,y];
+    let s='';
+    L.flows={left:live?2:0,right:live?(opposite?-2:2):0};
+    for(const side of [-1,1]){
+      const x=480+side*84, down=side<0||!opposite, branch=side<0?'left':'right';
+      const at=t=>[x-side*55*(L.st.deflection||0)*Math.sin(Math.PI*t),110+345*t];
+      if(Math.abs(L.st.deflection||0)>.015) s+=path(P,[[x,110],[x,455]],'gy dash');
+      const wire=samples(48,at,0,1);
+      s+=path(P,wire,'wr thick');
+      if(live) s+=path(P,wire,'flow',false,'data-b="'+branch+'"')
+        +head(P,at(down ? .40 : .60),at(.5),'ink',15);
+      const spring=[[x,455],[x,461]];
+      for(let k=0;k<12;k++) spring.push([x+(k%2?8:-8),464+3.1*k]);
+      spring.push([x,502],[x,512]);
+      s+=path(P,spring,'wr')+
+        '<rect class="gf" x="'+(x-24)+'" y="95" width="48" height="15" rx="3"/>'+
+        '<rect class="gf" x="'+(x-24)+'" y="512" width="48" height="15" rx="3"/>'+
+        tx(x,81,down?'+':'−','tx',38)+tx(x,570,down?'−':'+','tx',38);
+    }
+    return s;
+  }
+  labs.parallelWires={h:600,tabs:[['same','同向电流'],['opposite','反向电流']],btns:[power],
+    svg:parallelWires,tick(L,dt){settle(L,dt,L.st.power?(L.tab==='opposite'?-1:1):0);}};
+
   // The projected and face-on views sample the same four field lines.
   function wireField(L) {
     const P=project(L.st,480,312), sign=L.st.rev?-1:1;
