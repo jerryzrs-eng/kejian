@@ -1,0 +1,105 @@
+// Check geometry and classroom controls against the actual standalone lesson.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {chromium} = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium'});
+  try {
+    const ctx = await browser.newContext({viewport:{width:1440,height:810},offline:true});
+    const page = await ctx.newPage(), problems = [];
+    const url = 'http://courseware.invalid/lesson';
+    page.on('pageerror', e => problems.push(e.message));
+    page.on('request', r => { if (r.url() !== url) problems.push(r.url()); });
+    await page.route(url, route => route.fulfill({
+      path:path.resolve(__dirname,'../dist/c3.13-electromagnetism.html'),contentType:'text/html;charset=utf-8'
+    }));
+    await page.goto(url);
+    const slide=page.locator('#slides > .slide.active'), svg=slide.locator('.circ,[data-prism]');
+    async function go(sid) {
+      const i=await page.locator('#slides > .slide').evaluateAll((s,id)=>s.findIndex(p=>p.dataset.sid===id),sid);
+      assert(i>=0);
+      await page.locator('#bMore').click();
+      await page.locator('#tToc').click();
+      await page.locator('#toc [data-i="'+i+'"]').click();
+    }
+    const press=k=>slide.locator('button[data-k="'+k+'"]').click();
+    const value=k=>slide.locator('[data-row="'+k+'"] .num').textContent().then(Number);
+    async function setRange(v) {
+      await slide.locator('input[type=range]').evaluate((n,v)=>{
+        n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));
+      },v);
+    }
+    const model=()=>svg.innerHTML();
+    async function orbit() {
+      const r=await svg.boundingBox(),x=r.x+r.width*.71,y=r.y+r.height*.62;
+      await page.mouse.move(x,y);await page.mouse.down();
+      await page.mouse.move(x+48,y+28,{steps:5});await page.mouse.up();
+    }
+    for(const sid of ['p2','p6','p7','ex-loop','p8','p10','ex-turn','p12','p13','p14','p17']){
+      await go(sid);
+      const before=await model();await orbit();
+      assert.notEqual(await model(),before,sid+' orbits');
+      await svg.dblclick({position:{x:20,y:20}});
+      assert.equal(await model(),before,sid+' restores its original view');
+      const rows=await slide.locator('.num').allTextContents();
+      await press('flat');assert(await svg.evaluate(n=>n.classList.contains('is-flat')));
+      await press('flat');assert.deepEqual(await slide.locator('.num').allTextContents(),rows);
+      assert.equal(await model(),before,sid+' switches without losing the experiment state');
+    }
+
+    // Compare the area of the displayed projection with its numerical reading, from two cameras.
+    await go('ex-turn');
+    async function projectionArea() {
+      const d=await svg.locator('.space-shadow').getAttribute('d');
+      const a=Array.from(d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g),m=>[+m[1],+m[2]]);
+      assert.equal(a.length,4);
+      return Math.abs(a.reduce((sum,[x,y],i)=>{const [u,v]=a[(i+1)%4];return sum+x*v-u*y;},0))/2;
+    }
+    for(let camera=0;camera<2;camera++){
+      if(camera) await orbit();
+      await press('0');const area=await projectionArea();assert(area>500);
+      for(const [angle,expected] of [[0,1],[60,.5],[90,0]]){
+        await press(String(angle));
+        assert.equal(await value('Phi'),expected);assert.equal(await value('Sp'),expected);
+        assert(Math.abs(await projectionArea()/area-expected)<.003,'projected area at '+angle);
+      }
+    }
+
+    await go('p6');
+    const ring=await svg.locator('.fl').first().getAttribute('d');
+    const tip=()=>svg.locator('.tgo polygon').first().getAttribute('transform');
+    const initial=await tip();await press('rev');
+    assert.equal(await svg.locator('.fl').first().getAttribute('d'),ring);
+    const angle=t=>Number(t.match(/rotate\(([^)]+)\)/)[1])*Math.PI/180;
+    assert(Math.cos(angle(await tip())-angle(initial))<-.95,'field tangent reverses');
+    await go('p7');await slide.locator('.tb[data-tab="sol"]').click();
+    const poles=()=>svg.locator('text.tN').getAttribute('x');
+    const n=Number(await poles());await press('rev');assert(Number(await poles())<n);
+    await go('p8');await setRange(1);
+    assert.equal(await value('F1'),.12);assert.equal(await value('F2'),.06);
+    await setRange(5);assert.equal(await value('F1'),.6);assert.equal(await value('F2'),.3);
+    await go('p13');await setRange(24);const at24=await value('Phi');await setRange(28);
+    assert(await value('Phi')>at24,'insertion continues to change the flux inside the winding');
+    await go('p14');await press('sw');
+    await page.waitForFunction(()=>document.querySelector('.slide.active [data-row="I"] .num').textContent==='0.30');
+    await page.waitForFunction(()=>document.querySelector('.slide.active [data-row="i"] .num').textContent==='无');
+    await press('sw');
+    await page.waitForFunction(()=>document.querySelector('.slide.active [data-row="i"] .num').textContent==='有');
+    await page.waitForFunction(()=>document.querySelector('.slide.active [data-row="i"] .num').textContent==='无');
+
+    await go('ex-prism');const before=await model();await orbit();assert.notEqual(await model(),before);
+    for(let i=0;i<3;i++) await page.locator('#bNext').click();
+    assert.equal(await svg.locator('.space-prism-selected').count(),1);
+    assert.equal(await svg.locator('.space-shadow').count(),1);
+    await go('p17');
+    const curve=()=>svg.locator('path.rw:not(.sp)').first().getAttribute('d');
+    const frozen=await curve(), wavelength=await slide.locator('[data-row="lam"] .num').textContent();
+    await press('playing');
+    await page.waitForFunction(d=>document.querySelector('.slide.active .circ path.rw:not(.sp)').getAttribute('d')!==d,frozen);
+    await press('playing');const paused=await curve();await page.waitForTimeout(150);
+    assert.equal(await curve(),paused);assert.equal(await slide.locator('[data-row="lam"] .num').textContent(),wavelength);
+    assert.deepEqual(problems,[]);
+    console.log('PASS camera and plane controls, field reversal, force, projected geometry, induction, prism and wave motion');
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

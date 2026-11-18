@@ -15,6 +15,7 @@
   "scripts": [
     "shared/graphics/primitives.js",
     "shared/ui/lab-panel.js",
+    "modules/c3.13-electromagnetism/src/spatial.js",
     "modules/c3.13-electromagnetism/src/chapter.js"
   ],
   "config": {

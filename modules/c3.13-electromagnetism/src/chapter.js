@@ -52,7 +52,11 @@ function plot(svg,o){
   s+='<polygon class="axh" points="'+(W-4)+','+Y(0)+' '+(W-20)+','+(Y(0)-8)+' '+(W-20)+','+(Y(0)+8)+'"/>';
   s+='<polygon class="axh" points="'+ml+','+(mt-34)+' '+(ml-8)+','+(mt-18)+' '+(ml+8)+','+(mt-18)+'"/>';
   s+='<text class="al" x="'+(W-24)+'" y="'+(Y(0)-16)+'" text-anchor="end" font-size="34">'+o.xl+'</text>';
-  s+='<text class="al" x="'+(ml+18)+'" y="'+(mt+2)+'" font-size="34">'+o.yl+'</text>';
+  if(typeof o.yl==='object'){
+    s+='<g class="al" transform="translate('+(ml+38)+' 40)" text-anchor="middle" font-size="29"><text y="-8">'+it(o.yl.top)+'</text>'+
+      '<path class="gy" d="M-23 0h46"/><text y="29">'+it(o.yl.bottom)+'</text>'+
+      (o.yl.unit?'<text x="34" y="10" text-anchor="start">/ '+o.yl.unit+'</text>':'')+'</g>';
+  }else s+='<text class="al" x="'+(ml+18)+'" y="'+(mt+2)+'" font-size="34">'+o.yl+'</text>';
   var d='';pts.forEach(function(p){if(isFinite(p[1])) d+=(d?' L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);});
   s+='<path class="cv acc" d="'+d+'"/>';
   if(o.cur!==undefined){var yv=o.fn(o.cur),px=X(o.cur),py=Y(yv),right=px>W-300;
@@ -69,7 +73,7 @@ var LABS={};
 LABS.oer={h:540,x:{min:-5,max:5,step:0.1,def:0,name:'<i>I</i>',unit:'A'},
   svg:function(L){var I=L.x,phi=Math.atan(0.6*I)*180/Math.PI,up=I>0,s='';
     s+='<circle class="gf" cx="480" cy="280" r="178"/>'+needle(480,280,140,20,-90-phi);
-    s+='<path class="wr thick" d="M480 20V540"/><path class="flow" data-b="m" d="'+(I>=0?'M480 540V20':'M480 20V540')+'"/>';
+    s+='<path class="wr thick" d="M480 20V540"/><path class="flow" data-b="m" d="M480 540V20"/>';
     if(Math.abs(I)>0.04) s+=ah(480,62,up?-90:90,24,'cf')+tx(528,76,it('I'),'tI',42);
     s+='<path class="wr" style="stroke-width:3" d="M96 150V70"/>'+ah(96,62,-90,13,'ink')+tx(96,200,'北','tx cj',38);
     L.flows={m:I};return s;}};
@@ -156,7 +160,7 @@ LABS.fil={h:420,x:{min:0.5,max:5,step:0.1,def:2,name:'<i>I</i>',unit:'A'},p:{l:0
   defs:[['l','<i>l</i>','m',0.1,0.5,0.1]],tag:'揭晓规律',graph:['F1','k1','F2','k2'],
   rows:[{k:'F1',name:'甲　<i>F</i> / N',cls:'term',rel:'∝ <i>I</i>'},{k:'k1',name:'甲　<span class="fr"><span><i>F</i></span><span><i>Il</i></span></span> / T',cls:'acc',rel:'不变'},
         {k:'F2',name:'乙　<i>F</i> / N',cls:'term',rel:'∝ <i>I</i>'},{k:'k2',name:'乙　<span class="fr"><span><i>F</i></span><span><i>Il</i></span></span> / T',cls:'acc',rel:'不变'}],
-  yl:{F1:it('F')+' / N',F2:it('F')+' / N',k1:it('F')+'/('+it('Il')+') / T',k2:it('F')+'/('+it('Il')+') / T'},xl:it('I')+' / A',
+  yl:{F1:it('F')+' / N',F2:it('F')+' / N',k1:{top:'F',bottom:'Il',unit:'T'},k2:{top:'F',bottom:'Il',unit:'T'}},xl:it('I')+' / A',
   calc:function(L){var I=L.x,l=L.p.l;return {F1:0.6*I*l,k1:0.6,F2:0.3*I*l,k2:0.3};},
   svg:function(L,sol){var s='',d='',x,y;
     [90,160,300,370].forEach(function(y){for(x=75;x<=425;x+=70) d+=xmark(x,y,8);});
@@ -173,7 +177,7 @@ LABS.flux={h:420,x:{min:0,max:90,step:1,def:0,dec:0,name:'<i>θ</i>',unit:'°'},
   defs:[['B','<i>B</i>','T',0.2,1,0.1],['S','<i>S</i>','m²',0.1,0.4,0.05]],tag:'揭晓规律',graph:['Phi','Sp'],
   rows:[{k:'Sp',name:'投影面积 <i>S</i>′ / m<sup>2</sup>',cls:'term',rel:'<i>S</i> cos <i>θ</i>'},{k:'Phi',name:'磁通量 <i>Φ</i> / Wb',cls:'acc',rel:'<i>BS</i> cos <i>θ</i>'}],
   yl:{Phi:it('Φ')+' / Wb',Sp:it('S')+'′ / m²'},xl:it('θ')+' / °',
-  calc:function(L){var c=Math.cos(L.x*Math.PI/180),S=L.p.S;return {Sp:S*c,Phi:L.p.B*S*c};},
+  calc:function(L){var c=L.x===90?0:Math.cos(L.x*Math.PI/180),S=L.p.S;return {Sp:S*c,Phi:L.p.B*S*c};},
   svg:function(L){var s='',d='',a='',gap=20/L.p.B,n=Math.floor(170/gap),k,y,th=L.x*Math.PI/180,h=96*Math.sqrt(L.p.S/0.2),
       sx=h*Math.sin(th),sy=h*Math.cos(th),y1=210-sy,y2=210+sy;
     for(k=-n;k<=n;k++){y=210+k*gap;d+='M50 '+n1(y)+'H876';a+=ah(884,y,0,11,'fa');}
@@ -208,7 +212,11 @@ LABS.rail={h:420,x:{min:0.1,max:0.5,step:0.01,def:0.2,dec:2,name:'<i>x</i>',unit
     return s+dial(L,838,210,96);},
   tick:function(L,dt){induce(L,dt,10*L.x,this.k);}};
 
-function phiMag(x){var d=Math.max(0,24-x)*10;return 4/Math.pow(1+d*d/6400,1.5);}
+// Axial field of a uniformly magnetized finite bar, sampled at the coil centre.
+function phiMag(x){
+  function endField(d){return d/Math.hypot(d,8);}
+  return 4*(endField(48-x)-endField(24-x));
+}
 LABS.mag2={h:420,x:{min:0,max:28,step:0.5,def:4,name:'<i>x</i>',unit:'cm'},tag:'揭晓规律',graph:['B','Phi'],k:1.1,
   rows:[{k:'B',name:'线圈处 <i>B</i> / T',cls:'term',rel:'变化'},{k:'S',name:'线圈面积 <i>S</i> / 10<sup>−3</sup> m<sup>2</sup>',cls:'term',rel:'不变',f:f2},
         {k:'Phi',name:'磁通量 <i>Φ</i> / 10<sup>−4</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'感应电流',cls:'term'}],
@@ -226,19 +234,6 @@ LABS.mag2={h:420,x:{min:0,max:28,step:0.5,def:4,name:'<i>x</i>',unit:'cm'},tag:'
 LABS.ab={h:420,x:{min:5,max:50,step:1,def:20,dec:0,name:'<i>R</i>',unit:'Ω'},btns:[{k:'sw',label:'闭合开关',on:'断开开关'}],tag:'揭晓规律',k:0.45,
   rows:[{k:'I',name:'A 中电流 <i>I</i> / A',cls:'term',rel:'变化',f:f2},{k:'Phi',name:'穿过 B 的 <i>Φ</i> / 10<sup>−4</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'B 中感应电流',cls:'term'}],
   calc:function(L){var I=L.st.Ia||0;return {I:I,Phi:5*I,i:iNow(L)};},
-  svg:function(L){var s='',x,on=!!L.st.sw;
-    s+='<rect class="gf" x="150" y="112" width="470" height="48" rx="8"/>';
-    for(x=190;x<=330;x+=20) s+='<path class="wr" d="M'+x+' 100L'+(x+8)+' 172"/>';
-    for(x=440;x<=580;x+=20) s+='<path class="wr" d="M'+x+' 100L'+(x+8)+' 172"/>';
-    s+=tx(264,74,'A','tx',38)+tx(514,74,'B','tx',38);
-    s+='<path class="wr" d="M198 172V240H70V350H118M142 350H186M250 350H400V240H338V172"/>';
-    s+='<path class="flow" data-b="m" d="M118 350H70V240H198V172M338 172V240H400V350H250"/>';
-    s+='<line class="plate" x1="118" y1="322" x2="118" y2="378" stroke-width="4"/><line class="plate" x1="142" y1="336" x2="142" y2="364" stroke-width="9"/>';
-    s+='<circle class="ink" cx="190" cy="350" r="6"/><circle class="ink" cx="250" cy="350" r="6"/><path class="wr" d="M190 350L'+(on?'250 350':'244 318')+'"/>';
-    s+=resBox(325,350,96)+'<g class="varr"><line x1="270" y1="384" x2="366" y2="322"/><polygon points="382,312 370,329 362,316"/></g>';
-    s+='<path class="wr" d="M448 172V392H886V302M588 172V352H790V302"/>';
-    L.flows={m:(L.st.Ia||0)*4};
-    return s+dial(L,838,210,96);},
   tick:function(L,dt){var s=L.st,tg=s.sw?6/L.x:0,o=s.Ia||0;s.Ia=o+(tg-o)*Math.min(1,dt*7);if(Math.abs(s.Ia-tg)<0.002) s.Ia=tg;
     if(s.Ia!==o) updateLab(L,'slide');induce(L,dt,5*s.Ia,this.k);}};
 
@@ -262,9 +257,9 @@ function bandOf(f){var l=Math.log(3e8/f)/Math.LN10,i;for(i=0;i<BANDS.length;i++)
 LABS.wave={h:420,x:{min:5,max:20,step:0.05,def:14.75,name:'<i>f</i>',unit:'Hz',fmt:function(u){return sci(Math.pow(10,u));}},tag:'揭晓规律',
   rows:[{k:'lam',name:'波长 <i>λ</i> / m',cls:'acc',rel:'与 <i>f</i> 成反比',f:sci},{k:'c',name:'波速 <i>c</i> / (m/s)',cls:'term',rel:'不变',f:sci}],
   calc:function(L){var f=Math.pow(10,L.x);return {lam:3e8/f,c:3e8};},
-  svg:function(L){var lp=560-(L.x-5)/15*440,s='',e='',b='',se='',sb='',x,ph,k=0;
-    for(x=150;x<=850;x+=4){ph=2*Math.PI*(x-150)/lp;e+=(e?'L':'M')+x+' '+n1(220-100*Math.sin(ph));b+=(b?'L':'M')+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
-    for(x=150;x<=850;x+=lp/8,k++){if(k%4===0) continue;ph=2*Math.PI*(x-150)/lp;se+='M'+n1(x)+' 220V'+n1(220-100*Math.sin(ph));sb+='M'+n1(x)+' 220L'+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
+  svg:function(L){var lp=560-(L.x-5)/15*440,s='',e='',b='',se='',sb='',x,ph;
+    for(x=150;x<=850;x+=4){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);e+=(e?'L':'M')+x+' '+n1(220-100*Math.sin(ph));b+=(b?'L':'M')+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
+    for(x=150;x<=850;x+=lp/8){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);se+='M'+n1(x)+' 220V'+n1(220-100*Math.sin(ph));sb+='M'+n1(x)+' 220L'+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
     s+='<path class="wr" style="stroke-width:3" d="M150 220H900"/>'+ah(908,220,0,13,'ink')+tx(916,270,it('c'),'tx',40);
     s+='<path class="rw sp" d="'+se+'"/><path class="bw sp" d="'+sb+'"/><path class="rw" d="'+e+'"/><path class="bw" d="'+b+'"/>';
     s+='<path class="rw" d="M70 220V112"/>'+ah(70,104,-90,12,'cf')+tx(70,84,it('E'),'tI',42);
@@ -309,16 +304,16 @@ LABS.exturn=Object.assign({},LABS.flux,{
   p:{B:0.5,S:0.2},defs:null,
   btns:[{k:'0',label:'0°',act:1},{k:'60',label:'60°',act:1},{k:'90',label:'90°',act:1}],
   act:function(L,k){stopSweep(L);setX(L,+k);},
-  rows:[{k:'Sp',name:'投影面积比 <i>S</i>′ / <i>S</i>',cls:'term',rel:'cos <i>θ</i>',f:f2},
-        {k:'Phi',name:'磁通量比 <i>Φ</i> / (<i>BS</i>)',cls:'acc',rel:'cos <i>θ</i>',f:f2}],
-  yl:{Sp:it('S')+'′ / '+it('S'),Phi:it('Φ')+' / ('+it('BS')+')'},
+  rows:[{k:'Sp',name:'投影面积比 <span class="fr"><span><i>S</i>′</span><span><i>S</i></span></span>',cls:'term',rel:'cos <i>θ</i>',f:f2},
+        {k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',rel:'cos <i>θ</i>',f:f2}],
+  yl:{Sp:{top:'S′',bottom:'S'},Phi:{top:'Φ',bottom:'BS'}},
   calc:function(L){var c=Math.cos(L.x*Math.PI/180);if(Math.abs(c)<1e-12)c=0;return {Sp:c,Phi:c};}});
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
-  rows:[{k:'Phi',name:'磁通量比 <i>Φ</i> / (<i>BS</i>)',cls:'acc',f:f2},
+  rows:[{k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',f:f2},
         {k:'i',name:'感应电流',cls:'term'}],
-  yl:{Phi:it('Φ')+' / ('+it('BS')+')'},xl:'位置 / %',
+  yl:{Phi:{top:'Φ',bottom:'BS'}},xl:'位置 / %',
   calc:function(L){return {Phi:phiFrame(L.x*0.53)/12.8,i:iNow(L)};},
   svg:function(L){var x=L.x;L.x=x*0.53;var s=LABS.frame.svg(L);L.x=x;
     return s+tx(135,405,'1','tx',34)+tx(670,405,'2','tx',34)+tx(565,78,it('B'),'tB',38,'start');},
@@ -357,6 +352,7 @@ function buildStatic(root){
     draw();});
 }
 
+var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox});
 // Retain the chapter's original graph titles and number formatting. The shared
 // panel supplies controls and table mechanics, not variable semantics.
 Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;
@@ -377,7 +373,8 @@ function setTab(L,tab){return panels.setTab(L,tab);}
 function setTags(L,on){return panels.setTags(L,on);}
 function stopSweep(L){return panels.stop(L);}
 function startSweep(L){return panels.start(L);}
-return {mount:function(sl){var region=$('.right',sl);if(!region) return [];
+return {mount:function(sl){if(sl.querySelector('[data-prism]')) return [prismActivity(sl)];
+  var region=$('.right',sl);if(!region) return [];
   if(region.getAttribute('data-acc')) sl.setAttribute('data-acc',region.getAttribute('data-acc'));
   buildStatic(region);
   return $$('.labhost',region).map(function(host){

@@ -1,0 +1,432 @@
+// Chapter 13. World coordinates are right-handed: x right, y up, z towards the front.
+Courseware.electromagnetismViews = function(labs, api, parts) {
+  'use strict';
+  const {n1, it, ah, tx} = api;
+  const {update, dial, bandOf} = parts;
+  const tau = 2 * Math.PI;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function samples(count, point, start = 0, end = tau) {
+    return Array.from({length:count + 1}, (_, i) => point(start + (end-start)*i/count));
+  }
+  function project(state, cx, cy) {
+    const c = Math.cos(state.yaw), s = Math.sin(state.yaw);
+    const u = Math.cos(state.pitch), v = Math.sin(state.pitch);
+    return ([x,y,z]) => [cx+x*c+z*s, cy-y*u+(-x*s+z*c)*v];
+  }
+  function path(P, points, cls, close = false, attrs = '') {
+    const d = points.map((p,i) => (i?'L':'M') + P(p).map(n1).join(' ')).join('');
+    return '<path class="'+cls+'" d="'+d+(close?'Z':'')+'" '+attrs+'/>';
+  }
+  function head(P, a, b, cls, size) {
+    const [x,y] = P(a), [u,v] = P(b);
+    const len = Math.hypot(u-x,v-y);
+    if (len < 1) return '';
+    const h = Math.min(size,len);
+    return ah(u-(u-x)*h/len,v-(v-y)*h/len,Math.atan2(v-y,u-x)*180/Math.PI,h,cls);
+  }
+  function arrow(P, a, b, stroke, fill, size=11) {
+    return path(P,[a,b],stroke) + head(P,a,b,fill,size);
+  }
+  function label(P, p, value, cls='tx', dx=0, dy=0, size=38) {
+    const [x,y] = P(p);
+    return tx(x+dx,y+dy,value,cls+' space-label',size);
+  }
+  const tags = s => '<g class="tgo">'+s+'</g>';
+  const element = (key,s) => '<g class="el" data-el="'+key+'">'+s+'</g>';
+  const flow = (P,pts) => path(P,pts,'flow',false,'data-b="m"');
+  function svgCamera(svg, state, view, draw, enabled) {
+    const [yaw,pitch,minYaw,maxYaw,minPitch,maxPitch] = view;
+    function reset() { Object.assign(state,{yaw,pitch}); }
+    reset();
+    svg.classList.add('space-view');
+    svg.setAttribute('tabindex','0');
+    svg.setAttribute('aria-label',svg.closest('.slide').dataset.title+'。拖动转动视角，双击还原。');
+    let drag = null, moved = false;
+    svg.addEventListener('pointerdown',e=>{
+      if (!enabled() || e.button!==0 || drag) return;
+      moved=false;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch};
+    });
+    function rotate(dx,dy,y=state.yaw,p=state.pitch) {
+      state.yaw=clamp(y+dx,minYaw,maxYaw);
+      state.pitch=clamp(p+dy,minPitch,maxPitch);
+      draw();
+    }
+    svg.addEventListener('pointermove',e=>{
+      if (!drag || e.pointerId!==drag.id || !enabled()) return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if (!moved && Math.hypot(dx,dy)<4) return;
+      moved=true;
+      svg.setPointerCapture(e.pointerId);
+      const scale=svg.viewBox.baseVal.width/svg.getBoundingClientRect().width;
+      rotate(dx*scale*.005,dy*scale*.004,drag.yaw,drag.pitch);
+    });
+    function end(e){if (drag && e.pointerId===drag.id) drag=null;}
+    for(const event of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(event,end);
+    svg.addEventListener('pointerleave',e=>{if(!moved) end(e);});
+    svg.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false;}},true);
+    svg.addEventListener('dblclick',()=>{if(enabled()){reset();draw();}});
+    // Letter keys leave the slide remote's arrow keys available for stepping.
+    svg.addEventListener('keydown',e=>{
+      if(!enabled() || e.altKey || e.ctrlKey || e.metaKey) return;
+      const step={a:[-.10,0],d:[.10,0],w:[0,.08],s:[0,-.08]}[e.key.toLowerCase()];
+      if(step){rotate(...step);e.preventDefault();}
+      if(e.key==='0'){reset();draw();e.preventDefault();}
+    });
+  }
+  function install(key, view, draw) {
+    const lab=labs[key], planar=lab.svg, init=lab.init;
+    lab.btns=[{k:'flat',label:'平面图',on:'立体图'},...(lab.btns||[])];
+    lab.init=function(L){
+      if(init) init(L);
+      svgCamera(L.svg,L.st,view,()=>update(L,'drag'),()=>!L.st.flat);
+    };
+    lab.svg=function(L,sol){
+      L.svg.classList.toggle('is-flat',!!L.st.flat);
+      if(L.st.flat) return planar.call(this,L,sol);
+      return '<title>拖动转动视角 · 双击还原</title>'+draw(L,sol);
+    };
+  }
+
+  // The wire runs north (-z) above the compass. Directly below it, its field is west (-x).
+  function oersted(L) {
+    const P=project(L.st,480,309), h=81;
+    const disk=y=>samples(88,t=>[180*Math.cos(t),y,180*Math.sin(t)]);
+    function support(z){
+      const foot=samples(32,t=>[20*Math.cos(t),-15,z+17*Math.sin(t)]);
+      return path(P,foot,'space-base',true)+path(P,[[0,-13,z],[0,h,z]],'space-post');
+    }
+    let s=support(-246)+path(P,disk(-14),'space-base',true)+path(P,disk(-3),'space-top',true);
+    const phi=Math.atan(.6*L.x);
+    const tip=(d,w=0)=>[-d*Math.sin(phi)+w*Math.cos(phi),3,-d*Math.cos(phi)-w*Math.sin(phi)];
+    s+=path(P,[tip(0,-16),tip(144),tip(0,16)],'nN',true)
+      +path(P,[tip(0,-16),tip(-144),tip(0,16)],'nS',true);
+    const [cx,cy]=P(tip(0)); s+='<circle class="pv0" cx="'+n1(cx)+'" cy="'+n1(cy)+'" r="6"/>';
+    s+=label(P,tip(110),'N','tN bd',24,12,36);
+    // A separate north arrow stays on the compass plane as the camera moves.
+    s+=arrow(P,[249,0,48],[249,0,-78],'gy','ink')+label(P,[249,0,-89],'北','tx cj',0,-11);
+    const wire=[[0,h,286],[0,h,-286]];
+    s+=support(246)+path(P,wire,'wr thick')+flow(P,wire);
+    if(Math.abs(L.x)>.04){
+      const sign=Math.sign(L.x), a=[0,h,-192+sign*40], b=[0,h,-192];
+      s+=head(P,a,b,'cf',18)+label(P,b,it('I'),'tI',22,-7);
+    }
+    L.flows={m:L.x};
+    return s;
+  }
+  install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
+
+  // In one plane all three circles are concentric, and are viewed along the same normal.
+  function wireField(L) {
+    const P=project(L.st,480,312), sign=L.st.rev?-1:1;
+    let rear='',front='',marks='';
+    const rim=(r,t)=>[r*Math.cos(t),0,r*Math.sin(t)];
+    for(const r of [85,161,235]){
+      const at=t=>rim(r,t), a=L.st.yaw;
+      rear+=path(P,samples(48,at,a+Math.PI,a+tau),'fl');
+      front+=path(P,samples(48,at,a,a+Math.PI),'fl');
+      for(const t of [a+.5*Math.PI,a+1.5*Math.PI])
+        marks+=head(P,at(t+sign*.25),at(t),'fa',13);
+    }
+    const wire=[[0,-249,0],[0,249,0]];
+    L.flows={m:sign*2};
+    return rear+path(P,wire,'wr thick')+flow(P,wire)+front+tags(marks)
+      +head(P,[0,sign*148,0],[0,sign*197,0],'cf',20)
+      +label(P,[0,sign*197,0],it('I'),'tI',32,11);
+  }
+  install('wire',[.37,.52,-1.5,1.5,.12,1.34],wireField);
+
+  // Meridional streamlines of circular currents. Integrate Biot–Savart around each
+  // turn, then use mirror symmetry about x=0 to close the return path smoothly.
+  const fields=new Map();
+  function coilField(solenoid) {
+    if(fields.has(solenoid)) return fields.get(solenoid);
+    const r=solenoid?69:108, turns=solenoid?Array.from({length:9},(_,i)=>(i-4)*36):[0];
+    const cosines=Array.from({length:32},(_,i)=>Math.cos(tau*(i+.5)/32));
+    function unit(x,y) {
+      let bx=0,by=0;
+      for(const x0 of turns) for(const c of cosines) {
+        const dx=x-x0, w=(dx*dx+y*y+r*r-2*y*r*c)**-1.5;
+        bx+=(r*r-y*r*c)*w; by+=r*c*dx*w;
+      }
+      const length=Math.hypot(bx,by);
+      return [bx/length,by/length];
+    }
+    const curves=[];
+    for(const y0 of (solenoid?[180,610]:[181,500])){
+      let x=0,y=y0;
+      const half=[[0,y,0]], h=3;
+      for(let i=0;i<1500;i++){
+        const [ax,ay]=unit(x,y), [bx,by]=unit(x+h*ax/2,y+h*ay/2);
+        const [cx,cy]=unit(x+h*bx/2,y+h*by/2),[dx,dy]=unit(x+h*cx,y+h*cy);
+        const nx=x+h*(ax+2*bx+2*cx+dx)/6, ny=y+h*(ay+2*by+2*cy+dy)/6;
+        if(x<0 && nx>=0){half.push([0,y+(ny-y)*(-x)/(nx-x),0]);break;}
+        x=nx;y=ny;half.push([x,y,0]);
+      }
+      const full=half.concat(half.slice(1,-1).reverse().map(([x,y])=>[-x,y,0]));
+      curves.push(full,full.map(([x,y])=>[x,-y,0]));
+    }
+    fields.set(solenoid,curves);return curves;
+  }
+  function coil(L) {
+    const P=project(L.st,480,312), sol=L.tab==='sol', sign=L.st.rev?-1:1;
+    const turns=sol?9:1, r=sol?69:108;
+    const at=t=>[sol?(t/tau-turns/2)*36:0, r*Math.cos(t), r*Math.sin(t)];
+    let back='',front='',field='',marks='';
+    for(let i=0;i<turns;i++){
+      // The near and far halves surround the meridional field-line plane.
+      const near=samples(34,at,i*tau,i*tau+Math.PI);
+      const far=samples(34,at,i*tau+Math.PI,(i+1)*tau);
+      back+=path(P,far,'space-wire-back')+flow(P,far);
+      front+=path(P,near,'space-wire-front')+flow(P,near);
+    }
+    for(const pts of coilField(sol)){
+      field+=path(P,pts,'fl',true);
+      const [x,y]=pts[0];marks+=head(P,[x+sign*36,y,0],[x,y,0],'fa',10);
+      if(Math.abs(y)>300){
+        const middle=pts[pts.length/2];
+        marks+=head(P,[-sign*30,middle[1],0],[0,middle[1],0],'fa',9);
+      }
+    }
+    field+=path(P,[[-336,0,0],[336,0,0]],'fl');
+    marks+=head(P,[-sign*42,0,0],[sign*12,0,0],'fa',13)
+      +head(P,[sign*237,0,0],[sign*284,0,0],'fa',13);
+    if(sol) marks+=label(P,[sign*300,0,0],'N','tN bd',0,-16)+label(P,[-sign*300,0,0],'S','tS bd',0,-16);
+    const t=(sol?4:0)*tau+Math.PI*.45;
+    front+=head(P,at(t-sign*.32),at(t),'cf',15)+label(P,at(t),it('I'),'tI',17,35);
+    L.flows={m:sign*2};
+    return back+field+tags(marks)+front;
+  }
+  install('coil',[.60,.18,.25,1.03,.08,.55],coil);
+
+  function loopNeedle(L) {
+    const P=project(L.st,480,289), sign=L.st.rev?-1:1;
+    const at=t=>[190*Math.cos(t),190*Math.sin(t),0], ring=samples(100,at);
+    L.flows={m:sign*2};
+    let s=path(P,ring,'wr thick')+flow(P,ring);
+    for(const t of [Math.PI/2,Math.PI*1.5]) s+=head(P,at(t-sign*.33),at(t),'cf',20);
+    s+=label(P,at(.20),it('I'),'tI',31,0);
+    const point=d=>[0,0,d*sign], side=h=>[0,h,0];
+    const needle=path(P,[side(15),point(-137),side(-15)],'nS',true)
+      +path(P,[side(15),point(137),side(-15)],'nN',true)
+      +label(P,point(147),'N','tN bd',0,-12)+label(P,point(-147),'S','tS bd',0,-12);
+    s+=tx(480,52,'从正面看：'+(sign>0?'逆时针':'顺时针'),'tx cj',38);
+    // A face-on field symbol anchors the statement to the observer in the question.
+    const symbol='<circle class="fl" cx="298" cy="562" r="18"/>'+(sign>0?'<circle class="fa" cx="298" cy="562" r="5"/>':'<path class="xm" d="M290 554l16 16m0 -16l-16 16"/>');
+    return s+tags(needle+symbol+tx(523,576,sign>0?'N 极朝向观察者':'N 极背向观察者','tB cj bd',38));
+  }
+  install('exloop',[.67,.22,.28,1.18,-.38,.55],loopNeedle);
+
+  function forces(L,sol) {
+    let s='';
+    L.flows={m:L.x};
+    for(const [idx,center,name] of [[1,255,'甲'],[2,713,'乙']]){
+      const P=project(L.st,center,263), key='F'+idx, len=sol[key]*122;
+      const half=305*L.p.l;
+      // B is directed away from the front (-z); with I along +x the force is +y.
+      for(const x of (idx===1?[-145,-87,-29,29,87,145]:[-116,0,116]))
+        s+=arrow(P,[x,0,86],[x,0,-86],'fl','fa',10);
+      const wire=[[-half,0,0],[half,0,0]];
+      s+=path(P,wire,'wr thick')+flow(P,wire)+head(P,[half-40,0,0],[half,0,0],'cf',14)
+        +label(P,[half,0,0],it('I'),'tI',18,28,36);
+      s+=element(key,arrow(P,[0,0,0],[0,len,0],'inks','ink',Math.min(13,len/3))
+        +label(P,[0,len,0],it('F'),'tx',-16,-8));
+      s+=label(P,[-143,0,-90],it('B'),'tB',-6,-12,36)+tx(center,58,name,'tx cj',38);
+    }
+    return s;
+  }
+  install('fil',[.51,.54,.26,.85,.24,.82],forces);
+
+  function flux(L) {
+    const P=project(L.st,403,193), angle=L.x*Math.PI/180;
+    const c=L.x===90?0:Math.cos(angle), s=Math.sin(angle);
+    const r=75*Math.sqrt(L.p.S/.2), xp=254;
+    const face=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[-u*r*s,u*r*c,v*r]);
+    const shadow=face.map(([,y,z])=>[xp,y,z]);
+    // The field, projection rays and reference direction are all parallel to +x.
+    let field='';
+    const step=46*Math.sqrt(.5/L.p.B);
+    for(let i=-Math.floor(117/step);i<=Math.floor(117/step);i++)
+      field+=arrow(P,[-320,i*step,-54],[370,i*step,-54],'space-field','fa',8);
+    let guides='';
+    for(let i=0;i<4;i++) guides+=path(P,[face[i],shadow[i]],'space-guide');
+    const n=[121*c,121*s,0];
+    let normal=arrow(P,[0,0,0],n,'inks','ink',12)+label(P,n,'法线','tx cj',4,-13,36);
+    if(L.x>=12){
+      normal+=path(P,[[0,0,0],[104,0,0]],'gy dash')
+        +path(P,samples(32,t=>[63*Math.cos(t),63*Math.sin(t),0],0,angle),'gy')
+        +label(P,[88*Math.cos(angle/2),88*Math.sin(angle/2),0],it('θ'),'tx',12,9,36);
+    }
+    return field+label(P,[370,0,-54],it('B'),'tB',32,12)+guides
+      +element('Sp',path(P,shadow,'space-shadow',true)+label(P,[xp,0,-r],it('S')+'′','tA',25,25))
+      +element('Phi',path(P,face,'space-face',true)+label(P,[s*r,-c*r,r],it('S'),'tx',-17,25))
+      +normal;
+  }
+  install('flux',[-.59,.37,-.82,-.30,.22,.44],flux);
+  install('exturn',[-.59,.37,-.82,-.30,.22,.44],flux);
+
+  function rail(L) {
+    const P=project(L.st,360,215), left=-232, right=280, bar=left+900*L.x, z=95;
+    let s='';
+    for(const x of [-170,-22,126,274]){
+      s+=arrow(P,[x,90,-42],[x,-59,-42],'space-field','fa',10);
+    }
+    s+=path(P,[[left,0,-z],[bar,0,-z],[bar,0,z],[left,0,z]],'space-area',true)
+      +path(P,[[right,0,-z],[left,0,-z],[left,0,z],[right,0,z]],'wr');
+    const [gx,gy]=P([left,0,0]);
+    s+='<circle class="space-top" cx="'+n1(gx)+'" cy="'+n1(gy)+'" r="20"/>'+tx(gx,gy+9,'G','tx',26);
+    s+=path(P,[[bar,0,-z-14],[bar,0,z+14]],'acs')
+      +label(P,[bar,0,z+14],'A','tx',8,37)
+      +label(P,[bar,0,-z-14],'B','tx',0,-12)
+      +label(P,[left,0,-z],'C','tx',-17,-12)
+      +label(P,[left,0,z],'D','tx',-19,36)
+      +label(P,[274,90,-42],it('B'),'tB',25,32);
+    return s+dial(L,838,210,82);
+  }
+  install('rail',[.48,.60,.29,.65,.40,.78],rail);
+
+  function magnet(L) {
+    const P=project(L.st,349,205), r=77, start=99, pitch=18, turns=8;
+    const at=t=>[start+t/tau*pitch,-r*Math.cos(t),-r*Math.sin(t)];
+    let back='',front='';
+    for(let i=0;i<turns;i++){
+      back+=path(P,samples(24,at,i*tau,i*tau+Math.PI),'space-wire-back');
+      front+=path(P,samples(24,at,i*tau+Math.PI,(i+1)*tau),'space-wire-front');
+    }
+    const tip=-69+10*L.x, split=tip-120, tail=tip-240, hh=24, hw=26;
+    let block='';
+    for(const [a,b,cls] of [[tail,split,'south'],[split,tip,'north']]){
+      block+=path(P,[[a,-hh,hw],[b,-hh,hw],[b,hh,hw],[a,hh,hw]],'space-pole '+cls,true)
+        +path(P,[[a,hh,hw],[b,hh,hw],[b,hh,-hw],[a,hh,-hw]],'space-pole cap '+cls,true);
+    }
+    // Positive yaw views the left end of the magnet.
+    block+=path(P,[[tail,hh,hw],[tail,-hh,hw],[tail,-hh,-hw],[tail,hh,-hw]],'space-pole cap south',true)
+      +label(P,[tail+59,0,hw],'S','space-pole-letter',0,11,36)
+      +label(P,[split+59,0,hw],'N','space-pole-letter',0,11,36);
+    let leads='';
+    for(const [t,y,x] of [[0,384,878],[turns*tau,351,799]]){
+      const [ex,ey]=P(at(t));
+      leads+='<path class="wr" d="M'+n1(ex)+' '+n1(ey)+'V'+y+'H'+x+'V279"/>';
+    }
+    return leads+back+block+front+dial(L,838,210,82);
+  }
+  install('mag2',[.46,.26,.23,.76,.09,.43],magnet);
+
+  // Textbook Fig. 13.3-3: A lies inside B. Only A has a battery, switch and rheostat.
+  function nested(L,flat) {
+    const P=project(flat?{yaw:0,pitch:0}:L.st,420,164);
+    const A=t=>[52*Math.cos(t+Math.PI),-35+142*t/(6*tau),52*Math.sin(t+Math.PI)];
+    const B=t=>[100*Math.cos(t),-67+108*t/(6*tau),100*Math.sin(t)];
+    function winding(f,nearSecond,nearClass,farClass) {
+      let near='',far='';
+      for(let i=0;i<6;i++){
+        const h=i*tau, a=samples(22,f,h,h+Math.PI), b=samples(22,f,h+Math.PI,h+tau);
+        near+=path(P,nearSecond?b:a,nearClass);
+        far+=path(P,nearSecond?a:b,farClass);
+      }
+      return {near,far};
+    }
+    const inner=winding(A,true,'space-inner','space-inner back');
+    const outer=winding(B,false,'space-wire-front','space-wire-back');
+    const point=p=>P(p).map(n1).join(' ');
+    const aHigh=point(A(6*tau)),aLow=point(A(0)),bHigh=point(B(6*tau)),bLow=point(B(0));
+    const toBattery='M'+aHigh+'H72V342H115';
+    const toSwitch='M'+aLow+'H283V269H393V342H244';
+    const on=L.st.sw;
+    let circuit='<path class="wr" d="'+toBattery+'M142 342H187'+toSwitch+'"/>'+
+      '<path class="flow" data-b="m" d="'+toSwitch+'M187 342H142M115 342H72V'+n1(P(A(6*tau))[1])+'H'+n1(P(A(6*tau))[0])+'"/>'+
+      '<path class="wr" d="M117 317V367"/><path class="wr thick" d="M138 330V354"/>'+
+      '<path class="wr" d="M187 342L'+(on?'244 342':'239 315')+'"/>'+
+      '<circle class="ink" cx="187" cy="342" r="5"/><circle class="ink" cx="244" cy="342" r="5"/>'+
+      parts.resBox(321,342,77)+'<g class="varr"><line x1="275" y1="375" x2="354" y2="316"/><polygon points="365,308 357,324 349,315"/></g>'+
+      '<path class="wr" d="M'+bHigh+'H681V311H800V279M'+bLow+'V375H878V279"/>';
+    L.flows={m:(L.st.Ia||0)*4};
+    return circuit+outer.far+inner.far+inner.near+outer.near
+      +label(P,[-55,111,0],'A','tI bd',-21,-8)
+      +label(P,[106,55,0],'B','tx bd',18,0)+dial(L,838,210,82);
+  }
+  labs.ab.svg=L=>nested(L,true);
+  install('ab',[.31,.38,.12,.60,.16,.66],L=>nested(L,false));
+
+  // Two transverse components, with E(y) × B(z) along the direction of propagation (+x).
+  function wave(L) {
+    const P=project(L.st,487,212), wavelength=309, phase=L.st.phase||0;
+    function fields(x) {
+      const a=110*Math.sin(tau*(x+280)/wavelength-phase);
+      return [[x,a,0],[x,0,a]];
+    }
+    let s=arrow(P,[-365,0,0],[421,0,0],'wr','ink',13)
+      +label(P,[421,0,0],it('c'),'tx',18,24);
+    const ends=[[],[]];
+    for(let i=0;i<=160;i++){
+      const f=fields(-280+i*620/160);
+      for(let k=0;k<2;k++) ends[k].push(f[k]);
+    }
+    for(let x=-280;x<=340;x+=wavelength/12){
+      const f=fields(x);
+      s+=path(P,[[x,0,0],f[0]],'rw sp')+path(P,[[x,0,0],f[1]],'bw sp');
+    }
+    s+=path(P,ends[0],'rw')+path(P,ends[1],'bw');
+    const O=[-346,0,0],e=[-346,106,0],b=[-346,0,112];
+    s+=arrow(P,O,e,'rw','cf')+label(P,e,it('E'),'tI',-23,14)
+      +arrow(P,O,b,'bw','fa')+label(P,b,it('B'),'tB',-14,36);
+    const ruler=project(L.st,487,212), a=ruler([-280,0,0]), z=ruler([-280+wavelength,0,0]);
+    // Two periods fill the window at every frequency. This scale bar gives the
+    // physical length of one period, including when the range spans many decades.
+    const y=367, exp=api.sci(3e8/10**L.x).replace(/<sup>(.*?)<\/sup>/,'<tspan baseline-shift="super" font-size="21">$1</tspan>');
+    s+='<path class="gy" d="M'+n1(a[0])+' '+(y-7)+'v14m0 -7H'+n1(z[0])+'m0 -7v14"/>';
+    return s+tx((a[0]+z[0])/2,y+42,it('λ')+' = '+exp+' m','tx',32)
+      +tx(912,45,bandOf(10**L.x),'tx cj',36,'end');
+  }
+  labs.wave.btns=[{k:'playing',label:'播放波形',on:'暂停波形'}];
+  install('wave',[-.46,.37,-.65,-.20,.18,.43],wave);
+  labs.wave.tick=function(L,dt){
+    if(!L.st.playing) return;
+    L.st.elapsed=(L.st.elapsed||0)+dt;
+    if(L.st.elapsed<1/24) return;
+    L.st.phase=((L.st.phase||0)+L.st.elapsed*1.7)%tau;L.st.elapsed=0;
+    // Only the illustration moves. The table and the frequency stay at their readings.
+    L.svg.innerHTML=L.c.svg(L);
+  };
+
+  // The worked example stays a full-width slide, with the figure anchored in its original text object.
+  // Find the current SVG after editor migration, duplication, undo or reopening an export.
+  return function prismActivity(slide) {
+    const state={step:0};
+    let current=null;
+    const view=[-.58,.37,-1.18,-.40,.24,.82];
+    function draw(){
+      const P=project(state,305,226);
+      const v={C:[-66,-55,-55],N:[-66,65,-55],E:[54,65,-55],F:[54,-55,-55],
+               D:[-66,-55,105],M:[-66,65,105]};
+      const faces=[['MNCD',1],['NEFC',2],['MEFD',3]];
+      let s='';
+      for(const [name,step] of faces){
+        s+=path(P,[...name].map(k=>v[k]),state.step===step?'space-prism-selected':'space-prism-face',true);
+      }
+      if(state.step===3){
+        s+=path(P,[...faces[0][0]].map(k=>v[k]),'space-shadow',true);
+        for(const [a,b] of [['E','N'],['F','C']]) s+=path(P,[v[a],v[b]],'space-guide');
+      }
+      for(const [k,dx,dy] of [['M',-15,-10],['N',-15,-9],['E',17,-7],['F',16,19],['D',-12,29],['C',-4,31]])
+        s+=label(P,v[k],it(k),'tx',dx,dy,43);
+      const axes=[['x',[174,-55,-55]],['y',[-66,136,-55]],['z',[-66,-55,186]]];
+      for(const [k,tip] of axes){
+        s+=arrow(P,v[{x:'F',y:'N',z:'D'}[k]],tip,'gy','ink',7)+label(P,tip,it(k),'tx',k==='z'?-15:9,k==='y'?-6:20,38);
+      }
+      s+=arrow(P,[-25,-122,92],[113,-122,92],'acs','acf',11)+label(P,[67,-122,92],it('B'),'tA',0,28);
+      current.innerHTML='<title>拖动转动三棱柱 · 双击还原</title>'+s;
+    }
+    function sync(){
+      const svg=slide.querySelector('svg[data-prism]');
+      if(!svg) return;
+      if(svg!==current){
+        current=svg;
+        svgCamera(svg,state,view,draw,()=>!slide.closest('.edit-mode'));
+      }
+      draw();
+    }
+    sync();
+    return {onStep({step,editing}){state.step=editing?0:step;sync();}};
+  };
+};
