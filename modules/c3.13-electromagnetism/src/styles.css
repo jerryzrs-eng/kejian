@@ -239,8 +239,8 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acs{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round} .acf{fill:var(--acc)}
 .acs.thin{stroke-width:3;stroke-dasharray:9 8}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
-.tgo{opacity:0;transition:opacity .3s}
-.tags-on .tgo{opacity:1}
+.tgo,.loop-pole{opacity:0;transition:opacity .3s}
+.tags-on .tgo,.tags-on .loop-pole{opacity:1}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}

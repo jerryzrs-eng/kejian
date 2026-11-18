@@ -66,6 +66,34 @@ const {chromium} = require('playwright');
       }
     }
 
+    await go('ex-loop');
+    await slide.locator('.bTags').click();
+    // Hit-test the two visible crossings. The wire covers the back half and
+    // the front half covers the wire, even when current reversal swaps N and S.
+    for(let view=0;view<2;view++){
+      if(view) await orbit();
+      for(const reversed of [false,true]){
+        if(reversed) await press('rev');
+        const hits=await svg.evaluate(node=>{
+          const wire=node.querySelector('.wr.thick');
+          return [...node.querySelectorAll('.loop-pole')].map(pole=>{
+            const [x1,y1,xt,yt,x2,y2]=pole.getAttribute('d').match(/-?[\d.]+/g).map(Number);
+            const x0=(x1+x2)/2,y0=(y1+y2)/2,overlap=[];
+            for(let i=0;i<=150;i++){
+              const t=i/150,p=new DOMPoint(x0+t*(xt-x0),y0+t*(yt-y0));
+              if(wire.isPointInStroke(p)&&pole.isPointInFill(p)) overlap.push(p);
+            }
+            if(!overlap.length) return 'missing crossing';
+            const p=overlap[Math.floor(overlap.length/2)].matrixTransform(node.getScreenCTM());
+            const top=document.elementsFromPoint(p.x,p.y).find(n=>n===wire||n===pole);
+            return top===wire?'wire':top===pole?pole.classList[0]:'missing hit';
+          });
+        });
+        assert.deepEqual(hits,['wire',reversed?'nS':'nN']);
+      }
+      await press('rev');
+    }
+
     await go('p6');
     const ring=await svg.locator('.fl').first().getAttribute('d');
     const tip=()=>svg.locator('.tgo polygon').first().getAttribute('transform');

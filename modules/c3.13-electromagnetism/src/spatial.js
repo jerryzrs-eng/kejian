@@ -203,19 +203,24 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     const P=project(L.st,480,289), sign=L.st.rev?-1:1;
     const at=t=>[190*Math.cos(t),190*Math.sin(t),0], ring=samples(100,at);
     L.flows={m:sign*2};
-    let s=path(P,ring,'wr thick')+flow(P,ring);
+    // The loop is in the z=0 plane. Throughout this camera range the viewer
+    // is on its +z side, independently of which pole points towards them.
+    function half(z){
+      const pole=z*sign>0?'nN':'nS';
+      return path(P,[[0,15,0],[0,0,z],[0,-15,0]],pole+' loop-pole',true);
+    }
+    let s=half(-137)+path(P,ring,'wr thick')+flow(P,ring);
     for(const t of [Math.PI/2,Math.PI*1.5]) s+=head(P,at(t-sign*.33),at(t),'cf',20);
     s+=label(P,at(.20),it('I'),'tI',31,0);
-    const point=d=>[0,0,d*sign], side=h=>[0,h,0];
-    const needle=path(P,[side(15),point(-137),side(-15)],'nS',true)
-      +path(P,[side(15),point(137),side(-15)],'nN',true)
-      +label(P,point(147),'N','tN bd',0,-12)+label(P,point(-147),'S','tS bd',0,-12);
+    s+=half(137);
+    const poles=label(P,[0,0,147*sign],'N','tN bd',0,-12)
+      +label(P,[0,0,-147*sign],'S','tS bd',0,-12);
     s+=tx(480,52,'从正面看：'+(sign>0?'逆时针':'顺时针'),'tx cj',38);
     // A face-on field symbol anchors the statement to the observer in the question.
     const symbol='<circle class="fl" cx="298" cy="562" r="18"/>'+(sign>0?'<circle class="fa" cx="298" cy="562" r="5"/>':'<path class="xm" d="M290 554l16 16m0 -16l-16 16"/>');
-    return s+tags(needle+symbol+tx(523,576,sign>0?'N 极朝向观察者':'N 极背向观察者','tB cj bd',38));
+    return s+tags(poles+symbol+tx(523,576,sign>0?'N 极朝向观察者':'N 极背向观察者','tB cj bd',38));
   }
-  install('exloop',[.67,.22,.28,1.18,-.38,.55],loopNeedle);
+  install('exloop',[1.08,.22,.28,1.18,-.38,.55],loopNeedle);
 
   function forces(L,sol) {
     let s='';
