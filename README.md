@@ -4,6 +4,7 @@
 
 | 章节 | 构建产物 | 页数 |
 | --- | --- | ---: |
+| 电磁振荡与电磁波 | [打开课件](dist/sc2.4-electromagnetic-oscillations.html) | 29 |
 | 交变电流 | `dist/sc2.3-alternating-current.html` | 36 |
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |

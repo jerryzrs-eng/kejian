@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="author" content="OpenAI Codex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="sjbz-doc" content="sc2.4-em-oscillations-full">
+<meta name="sjbz-rev" content="0">
+<title>第四章　电磁振荡与电磁波</title>
+<!-- courseware:styles -->
+</head><body>
+<div id="stage"><div id="slides">
+
+<section class="slide" data-sid="opening" data-title="电磁振荡与电磁波">
+  <div class="left">
+    <div class="kicker">选择性必修第二册　第四章</div>
+    <h1 class="title">电磁振荡与<br>电磁波</h1>
+    <p class="kicker">课件制作　OpenAI Codex</p>
+    <p class="lead">在距地球约 60 亿千米处，旅行者 1 号回望地球，拍下了一个暗淡的蓝点。</p>
+    <p class="lead step" data-step="1">这张照片靠电磁波传回地球。要产生持续的电磁波，怎样让电路中的<span class="chip">电流持续变化</span>？</p>
+  </div>
+  <div class="right"><nav class="secMap" aria-label="章节目录">
+    <button class="sec" data-target="scope"><b>1</b>电磁振荡</button>
+    <button class="sec" data-target="induction"><b>2</b>电磁场与电磁波</button>
+    <button class="sec" data-target="open-circuit"><b>3</b>无线电波的发射和接收</button>
+    <button class="sec" data-target="sun"><b>4</b>电磁波谱</button>
+  </nav></div>
+</section>
+
+<section class="slide" data-sid="scope" data-title="观察电压波形" data-acc="inc">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">观察电压波形</h2>
+    <p class="lead">电容器通过线圈放电时，两端电压降到零以后还会怎样变化？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>把电压传感器并联在电容器两端。开关接电源，给电容器充电。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>把开关掷向线圈，观察电压波形。</div></div>
+    <div class="card key step" data-step="3">电压反复变号，振幅逐渐减小。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="scope" data-tab="open"></div></div>
+</section>
+
+<section class="slide" data-sid="discharge" data-title="电容器放电">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">电容器放电</h2>
+    <p class="lead">把充好电的电容器 <i>C</i> 与线圈 <i>L</i> 接成 <i>LC</i> 振荡电路。忽略能量损耗，刚接通时，电流有多大？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>开始放电时，极板带电最多，电流为零。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>由于线圈的自感作用，电流逐渐增大，极板上的电荷逐渐减少。</div></div>
+    <div class="card key step" data-step="3">极板电荷量为零时，<span class="chip">电流最大</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="discharge"></div></div>
+</section>
+
+<section class="slide" data-sid="recharge" data-title="反向充电">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">反向充电</h2>
+    <p class="lead">放电完毕，极板上已经没有净电荷。线圈中的电流会立即消失吗？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>由于线圈的自感作用，电流仍沿原方向流动，并逐渐减小。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>原先带正电的上极板逐渐带上负电，下极板逐渐带上正电。</div></div>
+    <div class="card key step" data-step="3"><span class="chip">反向充电</span>完毕时，极板带电最多，电流减为零。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="recharge"></div></div>
+</section>
+
+<section class="slide" data-sid="cycle" data-title="一次完整的电磁振荡">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">一次完整的电磁振荡</h2>
+    <p class="lead"><i>q</i> 表示上极板的电荷量，上方导线中向右为电流 <i>i</i> 的正方向。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>反向充电完毕，再次放电时电流向哪边流？</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>大小和方向都做周期性迅速变化的电流叫作振荡电流。</div></div>
+    <div class="card key step" data-step="3">电流 <i>i</i>、电荷量 <i>q</i>、电场强度 <i>E</i>、磁感应强度 <i>B</i> 的周期性变化称为<span class="chip">电磁振荡</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="cycle"></div></div>
+</section>
+
+<section class="slide" data-sid="energy" data-title="能量到哪里去了？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">能量到哪里去了？</h2>
+    <p class="lead">电容器放电完毕时，极板间的电场消失了。原来储存在电场中的能量去了哪里？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>放电时，电场减弱，电流增大，线圈中的磁场增强。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>反向充电时，电流减小，极板间的电场重新增强。</div></div>
+    <div class="card key step" data-step="3">理想 <i>LC</i> 电路中，电场能与磁场能周期性地相互转化。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="energy"></div></div>
+</section>
+
+<section class="slide" data-sid="loss" data-title="振幅为什么减小？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">振幅为什么减小？</h2>
+    <p class="lead">回看实验中的电压波形。一个周期后，为什么电压峰值比原来低？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>电阻使部分电能转化为内能，电路还向外辐射电磁波。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>电路储存的能量逐渐减少，振幅随之减小。</div></div>
+    <div class="card key step" data-step="3">适时补充损耗的能量，可以维持<span class="chip">等幅振荡</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="loss"></div></div>
+</section>
+
+<section class="slide" data-sid="period" data-title="什么决定振荡的快慢？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">什么决定振荡的快慢？</h2>
+    <p class="lead">固定电感，增大电容。在相同时间内，波峰变多了还是变少了？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>完成一次振荡的时间叫周期 <i>T</i>，单位时间内的振荡次数叫频率 <i>f</i>。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>增大电容或电感，周期变长，频率降低。</div></div>
+    <div class="card key step" data-step="3">理想 <i>LC</i> 电路的固有周期与固有频率<span class="fm em-equation"><i>T</i> = 2π<span class="sq"><span class="sqs">√</span><span class="sqb"><i>LC</i></span></span></span><span class="fm em-equation"><i>f</i> = <span class="fr"><span>1</span><span><i>T</i></span></span> = <span class="fr"><span>1</span><span>2π<span class="sq"><span class="sqs">√</span><span class="sqb"><i>LC</i></span></span></span></span></span></div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="period"></div></div>
+</section>
+
+<section class="slide" data-sid="frequency" data-title="可调电容能覆盖哪些频率？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">可调电容能覆盖哪些频率？</h2>
+    <p class="lead">线圈的电感为 30 μH。电容可在 1.2～270 pF 之间调节，求振荡频率的范围。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>电容越小，频率越高。代入公式时，1 μH = 10<sup>−6</sup> H，1 pF = 10<sup>−12</sup> F。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>取 1.2 pF，频率约为 26.5 MHz。取 270 pF，频率约为 1.77 MHz。</div></div>
+    <div class="card key step" data-step="3">频率范围约为<br><span class="fm">1.77 × 10<sup>6</sup> ～ 2.65 × 10<sup>7</sup> Hz</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="frequency"></div></div>
+</section>
+
+<section class="slide" data-sid="liquid" data-title="从频率读出液面变化" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 1 节　电磁振荡</div>
+    <h2 class="title">从频率读出液面变化</h2>
+    <p class="lead">两块固定的竖直极板伸入不导电液体。用它们和固定线圈组成振荡电路。液面降低时，频率会怎样变化？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>极板面积、板间距不变。液面降低，板间被液体填充的部分减少。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>电容减小，完成一次充放电所需的时间缩短。</div></div>
+    <div class="card key step" data-step="3">液面降低，振荡的固有频率<span class="chip">升高</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="liquid"></div></div>
+</section>
+
+<section class="slide" data-sid="induction" data-title="没有导线，电场还在吗？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 2 节　电磁场与电磁波</div>
+    <h2 class="title">没有导线，电场还在吗？</h2>
+    <p class="lead">磁场垂直纸面向外。当磁场增强时，放在其中的闭合导线环里会出现什么？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>环中产生感应电流。促使自由电荷定向移动的是电场。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>移去导线环，同样变化的磁场仍会在周围空间产生电场。</div></div>
+    <div class="card key step" data-step="3"><span class="chip">变化的磁场产生电场</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="induction"></div></div>
+</section>
+
+<section class="slide" data-sid="displacement" data-title="变化的电场会产生什么？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 2 节　电磁场与电磁波</div>
+    <h2 class="title">变化的电场会产生什么？</h2>
+    <p class="lead">电容器充电时，导线里有电流。两极板之间没有导电通路，这里会有磁场吗？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>上极板带正电时，板间电场从上极板指向下极板。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>充电时板间电场增强；放电时电场减弱，周围磁场的方向相反。</div></div>
+    <div class="card key step" data-step="3">麦克斯韦提出，<span class="chip">变化的电场产生磁场</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="displacement"></div></div>
+</section>
+
+<section class="slide" data-sid="wave" data-title="电磁场怎样向远处传播？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 2 节　电磁场与电磁波</div>
+    <h2 class="title">电磁场怎样向远处传播？</h2>
+    <p class="lead">观察黑点处的电场和磁场怎样一起变化。转动视角，比较两者与传播方向的关系。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>变化的电场和磁场相互联系。电磁场向远处传播，形成电磁波。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在真空中，<i>E</i> 与 <i>B</i> 相互垂直，也都垂直于传播方向。</div></div>
+    <div class="card key step" data-step="3">真空中电磁波以光速 <i>c</i> 传播，<span class="fm"><i>c</i> = <i>λf</i></span>。麦克斯韦由此预言，光就是电磁波。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="wave"></div></div>
+</section>
+
+<section class="slide" data-sid="hertz" data-title="赫兹怎样检验预言？" data-acc="inc">
+  <div class="left">
+    <div class="kicker">第 2 节　电磁场与电磁波</div>
+    <h2 class="title">赫兹怎样检验预言？</h2>
+    <p class="lead">发射器和有缺口的接收环之间没有导线相连。发射端出现火花时，接收环的缺口会有什么现象？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>发射端放电，迅速变化的电磁场向外传播。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>电磁波到达导线环，环中产生感应电动势，缺口也出现火花。</div></div>
+    <div class="card key step" data-step="3">赫兹还观察到反射、干涉等现象，测得波速等于光速，证实了麦克斯韦的预言。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="hertz"></div></div>
+</section>
+
+<section class="slide" data-sid="field-energy" data-title="电磁波带走了什么？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 2 节　电磁场与电磁波</div>
+    <h2 class="title">电磁波带走了什么？</h2>
+    <p class="lead">太阳与地球之间有广阔的真空，地球却能接收到太阳辐射的能量。这说明了什么？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>发射电磁波时，能量从波源向外辐射。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>波到达吸收体，能量从电磁场传给物体。</div></div>
+    <div class="card key step" data-step="3">电磁场具有能量。场和由原子、分子构成的实物都是物质存在的形式。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="field-energy"></div></div>
+</section>
+
+<section class="slide" data-sid="open-circuit" data-title="怎样把能量辐射出去？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 3 节　无线电波的发射和接收</div>
+    <h2 class="title">怎样把能量辐射出去？</h2>
+    <p class="lead">普通 <i>LC</i> 电路的场主要集中在哪里？逐渐拉开两极板，观察电场分布。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>普通振荡电路的电场集中在极板间，磁场集中在线圈内。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>拉开极板，减小正对面积，场便向外扩展。广播用开放电路的线圈两端分别接天线和地线。</div></div>
+    <div class="card key step" data-step="3">有效发射需要足够高的振荡频率，还要使电磁场分布到足够大的空间。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="open-circuit"></div></div>
+</section>
+
+<section class="slide" data-sid="modulation" data-title="让载波带上声音" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 3 节　无线电波的发射和接收</div>
+    <h2 class="title">让载波带上声音</h2>
+    <p class="lead">高频载波本身重复同一种振动。怎样让接收者从中读出声音信号的变化？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>调幅时，载波的振幅随信号变化，波的疏密保持不变。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>调频时，载波的频率随信号变化，振幅保持不变。</div></div>
+    <div class="card key step" data-step="3">让载波随所传信号改变的过程叫作<span class="chip">调制</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="modulation"></div></div>
+</section>
+
+<section class="slide" data-sid="tuning" data-title="怎样选中一个电台？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 3 节　无线电波的发射和接收</div>
+    <h2 class="title">怎样选中一个电台？</h2>
+    <p class="lead">天线上有多种频率的感应电流。调节接收电路的固有频率，哪一个台的响应最强？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>固有频率与入射电磁波频率相同时，该波引起的振荡电流最强，这就是电谐振。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>改变可调电容，使电路对所需频率发生电谐振，这个过程叫作调谐。</div></div>
+    <div class="card key step" data-step="3">固定电感，减小电容，就能调向<span class="chip">更高频率</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="tuning"></div></div>
+</section>
+
+<section class="slide" data-sid="demod" data-title="从高频电流还原声音" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 3 节　无线电波的发射和接收</div>
+    <h2 class="title">从高频电流还原声音</h2>
+    <p class="lead">调谐选出了一个电台。得到的仍是调制过的高频电流，原来的声音信号藏在哪里？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>调幅波的包络随原来的声音信号变化。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>从调制波中还原信号叫作解调。对调幅波解调也叫检波。</div></div>
+    <div class="card key step" data-step="3">还原的音频电信号经放大，送入扬声器即可重现声音。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="demod"></div></div>
+</section>
+
+<section class="slide" data-sid="television" data-title="一幅画面如何传到远方？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 3 节　无线电波的发射和接收</div>
+    <h2 class="title">一幅画面如何传到远方？</h2>
+    <p class="lead">摄像机前的景物发出的光，怎样变成远处屏幕上的图像？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>摄像机把光信号变成电信号，经调制后传送。伴音也转换为电信号传送。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>电视信号可经地面无线电、有线网络或卫星传播。</div></div>
+    <div class="card key step" data-step="3">接收端解调后，图像信号送到显示器，伴音信号送到扬声器。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="television"></div></div>
+</section>
+
+<section class="slide" data-sid="sun" data-title="同一个太阳，两幅图像" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">同一个太阳，两幅图像</h2>
+    <p class="lead">用可见光和波长为 21.1 nm 的紫外线观测太阳，两幅图像能看到同样的细节吗？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>切换观测波段，可以看到太阳大气的不同结构。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>太阳向外辐射多种波长的电磁波，可见光只是其中一部分。</div></div>
+    <div class="card key step" data-step="3">把电磁波按波长或频率顺序排列，就得到<span class="chip">电磁波谱</span>。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="sun"></div></div>
+</section>
+
+<section class="slide" data-sid="spectrum" data-title="沿着电磁波谱寻找" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">沿着电磁波谱寻找</h2>
+    <p class="lead">从无线电波向 γ 射线移动，波长和频率分别怎样变化？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>依次经过无线电波、红外线、可见光、紫外线、X 射线和 γ 射线。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在真空中，各波段的传播速度相同。</div></div>
+    <div class="card key step" data-step="3">波长越短，频率越高。波段不同，特征和用途也不同。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="spectrum"></div></div>
+</section>
+
+<section class="slide" data-sid="radio" data-title="无线电波的不同波段" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">无线电波的不同波段</h2>
+    <p class="lead">广播、移动通信和射电望远镜都用到无线电波。它们利用无线电波做什么？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>技术上通常把波长大于 1 mm、频率低于 300 GHz 的电磁波称为无线电波。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>从长波到微波，波长逐渐缩短。微波方向性好，可用于通信和雷达测距。</div></div>
+    <div class="card key step" data-step="3">射电望远镜接收天体自身辐射的无线电波，帮助我们研究天体。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="radio"></div></div>
+</section>
+
+<section class="slide" data-sid="infrared" data-title="没有可见光，怎样测温？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">没有可见光，怎样测温？</h2>
+    <p class="lead">红外体温计没有接触皮肤，它接收到的能量来自哪里？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>物体都辐射红外线。同一物体温度升高时，红外辐射增强。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>探测器接收红外辐射，把强弱变化转换为电信号。</div></div>
+    <div class="card key step" data-step="3">利用红外辐射可以非接触测温，也可以遥感监测森林火情。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="infrared"></div></div>
+</section>
+
+<section class="slide" data-sid="visible" data-title="波长改变，颜色怎样改变？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">波长改变，颜色怎样改变？</h2>
+    <p class="lead">把可见光的波长从长到短调节，观察单色光的颜色。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>人眼能直接感知的电磁波叫作可见光，真空波长约为 400～760 nm。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>由红光到紫光，波长逐渐缩短，频率逐渐升高。</div></div>
+    <div class="card key step" data-step="3">不同波长的单色光可以组合。阳光就含有多种色光。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="visible"></div></div>
+</section>
+
+<section class="slide" data-sid="ultraviolet" data-title="看不见的光，怎样留下痕迹？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">看不见的光，怎样留下痕迹？</h2>
+    <p class="lead">有些防伪标记在普通光下很难看清。在紫外线照射下会发生什么？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>紫外线的波长比紫光短，约为 5～370 nm，人眼不能直接看见。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>一些物质受到紫外线照射会发出可见的荧光，可以据此进行防伪鉴别。</div></div>
+    <div class="card key step" data-step="3">紫外线也可用于灭菌消毒。过强的照射会损伤眼睛和皮肤。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="ultraviolet"></div></div>
+</section>
+
+<section class="slide" data-sid="xgamma" data-title="为什么能看到体内的结构？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">第 4 节　电磁波谱</div>
+    <h2 class="title">为什么能看到体内的结构？</h2>
+    <p class="lead">观察教材中的胸部 X 射线照片。为什么一张照片能呈现出不同组织的轮廓？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>X 射线的穿透本领强，不同组织对它的吸收不同，形成明暗差异。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>γ 射线能量高、穿透本领强，可用于治疗某些癌症。</div></div>
+    <div class="card key step" data-step="3">X 射线与 γ 射线也可用于检测金属构件内部的缺陷。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="xgamma"></div></div>
+</section>
+
+<section class="slide" data-sid="order" data-title="把四种电磁波排成一列" data-acc="dec">
+  <div class="left">
+    <div class="kicker">复习与提高</div>
+    <h2 class="title">把四种电磁波排成一列</h2>
+    <p class="lead">广播短波、微波炉的微波、DVD 的可见激光和人体透视用的 X 射线，频率怎样排列？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>先确定每个实例在电磁波谱中的位置。</div></div>
+    <div class="card key step" data-step="2">频率从低到高依次是短波、微波、可见光、X 射线。</div>
+  </div>
+  <div class="right"><div class="sort-task"></div></div>
+</section>
+
+<section class="slide" data-sid="antenna" data-title="手机天线应设计多长？" data-acc="dec">
+  <div class="left">
+    <div class="kicker">复习与提高</div>
+    <h2 class="title">手机天线应设计多长？</h2>
+    <p class="lead">手机接收频率为 8.00 × 10<sup>8</sup> Hz 的信号。单端天线长为载波波长的四分之一时，感应电动势最大。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>用真空波速与载波频率求出波长。<span class="fm em-equation"><i>λ</i> = <span class="fr"><span><i>c</i></span><span><i>f</i></span></span> = 0.375 m</span></div></div>
+    <div class="card key step" data-step="2">取四分之一波长，天线长约 9.38 cm。</div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="antenna"></div></div>
+</section>
+</div><!-- courseware:shell -->
+</div><!-- courseware:scripts -->
+</body></html>
