@@ -271,3 +271,28 @@ div.sec{height:164px;margin-bottom:18px}
 .secMap{margin-top:54px}
 
 #bar .bl{min-width:0;overflow:visible}
+
+/* 本章立体演示沿用原有的电流、磁场和投影色。 */
+.space-view{cursor:grab;touch-action:none}
+.space-view:active{cursor:grabbing}
+.space-view.is-flat{cursor:default}
+#stage:not(.edit-mode) .layer svg[data-prism]{pointer-events:auto}
+.space-label{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.space-base,.space-top{fill:var(--card);stroke:var(--ink2);stroke-width:2.5}
+.space-top{fill:var(--paper)}
+.space-wire-front,.space-wire-back{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.space-wire-back{stroke:var(--ink2);stroke-width:4}
+.space-field{fill:none;stroke:var(--dec);stroke-width:2.5;opacity:.78}
+.space-guide{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:7 7}
+.space-shadow,.space-area,.space-prism-selected{fill:var(--acc-bg,var(--dec-bg));stroke:var(--acc,var(--dec));stroke-width:3}
+.space-face,.space-prism-face{fill:var(--card);fill-opacity:.63;stroke:var(--wire);stroke-width:4;stroke-linejoin:round}
+.space-prism-face{fill:none;stroke-width:2.5}
+.space-pole{stroke:var(--wire);stroke-width:1.5;stroke-linejoin:round}
+.space-pole.north{fill:var(--inc)}.space-pole.south{fill:var(--dec)}
+.space-pole.cap{filter:brightness(.82)}
+.space-pole-letter{fill:var(--paper);font-weight:bold;stroke:none}
+.space-inner{fill:none;stroke:var(--inc);stroke-width:4.5;stroke-linecap:round}
+.space-inner.back{opacity:.66}
+.space-post{fill:none;stroke:var(--ink2);stroke-width:5;stroke-linecap:round}
+.gtitle .fr{font-size:.70em}
+.gtitle .fr>span{line-height:1.02}

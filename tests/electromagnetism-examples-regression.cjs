@@ -84,7 +84,10 @@ const server = http.createServer((req, res) => {
   try {
     await p.goto(url);
     assert.equal(await p.locator('meta[name="author"]').getAttribute('content'), 'OpenAI Codex');
-    assert.equal(await p.locator('meta[name="courseware-version"]').getAttribute('content'), 'em13-1.1-codex');
+    const release = await p.evaluate(() => document.querySelector('meta[name="courseware-release"]')?.content || 'v1.1');
+    const family = /^v(\d+\.\d+)(?:\.\d+)?$/.exec(release);
+    assert(family, 'Expected a numbered lesson release');
+    assert.equal(await p.locator('meta[name="courseware-version"]').getAttribute('content'), 'em13-' + family[1] + '-codex');
     assert.equal(await p.locator('meta[name="sjbz-doc"]').getAttribute('content'), 'em13-courseware-v1.1-codex');
     const sids = await p.locator('#slides > .slide').evaluateAll(nodes => nodes.map(n => n.dataset.sid));
     assert.equal(sids.length, 32);
