@@ -116,17 +116,20 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   }
   install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
 
-  // In one plane all three circles are concentric, and are viewed along the same normal.
+  // The projected and face-on views sample the same four field lines.
   function wireField(L) {
     const P=project(L.st,480,312), sign=L.st.rev?-1:1;
     let rear='',front='',marks='';
     const rim=(r,t)=>[r*Math.cos(t),0,r*Math.sin(t)];
-    for(const r of [85,161,235]){
+    for(const r of labs.wire.radii){
       const at=t=>rim(r,t), a=L.st.yaw;
       rear+=path(P,samples(48,at,a+Math.PI,a+tau),'fl');
       front+=path(P,samples(48,at,a,a+Math.PI),'fl');
-      for(const t of [a+.5*Math.PI,a+1.5*Math.PI])
-        marks+=head(P,at(t+sign*.25),at(t),'fa',13);
+      for(const t of [a+Math.PI/4,a+5*Math.PI/4]){
+        const [x,y]=P(at(t));
+        const [u,v]=P([r*Math.cos(t)+sign*Math.sin(t),0,r*Math.sin(t)-sign*Math.cos(t)]);
+        marks+=ah(x,y,Math.atan2(v-y,u-x)*180/Math.PI,11,'fa');
+      }
     }
     const wire=[[0,-249,0],[0,249,0]];
     L.flows={m:sign*2};

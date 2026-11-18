@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.2.1</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.2.2</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -719,7 +719,7 @@ div.sec{height:164px;margin-bottom:18px}
 .gtitle .fr>span{line-height:1.02}
 
 </style>
-<meta name="courseware-release" content="v1.2.1">
+<meta name="courseware-release" content="v1.2.2">
 <meta name="courseware-version" content="em13-1.2-codex">
 </head>
 <body>
@@ -2730,17 +2730,20 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   }
   install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
 
-  // In one plane all three circles are concentric, and are viewed along the same normal.
+  // The projected and face-on views sample the same four field lines.
   function wireField(L) {
     const P=project(L.st,480,312), sign=L.st.rev?-1:1;
     let rear='',front='',marks='';
     const rim=(r,t)=>[r*Math.cos(t),0,r*Math.sin(t)];
-    for(const r of [85,161,235]){
+    for(const r of labs.wire.radii){
       const at=t=>rim(r,t), a=L.st.yaw;
       rear+=path(P,samples(48,at,a+Math.PI,a+tau),'fl');
       front+=path(P,samples(48,at,a,a+Math.PI),'fl');
-      for(const t of [a+.5*Math.PI,a+1.5*Math.PI])
-        marks+=head(P,at(t+sign*.25),at(t),'fa',13);
+      for(const t of [a+Math.PI/4,a+5*Math.PI/4]){
+        const [x,y]=P(at(t));
+        const [u,v]=P([r*Math.cos(t)+sign*Math.sin(t),0,r*Math.sin(t)-sign*Math.cos(t)]);
+        marks+=ah(x,y,Math.atan2(v-y,u-x)*180/Math.PI,11,'fa');
+      }
     }
     const wire=[[0,-249,0],[0,249,0]];
     L.flows={m:sign*2};
@@ -3170,16 +3173,23 @@ LABS.mag={h:620,tabs:[['ndl','小磁针'],['line','磁感线']],
 
 /* ---- 直线电流 ---- */
 LABS.wire={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
-  svg:function(L){var up=!L.st.rev,s='',cx=190,k,cy,t,a,sg=up?1:-1;
-    [180,310,440].forEach(function(cy){s+='<path class="fl" d="M'+(cx-126)+' '+cy+'A126 34 0 0 1 '+(cx+126)+' '+cy+'"/>';});
-    s+='<path class="wr thick" d="M'+cx+' 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>';
-    [180,310,440].forEach(function(cy){s+='<path class="fl" d="M'+(cx-126)+' '+cy+'A126 34 0 0 0 '+(cx+126)+' '+cy+'"/>';
-      t=62*Math.PI/180;a=Math.atan2(-34*Math.cos(t),126*Math.sin(t))*180/Math.PI;
-      s+='<g class="tgo">'+ah(cx+sg*126*Math.cos(t),cy+34*Math.sin(t),sg>0?a:180-a,13,'fa')+'</g>';});
-    s+=ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42);
-    var ox=690,oy=310;
-    [56,108,170,240].forEach(function(r){s+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+r+'"/>';
-      s+='<g class="tgo">'+ah(ox,oy-r,up?180:0,13,'fa')+ah(ox,oy+r,up?0:180,13,'fa')+'</g>';});
+  // For a long straight wire B varies as 1/r. Equal flux through successive
+  // radial strips of equal axial length gives a geometric sequence of radii.
+  radii:Array.from({length:4},(_,i)=>240*Math.pow(0.6,3-i)),
+  svg:function(L){var up=!L.st.rev,cx=190,cy=310,ox=690,oy=310;
+    var rear='',front='',sideMarks='',top='',topMarks='';
+    for(const r of this.radii){
+      const rx=r*.70,ry=rx*.44;
+      const arc='M'+n1(cx-rx)+' '+cy+'A'+n1(rx)+' '+n1(ry)+' 0 0 ';
+      rear+='<path class="fl" d="'+arc+'1 '+n1(cx+rx)+' '+cy+'"/>';
+      front+='<path class="fl" d="'+arc+'0 '+n1(cx+rx)+' '+cy+'"/>';
+      const t=Math.PI/4,angle=Math.atan2(-ry*Math.cos(t),rx*Math.sin(t))*180/Math.PI;
+      sideMarks+=ah(cx+rx*Math.cos(t),cy+ry*Math.sin(t),angle+(up?0:180),9,'fa');
+      top+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+n1(r)+'"/>';
+      topMarks+=ah(ox,oy-r,up?180:0,12,'fa')+ah(ox,oy+r,up?0:180,12,'fa');
+    }
+    var s=rear+'<path class="wr thick" d="M190 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>'+front+
+      ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42)+top+'<g class="tgo">'+sideMarks+topMarks+'</g>';
     s+=curSym(ox,oy,22,up);L.flows={m:2};return s;}};
 
 /* ---- 环形电流、通电螺线管（过轴线的截面） ---- */

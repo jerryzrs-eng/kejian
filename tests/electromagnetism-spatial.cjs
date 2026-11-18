@@ -95,12 +95,31 @@ const {chromium} = require('playwright');
     }
 
     await go('p6');
-    const ring=await svg.locator('.fl').first().getAttribute('d');
-    const tip=()=>svg.locator('.tgo polygon').first().getAttribute('transform');
-    const initial=await tip();await press('rev');
-    assert.equal(await svg.locator('.fl').first().getAttribute('d'),ring);
-    const angle=t=>Number(t.match(/rotate\(([^)]+)\)/)[1])*Math.PI/180;
-    assert(Math.cos(angle(await tip())-angle(initial))<-.95,'field tangent reverses');
+    function checkRings(radii){
+      assert.equal(radii.length,4);
+      const gaps=radii.slice(1).map((r,i)=>r-radii[i]);
+      assert(gaps[0]>0 && gaps[1]>gaps[0] && gaps[2]>gaps[1],'field lines thin out with radius');
+    }
+    const arcRadii=()=>svg.locator('path.fl').evaluateAll(paths=>paths.map(p=>p.getBBox().width/2));
+    const arrowAngles=()=>svg.locator('.tgo polygon').evaluateAll(tips=>tips.map(p=>p.transform.baseVal.getItem(1).angle));
+    for(const flat of [false,true]){
+      if(flat) await press('flat');
+      const arcs=await arcRadii();
+      assert.equal(arcs.length,8);
+      const radii=arcs.slice(0,4);
+      checkRings(radii);
+      assert.deepEqual(arcs.slice(4),radii);
+      if(flat){
+        const plan=await svg.locator('circle.fl').evaluateAll(c=>c.map(p=>p.r.baseVal.value));
+        checkRings(plan);
+        for(let i=0;i<4;i++) assert(Math.abs(radii[i]/radii[3]-plan[i]/plan[3])<.001);
+      }
+      const before=await arrowAngles();await press('rev');
+      assert.deepEqual(await arcRadii(),arcs);
+      const after=await arrowAngles();
+      assert.equal(after.length,flat?12:8);
+      after.forEach((angle,i)=>assert(Math.cos((angle-before[i])*Math.PI/180)<-.999,'field tangent reverses'));
+    }
     await go('p7');await slide.locator('.tb[data-tab="sol"]').click();
     const poles=()=>svg.locator('text.tN').getAttribute('x');
     const n=Number(await poles());await press('rev');assert(Number(await poles())<n);
