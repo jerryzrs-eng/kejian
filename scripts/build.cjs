@@ -7,6 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const ID = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
+const READING_RESUME_STYLE = 'shared/ui/reading-resume.css';
 
 function sourcePath(relative, allowed) {
   if (typeof relative !== 'string' || !relative || path.isAbsolute(relative)) throw new Error(`Expected a repository-relative path: ${relative}`);
@@ -28,6 +29,12 @@ function manifests() {
       const filename = `modules/${entry.name}/src/module.json`;
       const manifest = JSON.parse(read(filename));
       if (!ID.test(manifest.id) || manifest.id !== entry.name) throw new Error(`Invalid module id in ${filename}`);
+      if (manifest.standalone !== undefined) {
+        if (typeof manifest.standalone !== 'string' || path.posix.dirname(manifest.standalone) !== `modules/${manifest.id}` || !manifest.standalone.endsWith('.html')) {
+          throw new Error(`Invalid standalone courseware source in ${filename}`);
+        }
+        return manifest;
+      }
       for (const key of ['template', 'styles', 'scripts']) {
         if (key === 'template' ? typeof manifest[key] !== 'string' : !Array.isArray(manifest[key]) || manifest[key].some(item => typeof item !== 'string')) {
           throw new Error(`Invalid ${key} in ${filename}`);
@@ -66,14 +73,34 @@ function outputPath(id) {
   if (fs.existsSync(filename) && fs.lstatSync(filename).isSymbolicLink()) throw new Error(`Output must not be a symlink: ${filename}`);
   return filename;
 }
-function render(manifest) {
+// The uploaded sc2.2 deck already embeds a working runtime. Insert only the
+// shared reading-position hooks so its navigation and chapter code stay intact.
+function renderStandalone(manifest) {
+  let html = read(manifest.standalone, item => item === manifest.standalone).replace(/\r\n/g, '\n');
+  function insertBefore(anchor, text) { html = substitute(html, anchor, text + anchor); }
+  insertBefore('</style>', read(READING_RESUME_STYLE) + '\n');
+  insertBefore('/* ================= 舞台缩放 ================= */',
+    `config.moduleId=${JSON.stringify(manifest.id)};\n${expandIncludes('shared/core/reading-position.js')}\n`);
+  html = substitute(html, '  renderFooter();\n}\nfunction go(i,s){', '  renderFooter();\n  positionReadingResume();\n}\nfunction go(i,s){');
+  insertBefore('applyStep();drawInk();closeTray();closeToc();closeThumbs();', 'rememberReadingPosition();');
+  html = substitute(html, "slides[0].classList.add('active');applyStep();drawInk();",
+    "slides[0].classList.add('active');rememberReadingPosition();applyStep();drawInk();");
+  html = substitute(html, "slides[cur].classList.add('active');st=0;applyStep();drawInk();",
+    "slides[cur].classList.add('active');st=0;rememberReadingPosition();applyStep();drawInk();");
+  insertBefore('restoreInk();', 'var restoredReadingPage=restoreReadingPosition();\n');
+  html = substitute(html, "slides[0].classList.add('active');\n", "slides[cur].classList.add('active');\n");
+  html = substitute(html, 'checkDraft();',
+    'checkDraft();\nif(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();');
+  return html;
+}
+function renderModular(manifest) {
   const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
   let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
-  const styles = manifest.styles.map(item => read(item, allowed)).join('\n');
+  const styles = [...manifest.styles, READING_RESUME_STYLE].map(item => read(item, allowed)).join('\n');
   if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
   const runtime = expandIncludes('shared/core/runtime.js');
   let script = [runtime, ...manifest.scripts.map(item => read(item, allowed)),
-    `Courseware.start(Object.assign(${JSON.stringify(manifest.config)}, {createChapter: Courseware.chapters[${JSON.stringify(manifest.id)}]}));`
+    `Courseware.start(Object.assign(${JSON.stringify(manifest.config)}, {moduleId: ${JSON.stringify(manifest.id)}, createChapter: Courseware.chapters[${JSON.stringify(manifest.id)}]}));`
   ].join('\n');
   new vm.Script(script, { filename: `${manifest.id}.bundle.js` });
   script = script.replace(/<\/script/gi, '<\\/script');
@@ -81,6 +108,10 @@ function render(manifest) {
   html = substitute(html, '<!-- courseware:shell -->', read('shared/ui/shell.html'));
   html = substitute(html, '<!-- courseware:scripts -->', `<script>\n${script}\n</script>`);
   if (/<!--\s*courseware:/.test(html)) throw new Error('Unresolved courseware template marker');
+  return html;
+}
+function render(manifest) {
+  const html = manifest.standalone ? renderStandalone(manifest) : renderModular(manifest);
   const { inspectHTML } = require('./validate.cjs');
   inspectHTML(html, `${manifest.id}.html`);
   return html;

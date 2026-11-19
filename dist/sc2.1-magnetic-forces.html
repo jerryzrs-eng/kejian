@@ -515,6 +515,42 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .shared-inquiry .el{cursor:pointer}
 .shared-inquiry .el.focus{filter:drop-shadow(0 0 7px var(--fc))}
 
+#readingResume{
+  --resume-duration:10s;
+  --resume-bottom:106px;
+  position:absolute;left:50%;bottom:calc(var(--resume-bottom) + var(--resume-lift, 0px));z-index:12;
+  display:flex;align-items:center;gap:12px;height:52px;padding:0 10px 2px 14px;
+  border-radius:8px;background:#303030;color:#fff;box-shadow:0 3px 8px #0005;
+  transform:translateX(-50%);font-size:22px;white-space:nowrap;pointer-events:none;
+  animation:reading-resume-visibility var(--resume-duration) linear both;
+}
+.board-mode #readingResume,#black.show ~ #readingResume{visibility:hidden!important}
+#readingResume button{
+  height:34px;padding:0 12px;border:0;border-radius:6px;background:#ffffff14;
+  color:#c9e5ff;font-size:19px;font-weight:700;pointer-events:auto;
+}
+#readingResume.reading-resume-compact{height:28px;font-size:19px;}
+#readingResume.reading-resume-compact button{height:22px;font-size:17px;}
+#readingResume.reading-resume-compact .reading-resume-icon{width:18px;height:18px;}
+.reading-resume-icon{width:22px;height:22px;border:2px solid #c9e5ff;border-radius:50%;display:grid;place-items:center;}
+.reading-resume-icon::after{
+  content:"";width:9px;height:5px;margin-top:-2px;
+  border:solid #c9e5ff;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+.reading-resume-progress{
+  position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 8px 8px;overflow:hidden;background:#ffffff28;
+}
+.reading-resume-progress::after{
+  content:"";display:block;height:100%;background:#c9e5ff;transform-origin:left;
+  animation:reading-resume-countdown var(--resume-duration) linear both;
+}
+@keyframes reading-resume-visibility{
+  0%{opacity:0;visibility:visible}
+  1.5%,98.5%{opacity:1}
+  100%{opacity:0;visibility:hidden}
+}
+@keyframes reading-resume-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
 </style>
 </head><body><div id="stage"><div id="slides">
 <section class="slide lecture" data-sid="opening" data-title="安培力与洛伦兹力" data-anim='[{"id": "opening-body2", "fx": "fade", "with": false}, {"id": "opening-body3", "fx": "fade", "with": false}]'>
@@ -984,6 +1020,7 @@ function applyStep(){
     e.classList.toggle('a-hide',!!hide[id]);});
   activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
   renderFooter();
+  positionReadingResume();
 }
 function go(i,s){
   if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
@@ -992,6 +1029,7 @@ function go(i,s){
   activities(cur).forEach(stopActivity);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
   st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
+  rememberReadingPosition();
   applyStep();drawInk();closeTray();closeToc();closeThumbs();
   if(E.on) edEnterSlide();
 }
@@ -1005,6 +1043,72 @@ function renderFooter(){
   ['#bNext','#miniNext'].forEach(function(id){$(id).disabled=(cur===slides.length-1&&st===m);});
 }
 
+
+/* ================= 本地阅读位置 ================= */
+var readingPositionKey;
+function restoreReadingPosition(){
+  if(!config.moduleId) return null;
+  readingPositionKey='reading_position_'+config.moduleId;
+  var sid=load(readingPositionKey);
+  if(!sid) return null;
+  var index=idxOf(sid);
+  if(index<0) return null;
+  slides[cur].classList.remove('active');
+  cur=index;st=0;
+  return slides[cur];
+}
+function rememberReadingPosition(){
+  var sid=slides[cur].dataset.sid;
+  if(readingPositionKey&&sid) store(readingPositionKey,sid);
+}
+
+// Keep the notice centered, using the lowest available space above the toolbar.
+function positionReadingResume(){
+  var notice=$('#readingResume');if(!notice) return;
+  notice.classList.remove('reading-resume-compact');
+  var stageBox=stage.getBoundingClientRect(), box=notice.getBoundingClientRect();
+  var bottom=stageBox.bottom-parseFloat(getComputedStyle(notice).getPropertyValue('--resume-bottom'))*S;
+  var minTop=bottom-260*S, gap=S, rects=[], slide=slides[cur];
+  function collect(rect,element){
+    if(rect.width&&rect.height&&rect.left<box.right&&rect.right>box.left&&rect.bottom>minTop&&rect.top<bottom&&
+      getComputedStyle(element).visibility==='visible'&&!element.closest('.a-hide')) rects.push(rect);
+  }
+  var walker=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT),range=document.createRange();
+  for(var node=walker.nextNode();node;node=walker.nextNode()){
+    if(!node.textContent.trim()) continue;
+    range.selectNodeContents(node);
+    Array.prototype.forEach.call(range.getClientRects(),function(rect){collect(rect,node.parentElement);});
+  }
+  $$('button,input,select,textarea,canvas,svg,[role="button"]',slide).forEach(function(element){collect(element.getBoundingClientRect(),element);});
+  rects.sort(function(a,b){return b.bottom-a.bottom;});
+  function availableBottom(height){
+    var edge=bottom;
+    rects.forEach(function(rect){if(rect.top<edge&&rect.bottom>edge-height) edge=rect.top-gap;});
+    return edge;
+  }
+  var edge=availableBottom(box.height);
+  if(edge-box.height<minTop){
+    notice.classList.add('reading-resume-compact');
+    edge=availableBottom(notice.offsetHeight*S);
+  }
+  notice.style.setProperty('--resume-lift',Math.max(0,(bottom-edge)/S)+'px');
+}
+
+function showReadingResume(){
+  var notice=document.createElement('div');
+  notice.id='readingResume';
+  notice.innerHTML='<span class="reading-resume-icon" aria-hidden="true"></span>'+
+    '<span role="status">已跳转到上次关闭页面</span><button type="button">返回首页</button>'+
+    '<span class="reading-resume-progress" aria-hidden="true"></span>';
+  $('button',notice).addEventListener('click',function(){
+    if(!canNavigate()) return;
+    notice.remove();
+    go(0,0);
+  });
+  notice.addEventListener('animationend',function(e){if(e.target===notice) notice.remove();});
+  stage.appendChild(notice);
+  positionReadingResume();
+}
 
 /* ================= 批注 ================= */
 var ink=$('#ink'),ctx=ink.getContext('2d'),strokes={},active={};
@@ -1453,7 +1557,7 @@ function applyDraft(d){var map={},order=[];slides.forEach(function(sl){map[sl.da
   order.forEach(function(p){slidesBox.insertBefore(p.sl,ov);});
   slides=$$('.slide',slidesBox);
   order.forEach(function(p){var i=slides.indexOf(p.sl);layerOf(i).innerHTML=p.x.html;p.sl._anim=JSON.parse(p.x.anim);objs(i).forEach(renderObj);});
-  slides.forEach(function(s){s.classList.remove('active');});cur=0;st=0;slides[0].classList.add('active');applyStep();drawInk();
+  slides.forEach(function(s){s.classList.remove('active');});cur=0;st=0;slides[0].classList.add('active');rememberReadingPosition();applyStep();drawInk();
   E.dirty=true;if(E.on) edEnterSlide();}
 window.addEventListener('beforeunload',function(e){if(E.on) commit();if(E.dirty){e.preventDefault();e.returnValue='';}});
 
@@ -1750,7 +1854,7 @@ function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}i
   confirmBox('删除第 '+(cur+1)+' 页？','“'+(slides[cur].getAttribute('data-title')||'')+'”这一页及上面的全部内容都会删除，不能撤销。','删除本页',function(){
     var sl=slides[cur],sid=sl.dataset.sid;activities(cur).forEach(disposeActivity);sl.parentNode.removeChild(sl);slides=$$('.slide',slidesBox);
     E.hist=E.hist.filter(function(h){return h.sid!==sid;});E.fut=E.fut.filter(function(h){return h.sid!==sid;});
-    cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
+    cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;rememberReadingPosition();applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
 
 /* ---------- 动画窗格 ---------- */
 function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h='';
@@ -2122,9 +2226,10 @@ prepareContent();
 slides.forEach(mountContent);
 migrate();
 $$('.obj[data-id]').forEach(function(o){var m=/^o([0-9a-z]+)$/.exec(o.dataset.id);if(m) idc=Math.max(idc,parseInt(m[1],36));});
+var restoredReadingPage=restoreReadingPosition();
 restoreInk();
 applyTheme();
-slides[0].classList.add('active');
+slides[cur].classList.add('active');
 window.addEventListener('resize',fit);
 window.addEventListener('resize',function(){if(E.on) drawOv();});
 if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener) mq.addEventListener('change',applyTheme);}
@@ -2132,6 +2237,7 @@ fit();applyStep();requestAnimationFrame(loop);
 syncFullUI();syncPresentation();
 $$('button',stage).forEach(syncButtonState);
 checkDraft();
+if(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();
 
 
 };
@@ -2523,6 +2629,6 @@ return {mount(slide){
  }};
 };
 
-Courseware.start(Object.assign({"contentSelector":"[data-course-content]","legacyTextSelector":null,"sizes":[38,40,44,48,54,60,72,96],"textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--paper)","纸色"],["var(--card)","浅灰"],["var(--accent-bg)","浅蓝"]]}, {createChapter: Courseware.chapters["sc2.1-magnetic-forces"]}));
+Courseware.start(Object.assign({"contentSelector":"[data-course-content]","legacyTextSelector":null,"sizes":[38,40,44,48,54,60,72,96],"textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--paper)","纸色"],["var(--card)","浅灰"],["var(--accent-bg)","浅蓝"]]}, {moduleId: "sc2.1-magnetic-forces", createChapter: Courseware.chapters["sc2.1-magnetic-forces"]}));
 </script>
 </body></html>

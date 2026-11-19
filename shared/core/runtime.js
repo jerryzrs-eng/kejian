@@ -12,6 +12,7 @@ function load(k){try{return localStorage.getItem('sjbz_'+k);}catch(e){return nul
 
 
 /* @include shared/core/deck.js */
+/* @include shared/core/reading-position.js */
 /* @include shared/tools/ink.js */
 /* @include shared/tools/spotlight.js */
 /* @include shared/ui/presentation.js */

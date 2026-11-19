@@ -32,6 +32,7 @@ function applyStep(){
     e.classList.toggle('a-hide',!!hide[id]);});
   activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
   renderFooter();
+  positionReadingResume();
 }
 function go(i,s){
   if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
@@ -40,6 +41,7 @@ function go(i,s){
   activities(cur).forEach(stopActivity);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
   st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
+  rememberReadingPosition();
   applyStep();drawInk();closeTray();closeToc();closeThumbs();
   if(E.on) edEnterSlide();
 }

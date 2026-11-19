@@ -1,12 +1,13 @@
 # kejian：模块化开发，单 HTML 交付
 
-教师直接使用 `dist/` 下的 HTML，无需安装 Node、服务器或依赖。每份文件包含全部运行代码与样式，可复制到其他电脑离线使用。原章节 HTML 和 `references/` 教材原件保留，不作为构建输入。
+教师直接使用 `dist/` 下的 HTML，无需安装 Node、服务器或依赖。每份文件包含全部运行代码与样式，可复制到其他电脑离线使用。历史发布版与 `references/` 教材原件保留。电磁感应 `sc2.2` 的现行独立 HTML 由兼容构建生成新版，原文件保留。
 
 | 章节 | 构建产物 | 页数 |
 | --- | --- | ---: |
 | 电磁振荡与电磁波 | [打开课件](dist/sc2.4-electromagnetic-oscillations.html) | 29 |
 | 交变电流 | `dist/sc2.3-alternating-current.html` | 36 |
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
+| 电磁感应 | `dist/sc2.2.html` | 38 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |
 | 动量守恒 | `dist/sc3.1-momentum-conservation.html` | 32 |
 | 机械振动与机械波 | `dist/sc3.2-3-vibration-waves.html` | 47 |
@@ -14,6 +15,8 @@
 | 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 34 |
 
 基础操作与编辑功能以光学 v1.0 为准。章节布局、教学配色、数值模型、图表和例题各自维护。
+
+课件在浏览器本地按模块和页面 ID 保存阅读位置。再次打开时恢复到该页，并提供 10 秒内返回本课件第一页的操作。阅读位置留在当前浏览器的存储中，导出的 HTML 不包含阅读记录。
 
 ## 开发命令
 

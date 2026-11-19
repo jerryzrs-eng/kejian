@@ -78,9 +78,10 @@ prepareContent();
 slides.forEach(mountContent);
 migrate();
 $$('.obj[data-id]').forEach(function(o){var m=/^o([0-9a-z]+)$/.exec(o.dataset.id);if(m) idc=Math.max(idc,parseInt(m[1],36));});
+var restoredReadingPage=restoreReadingPosition();
 restoreInk();
 applyTheme();
-slides[0].classList.add('active');
+slides[cur].classList.add('active');
 window.addEventListener('resize',fit);
 window.addEventListener('resize',function(){if(E.on) drawOv();});
 if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener) mq.addEventListener('change',applyTheme);}
@@ -88,3 +89,4 @@ fit();applyStep();requestAnimationFrame(loop);
 syncFullUI();syncPresentation();
 $$('button',stage).forEach(syncButtonState);
 checkDraft();
+if(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();

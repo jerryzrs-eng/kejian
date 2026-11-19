@@ -64,24 +64,25 @@ function validate(requested = 'all') {
     const html = fs.readFileSync(file, 'utf8');
     inspectHTML(html, file);
     if (html !== render(manifest)) throw new Error(`Stale build: dist/${manifest.id}.html`);
-    // A source manifest may document its historical original; build inputs must
-    // remain in shared/ or this module's modules/<id>/src/, never read that original.
-    for (const input of [manifest.template, ...manifest.styles, ...manifest.scripts]) {
+    // Modular build inputs stay inside shared/ or the module source directory.
+    const inputs = manifest.standalone ? [] : [manifest.template, ...manifest.styles, ...manifest.scripts];
+    for (const input of inputs) {
       sourcePath(input, value => value.startsWith('shared/') || value.startsWith(`modules/${manifest.id}/src/`));
       if (input === manifest.original) throw new Error(`Build depends on historical original: ${input}`);
     }
-    if (manifest.original) {
-      const original = sourcePath(manifest.original);
+    const originalInput = manifest.standalone || manifest.original;
+    if (originalInput) {
+      const original = sourcePath(originalInput);
       const originalBytes = fs.readFileSync(original);
       if (manifest.originalSha256 && createHash('sha256').update(originalBytes).digest('hex') !== manifest.originalSha256) {
-        throw new Error(`Historical original differs from its baseline SHA-256: ${manifest.original}`);
+        throw new Error(`Original differs from its baseline SHA-256: ${originalInput}`);
       }
       // Compare against Git's tracked version, without fixing a historical SHA.
       // This protects checked-in originals even when the project adds new modules.
       let tracked;
-      try { tracked = execFileSync('git', ['show', `HEAD:${manifest.original}`], { cwd: ROOT, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }); }
-      catch (error) { throw new Error(`Cannot verify tracked original ${manifest.original}: ${error.message}`); }
-      if (!originalBytes.equals(tracked)) throw new Error(`Historical original was modified: ${manifest.original}`);
+      try { tracked = execFileSync('git', ['show', `HEAD:${originalInput}`], { cwd: ROOT, maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }); }
+      catch (error) { throw new Error(`Cannot verify tracked original ${originalInput}: ${error.message}`); }
+      if (!originalBytes.equals(tracked)) throw new Error(`Original was modified: ${originalInput}`);
     }
     console.log(`VALID dist/${manifest.id}.html: inline, reproducible, original preserved`);
   }

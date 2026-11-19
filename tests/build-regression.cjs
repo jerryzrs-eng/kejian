@@ -37,7 +37,8 @@ function staticContracts() {
     assert.equal(render(manifest), render(manifest), `构建不可复现：${manifest.id}`);
     assert(inspectHTML(html, manifest.id));
     snapshots.set(file, html);
-    for (const input of [manifest.template, ...manifest.styles, ...manifest.scripts]) {
+    const inputs = manifest.standalone ? [] : [manifest.template, ...manifest.styles, ...manifest.scripts];
+    for (const input of inputs) {
       assert(input.startsWith('shared/') || input.startsWith('modules/' + manifest.id + '/src/'), `构建读取历史原件：${input}`);
       assert.notEqual(input, manifest.original);
     }
@@ -194,6 +195,14 @@ async function scaffoldContract() {
     assert.equal((await journal(p)).filter(entry => entry.type === 'dispose').length,0, '普通导航不能永久释放页面');
     await p.keyboard.press('Home');
     pass('章节活动收到稳定分步通知，数字导航取整并限制范围，支持 end，翻页仅暂停');
+
+    await p.locator('.slide.active [data-go="1"]').click();
+    await p.reload();
+    assert.equal(await p.locator('.slide.active').getAttribute('data-sid'), 'explore');
+    assert.equal(await p.locator('#readingResume [role="status"]').textContent(), '已跳转到上次关闭页面');
+    await p.getByRole('button', { name: '返回首页' }).click();
+    assert.equal(await p.locator('.slide.active').getAttribute('data-sid'), 'intro');
+    pass('新章自动保存章节 API 导航位置，并可从恢复提示返回首页');
 
     async function insert(page, text) {
       await page.locator('#bEdit').click();

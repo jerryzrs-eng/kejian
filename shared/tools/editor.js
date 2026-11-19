@@ -252,7 +252,7 @@ function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}i
   confirmBox('删除第 '+(cur+1)+' 页？','“'+(slides[cur].getAttribute('data-title')||'')+'”这一页及上面的全部内容都会删除，不能撤销。','删除本页',function(){
     var sl=slides[cur],sid=sl.dataset.sid;activities(cur).forEach(disposeActivity);sl.parentNode.removeChild(sl);slides=$$('.slide',slidesBox);
     E.hist=E.hist.filter(function(h){return h.sid!==sid;});E.fut=E.fut.filter(function(h){return h.sid!==sid;});
-    cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
+    cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;rememberReadingPosition();applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
 
 /* ---------- 动画窗格 ---------- */
 function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h='';
