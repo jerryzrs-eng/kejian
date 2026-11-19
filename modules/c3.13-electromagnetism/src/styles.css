@@ -241,6 +241,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
 .tgo,.loop-pole{opacity:0;transition:opacity .3s}
 .tags-on .tgo,.tags-on .loop-pole{opacity:1}
+:is([data-lab="wire"],[data-lab="coil"]) .lab:not(.tags-on) :is(.fl,.tgo){visibility:hidden}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}

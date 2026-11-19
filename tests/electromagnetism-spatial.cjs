@@ -137,6 +137,15 @@ const {chromium} = require('playwright');
     }
 
     await go('p6');
+    const toggleField=()=>slide.locator('.bTags').click();
+    async function checkField(on){
+      const elements=svg.locator('.fl,.tgo polygon');
+      assert(await svg.locator('.fl').count()>0);
+      assert(await svg.locator('.tgo polygon').count()>0);
+      assert.equal(await elements.evaluateAll((nodes,on)=>nodes.every(n=>
+        (getComputedStyle(n).visibility==='visible')===on),on),true);
+      assert(await svg.locator('.cf,.cs').first().isVisible(),'current marker remains visible');
+    }
     function checkRings(radii){
       assert.equal(radii.length,4);
       const gaps=radii.slice(1).map((r,i)=>r-radii[i]);
@@ -146,6 +155,7 @@ const {chromium} = require('playwright');
     const arrowAngles=()=>svg.locator('.tgo polygon').evaluateAll(tips=>tips.map(p=>p.transform.baseVal.getItem(1).angle));
     for(const flat of [false,true]){
       if(flat) await press('flat');
+      await checkField(false);await toggleField();await checkField(true);
       const arcs=await arcRadii();
       assert.equal(arcs.length,8);
       const radii=arcs.slice(0,4);
@@ -161,8 +171,19 @@ const {chromium} = require('playwright');
       const after=await arrowAngles();
       assert.equal(after.length,flat?12:8);
       after.forEach((angle,i)=>assert(Math.cos((angle-before[i])*Math.PI/180)<-.999,'field tangent reverses'));
+      await checkField(true);await toggleField();await checkField(false);
     }
-    await go('p7');await slide.locator('.tb[data-tab="sol"]').click();
+    await go('p7');
+    for(const view of ['spatial','flat']){
+      if(view==='flat') await press('flat');
+      for(const tab of ['loop','sol']){
+        await slide.locator('.tb[data-tab="'+tab+'"]').click();
+        await checkField(false);await toggleField();await checkField(true);
+        await press('rev');await checkField(true);
+        await press('rev');await toggleField();await checkField(false);
+      }
+    }
+    await press('flat');await toggleField();
     const poles=()=>svg.locator('text.tN').getAttribute('x');
     const n=Number(await poles());await press('rev');assert(Number(await poles())<n);
     await go('p8');await setRange(1);
