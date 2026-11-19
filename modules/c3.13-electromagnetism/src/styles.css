@@ -322,7 +322,7 @@ div.sec{height:164px;margin-bottom:18px}
 .flux-controls{display:flex;align-items:center;justify-content:space-between;flex:none;padding:0 4px;margin-bottom:4px}
 .flux-switch{display:inline-flex;padding:3px;border-radius:32px;background:var(--card)}
 .flux-switch button{min-width:200px;height:54px;padding:0 18px;border:1px solid transparent;border-radius:28px;
-  font:32px "Times New Roman",Georgia,serif;background:transparent}
+  font-size:32px;background:transparent}
 #stage .flux-switch button[aria-pressed="true"]{background:var(--paper);border-color:var(--line);box-shadow:0 1px 4px var(--line)}
 #stage .flux-normal-toggle:disabled{opacity:.8;color:var(--ink2);border-style:dashed;cursor:default}
 .flux-sin-copy,.slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-cos-copy{display:none}
