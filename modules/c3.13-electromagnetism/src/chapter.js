@@ -191,9 +191,45 @@ LABS.fil={h:420,x:{min:0.5,max:5,step:0.1,def:2,name:'<i>I</i>',unit:'A'},p:{l:0
 
 /* ---- 磁通量 ---- */
 const fluxReset={k:'reset',label:'复位',title:'恢复默认立体视角，使线圈平面与磁场垂直',act:1};
+function initFluxControls(L){
+  L.st.normal={cos:false,sin:false};
+  L.svg.insertAdjacentHTML('beforebegin','<div class="flux-controls"><div class="flux-switch" role="group" aria-label="磁通量表示">'+
+    '<button type="button" data-formula="cos"><i>Φ</i> = <i>BS</i> cos <i>θ</i></button>'+
+    '<button type="button" data-formula="sin"><i>Φ</i> = <i>BS</i> sin <i>α</i></button></div>'+
+    '<button type="button" class="tg2 flux-normal-toggle">显示法线</button></div>');
+  const buttons=$$('.flux-switch button',L.root), normal=$('.flux-normal-toggle',L.root);
+  L.selectFluxFormula=mode=>{
+    L.st.formula=mode;
+    for(const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.formula===mode));
+  };
+  L.selectFluxFormula('cos');
+  for(const button of buttons) button.addEventListener('click',()=>{
+    L.selectFluxFormula(button.dataset.formula);
+    updateLab(L,'formula');
+  });
+  normal.addEventListener('click',()=>{
+    const mode=L.st.formula;
+    L.st.normal[mode]=!L.st.normal[mode];
+    updateLab(L,'normal');
+  });
+  L.syncNormalButton=()=>{
+    const mode=L.st.formula, forced=mode==='cos' && L.x!==0;
+    const shown=forced || L.st.normal[mode];
+    const label=forced?'法线已显示':shown?'隐藏法线':'显示法线';
+    if(normal.textContent!==label) normal.textContent=label;
+    normal.disabled=forced;
+    normal.title=forced?'余弦表示中，θ ≠ 0° 时显示法线':label;
+    return shown;
+  };
+}
+function fluxFactor(L){
+  return L.st.formula==='sin'?'sin <i>α</i>':'cos <i>θ</i>';
+}
 function setFluxAngle(L,key){
   stopSweep(L);
   if(key==='reset'){
+    L.selectFluxFormula('cos');
+    L.st.normal={cos:false,sin:false};
     L.resetView();
     if(L.st.flat) $('.bX[data-k="flat"]',L.root).click();
     L.x=L.c.x.def;
@@ -202,20 +238,14 @@ function setFluxAngle(L,key){
   }else setX(L,Number(key));
 }
 LABS.flux={h:420,x:{min:0,max:90,step:1,def:0,dec:0,name:'<i>θ</i>',unit:'°'},p:{B:0.5,S:0.2},
-  defs:[['B','<i>B</i>','T',0.2,1,0.1],['S','<i>S</i>','m²',0.1,0.4,0.05]],tag:'揭晓规律',btns:[fluxReset],act:setFluxAngle,
-  rows:[{k:'Sp',name:'投影面积 <i>S</i>′',unit:'m<sup>2</sup>',cls:'term',rel:'<i>S</i> cos <i>θ</i>'},{k:'Phi',name:'磁通量 <i>Φ</i>',unit:'Wb',cls:'acc',rel:'<i>BS</i> cos <i>θ</i>'}],
-  calc:function(L){var c=L.x===90?0:Math.cos(L.x*Math.PI/180),S=L.p.S;return {Sp:S*c,Phi:L.p.B*S*c};},
-  svg:function(L){var s='',d='',a='',gap=20/L.p.B,n=Math.floor(170/gap),k,y,th=L.x*Math.PI/180,h=96*Math.sqrt(L.p.S/0.2),
-      sx=h*Math.sin(th),sy=h*Math.cos(th),y1=210-sy,y2=210+sy;
-    for(k=-n;k<=n;k++){y=210+k*gap;d+='M50 '+n1(y)+'H876';a+=ah(884,y,0,11,'fa');}
-    s+='<path class="fl" d="'+d+'"/>'+a+tx(928,224,it('B'),'tB',42);
-    s+='<path class="gy dash" d="M480 '+n1(196-h)+'V'+n1(224+h)+'"/>';
-    if(L.x>=8) s+='<path class="gy" d="M480 150A60 60 0 0 1 '+n1(480+60*Math.sin(th))+' '+n1(210-60*Math.cos(th))+'"/>'+
-      '<rect class="pf" x="'+n1(480+104*Math.sin(th/2)-20)+'" y="'+n1(210-104*Math.cos(th/2)-24)+'" width="40" height="44"/>'+tx(480+104*Math.sin(th/2),210-104*Math.cos(th/2)+12,it('θ'),'tx',38);
-    s+='<g class="el" data-el="Sp"><path class="acs thin" d="M'+n1(480+sx)+' '+n1(y1)+'H718M'+n1(480-sx)+' '+n1(y2)+'H718"/>'+
-      '<path class="acs" d="M730 '+n1(y1)+'V'+n1(y2)+'"/><rect class="pf" x="748" y="184" width="62" height="52"/>'+tx(778,224,it('S')+'′','tA',40)+'</g>';
-    s+='<g class="el" data-el="Phi"><path class="acs" style="stroke-width:9" d="M'+n1(480+sx)+' '+n1(y1)+'L'+n1(480-sx)+' '+n1(y2)+'"/></g>';
-    return s;}};
+  defs:[['B','<i>B</i>','T',0.2,1,0.1],['S','<i>S</i>','m²',0.1,0.4,0.05]],tag:'揭晓规律',btns:[fluxReset],act:setFluxAngle,init:initFluxControls,
+  rows:[{k:'Sp',name:'投影面积 <i>S</i>′',unit:'m<sup>2</sup>',cls:'term',rel:L=>'<i>S</i> '+fluxFactor(L)},
+        {k:'Phi',name:'磁通量 <i>Φ</i>',unit:'Wb',cls:'acc',rel:L=>'<i>BS</i> '+fluxFactor(L)}],
+  calc:function(L){
+    const theta=L.x*Math.PI/180, cos=L.x===90?0:Math.cos(theta), sin=Math.sin(theta);
+    const Sp=L.p.S*cos;
+    return {theta,cos,sin,Sp,Phi:L.p.B*Sp};
+  }};
 
 /* ---- 电磁感应：共用 ---- */
 function induce(L,dt,phi,k){var s=L.st;if(s.phi==null) s.phi=phi;
@@ -331,15 +361,16 @@ LABS.exturn=Object.assign({},LABS.flux,{
   p:{B:0.5,S:0.2},defs:null,
   btns:[{k:'0',label:'0°',act:1},{k:'60',label:'60°',act:1},{k:'90',label:'90°',act:1},fluxReset],
   init:function(L){
+    initFluxControls(L);
     const [angles,display]=L.root.querySelector('.crow').children;
     for(const group of [angles,display]) group.setAttribute('role','group');
     angles.setAttribute('aria-label','转动角度');
     display.setAttribute('aria-label','演示显示');
     for(const button of display.querySelectorAll('[data-k="0"],[data-k="60"],[data-k="90"],.bSweep')) angles.appendChild(button);
   },
-  rows:[{k:'Sp',name:'投影面积比 <span class="fr"><span><i>S</i>′</span><span><i>S</i></span></span>',cls:'term',rel:'cos <i>θ</i>',f:f2},
-        {k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',rel:'cos <i>θ</i>',f:f2}],
-  calc:function(L){var c=Math.cos(L.x*Math.PI/180);if(Math.abs(c)<1e-12)c=0;return {Sp:c,Phi:c};}});
+  rows:[{k:'Sp',name:'投影面积比 <span class="fr"><span><i>S</i>′</span><span><i>S</i></span></span>',cls:'term',rel:fluxFactor,f:f2},
+        {k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',rel:fluxFactor,f:f2}],
+  calc:function(L){const sol=LABS.flux.calc(L);return {...sol,Sp:sol.cos,Phi:sol.cos};}});
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
