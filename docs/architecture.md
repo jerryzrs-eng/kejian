@@ -6,6 +6,8 @@
 
 构建读取每章 `modules/<章节目录>/src/module.json` 的显式依赖，用 Node 内置模块内联 CSS、操作界面和完整脚本，输出 `dist/<章节目录>.html`。构建不会读取历史课件；manifest 的 original / originalSha256 只用于校验原件。产物不含外部资源、运行时 import、CDN 或构建占位符。
 
+`sc2.2` 仍以现行独立 HTML 维护，其 manifest 指定兼容构建入口。构建器在原有导航和启动位置接入共享阅读记忆代码，输出 `dist/sc2.2.html`。独立源文件按 Git 原件校验。
+
 `shared/core/runtime.js` 是私有运行闭包的装配入口。`/* @include shared/... */` 只在构建阶段展开，分文件按职责维护，在浏览器内不请求任何文件。内部片段有意共享编辑和放映上下文；它们不是供章节调用的独立脚本。章节通过下列 API 连接，不能访问私有全局状态。
 
 ## 公共能力清单
@@ -13,6 +15,7 @@
 | 文件或分组 | 职责与选择方式 |
 | --- | --- |
 | core/runtime、deck、lifecycle | 装配、舞台缩放、导航/分步、键盘及活动调度；基础运行配置 |
+| core/reading-position、ui/reading-resume.css | 按模块 ID 和页面 `data-sid` 保存及恢复本地阅读位置，提供 10 秒返回首页提示 |
 | ui/shell、presentation | 底栏、目录/缩略图、主题、全屏/黑屏/白板；统一基础操作 |
 | tools/ink、ink-storage、spotlight | Pointer 批注、橡皮、撤销、清空、文档/页隔离保存、聚光灯 |
 | tools/formula、formula-dialog | 无在线依赖的公式解析和编辑插入，以光学实现为准 |

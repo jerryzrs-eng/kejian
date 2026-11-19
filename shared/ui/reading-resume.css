@@ -1,0 +1,35 @@
+#readingResume{
+  --resume-duration:10s;
+  --resume-bottom:106px;
+  position:absolute;left:50%;bottom:calc(var(--resume-bottom) + var(--resume-lift, 0px));z-index:12;
+  display:flex;align-items:center;gap:12px;height:52px;padding:0 10px 2px 14px;
+  border-radius:8px;background:#303030;color:#fff;box-shadow:0 3px 8px #0005;
+  transform:translateX(-50%);font-size:22px;white-space:nowrap;pointer-events:none;
+  animation:reading-resume-visibility var(--resume-duration) linear both;
+}
+.board-mode #readingResume,#black.show ~ #readingResume{visibility:hidden!important}
+#readingResume button{
+  height:34px;padding:0 12px;border:0;border-radius:6px;background:#ffffff14;
+  color:#c9e5ff;font-size:19px;font-weight:700;pointer-events:auto;
+}
+#readingResume.reading-resume-compact{height:28px;font-size:19px;}
+#readingResume.reading-resume-compact button{height:22px;font-size:17px;}
+#readingResume.reading-resume-compact .reading-resume-icon{width:18px;height:18px;}
+.reading-resume-icon{width:22px;height:22px;border:2px solid #c9e5ff;border-radius:50%;display:grid;place-items:center;}
+.reading-resume-icon::after{
+  content:"";width:9px;height:5px;margin-top:-2px;
+  border:solid #c9e5ff;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+.reading-resume-progress{
+  position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 8px 8px;overflow:hidden;background:#ffffff28;
+}
+.reading-resume-progress::after{
+  content:"";display:block;height:100%;background:#c9e5ff;transform-origin:left;
+  animation:reading-resume-countdown var(--resume-duration) linear both;
+}
+@keyframes reading-resume-visibility{
+  0%{opacity:0;visibility:visible}
+  1.5%,98.5%{opacity:1}
+  100%{opacity:0;visibility:hidden}
+}
+@keyframes reading-resume-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
