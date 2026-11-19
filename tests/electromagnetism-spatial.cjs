@@ -66,6 +66,7 @@ const {chromium} = require('playwright');
 
     for(const sid of ['p10','ex-turn']){
       await go(sid);
+      assert.deepEqual(await slide.locator('.flux-switch button').allTextContents(),['法线式','线面式']);
       const initial=await model(),readings=await slide.locator('.num').allTextContents();
       assert.equal(await slide.locator('.vgraph,[data-tab="graph"]').count(),0);
       const marks=svg.locator('[data-el="Phi"] circle.fa');

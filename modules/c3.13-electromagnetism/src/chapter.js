@@ -194,8 +194,8 @@ const fluxReset={k:'reset',label:'复位',title:'恢复默认立体视角，使�
 function initFluxControls(L){
   L.st.normal={cos:false,sin:false};
   L.svg.insertAdjacentHTML('beforebegin','<div class="flux-controls"><div class="flux-switch" role="group" aria-label="磁通量表示">'+
-    '<button type="button" data-formula="cos"><i>Φ</i> = <i>BS</i> cos <i>θ</i></button>'+
-    '<button type="button" data-formula="sin"><i>Φ</i> = <i>BS</i> sin <i>α</i></button></div>'+
+    '<button type="button" data-formula="cos">法线式</button>'+
+    '<button type="button" data-formula="sin">线面式</button></div>'+
     '<button type="button" class="tg2 flux-normal-toggle">显示法线</button></div>');
   const buttons=$$('.flux-switch button',L.root), normal=$('.flux-normal-toggle',L.root);
   L.selectFluxFormula=mode=>{
