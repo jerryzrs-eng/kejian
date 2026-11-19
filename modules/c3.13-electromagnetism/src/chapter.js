@@ -308,12 +308,18 @@ LABS.exloop={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
     L.flows={m:rev?-2:2};return s;}};
 
 LABS.exturn=Object.assign({},LABS.flux,{
-  p:{B:0.5,S:0.2},defs:null,
+  p:{B:0.5,S:0.2},defs:null,graph:null,
   btns:[{k:'0',label:'0°',act:1},{k:'60',label:'60°',act:1},{k:'90',label:'90°',act:1}],
+  init:function(L){
+    const [angles,display]=L.root.querySelector('.crow').children;
+    for(const group of [angles,display]) group.setAttribute('role','group');
+    angles.setAttribute('aria-label','转动角度');
+    display.setAttribute('aria-label','演示显示');
+    for(const button of display.querySelectorAll('[data-k="0"],[data-k="60"],[data-k="90"],.bSweep')) angles.appendChild(button);
+  },
   act:function(L,k){stopSweep(L);setX(L,+k);},
   rows:[{k:'Sp',name:'投影面积比 <span class="fr"><span><i>S</i>′</span><span><i>S</i></span></span>',cls:'term',rel:'cos <i>θ</i>',f:f2},
         {k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',rel:'cos <i>θ</i>',f:f2}],
-  yl:{Sp:{top:'S′',bottom:'S'},Phi:{top:'Φ',bottom:'BS'}},
   calc:function(L){var c=Math.cos(L.x*Math.PI/180);if(Math.abs(c)<1e-12)c=0;return {Sp:c,Phi:c};}});
 
 LABS.exframe=Object.assign({},LABS.frame,{

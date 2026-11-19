@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
     });
     assert.deepEqual(issues, [], sid + ' content outside 1920×1008');
   }
-  async function checkTurn(page) {
+  async function checkTurn(page, tableOnly) {
     await go(page, 'ex-turn');
     assert(await active(page).locator('.vtable').isVisible());
     assert.equal(await active(page).locator('.vgraph').isVisible(), false);
@@ -67,6 +67,23 @@ const server = http.createServer((req, res) => {
       await active(page).locator(`.bX[data-k="${angle}"]`).click();
       assert.equal(Number(await cell(page, 'Phi').textContent()), expected, 'Phi ratio at ' + angle);
       assert.equal(Number(await cell(page, 'Sp').textContent()), expected, 'Projected area at ' + angle);
+    }
+    if(tableOnly){
+      assert.equal(await active(page).locator('.vgraph,button[data-tab="graph"]').count(),0);
+      await active(page).locator('tr[data-row="Phi"] td.cell').click();
+      assert(await active(page).locator('.vtable').isVisible());
+      for(const toggle of ['.bX[data-k="flat"]','.bTags','.bSweep']){
+        const button=active(page).locator(toggle);
+        await button.click();await button.click();
+      }
+      const aligned=await active(page).locator('.crow').evaluate(row=>{
+        const bounds=row.getBoundingClientRect();
+        const buttons=[...row.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+        return buttons.length===6 && buttons.every((b,i)=>Math.abs(b.top-buttons[0].top)<1 &&
+          b.left>=bounds.left-1 && b.right<=bounds.right+1 && (!i||b.left>=buttons[i-1].right));
+      });
+      assert(aligned,'All six controls share one row without overlap');
+      return;
     }
     await active(page).locator('tr[data-row="Phi"] td.cell').click();
     assert(await active(page).locator('.vgraph').isVisible());
@@ -137,8 +154,9 @@ const server = http.createServer((req, res) => {
     }
     check('题干默认显示、答案逐步揭示且倒退复原；七个整页无中线，新增页内容在画布内');
 
-    await checkTurn(p);
-    check('0°／60°／90°磁通量与投影比正确，单量函数图与数据表互斥');
+    const tableOnly=release.localeCompare('v1.3.1','en',{numeric:true})>=0;
+    await checkTurn(p,tableOnly);
+    check('0°／60°／90°磁通量与投影比正确，例题控件与当前版本一致');
 
     await go(p, 'ex-loop');
     await active(p).locator('.bTags').click();
@@ -222,7 +240,7 @@ const server = http.createServer((req, res) => {
     }
     await go(q, 'ex-b');
     assert.match(await active(q).locator('.lead').textContent(), /课堂验算/);
-    await checkTurn(q);
+    await checkTurn(q,tableOnly);
     await go(q, 'ex-loop');
     await active(q).locator('.bX[data-k="rev"]').click();
     assert.match(await active(q).locator('svg.circ .tgo').textContent(), /背向观察者/);

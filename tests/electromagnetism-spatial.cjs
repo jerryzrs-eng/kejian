@@ -36,6 +36,22 @@ const {chromium} = require('playwright');
       await page.mouse.move(x,y);await page.mouse.down();
       await page.mouse.move(x+48,y+28,{steps:5});await page.mouse.up();
     }
+    for(const [sid,index] of [['p1',0],['ex-turn',14],['p22',33]]){
+      await go(sid);
+      await page.locator('#bThumbs').click();
+      const visible=await page.locator('#thumbs').evaluate(nav=>{
+        const clip=nav.getBoundingClientRect();
+        return [...nav.children].filter(row=>{
+          const r=row.getBoundingClientRect();
+          return r.top>=clip.top-1 && r.bottom<=clip.bottom+1;
+        }).map(row=>Number(row.querySelector('.tn').textContent));
+      });
+      assert.equal(visible.length,9,'Nine complete thumbnails at '+sid);
+      assert(visible.includes(index+1));
+      const next=visible.find(n=>n!==index+1);
+      await page.locator('#thumbs .ti>button[data-i="'+(next-1)+'"]').click();
+      assert.equal(await page.locator('#slides>.slide').nth(next-1).getAttribute('data-sid'),await slide.getAttribute('data-sid'));
+    }
     for(const sid of ['p2','p6','p7','ex-loop','p8','p10','ex-turn','p12','p13','p14','p17']){
       await go(sid);
       const before=await model();await orbit();
