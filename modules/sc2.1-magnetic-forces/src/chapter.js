@@ -19,7 +19,18 @@ const result=(a,b='')=>`<span class="result-line">${a}</span>${b?`<span class="r
 const value=s=>`<span class="value">${s}</span>`;
 return {mount(slide){
  const host=api.$('[data-lab]',slide);if(!host)return [];
- const type=host.dataset.lab;if(type==='ampere'){host.classList.remove('lab');host.classList.add('shared-inquiry');const selected=host.dataset.mode==='observation'?Courseware.magneticInquiry(api,true):panels;const L=selected.mount(host,'ampere');return [selected.activity(L)];}let controls='',note='',animated=false;
+ const type=host.dataset.lab;
+ if(host.dataset.visual&&type!=='ampere')return Courseware.magneticVisual(host,type);
+ if(type==='ampere'){
+  host.classList.remove('lab');host.classList.add('shared-inquiry');
+  const visual=host.dataset.visual==='force';
+  if(visual)host.classList.add('visual-prototype');
+  const selected=visual?Courseware.magneticInquiry(api,false,true):host.dataset.mode==='observation'?Courseware.magneticInquiry(api,true):panels;
+  const L=selected.mount(host,'ampere');
+  if(visual){const note=document.createElement('div');note.className='mv-conditions';note.dataset.role='secondary';note.innerHTML='<i>B</i> = 0.50 T · <i>I</i> = 2.0 A · <i>l</i> = 0.50 m';L.svg.after(note);L.root.querySelector('.rel').dataset.role='secondary';}
+  return [selected.activity(L)];
+ }
+ host.classList.add('magnetic-experiment');let controls='',note='',animated=false;
  if(type==='decompose'){controls=range('theta','θ / °',0,90,45);note='从同一点作矢量分解；虚线为投影辅助线。';
  }else if(type==='direction'||type==='charge'){
  controls='<div class="actions">'+select('B','磁场',[[1,'⊗ 向里'],[-1,'⊙ 向外']])+select('sign',type==='direction'?'电流':'电性',type==='direction'?[[1,'向右'],[-1,'向左']]:[[1,'正电荷'],[-1,'负电荷']])+'</div>';

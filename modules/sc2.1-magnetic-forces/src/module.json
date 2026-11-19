@@ -17,6 +17,7 @@
     "shared/ui/lab-panel.js",
     "modules/sc2.1-magnetic-forces/src/models.js",
     "modules/sc2.1-magnetic-forces/src/inquiry.js",
+    "modules/sc2.1-magnetic-forces/src/visual-prototypes.js",
     "modules/sc2.1-magnetic-forces/src/chapter.js"
   ],
   "config": {
