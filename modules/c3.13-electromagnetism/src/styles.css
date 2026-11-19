@@ -241,6 +241,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
 .tgo,.loop-pole{opacity:0;transition:opacity .3s}
 .tags-on .tgo,.tags-on .loop-pole{opacity:1}
+:is([data-lab="wire"],[data-lab="coil"]) .lab:not(.tags-on) :is(.fl,.tgo){visibility:hidden}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -296,3 +297,21 @@ div.sec{height:164px;margin-bottom:18px}
 .space-post{fill:none;stroke:var(--ink2);stroke-width:5;stroke-linecap:round}
 .gtitle .fr{font-size:.70em}
 .gtitle .fr>span{line-height:1.02}
+
+/* 缩略图按当前页数分档；复制、删除页面后重开导航即可适配。 */
+#thumbs{
+  --rows:9;--row-height:98px;--preview-scale:.09;--number-width:42px;--number-size:22px;
+  width:calc(1920px * var(--preview-scale) + var(--number-width) + 34px);
+  max-height:calc(var(--rows) * var(--row-height) + 2px);
+  padding:0 8px;
+}
+#thumbs:has(>.ti:last-child:nth-child(-n+30)){--rows:7;--row-height:126px;--preview-scale:.115;--number-width:48px;--number-size:24px}
+#thumbs:has(>.ti:last-child:nth-child(-n+15)){--rows:5;--row-height:176px;--preview-scale:.16;--number-width:52px;--number-size:26px}
+#thumbs:has(>.ti:nth-child(41)){--rows:11;--row-height:80px;--preview-scale:.071875;--number-width:36px;--number-size:20px}
+#thumbs>.ti{height:var(--row-height);margin:0;padding:0}
+#thumbs .tn{width:var(--number-width);font-size:var(--number-size)}
+#thumbs .tv{box-sizing:content-box;width:calc(1920px * var(--preview-scale));height:calc(1008px * var(--preview-scale))}
+#thumbs .tv .slide{transform:scale(var(--preview-scale))}
+
+[data-lab="exturn"] .crow>div{display:flex;align-items:center;gap:10px}
+[data-lab="exturn"] .crow .tg2{margin:0;white-space:nowrap}

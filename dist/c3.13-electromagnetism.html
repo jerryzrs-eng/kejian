@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.3</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.3.2</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -662,6 +662,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
 .tgo,.loop-pole{opacity:0;transition:opacity .3s}
 .tags-on .tgo,.tags-on .loop-pole{opacity:1}
+:is([data-lab="wire"],[data-lab="coil"]) .lab:not(.tags-on) :is(.fl,.tgo){visibility:hidden}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -718,8 +719,26 @@ div.sec{height:164px;margin-bottom:18px}
 .gtitle .fr{font-size:.70em}
 .gtitle .fr>span{line-height:1.02}
 
+/* 缩略图按当前页数分档；复制、删除页面后重开导航即可适配。 */
+#thumbs{
+  --rows:9;--row-height:98px;--preview-scale:.09;--number-width:42px;--number-size:22px;
+  width:calc(1920px * var(--preview-scale) + var(--number-width) + 34px);
+  max-height:calc(var(--rows) * var(--row-height) + 2px);
+  padding:0 8px;
+}
+#thumbs:has(>.ti:last-child:nth-child(-n+30)){--rows:7;--row-height:126px;--preview-scale:.115;--number-width:48px;--number-size:24px}
+#thumbs:has(>.ti:last-child:nth-child(-n+15)){--rows:5;--row-height:176px;--preview-scale:.16;--number-width:52px;--number-size:26px}
+#thumbs:has(>.ti:nth-child(41)){--rows:11;--row-height:80px;--preview-scale:.071875;--number-width:36px;--number-size:20px}
+#thumbs>.ti{height:var(--row-height);margin:0;padding:0}
+#thumbs .tn{width:var(--number-width);font-size:var(--number-size)}
+#thumbs .tv{box-sizing:content-box;width:calc(1920px * var(--preview-scale));height:calc(1008px * var(--preview-scale))}
+#thumbs .tv .slide{transform:scale(var(--preview-scale))}
+
+[data-lab="exturn"] .crow>div{display:flex;align-items:center;gap:10px}
+[data-lab="exturn"] .crow .tg2{margin:0;white-space:nowrap}
+
 </style>
-<meta name="courseware-release" content="v1.3">
+<meta name="courseware-release" content="v1.3.2">
 <meta name="courseware-version" content="em13-1.3-codex">
 </head>
 <body>
@@ -3482,12 +3501,18 @@ LABS.exloop={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
     L.flows={m:rev?-2:2};return s;}};
 
 LABS.exturn=Object.assign({},LABS.flux,{
-  p:{B:0.5,S:0.2},defs:null,
+  p:{B:0.5,S:0.2},defs:null,graph:null,
   btns:[{k:'0',label:'0°',act:1},{k:'60',label:'60°',act:1},{k:'90',label:'90°',act:1}],
+  init:function(L){
+    const [angles,display]=L.root.querySelector('.crow').children;
+    for(const group of [angles,display]) group.setAttribute('role','group');
+    angles.setAttribute('aria-label','转动角度');
+    display.setAttribute('aria-label','演示显示');
+    for(const button of display.querySelectorAll('[data-k="0"],[data-k="60"],[data-k="90"],.bSweep')) angles.appendChild(button);
+  },
   act:function(L,k){stopSweep(L);setX(L,+k);},
   rows:[{k:'Sp',name:'投影面积比 <span class="fr"><span><i>S</i>′</span><span><i>S</i></span></span>',cls:'term',rel:'cos <i>θ</i>',f:f2},
         {k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',rel:'cos <i>θ</i>',f:f2}],
-  yl:{Sp:{top:'S′',bottom:'S'},Phi:{top:'Φ',bottom:'BS'}},
   calc:function(L){var c=Math.cos(L.x*Math.PI/180);if(Math.abs(c)<1e-12)c=0;return {Sp:c,Phi:c};}});
 
 LABS.exframe=Object.assign({},LABS.frame,{
