@@ -178,6 +178,8 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="self"]{--acc:var(--self);--acc-bg:var(--self-bg)}
 .chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip:has(.fr){display:inline-flex;align-items:center;vertical-align:middle;padding:.28em .3em .12em}
+.chip:has(sup){padding-top:.28em}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
@@ -203,8 +205,9 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .ltable{font-size:38px}
 .ltable td{height:64px}
 .ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:right;padding-right:26px;white-space:nowrap}
+.ltable td.cell{text-align:left;padding:0 0 0 20px;white-space:nowrap}
 .ltable td.cell.dis{color:var(--ink)}
+.reading-unit{font-size:.85em;white-space:nowrap}
 .arw{width:1.1em;color:var(--ink)}
 .arw.zero{color:var(--ink2)}
 .rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
@@ -315,3 +318,12 @@ div.sec{height:164px;margin-bottom:18px}
 
 [data-lab="exturn"] .crow>div{display:flex;align-items:center;gap:10px}
 [data-lab="exturn"] .crow .tg2{margin:0;white-space:nowrap}
+
+.flux-controls{display:flex;align-items:center;justify-content:space-between;flex:none;padding:0 4px;margin-bottom:4px}
+.flux-switch{display:inline-flex;padding:3px;border-radius:32px;background:var(--card)}
+.flux-switch button{min-width:200px;height:54px;padding:0 18px;border:1px solid transparent;border-radius:28px;
+  font:32px "Times New Roman",Georgia,serif;background:transparent}
+#stage .flux-switch button[aria-pressed="true"]{background:var(--paper);border-color:var(--line);box-shadow:0 1px 4px var(--line)}
+#stage .flux-normal-toggle:disabled{opacity:.8;color:var(--ink2);border-style:dashed;cursor:default}
+.flux-sin-copy,.slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-cos-copy{display:none}
+.slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-sin-copy{display:inline}

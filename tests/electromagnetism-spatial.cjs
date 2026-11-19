@@ -64,6 +64,111 @@ const {chromium} = require('playwright');
       assert.equal(await model(),before,sid+' switches without losing the experiment state');
     }
 
+    for(const sid of ['p10','ex-turn']){
+      await go(sid);
+      const initial=await model(),readings=await slide.locator('.num').allTextContents();
+      assert.equal(await slide.locator('.vgraph,[data-tab="graph"]').count(),0);
+      const marks=svg.locator('[data-el="Phi"] circle.fa');
+      const normalButton=slide.locator('.flux-normal-toggle'), normal=svg.locator('.flux-normal');
+      const choose=mode=>slide.locator('button[data-formula="'+mode+'"]').click();
+      const hitRows=()=>marks.evaluateAll(nodes=>[...new Set(nodes.map(n=>Number(n.dataset.fieldY)))].sort((a,b)=>a-b));
+      assert.equal(await normal.count(),0);
+      await normalButton.click();assert.equal(await normal.count(),1);
+      await normalButton.click();
+      for(const [theta,count] of [[0,5],[36,5],[37,3],[66,3],[67,1],[90,0]]){
+        await setRange(theta);
+        const rows=await hitRows();
+        assert.equal(rows.length,count,sid+' spatial rows at '+theta);
+        assert.equal(await marks.count(),count*3,'Three depths in each intersected row');
+        assert.equal(await normal.count(),theta===0?0:1);
+        assert.equal(await normalButton.isDisabled(),theta!==0);
+        await press('flat');
+        assert.deepEqual(await hitRows(),rows);
+        assert.equal(await marks.count(),count,'One field line per row in the cross section');
+        assert.equal(await normal.count(),theta===0?0:1);
+        await press('flat');
+      }
+      if(sid==='p10'){
+        // Check the field itself after changing both physical parameters.
+        await slide.locator('.bParam').click();
+        await slide.locator('.prow[data-k="B"] [data-d="1"]').click();
+        await slide.locator('.prow[data-k="S"] [data-d="1"]').click();
+        await slide.locator('.pClose').click();
+        await setRange(37);
+        const spatialRows=await hitRows();
+        assert.equal(spatialRows.length,5);
+        const segments=svg.locator('path.space-field');
+        assert(await segments.evaluateAll(paths=>{
+          const directions=paths.map(p=>{
+            const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength());
+            return Math.atan2(b.y-a.y,b.x-a.x);
+          });
+          return directions.every(d=>Math.abs(d-directions[0])<.015);
+        }),'Uniform field lines remain straight and parallel');
+        await press('flat');
+        assert.deepEqual(await hitRows(),spatialRows);
+        const heights=await svg.locator(':scope > path.fl').evaluateAll(paths=>paths.map(p=>p.getPointAtLength(0).y));
+        const spacing=heights[1]-heights[0];
+        assert(heights.length>=5 && heights.every((y,i)=>Math.abs(y-heights[0]-i*spacing)<.2));
+        await press('flat');
+        await slide.locator('.bParam').click();await slide.locator('.pReset').click();await slide.locator('.pClose').click();
+      }
+      await setRange(37);
+      const cosValues=await slide.locator('.num').allTextContents();
+      await choose('sin');
+      assert.equal(await normal.count(),0);
+      assert(await normalButton.isEnabled());
+      await slide.locator('.bTags').click();
+      for(const flat of [false,true]){
+        if(flat) await press('flat');
+        assert.equal(await svg.locator('.flux-angle').textContent(),'α = 53°');
+        assert.equal(await slide.locator('input[type=range]').inputValue(),'37');
+        assert.match(await slide.locator('.rval').textContent(),/θ/);
+        assert.match(await slide.locator('[data-row="Phi"] .rel').textContent(),/sin α/);
+        assert.deepEqual(await slide.locator('.num').allTextContents(),cosValues);
+        await normalButton.click();assert.equal(await normal.count(),1);
+        await normalButton.click();assert.equal(await normal.count(),0);
+        await choose('cos');assert(await normalButton.isDisabled());assert.equal(await normal.count(),1);
+        assert.equal(await svg.locator('.flux-angle').textContent(),'θ');
+        await choose('sin');assert.equal(await normal.count(),0);
+      }
+      await normalButton.click();await setRange(90);
+      assert.equal(await svg.locator('.flux-angle').textContent(),'α = 0°');
+      assert.equal(await normal.count(),1);
+      await setRange(0);assert.equal(await svg.locator('.flux-angle').textContent(),'α = 90°');
+      await slide.locator('.bTags').click();await press('reset');
+      assert.equal(await slide.locator('button[data-formula="cos"]').getAttribute('aria-pressed'),'true');
+      assert.equal(await model(),initial);
+
+      const points=()=>svg.locator('.space-face').getAttribute('d').then(d=>d.match(/-?[\d.]+/g).map(Number));
+      const original=await points();
+      const r=await svg.boundingBox(),scale=r.width/960;
+      for(const axis of ['yaw','pitch']){
+        const x=r.x+60,y=r.y+8;
+        const distance=(Math.PI/2)*scale/(axis==='yaw'?.005:.004);
+        let previous=original;
+        for(let quarter=0;quarter<4;quarter++){
+          await page.mouse.move(x,y);await page.mouse.down();
+          await page.mouse.move(x+(axis==='yaw'?distance:0),y+(axis==='pitch'?distance:0),{steps:6});
+          await page.mouse.up();
+          const next=await points();
+          assert(next.some((v,i)=>Math.abs(v-previous[i])>10),sid+' rotates through each quadrant');
+          previous=next;
+        }
+        assert(previous.every((v,i)=>Math.abs(v-original[i])<4),sid+' full '+axis+' orbit');
+        assert.deepEqual(await slide.locator('.num').allTextContents(),readings);
+        await press('reset');
+      }
+      await setRange(90);
+      assert.equal(await marks.count(),0);
+      assert.equal(await value('Phi'),0);
+      await orbit();await press('flat');await slide.locator('.bSweep').click();await press('reset');
+      assert.equal(await slide.locator('input[type=range]').inputValue(),'0');
+      assert.equal(await slide.locator('.bSweep.on,.circ.is-flat').count(),0);
+      assert.deepEqual(await slide.locator('.num').allTextContents(),readings);
+      assert.equal(await model(),initial);
+    }
+
     await go('p2-rod');
     assert.equal(await page.locator('#dots .dot').count(),0);
     const rodPath=svg.locator('path.wr.thick').first(),rest=await rodPath.getAttribute('d');
@@ -189,6 +294,50 @@ const {chromium} = require('playwright');
     await go('p8');await setRange(1);
     assert.equal(await value('F1'),.12);assert.equal(await value('F2'),.06);
     await setRange(5);assert.equal(await value('F1'),.6);assert.equal(await value('F2'),.3);
+    await slide.locator('.bParam').click();
+    await slide.locator('.prow[data-k="l"] [data-d="-1"]').click();
+    await slide.locator('.pClose').click();await setRange(.5);
+    for(const flat of [false,true]){
+      if(flat) await press('flat');
+      const lengths=[];
+      for(const key of ['F1','F2']){
+        const length=await svg.locator('[data-el="'+key+'"]').evaluate(g=>{
+          const arrow=g.querySelector('polygon'),[tip,left,right]=Array.from(arrow.points);
+          const stem=g.querySelector('path'),start=stem.getPointAtLength(0),end=stem.getPointAtLength(stem.getTotalLength());
+          if(Math.abs(tip.x-end.x)>.1 || !(tip.y<end.y && end.y<=left.y) || right.x-left.x<12) return 0;
+          return start.y-tip.y;
+        });
+        assert(length>=20,'Visible arrowhead on the end of the weakest force vector');
+        lengths.push(length);
+      }
+      assert(Math.abs(lengths[0]/lengths[1]-2)<.02);
+    }
+    for(const sid of ['p8','p10','p12','p13','p14','p15','p17','p20']){
+      await go(sid);
+      const units=slide.locator('.reading-unit');
+      assert(await units.count()>0,sid+' has physical readings');
+      assert(await units.evaluateAll(nodes=>nodes.every(unit=>{
+        const row=unit.closest('tr'),b=unit.getBoundingClientRect(),arrow=unit.nextElementSibling;
+        return unit.previousElementSibling.matches('.num') && !row.querySelector('.nm').textContent.includes(' / ')
+          && arrow.matches('.arw') && arrow.getBoundingClientRect().left>=b.right-1
+          && arrow.getBoundingClientRect().right<row.querySelector('.hb').getBoundingClientRect().left;
+      })),sid+' units fit between the values and trend arrows');
+    }
+    const highlightedPages=await page.locator('#slides>.slide').evaluateAll(pages=>pages
+      .filter(sl=>sl.querySelector('.chip .fr,.chip sup')).map(sl=>sl.dataset.sid));
+    assert(highlightedPages.includes('ex-area'));
+    for(const sid of highlightedPages){
+      await go(sid);
+      const steps=await page.locator('#dots .dot').count();
+      for(let i=0;i<steps;i++) await page.locator('#bNext').click();
+      assert(await slide.locator('.layer .chip:has(.fr,sup)').evaluateAll(chips=>chips.every(chip=>{
+        const outer=chip.getBoundingClientRect();
+        return [...chip.querySelectorAll('.fr>span,sup')].every(n=>{
+          const b=n.getBoundingClientRect();
+          return b.top>=outer.top && b.bottom<=outer.bottom && b.left>=outer.left && b.right<=outer.right;
+        });
+      })),sid+' answer background encloses fractions and exponents');
+    }
     await go('p13');await setRange(24);const at24=await value('Phi');await setRange(28);
     assert(await value('Phi')>at24,'insertion continues to change the flux inside the winding');
     await go('p14');await press('sw');
