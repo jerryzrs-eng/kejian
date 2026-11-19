@@ -178,6 +178,8 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="self"]{--acc:var(--self);--acc-bg:var(--self-bg)}
 .chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip:has(.fr){display:inline-flex;align-items:center;vertical-align:middle;padding:.28em .3em .12em}
+.chip:has(sup){padding-top:.28em}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
@@ -203,8 +205,9 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .ltable{font-size:38px}
 .ltable td{height:64px}
 .ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:right;padding-right:26px;white-space:nowrap}
+.ltable td.cell{text-align:left;padding:0 0 0 20px;white-space:nowrap}
 .ltable td.cell.dis{color:var(--ink)}
+.reading-unit{font-size:.85em;white-space:nowrap}
 .arw{width:1.1em;color:var(--ink)}
 .arw.zero{color:var(--ink2)}
 .rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}

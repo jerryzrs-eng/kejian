@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
     });
     assert.deepEqual(issues, [], sid + ' content outside 1920×1008');
   }
-  async function checkTurn(page, tableOnly) {
+  async function checkTurn(page, tableOnly, withReset) {
     await go(page, 'ex-turn');
     assert(await active(page).locator('.vtable').isVisible());
     assert.equal(await active(page).locator('.vgraph').isVisible(), false);
@@ -76,13 +76,14 @@ const server = http.createServer((req, res) => {
         const button=active(page).locator(toggle);
         await button.click();await button.click();
       }
-      const aligned=await active(page).locator('.crow').evaluate(row=>{
+      assert.equal(await active(page).locator('button[data-k="reset"]').count(),withReset?1:0);
+      const aligned=await active(page).locator('.crow').evaluate((row,expectedCount)=>{
         const bounds=row.getBoundingClientRect();
         const buttons=[...row.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
-        return buttons.length===6 && buttons.every((b,i)=>Math.abs(b.top-buttons[0].top)<1 &&
+        return buttons.length===expectedCount && buttons.every((b,i)=>Math.abs(b.top-buttons[0].top)<1 &&
           b.left>=bounds.left-1 && b.right<=bounds.right+1 && (!i||b.left>=buttons[i-1].right));
-      });
-      assert(aligned,'All six controls share one row without overlap');
+      },withReset?7:6);
+      assert(aligned,'All angle and display controls share one row without overlap');
       return;
     }
     await active(page).locator('tr[data-row="Phi"] td.cell').click();
@@ -155,7 +156,8 @@ const server = http.createServer((req, res) => {
     check('题干默认显示、答案逐步揭示且倒退复原；七个整页无中线，新增页内容在画布内');
 
     const tableOnly=release.localeCompare('v1.3.1','en',{numeric:true})>=0;
-    await checkTurn(p,tableOnly);
+    const withReset=release.localeCompare('v1.3.3','en',{numeric:true})>=0;
+    await checkTurn(p,tableOnly,withReset);
     check('0°／60°／90°磁通量与投影比正确，例题控件与当前版本一致');
 
     await go(p, 'ex-loop');
@@ -240,7 +242,7 @@ const server = http.createServer((req, res) => {
     }
     await go(q, 'ex-b');
     assert.match(await active(q).locator('.lead').textContent(), /课堂验算/);
-    await checkTurn(q,tableOnly);
+    await checkTurn(q,tableOnly,withReset);
     await go(q, 'ex-loop');
     await active(q).locator('.bX[data-k="rev"]').click();
     assert.match(await active(q).locator('svg.circ .tgo').textContent(), /背向观察者/);

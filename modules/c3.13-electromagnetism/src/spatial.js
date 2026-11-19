@@ -2,7 +2,7 @@
 Courseware.electromagnetismViews = function(labs, api, parts) {
   'use strict';
   const {n1, it, ah, tx} = api;
-  const {update, dial, bandOf} = parts;
+  const {update, dial, bandOf, forceVector} = parts;
   const tau = 2 * Math.PI;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function samples(count, point, start = 0, end = tau) {
@@ -35,13 +35,13 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   const element = (key,s) => '<g class="el" data-el="'+key+'">'+s+'</g>';
   const flow = (P,pts) => path(P,pts,'flow',false,'data-b="m"');
   function svgCamera(svg, state, view, draw, enabled) {
-    const [yaw,pitch,minYaw,maxYaw,minPitch,maxPitch] = view;
-    function reset() { Object.assign(state,{yaw,pitch}); }
+    const [yaw,pitch,minYaw=-Infinity,maxYaw=Infinity,minPitch=-Infinity,maxPitch=Infinity] = view;
+    let drag = null, moved = false;
+    function reset() { drag=null; Object.assign(state,{yaw,pitch}); }
     reset();
     svg.classList.add('space-view');
     svg.setAttribute('tabindex','0');
     svg.setAttribute('aria-label',svg.closest('.slide').dataset.title+'。拖动转动视角，双击还原。');
-    let drag = null, moved = false;
     svg.addEventListener('pointerdown',e=>{
       if (!enabled() || e.button!==0 || drag) return;
       moved=false;
@@ -73,13 +73,14 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       if(step){rotate(...step);e.preventDefault();}
       if(e.key==='0'){reset();draw();e.preventDefault();}
     });
+    return reset;
   }
   function install(key, view, draw) {
     const lab=labs[key], planar=lab.svg, init=lab.init;
     lab.btns=[{k:'flat',label:'平面图',on:'立体图'},...(lab.btns||[])];
     lab.init=function(L){
       if(init) init(L);
-      svgCamera(L.svg,L.st,view,()=>update(L,'drag'),()=>!L.st.flat);
+      L.resetView=svgCamera(L.svg,L.st,view,()=>update(L,'drag'),()=>!L.st.flat);
     };
     lab.svg=function(L,sol){
       L.svg.classList.toggle('is-flat',!!L.st.flat);
@@ -328,7 +329,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     let s='';
     L.flows={m:L.x};
     for(const [idx,center,name] of [[1,255,'甲'],[2,713,'乙']]){
-      const P=project(L.st,center,263), key='F'+idx, len=sol[key]*122;
+      const P=project(L.st,center,263), key='F'+idx;
       const half=305*L.p.l;
       // B is directed away from the front (-z); with I along +x the force is +y.
       for(const x of (idx===1?[-145,-87,-29,29,87,145]:[-116,0,116]))
@@ -336,8 +337,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       const wire=[[-half,0,0],[half,0,0]];
       s+=path(P,wire,'wr thick')+flow(P,wire)+head(P,[half-40,0,0],[half,0,0],'cf',14)
         +label(P,[half,0,0],it('I'),'tI',18,28,36);
-      s+=element(key,arrow(P,[0,0,0],[0,len,0],'inks','ink',Math.min(13,len/3))
-        +label(P,[0,len,0],it('F'),'tx',-16,-8));
+      s+=forceVector(center,263,key,sol,136*Math.cos(L.st.pitch));
       s+=label(P,[-143,0,-90],it('B'),'tB',-6,-12,36)+tx(center,58,name,'tx cj',38);
     }
     return s;
@@ -345,18 +345,58 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   install('fil',[.51,.54,.26,.85,.24,.82],forces);
 
   function flux(L) {
-    const P=project(L.st,403,193), angle=L.x*Math.PI/180;
-    const c=L.x===90?0:Math.cos(angle), s=Math.sin(angle);
-    const r=75*Math.sqrt(L.p.S/.2), xp=254;
+    const angle=L.x*Math.PI/180, c=L.x===90?0:Math.cos(angle), s=Math.sin(angle);
+    const r=75*Math.sqrt(L.p.S/.2), xp=216, reach=302;
     const face=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[-u*r*s,u*r*c,v*r]);
     const shadow=face.map(([,y,z])=>[xp,y,z]);
-    // The field, projection rays and reference direction are all parallel to +x.
-    let field='';
-    const step=46*Math.sqrt(.5/L.p.B);
-    for(let i=-Math.floor(117/step);i<=Math.floor(117/step);i++)
-      field+=arrow(P,[-320,i*step,-54],[370,i*step,-54],'space-field','fa',8);
+    const projectAtOrigin=project(L.st,0,0);
+    // Fit the field volume vertically even when the camera sees the x axis upright.
+    const extent=Math.abs(projectAtOrigin([reach,0,0])[1])+Math.abs(projectAtOrigin([0,110,0])[1])
+      +Math.abs(projectAtOrigin([0,0,110])[1]);
+    const scale=Math.min(1.15,170/extent);
+    const P=point=>{
+      const [x,y]=projectAtOrigin(point);
+      return [466+x*scale,214+y*scale];
+    };
+    const eyeX=-Math.sin(L.st.yaw)*Math.cos(L.st.pitch), eyeY=Math.sin(L.st.pitch);
+    const faceSide=c*eyeX+s*eyeY;
+    const field=['','',''];
+    let crossings='';
+    const spacing=56*Math.sqrt(.5/L.p.B);
+    const nz=Math.floor(90/spacing), ny=Math.floor(90/spacing+.5);
+    // Split the grid at both planes. The rectangle lies entirely at x < xp,
+    // so its plane only needs to order segments on that side of the projection.
+    for(let j=-nz;j<=nz;j++) for(let i=-ny;i<ny;i++){
+      const y=(i+.5)*spacing, z=j*spacing;
+      const cut=c>0?-y*s/c:Infinity;
+      const stops=[-reach,xp,reach];
+      if(cut>-reach && cut<reach && cut!==xp) stops.push(cut);
+      stops.sort((a,b)=>a-b);
+      for(let k=1;k<stops.length;k++){
+        const start=stops[k-1],end=stops[k],mid=(start+end)/2;
+        const front=(c*mid+s*y)*faceSide>=0;
+        const layer=mid>xp ? (eyeX>=0?2:0) : (eyeX>=0?0:1)+Number(front);
+        const a=[start,y,z],b=[end,y,z];
+        field[layer]+=path(P,[a,b],'space-field');
+        if(end===reach) field[layer]+=head(P,[-reach,y,z],b,'fa',9);
+      }
+      if(c>0 && Math.abs(y)<r*c && Math.abs(z)<r){
+        const [xScreen,yScreen]=P([cut,y,z]);
+        crossings+='<circle class="fa" cx="'+n1(xScreen)+'" cy="'+n1(yScreen)+'" r="3.5"/>';
+      }
+      // A line seen end-on projects to a point. Keep its direction readable.
+      if(Math.abs(eyeX)>.9999){
+        const [u,v]=P([0,y,z]);
+        field[2]+='<circle class="fl" cx="'+n1(u)+'" cy="'+n1(v)+'" r="7"/>';
+        field[2]+=eyeX>0?'<circle class="fa" cx="'+n1(u)+'" cy="'+n1(v)+'" r="2.5"/>'
+          :'<path class="xm" d="M'+n1(u-4)+' '+n1(v-4)+'l8 8m0 -8l-8 8"/>';
+      }
+    }
     let guides='';
     for(let i=0;i<4;i++) guides+=path(P,[face[i],shadow[i]],'space-guide');
+    const lowest=points=>points.reduce((a,b)=>P(a)[1]>=P(b)[1]?a:b);
+    const surface=element('Phi',path(P,face,'space-face',true)+crossings+label(P,lowest(face),it('S'),'tx',-16,29));
+    const projection=element('Sp',path(P,shadow,'space-shadow',true)+label(P,lowest(shadow),it('S')+'′','tA',18,29));
     const n=[121*c,121*s,0];
     let normal=arrow(P,[0,0,0],n,'inks','ink',12)+label(P,n,'法线','tx cj',4,-13,36);
     if(L.x>=12){
@@ -364,13 +404,12 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
         +path(P,samples(32,t=>[63*Math.cos(t),63*Math.sin(t),0],0,angle),'gy')
         +label(P,[88*Math.cos(angle/2),88*Math.sin(angle/2),0],it('θ'),'tx',12,9,36);
     }
-    return field+label(P,[370,0,-54],it('B'),'tB',32,12)+guides
-      +element('Sp',path(P,shadow,'space-shadow',true)+label(P,[xp,0,-r],it('S')+'′','tA',25,25))
-      +element('Phi',path(P,face,'space-face',true)+label(P,[s*r,-c*r,r],it('S'),'tx',-17,25))
-      +normal;
+    return field[0]+(eyeX>=0?surface:projection)+guides+field[1]+(eyeX>=0?projection:surface)+field[2]
+      +normal+label(P,[reach,spacing*.5,0],it('B'),'tB',24,-9);
   }
-  install('flux',[-.59,.37,-.82,-.30,.22,.44],flux);
-  install('exturn',[-.59,.37,-.82,-.30,.22,.44],flux);
+  const fluxView=[-.65,.26];
+  install('flux',fluxView,flux);
+  install('exturn',fluxView,flux);
 
   function rail(L) {
     const P=project(L.st,360,215), left=-232, right=280, bar=left+900*L.x, z=95;
