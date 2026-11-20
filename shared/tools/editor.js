@@ -1,8 +1,8 @@
 /* ---------- 进入 / 退出编辑 ---------- */
 function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
-  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
+  E.on=true;syncVideoControls();stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
-  hideRibbonTip();closeRibbonMore(false);E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
+  hideRibbonTip();closeRibbonMore(false);E.on=false;syncVideoControls();stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
   apane.classList.toggle('show',E.pane);$('#rPane').classList.toggle('on',E.pane);drawOv();}
@@ -15,7 +15,7 @@ function drawOv(){if(!E.on){ov.innerHTML='';return;}var h='',k=E.k||1;
   E.sel.forEach(function(o){if(!o.isConnected) return;
     if(isLine(o)){h+='<div class="hdl pt" data-h="p1" style="left:'+o.dataset.x1+'px;top:'+o.dataset.y1+'px"></div><div class="hdl pt" data-h="p2" style="left:'+o.dataset.x2+'px;top:'+o.dataset.y2+'px"></div>';return;}
     var b=box(o);h+='<div class="frm'+(o===E.ed?' ed':'')+'" style="left:'+(b.x-4)+'px;top:'+(b.y-4)+'px;width:'+(b.w+8)+'px;height:'+(b.h+8)+'px"></div>';});
-  if(E.sel.length===1&&!isLine(E.sel[0])&&E.sel[0]!==E.ed){var o=E.sel[0],b=box(o),hs=o.dataset.kind==='text'?['w','e']:['nw','n','ne','e','se','s','sw','w'];
+  if(E.sel.length===1&&!isLine(E.sel[0])&&E.sel[0]!==E.ed){var o=E.sel[0],b=box(o),hs=o.dataset.kind==='text'?['w','e']:o.dataset.kind==='video'?['nw','ne','sw','se']:['nw','n','ne','e','se','s','sw','w'];
     hs.forEach(function(d){var x=d.indexOf('w')>=0?b.x-4:d.indexOf('e')>=0?b.x+b.w+4:b.x+b.w/2,y=d.indexOf('n')>=0?b.y-4:d.indexOf('s')>=0?b.y+b.h+4:b.y+b.h/2;
       h+='<div class="hdl" data-h="'+d+'" style="left:'+x+'px;top:'+y+'px;cursor:'+(d.length===2?(d==='nw'||d==='se'?'nwse':'nesw'):(d==='n'||d==='s'?'ns':'ew'))+'-resize"></div>';});}
   var list=animOf(cur),cs=clicks(list),sr=slidesBox.getBoundingClientRect(),seen={};
@@ -71,7 +71,7 @@ function startResize(e,h){var o=E.sel[0];if(!o) return;
   drag(e,function(ev){var p=pt(ev),L=b.x,T=b.y,R=b.x+b.w,B=b.y+b.h;
     if(h.indexOf('w')>=0) L=Math.min(p.x,R-30);if(h.indexOf('e')>=0) R=Math.max(p.x,L+30);
     if(!isTxt){if(h.indexOf('n')>=0) T=Math.min(p.y,B-20);if(h.indexOf('s')>=0) B=Math.max(p.y,T+20);
-      if(h.length===2&&((o.dataset.kind==='img')!==ev.shiftKey)){var w=R-L,hh=w/ar;if(h.indexOf('n')>=0) T=B-hh;else B=T+hh;}}
+      if(h.length===2&&(o.dataset.kind==='video'||(o.dataset.kind==='img')!==ev.shiftKey)){var w=R-L,hh=w/ar;if(h.indexOf('n')>=0) T=B-hh;else B=T+hh;}}
     o.style.left=Math.round(L)+'px';o.style.width=Math.round(R-L)+'px';
     if(!isTxt){o.style.top=Math.round(T)+'px';o.style.height=Math.round(B-T)+'px';}drawOv();},
   function(){commit();drawOv();});}
@@ -83,7 +83,7 @@ function startMarquee(e){var p0=pt(e),base=E.sel.slice(),moved=false;
   function(){E.mq=null;drawOv();});}
 slidesBox.addEventListener('dblclick',function(e){if(!E.on) return;
   var f=e.target.closest('.fm');if(E.ed&&f&&E.ed.contains(f)){openFx(f);return;}
-  var o=e.target.closest('.obj');if(o&&layerOf().contains(o)&&isText(o)&&o!==E.ed) startText(o,e);});
+  var o=e.target.closest('.obj');if(o&&o.dataset.kind==='video'){openVideoDialog(o);return;}if(o&&layerOf().contains(o)&&isText(o)&&o!==E.ed) startText(o,e);});
 
 /* ---------- 文字编辑 ---------- */
 function startText(o,ev,where){if(!isText(o)||E.ed===o) return;if(E.ed) stopText(true);commit();
@@ -222,7 +222,7 @@ function textBoxFromPlain(text){var p=place(700,60),o=mkObj('text',p.x,p.y,700);
   txtOf(o).innerHTML=text.split(/\r?\n/).map(function(l){return fxEsc(l)||'<br>';}).join('<br>');addObj(o);setSel([o]);commit();}
 
 /* ---------- 形状格式 ---------- */
-function shapeSet(key,val){var targets=E.sel.filter(function(o){return o.dataset.kind!=='img'&&!(key==='fill'&&isLine(o));});
+function shapeSet(key,val){var targets=E.sel.filter(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video'&&!(key==='fill'&&isLine(o));});
   if(!targets.length){toast(key==='fill'?'请先选中文本框或形状':'请先选中对象');return;}
   targets.forEach(function(o){if(key==='stroke'&&val!=='none'&&!o.dataset.sw) o.dataset.sw=isLine(o)?'4':'3';
     if(key==='sw'&&(!o.dataset.stroke||o.dataset.stroke==='none')) o.dataset.stroke='var(--ink)';
@@ -314,7 +314,7 @@ ribbon.addEventListener('click',hideRibbonTip,true);
 document.addEventListener('pointerdown',function(event){if(!event.target.closest('#ribbon')) hideRibbonTip();});
 window.addEventListener('resize',hideRibbonTip);
 window.addEventListener('keydown',function(event){if(event.key==='Escape') hideRibbonTip();});
-function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img';});
+function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video';});
   $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!hasSel:n==='text'?!txt:n==='shape'?!shp:!ln;});
   $('[data-c="undo"]',ribbon).disabled=!E.hist.length&&same(E.base,snap());$('[data-c="redo"]',ribbon).disabled=!E.fut.length;
   $('#rPg').textContent=(cur+1)+' / '+slides.length;$('[data-c="pgPrev"]',ribbon).disabled=cur===0;$('[data-c="pgNext"]',ribbon).disabled=cur===slides.length-1;
@@ -332,6 +332,7 @@ function run(c,v,btn){
     case 'pageMenu':openPop(btn,'<button class="wide" data-p="addPage">＋ 在后面新建空白页</button><button class="wide" data-p="dupPage">⧉ 复制本页到下一页</button><button class="wide" data-p="pgUp">本页前移</button><button class="wide" data-p="pgDown">本页后移</button><button class="wide" data-p="delPage" style="color:var(--inc)">删除本页…</button>');break;
     case 'text':insertText();break;
     case 'shapeMenu':openPop(btn,'<div class="pr">'+['rect','round','ellipse','line','arrow'].map(function(k){return '<button data-p="shape" data-v="'+k+'">'+KIND_NAME[k]+'</button>';}).join('')+'</div>');break;
+    case 'video':openVideoDialog(null);break;
     case 'image':if(E.ed) stopText(true);$('#imgFile').click();break;
     case 'formula':openFx(null);break;
     case 'front':zSel(true);break;case 'back':zSel(false);break;case 'dup':dupSel();break;case 'del':delSel();break;

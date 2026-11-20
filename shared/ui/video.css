@@ -1,0 +1,8 @@
+.layer .obj[data-kind="video"]{pointer-events:auto;background:#181818}
+#videoDialog{width:min(32rem,90vw);border:1px solid var(--ink2);border-radius:12px;padding:1.25rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
+#videoDialog::backdrop{background:#0007}
+#videoDialog label,#videoDialog input,#videoDialog video{display:block;width:100%;margin:.4rem 0}
+#videoDialog video{height:10rem;background:#181818}
+#videoDialog video[hidden]{display:none}
+#videoDialog footer{display:flex;justify-content:flex-end;gap:.6rem}
+#videoDialog button,#videoDialog input{font:inherit}

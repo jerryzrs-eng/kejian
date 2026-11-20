@@ -74,29 +74,34 @@ function outputPath(id) {
   return filename;
 }
 // The uploaded sc2.2 deck already embeds a working runtime. Insert only the
-// shared reading-position hooks so its navigation and chapter code stay intact.
+// shared hooks and editor so its navigation and chapter code stay intact.
 function renderStandalone(manifest) {
   let html = read(manifest.standalone, item => item === manifest.standalone).replace(/\r\n/g, '\n');
   function insertBefore(anchor, text) { html = substitute(html, anchor, text + anchor); }
-  insertBefore('</style>', read(READING_RESUME_STYLE) + '\n');
+  insertBefore('</style>', read('shared/ui/video.css') + read(READING_RESUME_STYLE) + '\n');
   insertBefore('/* ================= 舞台缩放 ================= */',
     `config.moduleId=${JSON.stringify(manifest.id)};\n${expandIncludes('shared/core/reading-position.js')}\n`);
   html = substitute(html, '  renderFooter();\n}\nfunction go(i,s){', '  renderFooter();\n  positionReadingResume();\n}\nfunction go(i,s){');
   insertBefore('applyStep();drawInk();closeTray();closeToc();closeThumbs();', 'rememberReadingPosition();');
-  html = substitute(html, "slides[0].classList.add('active');applyStep();drawInk();",
-    "slides[0].classList.add('active');rememberReadingPosition();applyStep();drawInk();");
-  html = substitute(html, "slides[cur].classList.add('active');st=0;applyStep();drawInk();",
-    "slides[cur].classList.add('active');st=0;rememberReadingPosition();applyStep();drawInk();");
   insertBefore('restoreInk();', 'var restoredReadingPage=restoreReadingPosition();\n');
   html = substitute(html, "slides[0].classList.add('active');\n", "slides[cur].classList.add('active');\n");
   html = substitute(html, 'checkDraft();',
     'checkDraft();\nif(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();');
+  const start = html.indexOf('/* =====================================================================\n   v2 编辑器');
+  const end = html.indexOf('/* Responsive ribbon:', start);
+  if (start < 0 || end < 0) throw new Error('Standalone editor boundaries missing');
+  const editor = ['objects', 'video', 'editor-history', 'editor']
+    .map(name => expandIncludes(`shared/tools/${name}.js`)).join('\n');
+  html = html.slice(0, start) + editor + '\n' + html.slice(end);
+  insertBefore('<button data-c="formula">', '<button data-c="video">插入视频</button>');
+  insertBefore('  activities(cur).forEach(stopActivity);', '  if(i!==cur) pauseSlideVideos();\n');
+  insertBefore("      presentation.mode='board'", '      pauseSlideVideos();\n');
   return html;
 }
 function renderModular(manifest) {
   const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
   let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
-  const styles = [...manifest.styles, READING_RESUME_STYLE].map(item => read(item, allowed)).join('\n');
+  const styles = [...manifest.styles, READING_RESUME_STYLE, 'shared/ui/video.css'].map(item => read(item, allowed)).join('\n');
   if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
   const runtime = expandIncludes('shared/core/runtime.js');
   let script = [runtime, ...manifest.scripts.map(item => read(item, allowed)),

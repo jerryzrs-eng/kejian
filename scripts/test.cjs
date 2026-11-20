@@ -40,7 +40,7 @@ try {
       if (result.status !== 0) throw new Error('sc2.1 ' + name + ' failed');
     }
     for (const [file, module] of migrated) run(file, { COURSEWARE_FILE: path.join(ROOT, 'dist', `${module}.html`) });
-    for (const file of ['build-regression.cjs', 'framework-regression.cjs', 'presentation-tools.cjs', 'ribbon-overflow.cjs', 'editor-formatting.cjs', 'reading-position.cjs', 'migration-parity.cjs']) run(file);
+    for (const file of ['video-regression.cjs', 'build-regression.cjs', 'framework-regression.cjs', 'presentation-tools.cjs', 'ribbon-overflow.cjs', 'editor-formatting.cjs', 'reading-position.cjs', 'migration-parity.cjs']) run(file);
   }
   console.log('\nAll requested regression scripts passed.');
 } catch (error) { console.error(`Tests failed: ${error.message}`); process.exitCode = 1; }
