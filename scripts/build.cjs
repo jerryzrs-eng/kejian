@@ -88,9 +88,9 @@ function renderStandalone(manifest) {
   html = substitute(html, 'checkDraft();',
     'checkDraft();\nif(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();');
   const start = html.indexOf('/* =====================================================================\n   v2 编辑器');
-  const end = html.indexOf('/* Responsive ribbon:', start);
+  const end = html.indexOf('/* ================= 公式：对话框', start);
   if (start < 0 || end < 0) throw new Error('Standalone editor boundaries missing');
-  const editor = ['objects', 'video', 'editor-history', 'editor']
+  const editor = ['objects', 'video', 'editor-history', 'editor', 'ribbon-overflow']
     .map(name => expandIncludes(`shared/tools/${name}.js`)).join('\n');
   html = html.slice(0, start) + editor + '\n' + html.slice(end);
   insertBefore('<button data-c="formula">', '<button data-c="video">插入视频</button>');
