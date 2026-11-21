@@ -38,6 +38,7 @@ function go(i,s){
   if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
   if(E.on) edLeaveSlide();
   hideMenu();if(spotOn) setSpot(false);
+  if(i!==cur) pauseSlideVideos();
   activities(cur).forEach(stopActivity);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
   st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));

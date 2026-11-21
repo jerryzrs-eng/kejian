@@ -620,6 +620,15 @@ path.scope-trace{fill:none}
 }
 @keyframes reading-resume-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
+.layer .obj[data-kind="video"]{pointer-events:auto;background:#181818}
+#videoDialog{width:min(32rem,90vw);border:1px solid var(--ink2);border-radius:12px;padding:1.25rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
+#videoDialog::backdrop{background:#0007}
+#videoDialog label,#videoDialog input,#videoDialog video{display:block;width:100%;margin:.4rem 0}
+#videoDialog video{height:10rem;background:#181818}
+#videoDialog video[hidden]{display:none}
+#videoDialog footer{display:flex;justify-content:flex-end;gap:.6rem}
+#videoDialog button,#videoDialog input{font:inherit}
+
 </style>
 </head><body>
 <div id="stage"><div id="slides">
@@ -1037,7 +1046,7 @@ path.scope-trace{fill:none}
 <div id="ribbon">
   <div class="rrow">
     <div class="rg"><button data-c="pgPrev" title="上一页（PgUp）">◀</button><span id="rPg">1 / 1</span><button data-c="pgNext" title="下一页（PgDn）">▶</button><input id="rTitle" title="本页标题（显示在底栏和目录）" placeholder="页标题"><button data-c="pageMenu">页面 ▾</button></div>
-    <div class="rg"><span class="rl">插入</span><button data-c="text">文本框</button><button data-c="shapeMenu">形状 ▾</button><button data-c="image">图片</button><button data-c="formula">公式</button></div>
+    <div class="rg"><span class="rl">插入</span><button data-c="text">文本框</button><button data-c="shapeMenu">形状 ▾</button><button data-c="image">图片</button><button data-c="video">插入视频</button><button data-c="formula">公式</button></div>
     <div class="rg"><button data-c="undo" title="撤销（Ctrl+Z）">↶ 撤销</button><button data-c="redo" title="重做（Ctrl+Y）">↷ 重做</button></div>
     <span class="sp"></span>
     <div class="rg"><span id="rDirty"></span><button data-c="pane" id="rPane">动画窗格</button><button data-c="play" title="退出编辑，从本页开始放映">▶ 放映本页</button><button data-c="save" class="pri save-button" title="Ctrl+S"><span class="button-label">保存</span></button><button data-c="exit" class="pri2">退出编辑</button></div>
@@ -1113,6 +1122,7 @@ function go(i,s){
   if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
   if(E.on) edLeaveSlide();
   hideMenu();if(spotOn) setSpot(false);
+  if(i!==cur) pauseSlideVideos();
   activities(cur).forEach(stopActivity);
   slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
   st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
@@ -1343,6 +1353,7 @@ function presentationAction(action,value){
     case 'enterBoard':
       if(!courseControls()||E.on) return;endInkInput();
       presentation.returnTo={cur:cur,st:st,bar:presentation.bar,black:presentation.black,pen:Object.assign({},pen),spot:spotOn,spotBox:spotBox&&Object.assign({},spotBox)};
+      pauseSlideVideos();
       presentation.mode='board';presentation.black=false;presentation.bar=true;setSpot(false);pen.on=true;pen.eraser=false;
       closeTray();closeToc();closeThumbs();hideMenu();break;
     case 'exitBoard':
@@ -1498,7 +1509,7 @@ function fxHTML(src,ph){FX_PH=!!ph;var h;try{h=fxList(fxParse(src));}catch(err){
 var REVM=document.querySelector('meta[name="sjbz-rev"]'),REV=REVM?(+REVM.content||0):0;
 var DKEY='sjbz_draft_'+DOC;
 var TEXTK={text:1,rect:1,round:1,ellipse:1};
-var KIND_NAME={text:'文本框',rect:'矩形',round:'圆角矩形',ellipse:'椭圆',line:'直线',arrow:'箭头',img:'图片'};
+var KIND_NAME={text:'文本框',rect:'矩形',round:'圆角矩形',ellipse:'椭圆',line:'直线',arrow:'箭头',img:'图片',video:'视频'};
 var FX_NAME=[['fade','淡入'],['appear','出现'],['rise','上浮'],['left','左侧飞入'],['zoom','放大']];
 var TXT_COLORS=config.textColors||[['var(--ink)','正文'],['var(--ink2)','次要']];
 var FILLS=config.fills||[['var(--paper)','纸色'],['var(--card)','卡片']];
@@ -1571,7 +1582,7 @@ function migrate(){
 /* ---------- 对象 ---------- */
 function mkObj(kind,x,y,w,h){var o=document.createElement('div');o.className='obj';o.dataset.kind=kind;o.dataset.id=newId();
   o.style.left=x+'px';o.style.top=y+'px';if(w!=null) o.style.width=w+'px';if(h!=null) o.style.height=h+'px';if(isText(o)) txtOf(o);return o;}
-function renderObj(o){var k=o.dataset.kind;if(isLine(o)){renderLine(o);return;}if(k==='img') return;
+function renderObj(o){var k=o.dataset.kind;if(isLine(o)){renderLine(o);return;}if(k==='video'){renderVideo(o);return;}if(k==='img') return;
   var f=o.dataset.fill,s=o.dataset.stroke,w=+(o.dataset.sw||3),d=o.dataset.dash==='1';
   o.style.background=f&&f!=='none'?f:'';
   o.style.border=s&&s!=='none'?(w+'px '+(d?'dashed':'solid')+' '+s):'';
@@ -1593,6 +1604,123 @@ function snippet(el){var t=(el.textContent||'').replace(/[\s​ ]+/g,' ').trim(
 function nameOf(id){if(id==='@tags') return '右侧：揭晓结论';var el=byId(slides[cur],id);if(!el) return '（找不到对象）';
   if(el.dataset.name) return el.dataset.name;if(el.classList.contains('obj')){var s=isText(el)?snippet(el):'';return s||KIND_NAME[el.dataset.kind]||'对象';}return snippet(el)||'对象';}
 
+
+// Only the host's relative path and optional codec tag belong to object history.
+// The shadow player and the dialog's temporary URL never enter a DOM snapshot.
+function validVideoPath(path){
+  return !!path && path===path.trim() && !/^[a-z][a-z0-9+.-]*:|^\/|[\\?#\x00-\x1f]/i.test(path) && /\.mp4$/i.test(path);
+}
+function videoMessage(player,codec){
+  if(codec==='hvc1'||codec==='hev1'){
+    if(!player.canPlayType('video/mp4; codecs="'+codec+'"')) return '此浏览器未报告 H.265 解码支持。可换用支持 HEVC 的浏览器或 H.264 文件。';
+  }
+  return '';
+}
+function bindVideoStatus(player,status,codec){
+  var compatibility=videoMessage(player,codec);
+  function update(){
+    status.textContent=player.error
+      ? (compatibility?compatibility+' ':'')+'视频播放失败。请检查相对路径和文件，确认系统支持视频编码（H.265 需要 HEVC 解码支持）。'
+      : compatibility;
+  }
+  player.onerror=update;
+  player.onplaying=function(){compatibility='';update();};
+  update();
+}
+function renderVideo(o){
+  o.dataset.courseKeyboard='local';
+  var shadow=o.shadowRoot||o.attachShadow({mode:'open'});
+  shadow.innerHTML='<style>video{width:100%;height:100%;display:block;background:#181818}span:not(:empty){position:absolute;inset:0 0 auto;background:#202020de;color:white;padding:8px 12px;font:22px/1.4 system-ui;pointer-events:none}</style><video playsinline preload="metadata"></video><span role="status"></span>';
+  var player=shadow.querySelector('video'),status=shadow.querySelector('span');
+  player.controls=!E.on;player.inert=E.on;
+  if(!validVideoPath(o.dataset.path)){status.textContent='请输入有效的 MP4 相对路径';return;}
+  bindVideoStatus(player,status,o.dataset.codec);
+  player.src=o.dataset.path;
+}
+function pauseSlideVideos(){
+  $$('.obj[data-kind="video"]',slides[cur]).forEach(function(o){if(o.shadowRoot) o.shadowRoot.querySelector('video').pause();});
+}
+window.addEventListener('pagehide',pauseSlideVideos);
+function syncVideoControls(){
+  if(E.on) pauseSlideVideos();
+  $$('.obj[data-kind="video"]',slidesBox).forEach(function(o){
+    if(!o.shadowRoot) return;
+    var player=o.shadowRoot.querySelector('video');player.controls=!E.on;player.inert=E.on;
+  });
+}
+// Read MP4 box headers only, skipping media payloads even for large recordings.
+async function videoCodec(file){
+  var containers=['moov','trak','mdia','minf','stbl','stsd'];
+  var remaining=4096;
+  async function scan(start,end,level){
+    for(var pos=start;pos+8<=end&&remaining>0;){
+      remaining--;
+      var bytes=new Uint8Array(await file.slice(pos,pos+16).arrayBuffer());
+      var view=new DataView(bytes.buffer),size=view.getUint32(0),header=8;
+      var type=String.fromCharCode.apply(null,bytes.subarray(4,8));
+      if(size===1){if(bytes.length<16) break;size=Number(view.getBigUint64(8));header=16;}
+      if(!size) size=end-pos;
+      if(size<header||size>end-pos) break;
+      if(level===containers.length && /^(hvc1|hev1|avc1|avc3)$/.test(type)) return type;
+      if(type===containers[level]){
+        var found=await scan(pos+header+(type==='stsd'?8:0),pos+size,level+1);
+        if(found) return found;
+      }
+      pos+=size;
+    }
+    return '';
+  }
+  return scan(0,file.size,0);
+}
+function openVideoDialog(target){
+  if(E.ed) stopText(true);
+  var dialog=document.createElement('dialog');
+  dialog.id='videoDialog';dialog.setAttribute('aria-label',target?'编辑视频':'插入视频');
+  dialog.innerHTML='<form><label>本地 MP4 文件<input type="file" accept=".mp4,video/mp4"></label><video controls playsinline preload="metadata" hidden></video><label>相对于最终 HTML 的视频路径<input name="path" required placeholder="./videos/demo.mp4"></label><p>保存或移动课件时，请保持 HTML 与视频文件的相对目录关系。</p><p role="status"></p><footer><button type="button">取消</button><button type="submit">确定</button></footer></form>';
+  document.body.appendChild(dialog);
+  var form=dialog.querySelector('form'),field=form.elements.path,picker=form.querySelector('[type=file]');
+  var preview=form.querySelector('video'),status=form.querySelector('[role=status]'),submit=form.querySelector('[type=submit]');
+  var url='',codec=target?target.dataset.codec||'':'';
+  field.value=target?target.dataset.path:'';
+  picker.onchange=async function(){
+    var file=picker.files[0];if(!file) return;
+    if(!/\.mp4$/i.test(file.name)){
+      picker.setCustomValidity('请选择 MP4 文件');picker.reportValidity();submit.disabled=false;return;
+    }
+    picker.setCustomValidity('');
+    submit.disabled=true;
+    if(url) URL.revokeObjectURL(url);
+    url=URL.createObjectURL(file);preview.hidden=false;preview.src=url;
+    field.value='./videos/'+encodeURIComponent(file.name);field.setCustomValidity('');
+    var tag='';
+    try{tag=await videoCodec(file);}catch(e){/* Browser playback still checks unknown containers. */}
+    if(!dialog.open||picker.files[0]!==file) return;
+    codec=tag;bindVideoStatus(preview,status,codec);submit.disabled=false;
+  };
+  field.oninput=function(){field.setCustomValidity('');if(!url) codec='';};
+  form.onsubmit=function(e){
+    e.preventDefault();
+    if(!validVideoPath(field.value)){field.setCustomValidity('请输入 MP4 相对路径，例如 ./videos/demo.mp4');field.reportValidity();return;}
+    var o=target;
+    if(!o){
+      var ratio=preview.videoWidth/preview.videoHeight||16/9,w=Math.min(640,480*ratio),h=w/ratio,p=place(w,h);
+      o=mkObj('video',p.x,p.y,w,h);
+    }
+    o.dataset.path=field.value;
+    if(codec) o.dataset.codec=codec;else delete o.dataset.codec;
+    if(target) renderVideo(o);else addObj(o);
+    setSel([o]);commit();dialog.close();
+  };
+  form.querySelector('[type=button]').onclick=function(){dialog.close();};
+  dialog.onclose=function(){preview.pause();preview.removeAttribute('src');preview.load();if(url) URL.revokeObjectURL(url);dialog.remove();};
+  dialog.showModal();
+}
+// The deck listens on window in the capture phase. Keep dialog input local.
+window.addEventListener('keydown',function(e){
+  if(!e.target.closest || !e.target.closest('#videoDialog') || e.key==='F11') return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s') e.preventDefault();
+  e.stopImmediatePropagation();
+},true);
 
 /* ---------- 快照、撤销、草稿 ---------- */
 function cleanHTML(node){var c=node.cloneNode(true);
@@ -1689,9 +1817,9 @@ async function saveFile(){
 
 /* ---------- 进入 / 退出编辑 ---------- */
 function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
-  E.on=true;stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
+  E.on=true;syncVideoControls();stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
-  hideRibbonTip();closeRibbonMore(false);E.on=false;stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
+  hideRibbonTip();closeRibbonMore(false);E.on=false;syncVideoControls();stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
   apane.classList.toggle('show',E.pane);$('#rPane').classList.toggle('on',E.pane);drawOv();}
@@ -1704,7 +1832,7 @@ function drawOv(){if(!E.on){ov.innerHTML='';return;}var h='',k=E.k||1;
   E.sel.forEach(function(o){if(!o.isConnected) return;
     if(isLine(o)){h+='<div class="hdl pt" data-h="p1" style="left:'+o.dataset.x1+'px;top:'+o.dataset.y1+'px"></div><div class="hdl pt" data-h="p2" style="left:'+o.dataset.x2+'px;top:'+o.dataset.y2+'px"></div>';return;}
     var b=box(o);h+='<div class="frm'+(o===E.ed?' ed':'')+'" style="left:'+(b.x-4)+'px;top:'+(b.y-4)+'px;width:'+(b.w+8)+'px;height:'+(b.h+8)+'px"></div>';});
-  if(E.sel.length===1&&!isLine(E.sel[0])&&E.sel[0]!==E.ed){var o=E.sel[0],b=box(o),hs=o.dataset.kind==='text'?['w','e']:['nw','n','ne','e','se','s','sw','w'];
+  if(E.sel.length===1&&!isLine(E.sel[0])&&E.sel[0]!==E.ed){var o=E.sel[0],b=box(o),hs=o.dataset.kind==='text'?['w','e']:o.dataset.kind==='video'?['nw','ne','sw','se']:['nw','n','ne','e','se','s','sw','w'];
     hs.forEach(function(d){var x=d.indexOf('w')>=0?b.x-4:d.indexOf('e')>=0?b.x+b.w+4:b.x+b.w/2,y=d.indexOf('n')>=0?b.y-4:d.indexOf('s')>=0?b.y+b.h+4:b.y+b.h/2;
       h+='<div class="hdl" data-h="'+d+'" style="left:'+x+'px;top:'+y+'px;cursor:'+(d.length===2?(d==='nw'||d==='se'?'nwse':'nesw'):(d==='n'||d==='s'?'ns':'ew'))+'-resize"></div>';});}
   var list=animOf(cur),cs=clicks(list),sr=slidesBox.getBoundingClientRect(),seen={};
@@ -1760,7 +1888,7 @@ function startResize(e,h){var o=E.sel[0];if(!o) return;
   drag(e,function(ev){var p=pt(ev),L=b.x,T=b.y,R=b.x+b.w,B=b.y+b.h;
     if(h.indexOf('w')>=0) L=Math.min(p.x,R-30);if(h.indexOf('e')>=0) R=Math.max(p.x,L+30);
     if(!isTxt){if(h.indexOf('n')>=0) T=Math.min(p.y,B-20);if(h.indexOf('s')>=0) B=Math.max(p.y,T+20);
-      if(h.length===2&&((o.dataset.kind==='img')!==ev.shiftKey)){var w=R-L,hh=w/ar;if(h.indexOf('n')>=0) T=B-hh;else B=T+hh;}}
+      if(h.length===2&&(o.dataset.kind==='video'||(o.dataset.kind==='img')!==ev.shiftKey)){var w=R-L,hh=w/ar;if(h.indexOf('n')>=0) T=B-hh;else B=T+hh;}}
     o.style.left=Math.round(L)+'px';o.style.width=Math.round(R-L)+'px';
     if(!isTxt){o.style.top=Math.round(T)+'px';o.style.height=Math.round(B-T)+'px';}drawOv();},
   function(){commit();drawOv();});}
@@ -1772,7 +1900,7 @@ function startMarquee(e){var p0=pt(e),base=E.sel.slice(),moved=false;
   function(){E.mq=null;drawOv();});}
 slidesBox.addEventListener('dblclick',function(e){if(!E.on) return;
   var f=e.target.closest('.fm');if(E.ed&&f&&E.ed.contains(f)){openFx(f);return;}
-  var o=e.target.closest('.obj');if(o&&layerOf().contains(o)&&isText(o)&&o!==E.ed) startText(o,e);});
+  var o=e.target.closest('.obj');if(o&&o.dataset.kind==='video'){openVideoDialog(o);return;}if(o&&layerOf().contains(o)&&isText(o)&&o!==E.ed) startText(o,e);});
 
 /* ---------- 文字编辑 ---------- */
 function startText(o,ev,where){if(!isText(o)||E.ed===o) return;if(E.ed) stopText(true);commit();
@@ -1911,7 +2039,7 @@ function textBoxFromPlain(text){var p=place(700,60),o=mkObj('text',p.x,p.y,700);
   txtOf(o).innerHTML=text.split(/\r?\n/).map(function(l){return fxEsc(l)||'<br>';}).join('<br>');addObj(o);setSel([o]);commit();}
 
 /* ---------- 形状格式 ---------- */
-function shapeSet(key,val){var targets=E.sel.filter(function(o){return o.dataset.kind!=='img'&&!(key==='fill'&&isLine(o));});
+function shapeSet(key,val){var targets=E.sel.filter(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video'&&!(key==='fill'&&isLine(o));});
   if(!targets.length){toast(key==='fill'?'请先选中文本框或形状':'请先选中对象');return;}
   targets.forEach(function(o){if(key==='stroke'&&val!=='none'&&!o.dataset.sw) o.dataset.sw=isLine(o)?'4':'3';
     if(key==='sw'&&(!o.dataset.stroke||o.dataset.stroke==='none')) o.dataset.stroke='var(--ink)';
@@ -2003,7 +2131,7 @@ ribbon.addEventListener('click',hideRibbonTip,true);
 document.addEventListener('pointerdown',function(event){if(!event.target.closest('#ribbon')) hideRibbonTip();});
 window.addEventListener('resize',hideRibbonTip);
 window.addEventListener('keydown',function(event){if(event.key==='Escape') hideRibbonTip();});
-function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img';});
+function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video';});
   $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!hasSel:n==='text'?!txt:n==='shape'?!shp:!ln;});
   $('[data-c="undo"]',ribbon).disabled=!E.hist.length&&same(E.base,snap());$('[data-c="redo"]',ribbon).disabled=!E.fut.length;
   $('#rPg').textContent=(cur+1)+' / '+slides.length;$('[data-c="pgPrev"]',ribbon).disabled=cur===0;$('[data-c="pgNext"]',ribbon).disabled=cur===slides.length-1;
@@ -2021,6 +2149,7 @@ function run(c,v,btn){
     case 'pageMenu':openPop(btn,'<button class="wide" data-p="addPage">＋ 在后面新建空白页</button><button class="wide" data-p="dupPage">⧉ 复制本页到下一页</button><button class="wide" data-p="pgUp">本页前移</button><button class="wide" data-p="pgDown">本页后移</button><button class="wide" data-p="delPage" style="color:var(--inc)">删除本页…</button>');break;
     case 'text':insertText();break;
     case 'shapeMenu':openPop(btn,'<div class="pr">'+['rect','round','ellipse','line','arrow'].map(function(k){return '<button data-p="shape" data-v="'+k+'">'+KIND_NAME[k]+'</button>';}).join('')+'</div>');break;
+    case 'video':openVideoDialog(null);break;
     case 'image':if(E.ed) stopText(true);$('#imgFile').click();break;
     case 'formula':openFx(null);break;
     case 'front':zSel(true);break;case 'back':zSel(false);break;case 'dup':dupSel();break;case 'del':delSel();break;
@@ -2095,7 +2224,7 @@ $$('.rrow',ribbon).forEach(function(row,index){
   var entries=$$('button',row).map(function(button){
     var home=document.createComment('ribbon-control');button.before(home);
     var command=button.dataset.c;
-    var priority=['front','back','dup','del','sup','sub','clear','alL','alC','alR','pane','play'].indexOf(command);
+    var priority=['front','back','dup','del','sup','sub','clear','alL','alC','alR','pane','play','video'].indexOf(command);
     return {button:button,home:home,priority:priority<0?100:priority,hidden:false};
   });
   var more=document.createElement('button');more.className='r-more';more.textContent='更多 ⋯';

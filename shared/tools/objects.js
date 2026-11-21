@@ -8,7 +8,7 @@
 var REVM=document.querySelector('meta[name="sjbz-rev"]'),REV=REVM?(+REVM.content||0):0;
 var DKEY='sjbz_draft_'+DOC;
 var TEXTK={text:1,rect:1,round:1,ellipse:1};
-var KIND_NAME={text:'文本框',rect:'矩形',round:'圆角矩形',ellipse:'椭圆',line:'直线',arrow:'箭头',img:'图片'};
+var KIND_NAME={text:'文本框',rect:'矩形',round:'圆角矩形',ellipse:'椭圆',line:'直线',arrow:'箭头',img:'图片',video:'视频'};
 var FX_NAME=[['fade','淡入'],['appear','出现'],['rise','上浮'],['left','左侧飞入'],['zoom','放大']];
 var TXT_COLORS=config.textColors||[['var(--ink)','正文'],['var(--ink2)','次要']];
 var FILLS=config.fills||[['var(--paper)','纸色'],['var(--card)','卡片']];
@@ -81,7 +81,7 @@ function migrate(){
 /* ---------- 对象 ---------- */
 function mkObj(kind,x,y,w,h){var o=document.createElement('div');o.className='obj';o.dataset.kind=kind;o.dataset.id=newId();
   o.style.left=x+'px';o.style.top=y+'px';if(w!=null) o.style.width=w+'px';if(h!=null) o.style.height=h+'px';if(isText(o)) txtOf(o);return o;}
-function renderObj(o){var k=o.dataset.kind;if(isLine(o)){renderLine(o);return;}if(k==='img') return;
+function renderObj(o){var k=o.dataset.kind;if(isLine(o)){renderLine(o);return;}if(k==='video'){renderVideo(o);return;}if(k==='img') return;
   var f=o.dataset.fill,s=o.dataset.stroke,w=+(o.dataset.sw||3),d=o.dataset.dash==='1';
   o.style.background=f&&f!=='none'?f:'';
   o.style.border=s&&s!=='none'?(w+'px '+(d?'dashed':'solid')+' '+s):'';

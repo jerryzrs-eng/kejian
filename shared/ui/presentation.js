@@ -59,6 +59,7 @@ function presentationAction(action,value){
     case 'enterBoard':
       if(!courseControls()||E.on) return;endInkInput();
       presentation.returnTo={cur:cur,st:st,bar:presentation.bar,black:presentation.black,pen:Object.assign({},pen),spot:spotOn,spotBox:spotBox&&Object.assign({},spotBox)};
+      pauseSlideVideos();
       presentation.mode='board';presentation.black=false;presentation.bar=true;setSpot(false);pen.on=true;pen.eraser=false;
       closeTray();closeToc();closeThumbs();hideMenu();break;
     case 'exitBoard':
