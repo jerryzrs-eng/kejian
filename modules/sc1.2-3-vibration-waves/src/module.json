@@ -1,8 +1,8 @@
 {
-  "id": "sc3.4-light",
-  "original": "modules/sc3.4-light/光课件_v1.0.html",
-  "originalSha256": "f5a3dad0fa26aa29758fc22d27a06787ae321930c4bed311dda8e3da64cc8270",
-  "template": "modules/sc3.4-light/src/content.html",
+  "id": "sc1.2-3-vibration-waves",
+  "original": "modules/sc3.2-3-vibration-waves/机械振动与机械波课件_v1.0.html",
+  "originalSha256": "f96043220b293907ffa98251cef86be076d8fc583c4643ab4f5015028d466630",
+  "template": "modules/sc1.2-3-vibration-waves/src/content.html",
   "styles": [
     "shared/ui/base.css",
     "shared/ui/formula.css",
@@ -10,14 +10,14 @@
     "shared/ui/editor.css",
     "shared/ui/lab-panel.css",
     "shared/graphics/plot.css",
-    "modules/sc3.4-light/src/styles.css",
+    "modules/sc1.2-3-vibration-waves/src/styles.css",
     "shared/ui/formula-modern.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",
     "shared/graphics/plot.js",
     "shared/ui/lab-panel.js",
-    "modules/sc3.4-light/src/chapter.js"
+    "modules/sc1.2-3-vibration-waves/src/chapter.js"
   ],
   "config": {
     "contentSelector": ".right",

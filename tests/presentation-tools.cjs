@@ -190,9 +190,9 @@ async function checkFlow(page) {
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   try {
     for (const [module, label, check] of [
-      ['sc3.4-light', 'real fullscreen button and F11 enter/exit', checkFullscreen],
-      ['sc3.4-light', 'pointer-drawn rectangular spotlight and close', checkSpotlight],
-      ['sc3.4-light', 'text size, bold toggle and rendered formula insertion', checkEditor],
+      ['sc1.4-light', 'real fullscreen button and F11 enter/exit', checkFullscreen],
+      ['sc1.4-light', 'pointer-drawn rectangular spotlight and close', checkSpotlight],
+      ['sc1.4-light', 'text size, bold toggle and rendered formula insertion', checkEditor],
       ['circuit', 'current animation ticks, toggles and whiteboard pause/resume', checkFlow],
       ['c3.13-electromagnetism', 'current animation ticks, toggles and whiteboard pause/resume', checkFlow]
     ]) {

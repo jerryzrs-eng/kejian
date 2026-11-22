@@ -9,9 +9,9 @@
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
 | 电磁感应 | `dist/sc2.2.html` | 38 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |
-| 动量守恒 | `dist/sc3.1-momentum-conservation.html` | 32 |
-| 机械振动与机械波 | `dist/sc3.2-3-vibration-waves.html` | 47 |
-| 光 | `dist/sc3.4-light.html` | 31 |
+| 动量守恒 | `dist/sc1.1-momentum-conservation.html` | 32 |
+| 机械振动与机械波 | `dist/sc1.2-3-vibration-waves.html` | 47 |
+| 光 | `dist/sc1.4-light.html` | 31 |
 | 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 34 |
 
 基础操作与编辑功能以光学 v1.0 为准。章节布局、教学配色、数值模型、图表和例题各自维护。
@@ -24,8 +24,8 @@
 
 ```bash
 npm run build                         # 全部章节
-npm run build -- sc3.4-light           # 单章节
-npm run check -- sc3.4-light           # 构建 + 资源、语法、可复现性及原件校验
+npm run build -- sc1.4-light           # 单章节
+npm run check -- sc1.4-light           # 构建 + 资源、语法、可复现性及原件校验
 ```
 
 开发时修改 `modules/<章节>/src/` 和 `shared/`，然后重新构建。不要修改 `dist/` 或历史 HTML。
@@ -66,7 +66,7 @@ npx playwright install chromium
 npm test                              # 原件 + 迁移模型 + 构建 + 公共操作 + 逐页对比
 npm run test:legacy                   # 8 个原件回归
 npm run test:parity                   # 逐页/逐步对照原件
-npm run test:framework -- sc3.4-light  # 单章公共操作，默认严格 file://
+npm run test:framework -- sc1.4-light  # 单章公共操作，默认严格 file://
 ```
 
 已有系统 Chromium 可通过 `CHROMIUM_PATH` 指定。若管理员禁止 `file://`，可以显式使用 `COURSEWARE_PROTOCOL=http npm test`：公共测试通过本地文档拦截、保持浏览器离线，且会标明没有完成直接文件打开验证。不得把此模式当作实机双击验证。构建测试另提供 `node tests/build-regression.cjs --file` 严格入口。
@@ -79,7 +79,7 @@ npm run test:framework -- sc3.4-light  # 单章公共操作，默认严格 file:
 npm run check
 npm test
 npm run release                  # 全量构建，并归档各章的新补丁版本
-npm run release -- sc3.4-light    # 只归档指定章节
+npm run release -- sc1.4-light    # 只归档指定章节
 ```
 
 `dist/<模块ID>.html` 始终提供当前构建；版本成品保存在 `modules/<模块ID>/<章节名>_vX.Y.Z.html`。发布脚本根据已有最高版本递增补丁号（包含 `_Codex` 历史版），以禁止覆盖方式写入，并记录 `courseware-release` 元数据。文档 ID 保持稳定，原教学内容与草稿/批注隔离规则保持兼容。每次运行 release 都会生成一个新版本，历史成品保留。

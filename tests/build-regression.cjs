@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const { ROOT, manifests, render, build } = require('../scripts/build.cjs');
 const { inspectHTML } = require('../scripts/validate.cjs');
 const { options, createModule } = require('../scripts/new-module.cjs');
-const ids = ['circuit', 'sc3.1-momentum-conservation', 'sc3.2-3-vibration-waves', 'sc3.4-light', 'c3.13-electromagnetism'];
+const ids = ['circuit', 'sc1.1-momentum-conservation', 'sc1.2-3-vibration-waves', 'sc1.4-light', 'c3.13-electromagnetism'];
 const pass = name => console.log('PASS ' + name);
 const git = args => execFileSync('git', args, { cwd: ROOT, maxBuffer: 128 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -47,8 +47,8 @@ function staticContracts() {
   build('all');
   for (const [file, html] of snapshots) assert.equal(fs.readFileSync(file, 'utf8'), html);
   pass('全部模块单文件构建，无外部资源，重复构建逐字节一致');
-  const single = build('sc3.4-light');
-  assert.deepEqual(single, [path.join(ROOT, 'dist/sc3.4-light.html')]);
+  const single = build('sc1.4-light');
+  assert.deepEqual(single, [path.join(ROOT, 'dist/sc1.4-light.html')]);
   for (const [file, html] of snapshots) assert.equal(fs.readFileSync(file, 'utf8'), html);
   pass('可单独构建一章，其他产物不受影响');
 

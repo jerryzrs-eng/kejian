@@ -1,8 +1,8 @@
 {
-  "id": "sc3.2-3-vibration-waves",
-  "original": "modules/sc3.2-3-vibration-waves/机械振动与机械波课件_v1.0.html",
-  "originalSha256": "f96043220b293907ffa98251cef86be076d8fc583c4643ab4f5015028d466630",
-  "template": "modules/sc3.2-3-vibration-waves/src/content.html",
+  "id": "sc1.1-momentum-conservation",
+  "original": "modules/sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html",
+  "originalSha256": "b3fd87501e28f1ca8718c4b97070bfe98c0199b781bad25c78b2403a34120b32",
+  "template": "modules/sc1.1-momentum-conservation/src/content.html",
   "styles": [
     "shared/ui/base.css",
     "shared/ui/formula.css",
@@ -10,14 +10,13 @@
     "shared/ui/editor.css",
     "shared/ui/lab-panel.css",
     "shared/graphics/plot.css",
-    "modules/sc3.2-3-vibration-waves/src/styles.css",
-    "shared/ui/formula-modern.css"
+    "modules/sc1.1-momentum-conservation/src/styles.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",
     "shared/graphics/plot.js",
     "shared/ui/lab-panel.js",
-    "modules/sc3.2-3-vibration-waves/src/chapter.js"
+    "modules/sc1.1-momentum-conservation/src/chapter.js"
   ],
   "config": {
     "contentSelector": ".right",

@@ -3,7 +3,7 @@
 ## 1. 仓库与开发边界
 
 - 适用于 `kejian/` 全部章节。开始前阅读 `README.md` 和 `docs/architecture.md`；以当前任务的章节和教学目标为准，不照搬其他模块的内容、布局或物理交互。
-- `modules/<模块ID>/src/` 存放本章源码：`content.html`（教学页面）、`chapter.js`（物理模型与交互）、`styles.css`（本章样式）、`module.json`（构建依赖和配置）。现有模块 ID 与目录名保持不变。
+- `modules/<模块ID>/src/` 存放本章源码：`content.html`（教学页面）、`chapter.js`（物理模型与交互）、`styles.css`（本章样式）、`module.json`（构建依赖和配置）。模块 ID 与目录名保持一致；发现册数或章节编号错误时，应同步修正相关引用。
 - `shared/` 只维护跨章节通用的运行、UI、编辑、批注及可选图形能力；按 `module.json` 声明复用，不把章节专属逻辑、固定分栏或表图切换强加给其他模块。
 - `scripts/` 负责构建和校验，`tests/` 负责回归测试，`references/` 存放教材与课标，`dist/` 是自动生成的单 HTML 成品。修改源码后重新构建；不直接编辑 `dist/`，不覆盖历史 HTML 或参考资料。
 - 新章节使用 `npm run new -- <模块ID> --title "章节名"` 初始化于 `modules/`；按需选用可选组件，不通过复制旧课件整份 HTML 开发。模块ID规则：必修为 `c<册数>.<章节>` ，选择性必修为 `sc<册数>.<章节>`

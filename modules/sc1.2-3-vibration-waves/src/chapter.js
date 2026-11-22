@@ -1,4 +1,4 @@
-Courseware.chapters["sc3.2-3-vibration-waves"]=function(api){
+Courseware.chapters["sc1.2-3-vibration-waves"]=function(api){
 'use strict';
 var {$,$$,go,indexOf,fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx,numTxt,f0,plot}=api;
 /* ================= 通用工具 ================= */
