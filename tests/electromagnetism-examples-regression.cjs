@@ -155,6 +155,23 @@ const server = http.createServer((req, res) => {
     }
     check('题干默认显示、答案逐步揭示且倒退复原；七个整页无中线，新增页内容在画布内');
 
+    if(release.localeCompare('v1.3.10','en',{numeric:true})>=0){
+      await go(p,'p10');
+      for(let step=0;step<await p.locator('#dots .dot').count();step++) await p.locator('#bNext').click();
+      const card=active(p).locator('.layer .card');
+      const equation=card.locator('.eq').last();
+      assert.equal(await card.evaluate(el=>getComputedStyle(el).textAlign),'justify');
+      assert.equal((await equation.textContent()).trim(),'B = ΦS');
+      assert.deepEqual(await equation.evaluate(el=>{
+        const style=getComputedStyle(el);
+        return [style.display,style.textAlign,style.whiteSpace];
+      }),['block','center','nowrap']);
+      await assertBounds(p,'p10');
+      await active(p).locator('button[data-formula="sin"]').click();
+      await assertBounds(p,'p10 线面式');
+      check('磁通量页正文两端对齐，B 的分式独立居中，两种公式模式均在画布内');
+    }
+
     const tableOnly=release.localeCompare('v1.3.1','en',{numeric:true})>=0;
     const withReset=release.localeCompare('v1.3.3','en',{numeric:true})>=0;
     await checkTurn(p,tableOnly,withReset);

@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.3.9</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.3.10</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -497,7 +497,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .route{margin:.15em 0;padding:.2em .5em;border-left:6px solid var(--line)}
 .route .no b{margin-right:.5em}
 .hint{color:var(--ink2);margin-top:.7em}
-.eq{display:block;text-align:center;margin:.2em 0 .25em;font-family:"Times New Roman",Georgia,serif;white-space:normal}
+.eq{display:block;text-align:center;margin:.2em 0 .25em;font-family:"Times New Roman",Georgia,serif;white-space:nowrap}
 .fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em}
 .fr>span{display:block;padding:0 .18em;line-height:1.22}
 .fr>span:first-child{border-bottom:2px solid currentColor}
@@ -599,12 +599,20 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .slide{--acc:var(--dec);--acc-bg:var(--dec-bg)}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="self"]{--acc:var(--self);--acc-bg:var(--self-bg)}
-.chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{white-space:nowrap;padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .chip:has(.fr){display:inline-flex;align-items:center;vertical-align:middle;padding:.28em .3em .12em}
 .chip:has(sup){padding-top:.28em}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
+.left,.layer .obj[data-kind="text"]>.txt,.sum,.binfo{
+  text-align:justify;
+  text-justify:inter-ideograph;
+  line-break:strict;
+  text-wrap:pretty;
+}
+.left :is(.lead,.card,.item>div),.layer .txt :is(.lead,.card,.item>div){overflow-wrap:break-word}
+.math-inline{white-space:nowrap}
 .kicker{margin-bottom:10px}
 .title{margin:0 0 34px;line-height:1.25}
 .lead{margin:0 0 .8em}
@@ -758,7 +766,6 @@ div.sec{height:164px;margin-bottom:18px}
 .circuit-a .ink,.circuit-a .varr polygon{fill:var(--inc)}
 .circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
 
-.frame-example .lead,.frame-example .item>div,.frame-example .card{text-align:justify;text-justify:inter-ideograph}
 .frame-example .item{margin-bottom:.5em}
 
 #readingResume{
@@ -807,7 +814,7 @@ div.sec{height:164px;margin-bottom:18px}
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-release" content="v1.3.9">
+<meta name="courseware-release" content="v1.3.10">
 <meta name="courseware-version" content="em13-1.3-codex">
 </head>
 <body>
@@ -819,7 +826,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">必修第三册　第十三章</div>
     <h1 class="title">电磁感应与<br>电磁波初步</h1>
-    <p class="lead">凡是用到电的地方，几乎都有磁现象相伴随。</p>
+    <p class="lead">有电的地方，往往伴随着磁现象。</p>
     <p class="lead step" data-step="1">电和磁有怎样的<span class="chip">联系</span>？</p>
   </div>
   <div class="right" data-acc="dec"><div class="secMap"></div></div>
@@ -904,7 +911,7 @@ div.sec{height:164px;margin-bottom:18px}
     <h2 class="title">磁感线</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>曲线上每一点的<span class="chip">切线方向</span>，都跟该点的磁场方向一致。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>磁感线越密，磁场越强；磁体两极附近磁场较强。</div></div>
-    <div class="card key step" data-step="3">磁感线是闭合曲线，任意两条磁感线不相交。</div>
+    <div class="card key step" data-step="3">磁感线是闭合的，彼此不相交。</div>
   </div>
   <div class="right" data-acc="dec"><div class="labhost" data-lab="mag" data-tab="line"></div></div>
 </section>
@@ -927,7 +934,7 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 1 节　磁场　磁感线</div>
     <h2 class="title">环形电流与螺线管</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>右手四指与环形电流的方向一致，拇指所指就是<span class="chip">轴线上磁场的方向</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>通电螺线管可以看作许多匝环形电流串联而成。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>通电螺线管相当于多匝环形电流串联。</div></div>
     <div class="card key step" data-step="3">通电螺线管外部的磁场，与条形磁体的磁场相似。</div>
   </div>
   <div class="right" data-acc="dec"><div class="labhost" data-lab="coil"></div></div>
@@ -954,7 +961,8 @@ div.sec{height:164px;margin-bottom:18px}
       <span class="eq"><i>F</i> = <i>IlB</i></span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>比值与 <i>I</i>、<i>l</i> 无关，由<span class="chip">磁场本身</span>决定
       <span class="eq"><i>B</i> = <span class="fr"><span><i>F</i></span><span><i>Il</i></span></span></span></div></div>
-    <div class="card key step" data-step="3">1 T = 1 <span class="fr"><span>N</span><span>A·m</span></span>；<i>B</i> 是矢量，方向即小磁针 N 极所指方向。</div>
+    <div class="card key step" data-step="3">磁感应强度 <i>B</i> 是矢量，方向与小磁针静止时 N 极所指方向一致。
+      <span class="eq">1 T = 1 <span class="fr"><span>N</span><span>A·m</span></span></span></div>
   </div>
   <div class="right" data-acc="dec"><div class="labhost" data-lab="fil"></div></div>
 </section>
@@ -964,8 +972,9 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 2 节　练习与应用 2 · 第113页</div>
     <h2 class="title">例题：求磁感应强度</h2>
-    <div class="lead">匀强磁场中，一根长 <i>l</i> = 0.4 m 的通电导线，电流 <i>I</i> = 20 A。<br>导线与磁场方向垂直，所受磁场力 <i>F</i> = 0.015 N。求磁感应强度的大小。</div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>导线与磁场垂直　<span class="eq"><i>F</i> = <i>BIl</i></span></div></div>
+    <div class="lead">匀强磁场中，一根长 <span class="math-inline"><i>l</i> = 0.4 m</span> 的通电导线，电流 <span class="math-inline"><i>I</i> = 20 A</span>。<br>导线与磁场方向垂直，所受磁场力 <span class="math-inline"><i>F</i> = 0.015 N</span>。求磁感应强度的大小。</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>导线与磁场垂直
+      <span class="eq"><i>F</i> = <i>BIl</i></span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>B</i> = <span class="fr"><span><i>F</i></span><span><i>Il</i></span></span> = <span class="fr"><span>0.015</span><span>20 × 0.4</span></span> T = <span class="chip">1.875×10<sup>−3</sup> T</span></span></div></div>
   </div>
 </section>
@@ -974,7 +983,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">第 2 节　磁感应强度　磁通量</div>
     <h2 class="title">匀强磁场</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>各点磁感应强度的<span class="chip">大小相等、方向相同</span>。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>匀强磁场中，各点的磁感应强度<span class="chip">大小相等、方向相同</span>。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>磁感线是间隔相等的平行直线。</div></div>
     <div class="card step" data-step="3">距离很近的两个平行异名磁极之间，除边缘外可视为匀强磁场。</div>
   </div>
@@ -997,9 +1006,12 @@ div.sec{height:164px;margin-bottom:18px}
     <h2 class="title">磁通量</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>匀强磁场中，平面与磁场方向垂直
       <span class="eq"><i>Φ</i> = <i>BS</i></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>不垂直时，取平面在垂直于 <i>B</i> 方向的<span class="chip">投影面积</span> <i>S</i>′。<span class="flux-cos-copy"><i>θ</i> 是平面法线与磁场方向的夹角</span><span class="flux-sin-copy"><i>α</i> 是平面与磁场方向的夹角</span>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>沿磁场方向取<span class="chip">投影面积 <i>S</i>′</span>。<br>
+      <span class="flux-cos-copy"><i>θ</i> 为平面法线与磁场的夹角。</span><span class="flux-sin-copy"><i>α</i> 为平面与磁场的夹角。</span>
       <span class="eq"><i>Φ</i> = <i>BS</i>′ = <i>BS</i> <span class="flux-cos-copy">cos <i>θ</i></span><span class="flux-sin-copy">sin <i>α</i></span></span></div></div>
-    <div class="card key step" data-step="3">1 Wb = 1 T·m<sup>2</sup>；平面与磁场垂直时，<i>B</i> = <span class="fr"><span><i>Φ</i></span><span><i>S</i></span></span></div>
+    <div class="card key step" data-step="3"><span class="eq">1 Wb = 1 T·m<sup>2</sup></span>
+      平面与磁场垂直时
+      <span class="eq"><i>B</i> = <span class="fr"><span><i>Φ</i></span><span><i>S</i></span></span></span></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="flux"></div></div>
 </section>
@@ -1009,12 +1021,13 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">复习与提高 A组 6 · 第129页</div>
     <h2 class="title">例题：转动线圈的磁通量</h2>
-    <p class="lead">面积为 <i>S</i> 的线圈置于磁感应强度为 <i>B</i> 的匀强磁场中，初始时线圈平面与磁场垂直。</p>
-    <p class="lead">线圈绕平面内的轴分别从初始位置转过 60°、90°，磁通量各是多少？</p>
+    <p class="lead">线圈面积为 <i>S</i>，匀强磁场的磁感应强度为 <i>B</i>。初始时，线圈平面与磁场垂直。</p>
+    <p class="lead">线圈绕平面内的轴，从初始位置分别转过 60° 和 90°。磁通量各是多少？</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="flux-cos-copy"><i>θ</i> 为线圈法线与磁场的夹角</span><span class="flux-sin-copy"><i>α</i> 为线圈平面与磁场的夹角</span>
       <span class="eq"><i>Φ</i> = <i>BS</i> <span class="flux-cos-copy">cos <i>θ</i></span><span class="flux-sin-copy">sin <i>α</i></span></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>初始：<i>Φ</i> = <i>BS</i><br>转过 60°：<i>Φ</i> = <span class="fr"><span><i>BS</i></span><span>2</span></span></div></div>
-    <div class="card key step" data-step="3">转过 90°：平面与磁场平行，<i>Φ</i> = 0。</div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>初始时 <span class="math-inline"><i>Φ</i> = <i>BS</i></span>。转过 60° 后
+      <span class="eq"><i>Φ</i> = <span class="fr"><span><i>BS</i></span><span>2</span></span></span></div></div>
+    <div class="card key step" data-step="3">转过 90° 后，线圈与磁场平行，<span class="math-inline"><i>Φ</i> = 0</span>。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="exturn"></div></div>
 </section>
@@ -1023,7 +1036,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 2 节　练习与应用 3 · 第113页</div>
     <h2 class="title">例题：三个面的磁通量</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">匀强磁场 <i>B</i> = 0.2 T，方向沿 <i>x</i> 轴正向。<br><i>MN</i> = <i>DC</i> = 0.4 m，<br><i>NC</i> = <i>EF</i> = <i>MD</i> = <i>NE</i> = <i>CF</i> = 0.3 m。<br>求穿过 <i>MNCD</i>、<i>NEFC</i>、<i>MEFD</i> 三个面的磁通量大小 <i>Φ</i><sub>1</sub>、<i>Φ</i><sub>2</sub>、<i>Φ</i><sub>3</sub>。</div><svg data-prism="" viewBox="75 -2 475 436" style="width:440px;height:367px;flex:none;margin:-12px 30px 0 42px" aria-label="三棱柱 MNCD、NEFC 和 MEFD，磁场沿 x 轴正向"></svg></div></div>
+    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">匀强磁场 <span class="math-inline"><i>B</i> = 0.2 T</span>，方向沿 <i>x</i> 轴正向。<br><span class="math-inline"><i>MN</i> = <i>DC</i> = 0.4 m</span>，<br><span class="math-inline"><i>NC</i> = <i>EF</i> = <i>MD</i> = <i>NE</i> = <i>CF</i> = 0.3 m</span>。<br>求穿过 <i>MNCD</i>、<i>NEFC</i>、<i>MEFD</i> 三个面的磁通量大小 <i>Φ</i><sub>1</sub>、<i>Φ</i><sub>2</sub>、<i>Φ</i><sub>3</sub>。</div><svg data-prism="" viewBox="75 -2 475 436" style="width:440px;height:367px;flex:none;margin:-12px 30px 0 42px" aria-label="三棱柱 MNCD、NEFC 和 MEFD，磁场沿 x 轴正向"></svg></div></div>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>MNCD</i> 与磁场垂直　<i>Φ</i><sub>1</sub> = <i>B</i>·<i>MN</i>·<i>NC</i> = 0.2×0.4×0.3 Wb = <span class="chip">0.024 Wb</span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>NEFC</i> 与磁场平行　<i>Φ</i><sub>2</sub> = <span class="chip">0</span></div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>MEFD</i> 在垂直磁场方向的投影为 <i>MNCD</i>　<i>Φ</i><sub>3</sub> = <i>Φ</i><sub>1</sub> = <span class="chip">0.024 Wb</span></div></div>
@@ -1039,8 +1052,10 @@ div.sec{height:164px;margin-bottom:18px}
 <g class="xm" style="stroke-width:3"><path d="M196 166l12 12m-12 0l12 -12 M244 166l12 12m-12 0l12 -12 M292 166l12 12m-12 0l12 -12 M196 214l12 12m-12 0l12 -12 M244 214l12 12m-12 0l12 -12 M292 214l12 12m-12 0l12 -12 M196 262l12 12m-12 0l12 -12 M244 262l12 12m-12 0l12 -12 M292 262l12 12m-12 0l12 -12"/></g>
 <text x="249" y="40" class="tx" font-size="38" text-anchor="middle" font-style="italic">l</text><g class="tA" font-size="32" text-anchor="middle"><text x="250" y="325" font-style="italic">l</text><path class="acs" style="stroke-width:2" d="M233 333h34"/><text x="250" y="363">2</text></g><text x="367" y="230" class="tB" font-size="38" font-style="italic">B</text><text x="249" y="430" class="tx cj" font-size="34" text-anchor="middle"><tspan font-style="italic">n</tspan> 匝</text>
 </svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>有磁场的面积　<i>S</i><sub>磁</sub> = (<span class="fr"><span><i>l</i></span><span>2</span></span>)<sup>2</sup> = <span class="fr"><span><i>l</i><sup>2</sup></span><span>4</span></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>每匝线框所围面积相同　<span class="eq"><i>Φ</i> = <i>BS</i><sub>磁</sub> = <span class="chip"><span class="fr"><span><i>Bl</i><sup>2</sup></span><span>4</span></span></span></span></div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>有磁场的面积
+      <span class="eq"><i>S</i><sub>磁</sub> = (<span class="fr"><span><i>l</i></span><span>2</span></span>)<sup>2</sup> = <span class="fr"><span><i>l</i><sup>2</sup></span><span>4</span></span></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>每匝线框所围面积相同
+      <span class="eq"><i>Φ</i> = <i>BS</i><sub>磁</sub> = <span class="chip"><span class="fr"><span><i>Bl</i><sup>2</sup></span><span>4</span></span></span></span></div></div>
   </div>
 </section>
 
@@ -1089,7 +1104,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">第 3 节　电磁感应现象及应用</div>
     <h2 class="title">线圈 A 与线圈 B</h2>
-    <p class="lead">把线圈 A 装在线圈 B 里面，B 的两端接电流表。</p>
+    <p class="lead">线圈 A 放在线圈 B 内，B 两端接电流表。</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>开关闭合、断开的瞬间，或迅速移动滑片：B 中有感应电流。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>A 中电流不变：B 中无感应电流。</div></div>
     <div class="card key step" data-step="3">A 中电流变化，磁场随之变化——穿过 B 的<span class="chip">磁通量</span>变了。</div>
@@ -1155,7 +1170,7 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 4 节　电磁波的发现及应用</div>
     <h2 class="title">电磁波</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>变化的电场和磁场交替产生，由近及远地传播；电磁波可以在真空中传播。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>真空中 <i>c</i> = 3×10<sup>8</sup> m/s
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>真空中 <span class="math-inline"><i>c</i> = 3×10<sup>8</sup> m/s</span>
       <span class="eq"><span class="chip"><i>c</i> = <i>λf</i></span></span></div></div>
     <div class="card step" data-step="3">1886 年，赫兹通过实验捕捉到了电磁波，证实了麦克斯韦的理论。</div>
   </div>
@@ -1167,8 +1182,8 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 4 节　练习与应用 1 · 第123页</div>
     <h2 class="title">例题：微波炉的波长</h2>
-    <div class="lead">家用微波炉的微波频率为 2 450 MHz，它的波长是多少？</div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>f</i> = 2 450 MHz = 2.450×10<sup>9</sup> Hz</div></div>
+    <div class="lead">家用微波炉的微波频率为 <span class="math-inline">2 450 MHz</span>，它的波长是多少？</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="eq"><i>f</i> = 2 450 MHz = 2.450×10<sup>9</sup> Hz</span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>λ</i> = <span class="fr"><span><i>c</i></span><span><i>f</i></span></span> = <span class="fr"><span>3.0×10<sup>8</sup></span><span>2.450×10<sup>9</sup></span></span> m ≈ <span class="chip">0.122 m</span> = 12.2 cm</span></div></div>
   </div>
 </section>
@@ -1176,7 +1191,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 4 节　练习与应用 3 · 第123页</div>
     <h2 class="title">例题：太空授课的传输时间</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">天宫一号目标飞行器的轨道半径 <i>r</i> = 6 740 km，<br>地球半径 <i>R</i> = 6 400 km。<br>航天员讲课的实时画面从天宫一号发至地面接收站，<br>最少需要多少时间？</div><svg viewBox="0 0 540 430" style="width:430px;height:342px;flex:none;margin:-4px 24px 0 40px" aria-label="地球半径6400千米，天宫一号轨道半径6740千米">
+    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">天宫一号目标飞行器的轨道半径 <span class="math-inline"><i>r</i> = 6 740 km</span>，<br>地球半径 <span class="math-inline"><i>R</i> = 6 400 km</span>。<br>航天员讲课的实时画面从天宫一号发至地面接收站，<br>最少需要多少时间？</div><svg viewBox="0 0 540 430" style="width:430px;height:342px;flex:none;margin:-4px 24px 0 40px" aria-label="地球半径6400千米，天宫一号轨道半径6740千米">
 <circle cx="220" cy="285" r="125" fill="var(--dec-bg)" stroke="var(--dec)" stroke-width="3"/>
 <circle cx="220" cy="285" r="195" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="10 9"/>
 <path d="M220 285V90M220 285H345" class="wr" style="stroke-width:3"/>
@@ -1185,7 +1200,8 @@ div.sec{height:164px;margin-bottom:18px}
 <text x="218" y="318" class="tx cj" font-size="34" text-anchor="middle">地心</text><text x="296" y="272" class="tx" font-size="34" text-anchor="middle"><tspan font-style="italic">R</tspan></text><text x="195" y="227" class="tx" font-size="34" text-anchor="end"><tspan font-style="italic">r</tspan></text><text x="245" y="132" class="tA" font-size="34"><tspan font-style="italic">r</tspan> − <tspan font-style="italic">R</tspan></text>
 <text x="220" y="58" class="tx cj" font-size="34" text-anchor="middle">天宫一号</text>
 </svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>接收站位于飞行器正下方时，传播距离最短　<br><i>d</i><sub>min</sub> = <i>r</i> − <i>R</i> = 340 km = 3.40×10<sup>5</sup> m</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>接收站位于飞行器正下方时，传播距离最短
+      <span class="eq"><i>d</i><sub>min</sub> = <i>r</i> − <i>R</i> = 340 km = 3.40×10<sup>5</sup> m</span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>t</i><sub>min</sub> = <span class="fr"><span><i>d</i><sub>min</sub></span><span><i>c</i></span></span> = <span class="fr"><span>3.40×10<sup>5</sup></span><span>3.0×10<sup>8</sup></span></span> s ≈ <span class="chip">1.13×10<sup>−3</sup> s</span> = 1.13 ms</span></div></div>
   </div>
 </section>
@@ -1194,7 +1210,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">第 4 节　电磁波的发现及应用</div>
     <h2 class="title">电磁波谱</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>按波长或频率的大小顺序，把电磁波排列起来。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>电磁波谱按波长或频率排列电磁波。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光是一种电磁波，可见光只是电磁波中的一小部分。</div></div>
     <div class="card key step" data-step="3">电磁波具有能量；电磁场是<span class="chip">物质</span>存在的一种形式。</div>
   </div>
@@ -1207,7 +1223,7 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 5 节　能量量子化</div>
     <h2 class="title">热辐射</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>一切物体都在辐射电磁波，这种辐射与物体的<span class="chip">温度</span>有关。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>温度升高，热辐射中波长较短的成分越来越强。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>温度升高，热辐射中的短波成分增强。</div></div>
     <div class="card step" data-step="3">黑体：能完全吸收入射的各种波长的电磁波而不发生反射的物体。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="iron"></div></div>
@@ -1219,7 +1235,7 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 5 节　能量量子化</div>
     <h2 class="title">能量子</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>普朗克假设：振动着的带电微粒的能量，只能是某一最小能量值 <i>ε</i> 的<span class="chip">整数倍</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>h</i> = 6.63×10<sup>−34</sup> J·s
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="math-inline"><i>h</i> = 6.63×10<sup>−34</sup> J·s</span>
       <span class="eq"><i>ε</i> = <i>hν</i></span></div></div>
     <div class="card key step" data-step="3">微观粒子的能量是量子化的，即不连续（分立）的。</div>
   </div>
@@ -1231,7 +1247,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 5 节　练习与应用 1 · 第128页</div>
     <h2 class="title">例题：由能量求频率和波长</h2>
-    <div class="lead">对应于 <i>ε</i> = 7.4×10<sup>−19</sup> J 的能量子，其电磁辐射的频率和波长各是多少？<br><i>h</i> = 6.63×10<sup>−34</sup> J·s，<i>c</i> = 3.0×10<sup>8</sup> m/s。</div>
+    <div class="lead">对应于 <span class="math-inline"><i>ε</i> = 7.4×10<sup>−19</sup> J</span> 的能量子，其电磁辐射的频率和波长各是多少？<br><span class="math-inline"><i>h</i> = 6.63×10<sup>−34</sup> J·s</span>，<span class="math-inline"><i>c</i> = 3.0×10<sup>8</sup> m/s</span>。</div>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="eq"><i>ν</i> = <span class="fr"><span><i>ε</i></span><span><i>h</i></span></span> = <span class="fr"><span>7.4×10<sup>−19</sup></span><span>6.63×10<sup>−34</sup></span></span> Hz ≈ <span class="chip">1.1×10<sup>15</sup> Hz</span></span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>λ</i> = <span class="fr"><span><i>c</i></span><span><i>ν</i></span></span> = <span class="fr"><span><i>hc</i></span><span><i>ε</i></span></span> ≈ <span class="chip">2.7×10<sup>−7</sup> m</span> = 270 nm</span></div></div>
   </div>
@@ -1240,9 +1256,10 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left" style="width:1768px">
     <div class="kicker">第 5 节　练习与应用 2 · 第128页</div>
     <h2 class="title">例题：氦氖激光器的光子数</h2>
-    <div class="lead">氦氖激光器发射波长 <i>λ</i> = 632.8 nm 的单色光。一个光子的能量是多少？<br>若发光功率 <i>P</i> = 18 mW，每秒发射多少个光子？<br><i>h</i> = 6.63×10<sup>−34</sup> J·s，<i>c</i> = 3.0×10<sup>8</sup> m/s。</div>
+    <div class="lead">氦氖激光器发射波长 <span class="math-inline"><i>λ</i> = 632.8 nm</span> 的单色光。一个光子的能量是多少？<br>若发光功率 <span class="math-inline"><i>P</i> = 18 mW</span>，每秒发射多少个光子？<br><span class="math-inline"><i>h</i> = 6.63×10<sup>−34</sup> J·s</span>，<span class="math-inline"><i>c</i> = 3.0×10<sup>8</sup> m/s</span>。</div>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="eq"><i>ε</i> = <i>hν</i> = <span class="fr"><span><i>hc</i></span><span><i>λ</i></span></span> = <span class="fr"><span>6.63×10<sup>−34</sup>×3.0×10<sup>8</sup></span><span>632.8×10<sup>−9</sup></span></span> J ≈ <span class="chip">3.14×10<sup>−19</sup> J</span></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>取 <i>t</i> = 1 s　<span class="eq"><i>N</i> = <span class="fr"><span><i>Pt</i></span><span><i>ε</i></span></span> ≈ <span class="fr"><span>18×10<sup>−3</sup>×1</span><span>3.14×10<sup>−19</sup></span></span> ≈ <span class="chip">5.73×10<sup>16</sup></span></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>取 <span class="math-inline"><i>t</i> = 1 s</span>
+      <span class="eq"><i>N</i> = <span class="fr"><span><i>Pt</i></span><span><i>ε</i></span></span> ≈ <span class="fr"><span>18×10<sup>−3</sup>×1</span><span>3.14×10<sup>−19</sup></span></span> ≈ <span class="chip">5.73×10<sup>16</sup></span></span></div></div>
   </div>
 </section>
 
@@ -1250,7 +1267,7 @@ div.sec{height:164px;margin-bottom:18px}
   <div class="left">
     <div class="kicker">第 5 节　能量量子化</div>
     <h2 class="title">能级</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>原子的能量是量子化的，这些能量值叫作<span class="chip">能级</span>。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>原子的能量只能取某些分立的值，这些能量值叫作<span class="chip">能级</span>。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>原子从高能级向低能级跃迁，放出光子
       <span class="eq"><i>hν</i> = <i>E</i><sub>高</sub> − <i>E</i><sub>低</sub></span></div></div>
     <div class="card key step" data-step="3">能级是分立的，所以原子的发射光谱只有一些分立的亮线。</div>
