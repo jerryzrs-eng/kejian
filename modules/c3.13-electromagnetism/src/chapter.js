@@ -299,15 +299,15 @@ LABS.ab={h:420,x:{min:5,max:50,step:1,def:20,dec:0,name:'<i>R</i>',unit:'Ω'},bt
   tick:function(L,dt){var s=L.st,tg=s.sw?6/L.x:0,o=s.Ia||0;s.Ia=o+(tg-o)*Math.min(1,dt*7);if(Math.abs(s.Ia-tg)<0.002) s.Ia=tg;
     if(s.Ia!==o) updateLab(L,'slide');induce(L,dt,5*s.Ia,this.k);}};
 
-const frameStart=60, fieldLeft=250, fieldRight=550;
+const frameStart=60, fieldLeft=250, fieldRight=550, frameTravel=575;
 function frameLeft(L){return frameStart+L.x*L.c.frameScale;}
 function phiFrame(L){
   const left=frameLeft(L), width=L.c.frameWidth;
   const overlap=Math.max(0,Math.min(left+width,fieldRight)-Math.max(left,fieldLeft));
   return 0.5*width*overlap/1000; // mWb, with 1000 drawing units per metre
 }
-LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
-  frameScale:10,frameWidth:160,
+LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+  frameScale:10,frameWidth:100,
   rows:[{k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−3</sup> Wb',cls:'acc',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:it('Φ')+' / 10⁻³ Wb'},xl:it('x')+' / cm',
   calc:function(L){return {Phi:phiFrame(L),i:iNow(L)};},
@@ -320,7 +320,15 @@ LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},grap
       '<rect class="acs" x="'+n1(frameLeft(L))+'" y="'+(210-width/2)+'" width="'+width+'" height="'+width+'"/>'+
       dial(L,858,210,88);
   },
-  tick:function(L,dt){induce(L,dt,phiFrame(L),this.k);}};
+  tick:function(L,dt){
+    const phi=phiFrame(L);
+    if(phi===0){
+      // Once completely outside, settle the teaching meter at zero immediately.
+      L.st.phi=0;
+      L.st.a=0;
+    }
+    induce(L,dt,phi,this.k);
+  }};
 
 
 /* ---- 电磁波 ---- */
@@ -383,7 +391,7 @@ LABS.exturn=Object.assign({},LABS.flux,{
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
-  frameScale:5.75,frameWidth:100,
+  frameScale:frameTravel/100,
   rows:[{k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',f:f2},
         {k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:{top:'Φ',bottom:'BS'}},xl:'位置 / %',
@@ -395,15 +403,6 @@ LABS.exframe=Object.assign({},LABS.frame,{
     const centre=frameStart+L.c.frameWidth/2;
     return LABS.frame.svg(L)+tx(centre,405,'1','tx',34)
       +tx(centre+L.c.frameScale*L.c.x.max,405,'2','tx',34)+tx(fieldRight+15,78,it('B'),'tB',38,'start');
-  },
-  tick:function(L,dt){
-    const phi=phiFrame(L);
-    if(phi===0){
-      // Once completely outside, settle the teaching meter at zero immediately.
-      L.st.phi=0;
-      L.st.a=0;
-    }
-    induce(L,dt,phi,this.k);
   }});
 
 

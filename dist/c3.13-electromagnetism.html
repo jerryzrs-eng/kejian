@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.3.8</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.3.9</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -758,6 +758,9 @@ div.sec{height:164px;margin-bottom:18px}
 .circuit-a .ink,.circuit-a .varr polygon{fill:var(--inc)}
 .circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
 
+.frame-example .lead,.frame-example .item>div,.frame-example .card{text-align:justify;text-justify:inter-ideograph}
+.frame-example .item{margin-bottom:.5em}
+
 #readingResume{
   --resume-duration:10s;
   --resume-bottom:106px;
@@ -804,7 +807,7 @@ div.sec{height:164px;margin-bottom:18px}
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-release" content="v1.3.8">
+<meta name="courseware-release" content="v1.3.9">
 <meta name="courseware-version" content="em13-1.3-codex">
 </head>
 <body>
@@ -1100,23 +1103,23 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 3 节　电磁感应现象及应用</div>
     <h2 class="title">产生感应电流的条件</h2>
     <div class="card key">穿过<b>闭合</b>导体回路的<span class="chip">磁通量发生变化</span>，回路中就产生感应电流。</div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>线框进入磁场：<i>Φ</i> 增大，有感应电流。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>线框完全在磁场外时无感应电流。进入磁场时，<i>Φ</i> 增大，有感应电流。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>全部在磁场中：<i>Φ</i> 不变，无感应电流。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>线框离开磁场：<i>Φ</i> 减小，有感应电流。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>线框离开磁场时，<i>Φ</i> 减小，有感应电流。完全离开后，电流归零。</div></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="frame"></div></div>
 </section>
 
 <!-- ========== 16 电磁场 ========== -->
-<section class="slide" data-title="例题：线圈穿过磁场" data-sid="ex-frame">
+<section class="slide frame-example" data-title="例题：线圈穿过磁场" data-sid="ex-frame">
   <div class="left">
     <div class="kicker">第 3 节　练习与应用 3 · 第118页</div>
     <h2 class="title">例题：线圈穿过磁场</h2>
-    <p class="lead">垂直纸面的匀强磁场局限在虚线框内。闭合线圈由位置 1 穿过磁场，运动到位置 2。</p>
-    <p class="lead">拖动滑块，让线圈从左侧无磁场区经过磁场，直到右侧无磁场区。哪些路段有感应电流？</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>在线圈进入之前，磁通量为零，无感应电流。进入时磁通量增大，<span class="chip">有</span>感应电流。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>完全处在磁场内：磁通量不变，<span class="chip">无</span>感应电流。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>离开磁场：磁通量减小，有感应电流；完全离开后，无感应电流。</div></div>
+    <p class="lead">虚线框内是垂直纸面的匀强磁场。闭合线圈从位置 1 移到位置 2，何时有感应电流？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><b>进入磁场</b>，磁通量增大，<span class="chip">有电流</span>。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><b>完全在场内</b>，磁通量不变，<span class="chip">无电流</span>。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><b>离开磁场</b>，磁通量减小，<span class="chip">有电流</span>。</div></div>
+    <div class="card key step" data-step="3">线圈完全在磁场外移动时，磁通量始终为零，无感应电流。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="exframe"></div></div>
 </section>
@@ -3852,15 +3855,15 @@ LABS.ab={h:420,x:{min:5,max:50,step:1,def:20,dec:0,name:'<i>R</i>',unit:'Ω'},bt
   tick:function(L,dt){var s=L.st,tg=s.sw?6/L.x:0,o=s.Ia||0;s.Ia=o+(tg-o)*Math.min(1,dt*7);if(Math.abs(s.Ia-tg)<0.002) s.Ia=tg;
     if(s.Ia!==o) updateLab(L,'slide');induce(L,dt,5*s.Ia,this.k);}};
 
-const frameStart=60, fieldLeft=250, fieldRight=550;
+const frameStart=60, fieldLeft=250, fieldRight=550, frameTravel=575;
 function frameLeft(L){return frameStart+L.x*L.c.frameScale;}
 function phiFrame(L){
   const left=frameLeft(L), width=L.c.frameWidth;
   const overlap=Math.max(0,Math.min(left+width,fieldRight)-Math.max(left,fieldLeft));
   return 0.5*width*overlap/1000; // mWb, with 1000 drawing units per metre
 }
-LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
-  frameScale:10,frameWidth:160,
+LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+  frameScale:10,frameWidth:100,
   rows:[{k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−3</sup> Wb',cls:'acc',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:it('Φ')+' / 10⁻³ Wb'},xl:it('x')+' / cm',
   calc:function(L){return {Phi:phiFrame(L),i:iNow(L)};},
@@ -3873,7 +3876,15 @@ LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},grap
       '<rect class="acs" x="'+n1(frameLeft(L))+'" y="'+(210-width/2)+'" width="'+width+'" height="'+width+'"/>'+
       dial(L,858,210,88);
   },
-  tick:function(L,dt){induce(L,dt,phiFrame(L),this.k);}};
+  tick:function(L,dt){
+    const phi=phiFrame(L);
+    if(phi===0){
+      // Once completely outside, settle the teaching meter at zero immediately.
+      L.st.phi=0;
+      L.st.a=0;
+    }
+    induce(L,dt,phi,this.k);
+  }};
 
 
 /* ---- 电磁波 ---- */
@@ -3936,7 +3947,7 @@ LABS.exturn=Object.assign({},LABS.flux,{
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
-  frameScale:5.75,frameWidth:100,
+  frameScale:frameTravel/100,
   rows:[{k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',f:f2},
         {k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:{top:'Φ',bottom:'BS'}},xl:'位置 / %',
@@ -3948,15 +3959,6 @@ LABS.exframe=Object.assign({},LABS.frame,{
     const centre=frameStart+L.c.frameWidth/2;
     return LABS.frame.svg(L)+tx(centre,405,'1','tx',34)
       +tx(centre+L.c.frameScale*L.c.x.max,405,'2','tx',34)+tx(fieldRight+15,78,it('B'),'tB',38,'start');
-  },
-  tick:function(L,dt){
-    const phi=phiFrame(L);
-    if(phi===0){
-      // Once completely outside, settle the teaching meter at zero immediately.
-      L.st.phi=0;
-      L.st.a=0;
-    }
-    induce(L,dt,phi,this.k);
   }});
 
 
