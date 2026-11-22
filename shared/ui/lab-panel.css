@@ -26,6 +26,7 @@
 .num{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 .arw{display:inline-block;width:1.2em;text-align:center;font-weight:800;margin-left:.15em}
 .rel{display:inline-block;min-width:66px;padding:0 10px;border-radius:8px;font-size:24px;line-height:36px;font-weight:700}
+.ltable [hidden]{display:none}
 .rel.q{color:var(--ink2);background:var(--card)}
 .rel.term{background:var(--card);color:var(--ink)}
 .gtitle{height:46px;line-height:46px;font-size:26px;white-space:nowrap;overflow:hidden}

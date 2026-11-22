@@ -362,6 +362,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .num{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 .arw{display:inline-block;width:1.2em;text-align:center;font-weight:800;margin-left:.15em}
 .rel{display:inline-block;min-width:66px;padding:0 10px;border-radius:8px;font-size:24px;line-height:36px;font-weight:700}
+.ltable [hidden]{display:none}
 .rel.q{color:var(--ink2);background:var(--card)}
 .rel.term{background:var(--card);color:var(--ink)}
 .gtitle{height:46px;line-height:46px;font-size:26px;white-space:nowrap;overflow:hidden}
@@ -2437,8 +2438,8 @@ function makeLab(host,key){
     (c.btns||[]).map(function(b){return '<button class="tg2 bX" data-k="'+b.k+'"'+(b.title?' title="'+b.title+'" aria-label="'+b.title+'"':'')+'>'+b.label+'</button>';}).join('')+
     (c.tag?'<button class="tg2 bTags">'+c.tag+'</button>':'')+(x&&!c.noSweep?'<button class="tg2 bSweep">'+(x.time?'▶ 播放':'▶ 连续变化')+'</button>':'')+(c.defs?'<button class="tg2 bParam">参数</button>':'')+'</div></div>';
   if(c.rows){var rows='';
-    c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q">?</span>':'')+'</td>'+
-      '<td class="cell"><span class="num"></span><span class="arw"></span></td><td class="hd"><button class="hb" title="隐藏此行">✕</button></td></tr>';});
+    c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q"'+(r.compareWith?' hidden':'')+'>'+(r.compareWith?'':'?')+'</span>':'')+'</td>'+
+      '<td class="cell"><span class="num"></span>'+(r.unit?'<span class="val-unit" hidden>'+r.unit+'</span>':'')+'<span class="arw"></span></td><td class="hd"><button class="hb" title="隐藏此行">✕</button></td></tr>';});
     h+='<div class="view"><div class="vtable"><div class="vstat"><div class="vs-l"></div><div class="vs-r"></div></div>'+
       '<table class="ltable"><colgroup><col><col style="width:'+(c.cw?c.cw[0]:250)+'px"><col style="width:'+(c.cw?c.cw[1]:230)+'px"><col style="width:60px"></colgroup>'+rows+'</table></div>'+
       (c.graph?'<div class="vgraph" style="display:none"><div class="gtitle"></div><svg class="plot" viewBox="0 0 960 330" style="height:330px"></svg></div>':'')+'</div>';}
@@ -2447,7 +2448,7 @@ function makeLab(host,key){
   host.innerHTML=h+'</div>';
   L.root=host.firstChild;L.svg=$('svg.circ',L.root);L.range=$('input[type=range]',L.root);L.rv=$('.rv',L.root);
   L.gsvg=$('.vgraph svg',L.root);L.gtitle=$('.gtitle',L.root);
-  $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),td=$('td.cell',tr);L.cells[k]={td:td,num:$('.num',td),arw:$('.arw',td)};
+  $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),td=$('td.cell',tr);L.cells[k]={td:td,num:$('.num',td),unit:$('.val-unit',td),arw:$('.arw',td)};
     if(!c.graph||c.graph.indexOf(k)<0) td.classList.add('dis');});
   if(c.init) c.init(L);
   if(x){L.range.value=L.x;
@@ -2499,8 +2500,21 @@ function hideRow(L,key,hide){
   if(hide&&Object.prototype.hasOwnProperty.call(L.focus,key)){delete L.focus[key];paintFocus(L);}
   renderStat(L);
 }
+// A comparison spans two adjacent rows only while both are in view.
+function renderComparisons(L){
+  L.c.rows.forEach(function(row){
+    if(!row.compareWith) return;
+    var label=$('tr[data-row="'+row.k+'"] .rel',L.root);
+    var paired=$('tr[data-row="'+row.compareWith+'"] td:nth-child(2)',L.root);
+    var show=L.tags&&!L.hidden[row.k]&&!L.hidden[row.compareWith];
+    label.parentNode.rowSpan=show?2:1;
+    paired.hidden=show;
+    label.hidden=!show;
+  });
+}
 function renderStat(L){
   if(!L.c.rows) return;
+  renderComparisons(L);
   var ks=L.c.rows.map(function(r){return r.k;}).filter(function(k){return L.hidden[k];}),fk=Object.keys(L.focus);
   var l=$('.vs-l',L.root),r=$('.vs-r',L.root);
   l.innerHTML=ks.length?'已隐藏 '+ks.length+' 行<button class="all">全部显示</button>':'';
@@ -2517,6 +2531,7 @@ function updateLab(L,mode){
     function diff(k){var a=sol[k],b=L.prev?L.prev[k]:a;return typeof a==='number'&&typeof b==='number'?(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a))?0:a-b):0;}
     if(mode==='slide'&&L.prev) c.rows.forEach(function(r){if(diff(r.k)) ch=true;});
     c.rows.forEach(function(r){var cell=L.cells[r.k],v=sol[r.k],d;cell.num.innerHTML=typeof v==='string'?v:numTxt(r,v);
+      if(cell.unit) cell.unit.hidden=typeof v!=='number';
       if(r.sg) cell.num.className='num'+(typeof v==='number'&&Math.abs(v)>=5e-4?(v>0?' sP':' sM'):'');
       if(mode!=='slide'){if(mode!=='drag') {cell.arw.textContent='';cell.arw.className='arw';}return;}
       if(!ch||typeof v!=='number') return;
@@ -2534,11 +2549,13 @@ function drawGraph(L){
   L.gtitle.innerHTML=r.gt||r.name.replace(/ \/ .*$/,'');
 }
 function setTab(L,t){L.tab=t;$$('.tb',L.root).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
-  if(L.c.tabs){updateLab(L,'tab');return;}
+  if(L.c.tabs){if(L.c.resetTagsOnTab) setTags(L,false);updateLab(L,'tab');return;}
   $('.vtable',L.root).style.display=t==='table'?'':'none';var graph=$('.vgraph',L.root);if(graph) graph.style.display=t==='graph'?'':'none';if(t==='graph'&&L.c.graph) drawGraph(L);}
 function setTags(L,on){L.tags=on;L.root.classList.toggle('tags-on',on);var b=$('.bTags',L.root);if(b) b.classList.toggle('on',on);
   if(L.c.rows) $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),r=L.c.rows.filter(function(z){return z.k===k;})[0],s=$('.rel',tr);
-    if(!s) return;s.className='rel '+(on?r.cls:'q');s.innerHTML=on?(typeof r.rel==='function'?r.rel(L):r.rel):'?';});}
+    if(!s) return;s.className='rel '+(on?r.cls:'q');s.innerHTML=on?(typeof r.rel==='function'?r.rel(L):r.rel):(r.compareWith?'':'?');});
+  if(L.c.rows) renderComparisons(L);
+}
 function startSweep(L){var x=L.c.x;if(x.time&&L.x>=x.max-1e-9) setX(L,x.min);L.sweep=true;L.sweepT=(L.x-x.min)/(x.max-x.min)*4;$('.bSweep',L.root).classList.add('on');$('.bSweep',L.root).textContent=x.time?'■ 暂停':'■ 停止';}
 function stopSweep(L){if(!L.sweep) return;L.sweep=false;$('.bSweep',L.root).classList.remove('on');$('.bSweep',L.root).textContent=L.c.x.time?'▶ 播放':'▶ 连续变化';}
 

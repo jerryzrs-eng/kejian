@@ -377,7 +377,6 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .verdict-grid p{margin:10px 0 0}
 .recap .exit-question{margin:62px 0 38px;font-size:48px;line-height:1.5}
 .recap .exit-answer{margin:0 0 36px}
-[data-lab="seek"] .lab:not(.tags-on) .num{visibility:hidden}
 
 /* 本章 41 页以上，每屏完整呈现 11 行缩略图。 */
 #thumbs{width:208px;max-height:895px;padding:6px}
@@ -390,3 +389,16 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .practical .title{margin-bottom:22px}
 .practical .finding,.practical .lead{margin-bottom:16px}
 .practical .card{margin:12px 0;padding:16px 22px}
+
+/* Keep numerator, denominator and scripts inside one highlight. */
+.chip.formula{display:inline-block;padding:.1em .3em .22em;line-height:1.2;white-space:nowrap;vertical-align:middle}
+.chip.formula:has(.fr,.sq){padding-block:.18em}
+.rval .fr,.prow .fr{font-size:.76em}
+.ltable{table-layout:fixed}
+.ltable td.nm{white-space:normal}
+.ltable td.cell{text-align:left;padding:0 4px 0 12px}
+.ltable .val-unit{margin-inline-start:.3em;font-size:.63em;color:var(--ink2)}
+.ltable .arw{width:.85em;font-size:.82em}
+.ltable .arw:empty{display:none}
+.ltable .rel:has(.fr){line-height:1.15;padding-block:6px;vertical-align:middle}
+[data-lab="seek"] .lab:not(.tags-on) .cell{visibility:hidden}

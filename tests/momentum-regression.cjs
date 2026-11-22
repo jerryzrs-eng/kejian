@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
 const { chromium } = require('playwright');
 const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../modules/sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html');
-const revised = fs.readFileSync(source, 'utf8').includes('content="sc31-momentum-1.1"');
+const markup = fs.readFileSync(source, 'utf8');
+const revised = /content="sc31-momentum-1\.1(?:\.\d+)?"/.test(markup);
+const groupedResults = markup.includes('resetTagsOnTab:true');
 const expectedPages = revised ? 47 : 32;
 let exported = '';
 const server = http.createServer((req, res) => { res.setHeader('Content-Type', 'text/html;charset=utf-8'); res.end(req.url.startsWith('/copy') ? exported : fs.readFileSync(source)); });
@@ -37,10 +39,41 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
     }
     assert.equal(await p.locator('section.recap').count(), 6);
     await go(p, 'p3');
-    const answer = p.locator('.slide.active tr[data-row="pa"] .num');
+    const active = p.locator('.slide.active');
+    const rows = active.locator('tr[data-row]');
+    const answer = rows.first().locator('.num');
     assert.equal(await answer.isVisible(), false);
     await p.keyboard.press('PageDown');
     await p.keyboard.press('PageDown');
+    if (groupedResults) {
+      const check = active.getByRole('button', { name: '核对计算' });
+      const shownRelations = active.locator('.rel:visible');
+      const trials = active.locator('button[data-tab]');
+      assert.equal(await answer.isVisible(), false);
+      assert.equal(await shownRelations.count(), 0);
+      for (let trial = 0; trial < 3; trial++) {
+        await trials.nth(trial).click();
+        assert.equal(await answer.isVisible(), false);
+        assert.equal(await shownRelations.count(), 0);
+        await check.click();
+        assert(await answer.isVisible());
+        assert.deepEqual(await shownRelations.allTextContents(), ['基本不变', '减少']);
+        assert.deepEqual(await shownRelations.evaluateAll(labels => labels.map(label => label.closest('td').rowSpan)), [2, 2]);
+        assert.deepEqual(await active.locator('.val-unit:visible').allTextContents(), ['kg·m/s', 'kg·m/s', 'J', 'J']);
+        assert.equal(await val('pa'), [0.326, 0.34, 0.411][trial]);
+      }
+      for (let i = 0; i < 4; i++) {
+        await rows.nth(i).locator('.hb').click();
+        assert.deepEqual(await shownRelations.allTextContents(), [i < 2 ? '减少' : '基本不变']);
+        await active.getByRole('button', { name: '全部显示' }).click();
+        assert.deepEqual(await shownRelations.allTextContents(), ['基本不变', '减少']);
+      }
+      await trials.nth(2).click();
+      assert.equal(await answer.isVisible(), false);
+      assert.equal(await shownRelations.count(), 0);
+      await trials.first().click();
+      await check.click();
+    }
     assert(await answer.isVisible());
     assert.equal(await val('pa'), 0.326);
     assert.equal(await val('pb'), 0.319);
