@@ -344,3 +344,49 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable td.nm{line-height:1.2}
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
+
+/* 情境图的文字、轮廓与投影主题同步切换。 */
+.illustration{display:flex;align-items:center;justify-content:center}
+.scene{width:100%;margin:0;padding:28px 20px;border-radius:22px;background:var(--card)}
+.scene svg{display:block;width:100%;height:auto}
+.scene figcaption{border-top:2px solid var(--line);margin:12px 18px 0;padding:20px 0 0;font-size:36px;color:var(--ink2);line-height:1.45}
+.scene text{font-family:inherit}
+.scene-label{fill:var(--ink);font-size:32px}
+.scene .outline,.scene .fine,.scene .guide,.scene .solid,.scene .organism,.scene .discarded,.scene-arrow,.scene .water,.scene .accent-line{
+  fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round
+}
+.scene .solid{fill:var(--paper)}
+.scene .organism{fill:var(--acc-bg);stroke:var(--acc)}
+.scene .discarded,.scene .guide{stroke:var(--ink2);stroke-width:3;stroke-dasharray:10 10}
+.scene .fine{stroke-width:3}
+.scene-arrow,.scene .accent-line{stroke:var(--acc);stroke-width:7}
+.scene .water{stroke:var(--dec);stroke-width:5}
+.chalk-cover .scene{padding:10px 12px 18px}
+.chalk-cover .scene figcaption{margin-top:0;padding-top:12px;font-size:32px}
+.chalk-cover .secMap{margin-top:21px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chalk-cover .sec{height:112px;margin:0;padding:14px 18px;font-size:34px}
+.chalk-cover .sec b{width:42px;height:42px;line-height:42px;font-size:28px;margin-right:12px}
+.premise,.finding{margin:0 0 20px;line-height:1.43}
+.premise{color:var(--ink2);font-size:36px}
+.finding b,.verdict-grid b{color:var(--acc)}
+.inquiry .left{top:108px}
+.discussion .left,.recap .left{top:88px}
+.discussion .finding,.recap .exit-answer{padding:20px 30px;background:var(--card);border-radius:12px}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.verdict-grid>div{padding:22px 26px;background:var(--card);border-radius:12px}
+.verdict-grid p{margin:10px 0 0}
+.recap .exit-question{margin:62px 0 38px;font-size:48px;line-height:1.5}
+.recap .exit-answer{margin:0 0 36px}
+[data-lab="seek"] .lab:not(.tags-on) .num{visibility:hidden}
+
+/* 本章 41 页以上，每屏完整呈现 11 行缩略图。 */
+#thumbs{width:208px;max-height:895px;padding:6px}
+#thumbs .ti{height:80px;margin:0;padding:2px 0}
+#thumbs .tn{width:40px;font-size:22px}
+#thumbs .tv{width:144px;height:76px}
+#thumbs .tv .slide{transform:scale(.074)}
+.practical .left,.practical .layer .obj{font-size:38px;line-height:1.42}
+.practical .left{top:38px}
+.practical .title{margin-bottom:22px}
+.practical .finding,.practical .lead{margin-bottom:16px}
+.practical .card{margin:12px 0;padding:16px 22px}

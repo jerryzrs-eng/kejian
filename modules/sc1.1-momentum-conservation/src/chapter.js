@@ -89,7 +89,7 @@ LABS.pend={h:560,tabs:[['eq','质量相等'],['big','C 球质量较大']],btns:[
 
 /* ---- 1.1 两辆小车的碰撞数据（教材表格） ---- */
 var SEEK=[[0.519,0.519,0.628,0.307],[0.519,0.718,0.656,0.265],[0.718,0.519,0.572,0.321]];
-LABS.seek=tbLab({tabs:[['0','第 1 次'],['1','第 2 次'],['2','第 3 次']],btns:[{k:'go',label:'▶ 碰撞',act:1}],cw:[190,200],
+LABS.seek=tbLab({tag:'核对计算',tabs:[['0','第 1 次'],['1','第 2 次'],['2','第 3 次']],btns:[{k:'go',label:'▶ 碰撞',act:1}],cw:[190,200],
   rows:[{k:'pa',name:'碰前 <i>m</i><sub>1</sub><i>v</i> / (kg·m/s)',cls:'acc',rel:'基本不变'},{k:'pb',name:'碰后 (<i>m</i><sub>1</sub>+<i>m</i><sub>2</sub>)<i>v</i>′ / (kg·m/s)',cls:'acc',rel:'基本不变'},
         {k:'ea',name:'碰前动能之和 / J',cls:'term',rel:'减少'},{k:'eb',name:'碰后动能之和 / J',cls:'term',rel:'减少'}],
   sync:function(L){if(L.st.tab!==L.tab){L.st.tab=L.tab;L.st.t=0;L.st.run=0;}},
@@ -148,7 +148,7 @@ LABS.imp={h:420,x:{min:0,max:4,step:0.1,def:0,name:'Δ<i>t</i>',unit:'s'},p:{F:2
 /* ---- 1.2 缓冲：Δp 一定，Δt 越长，力越小 ---- */
 LABS.cushion={h:420,x:{min:0.05,max:0.5,step:0.01,def:0.05,dec:2,name:'Δ<i>t</i>',unit:'s'},p:{dp:0.8},defs:[['dp','Δ<i>p</i>','kg·m/s',0.4,1.2,0.2]],tag:'揭晓规律',graph:['F'],cw:[200,200],
   rows:[{k:'dp',name:'动量变化量 Δ<i>p</i> / (kg·m/s)',cls:'term',rel:'不变',f:f2},
-        {k:'F',name:'平均作用力 <i>F</i> / N',cls:'acc',rel:'<span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span>',f:f2}],
+        {k:'F',name:'平均合力大小 <i>F</i> / N',cls:'acc',rel:'<span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span>',f:f2}],
   yl:{F:it('F')+' / N'},xl:'Δ'+it('t')+' / s',
   calc:function(L){return {dp:L.p.dp,F:L.p.dp/L.x};},
   svg:function(L){var F=L.p.dp/L.x,ox=120,oy=350,kx=1300,ky=7.6,s='',d='',i,t;
@@ -261,19 +261,31 @@ LABS.poss={h:420,x:{min:0.1,max:0.7,step:0.01,def:0.6,dec:2,name:'<i>v</i><sub>B
     return s;}};
 
 /* ---- 1.6 反冲 ---- */
-LABS.recoil={h:420,x:{min:10,max:200,step:1,def:50,dec:0,name:'<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub>',unit:'',big:10},btns:[{k:'go',label:'▶ 发射',act:1}],tag:'揭晓规律',graph:['v2'],cw:[200,220],
-  rows:[{k:'v1',name:'炮弹速度 <i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'向前',f:f0,sg:1},
-        {k:'v2',name:'炮身速度 <i>v</i><sub>2</sub> / (m/s)',cls:'acc',rel:'−<span class="fr"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>',f:f2,sg:1},
-        {k:'sum',name:'总动量',cls:'term',rel:'不变',f:f0}],
-  yl:{v2:sb('v','2')+' / (m/s)'},xl:it('m')+'₂ / '+it('m')+'₁',
-  act:playAct,tick:function(L,dt){playTick(L,dt,3);},
-  calc:function(L){if(L.st.x0!==L.x){L.st.x0=L.x;L.st.t=0;L.st.run=0;}return {v1:600,v2:-600/L.x,sum:0};},
-  svg:function(L){var t=L.st.t||0,d=420*t,xc=330-d/L.x,xs=474+d,s='<path class="trk" d="M20 300H940"/>';
-    s+='<g class="el" data-el="v2"><rect class="bdy" x="'+n1(xc-10)+'" y="204" width="130" height="30" rx="4"/><rect class="bdy" x="'+n1(xc-120)+'" y="184" width="170" height="92" rx="9"/>'+
-      '<circle class="whl" cx="'+n1(xc-76)+'" cy="279" r="19"/><circle class="whl" cx="'+n1(xc+6)+'" cy="279" r="19"/>'+tx(xc-35,243,sb('m','2'),'tx',36)+'</g>';
-    if(xs<960) s+='<g class="el" data-el="v1"><circle class="bdy dk" cx="'+n1(xs)+'" cy="219" r="13"/></g>'+tx(xs,280,sb('m','1'),'tx',36);
-    if(t>0) s+=cvec(xc-35,146,-Math.max(6,110/L.x),sb('v','2'))+(xs<900?cvec(xs,146,110,sb('v','1')):'');
-    return s;}};
+// 只画水平运动。抛出后的球速是对地速度，质量比为人（含板）与球之比。
+LABS.recoil={
+  h:420, x:{min:10,max:200,step:1,def:50,name:'<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub>',unit:'',big:10},
+  btns:[{k:'go',label:'▶ 抛球',act:1}], tag:'揭晓规律', graph:['v2'], cw:[200,220],
+  rows:[
+    {k:'v1',name:'球的水平速度 <i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'向右',f:f1,sg:1},
+    {k:'v2',name:'人和板的水平速度 <i>v</i><sub>2</sub> / (m/s)',cls:'acc',rel:'−<i>m</i><sub>1</sub><i>v</i><sub>1</sub> / <i>m</i><sub>2</sub>',f:f2,sg:1},
+    {k:'sum',name:'总水平动量 / (kg·m/s)',cls:'term',rel:'不变',f:f0}
+  ],
+  yl:{v2:sb('v','2')+' / (m/s)'}, xl:it('m')+'₂ / '+it('m')+'₁',
+  act:playAct, tick:function(L,dt){playTick(L,dt,3);},
+  calc:function(L){return {v1:3,v2:-3/L.x,sum:0};},
+  svg:function(L){
+    var distance=144*(L.st.t||0), rider=325-distance/L.x, ball=408+distance;
+    var drawing=tx(30,55,'抛球后的水平分运动','tg cj',36,'start');
+    drawing+='<path class="trk" d="M30 330H930"/>';
+    drawing+='<g class="el" data-el="v2" transform="translate('+n1(rider)+' 0)">'+
+      '<rect class="bdy" x="-78" y="297" width="156" height="14" rx="7"/>'+
+      '<circle class="whl" cx="-46" cy="319" r="9"/><circle class="whl" cx="46" cy="319" r="9"/>'+
+      '<circle class="bdy" cy="156" r="23"/><path class="trk" d="M0 180v57l-26 56m26-56 27 56m-30-95 35 24 31-14"/></g>';
+    drawing+='<circle class="bdy dk el" data-el="v1" cx="'+n1(ball)+'" cy="202" r="20"/>';
+    if(distance>0) drawing+=vec(rider-35,146,-72,sb('v','2'))+vec(ball,146,80,sb('v','1'));
+    return drawing+tx(28,397,'表中列出抛出后的速度，箭头表示方向。','tg cj',32,'start');
+  }
+};
 
 /* ---- 1.6 火箭 ---- */
 LABS.rocket={h:420,x:{min:0,max:0.2,step:0.005,def:0.05,dec:3,name:'Δ<i>m</i> / <i>m</i>',unit:'',big:2},p:{u:-2000},defs:[['u','<i>u</i>','m/s',-5000,-2000,500]],tag:'揭晓规律',graph:['dv'],cw:[200,220],
@@ -304,7 +316,7 @@ LABS.boat={h:420,x:{min:0,max:1,step:0.01,def:0,dec:2,name:'相对船走过',uni
 /* ================= 实验区（右侧）通用框架 ================= */
 /* ================= 静态小部件 ================= */
 function buildStatic(root){
-  $$('.secMap',root).forEach(function(m){[['p2','动量'],['p5','动量定理'],['p8','动量守恒定律'],['p11','实验：验证动量守恒定律'],['p14','弹性碰撞和非弹性碰撞'],['p17','反冲现象　火箭']].forEach(function(a,i){
+  $$('.secMap',root).forEach(function(m){[['p2','动量'],['intro-dock','动量定理'],['intro-curling','动量守恒定律'],['p11','实验：验证动量守恒定律'],['intro-energy','弹性碰撞和非弹性碰撞'],['intro-recoil','反冲现象　火箭']].forEach(function(a,i){
       m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(i+1)+'</b>'+a[1]+'</button>');});
     m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=indexOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
 }

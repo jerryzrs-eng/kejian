@@ -3,10 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="sjbz-doc" content="sc31-momentum-v1.0">
-<meta name="sjbz-rev" content="0">
-<title>第一章　动量守恒定律 · v1.0</title>
-<!-- v1.0 · 2026-11-13
-     人教版（2019）选择性必修第一册 第一章 动量守恒定律；框架沿用第十三章课件。 -->
+<meta name="sjbz-rev" content="1">
+<title>第一章　动量守恒定律 · v1.1</title>
+<!-- 人教版选择性必修第一册 · 第一章 · 新授课 v1.1 -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -764,6 +763,52 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 
+/* 情境图的文字、轮廓与投影主题同步切换。 */
+.illustration{display:flex;align-items:center;justify-content:center}
+.scene{width:100%;margin:0;padding:28px 20px;border-radius:22px;background:var(--card)}
+.scene svg{display:block;width:100%;height:auto}
+.scene figcaption{border-top:2px solid var(--line);margin:12px 18px 0;padding:20px 0 0;font-size:36px;color:var(--ink2);line-height:1.45}
+.scene text{font-family:inherit}
+.scene-label{fill:var(--ink);font-size:32px}
+.scene .outline,.scene .fine,.scene .guide,.scene .solid,.scene .organism,.scene .discarded,.scene-arrow,.scene .water,.scene .accent-line{
+  fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round
+}
+.scene .solid{fill:var(--paper)}
+.scene .organism{fill:var(--acc-bg);stroke:var(--acc)}
+.scene .discarded,.scene .guide{stroke:var(--ink2);stroke-width:3;stroke-dasharray:10 10}
+.scene .fine{stroke-width:3}
+.scene-arrow,.scene .accent-line{stroke:var(--acc);stroke-width:7}
+.scene .water{stroke:var(--dec);stroke-width:5}
+.chalk-cover .scene{padding:10px 12px 18px}
+.chalk-cover .scene figcaption{margin-top:0;padding-top:12px;font-size:32px}
+.chalk-cover .secMap{margin-top:21px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chalk-cover .sec{height:112px;margin:0;padding:14px 18px;font-size:34px}
+.chalk-cover .sec b{width:42px;height:42px;line-height:42px;font-size:28px;margin-right:12px}
+.premise,.finding{margin:0 0 20px;line-height:1.43}
+.premise{color:var(--ink2);font-size:36px}
+.finding b,.verdict-grid b{color:var(--acc)}
+.inquiry .left{top:108px}
+.discussion .left,.recap .left{top:88px}
+.discussion .finding,.recap .exit-answer{padding:20px 30px;background:var(--card);border-radius:12px}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.verdict-grid>div{padding:22px 26px;background:var(--card);border-radius:12px}
+.verdict-grid p{margin:10px 0 0}
+.recap .exit-question{margin:62px 0 38px;font-size:48px;line-height:1.5}
+.recap .exit-answer{margin:0 0 36px}
+[data-lab="seek"] .lab:not(.tags-on) .num{visibility:hidden}
+
+/* 本章 41 页以上，每屏完整呈现 11 行缩略图。 */
+#thumbs{width:208px;max-height:895px;padding:6px}
+#thumbs .ti{height:80px;margin:0;padding:2px 0}
+#thumbs .tn{width:40px;font-size:22px}
+#thumbs .tv{width:144px;height:76px}
+#thumbs .tv .slide{transform:scale(.074)}
+.practical .left,.practical .layer .obj{font-size:38px;line-height:1.42}
+.practical .left{top:38px}
+.practical .title{margin-bottom:22px}
+.practical .finding,.practical .lead{margin-bottom:16px}
+.practical .card{margin:12px 0;padding:16px 22px}
+
 #readingResume{
   --resume-duration:10s;
   --resume-bottom:106px;
@@ -810,7 +855,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-version" content="sc31-momentum-1.0">
+<meta name="courseware-version" content="sc31-momentum-1.1">
 </head>
 <body>
 <div id="stage">
@@ -818,14 +863,17 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 
 <!-- ========== 封面 ========== -->
-<section class="slide" data-title="动量守恒定律" data-sid="p1">
+<section class="slide chalk-cover" data-title="动量守恒定律" data-sid="p1">
   <div class="left">
     <div class="kicker">选择性必修第一册　第一章</div>
     <h1 class="title">动量守恒定律</h1>
-    <p class="lead">追寻守恒量，是物理学研究物质世界的重要方法之一。</p>
-    <p class="lead step" data-step="1">碰撞前后，什么量是<span class="chip">不变</span>的？</p>
+    <p class="lead">白球正面击中静止的黄球。看两排等时记录，碰撞前后，运动怎样从一只球传到了另一只球？</p>
+    <p class="lead step" data-step="1">如果换一只更重的白球，什么量还会<span class="chip">保持不变</span>？</p>
   </div>
-  <div class="right" data-acc="self"><div class="secMap"></div></div>
+  <div class="right" data-acc="self"><figure class="scene"><svg viewBox="0 0 840 346" role="img" aria-label="等质量台球正碰前后的等时位置">
+      <rect x="14" y="20" width="812" height="298" rx="27" fill="#17665e" stroke="#283e39" stroke-width="12"/><circle cx="32" cy="35" r="12" fill="#182f2e" opacity="1"/><circle cx="32" cy="303" r="12" fill="#182f2e" opacity="1"/><circle cx="420" cy="35" r="12" fill="#182f2e" opacity="1"/><circle cx="420" cy="303" r="12" fill="#182f2e" opacity="1"/><circle cx="808" cy="35" r="12" fill="#182f2e" opacity="1"/><circle cx="808" cy="303" r="12" fill="#182f2e" opacity="1"/><g fill="#fff5d8" font-size="27"><text x="62" y="91">碰前</text><text x="62" y="212">碰后</text></g><circle cx="190" cy="116" r="23" fill="#fff5d8" opacity="0.23"/><circle cx="265" cy="116" r="23" fill="#fff5d8" opacity="0.5"/><circle cx="340" cy="116" r="23" fill="#fff5d8" opacity="1"/><circle cx="489" cy="116" r="23" fill="#ffbf4b" opacity="1"/><circle cx="443" cy="237" r="23" fill="#fff5d8" opacity="1"/><circle cx="489" cy="237" r="23" fill="#ffbf4b" opacity="0.23"/><circle cx="564" cy="237" r="23" fill="#ffbf4b" opacity="0.5"/><circle cx="639" cy="237" r="23" fill="#ffbf4b" opacity="1"/>
+    </svg><figcaption>等时间隔记录球心位置。哪只球停下了？</figcaption></figure>
+    <div class="secMap"></div></div>
 </section>
 
 <!-- ========== 第 1 节　动量 ========== -->
@@ -833,9 +881,11 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="left">
     <div class="kicker">第 1 节　动量</div>
     <h2 class="title">碰撞中，什么量不变</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>两个完全相同的钢球：碰撞后 A 球静止，B 球摆到 A 球被拉起时同样的高度。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>换成质量较大的 C 球：B 球摆起的最大高度，大于 C 球被拉起时的高度。</div></div>
-    <div class="card key step" data-step="3">两球碰撞前后的<span class="chip">速度之和</span>并不相等。</div>
+    <p class="lead">用等长细线悬挂两球。先选“质量相等”，释放 A，观察 B 能摆多高。</p>
+    <p class="finding" data-step="1"><b>第一次</b>　A 停下，B 升到原释放高度。两球在最低点的速度之和会保持不变吗？</p>
+    <p class="finding" data-step="2"><b>先预测，再换球</b>　从同一高度释放更重的 C。比较 B 的最高点与图中虚线。</p>
+    <p class="finding" data-step="3"><b>反例</b>　B 越过虚线，碰后比 C 原来更快，C 仍向前。速度之和变大了。</p>
+    <div class="card key" data-step="4">把质量也算进去：动能之和与 <i>mv</i> 之和，哪一个经得起下一次实验？</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="pend"></div></div>
 </section>
@@ -844,10 +894,11 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="left">
     <div class="kicker">第 1 节　动量</div>
     <h2 class="title">寻求碰撞中的不变量</h2>
-    <p class="lead">运动的小车碰撞静止的小车，碰撞后两辆小车粘在一起运动。</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>碰撞前后，两辆小车的动能之和并不相等。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>质量与速度的乘积之和，却基本不变。</div></div>
-    <div class="card key step" data-step="3"><span class="chip"><i>mv</i></span> 这个物理量具有特别的意义。</div>
+    <p class="lead">小车 1 撞上静止的小车 2 后粘连。取车 1 原运动方向为正，速度逆向时取负值。</p>
+    <p class="premise">只比两个瞬间：即将接触时与碰撞刚结束时。</p>
+    <p class="finding" data-step="1"><b>先算第 1 次</b>　两车各 0.519 kg，碰前速度为 +0.628 m/s 和 0，碰后共速 +0.307 m/s。</p>
+    <p class="finding" data-step="2"><b>核对计算</b>　总动能从 0.102 J 降至 0.049 J；<i>mv</i> 之和从 +0.326 变为 +0.319 kg·m/s。</p>
+    <div class="card key" data-step="3">换第 2、3 次数据复核：动能明显减少，<i>mv</i> 的代数和在实验误差范围内近似相等。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="seek"></div></div>
 </section>
@@ -859,7 +910,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>质量和速度的乘积，叫作物体的动量
       <span class="eq"><i>p</i> = <i>mv</i></span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>单位是千克米每秒，符号是 kg·m/s。</div></div>
-    <div class="card key step" data-step="3">动量是<span class="chip">矢量</span>，方向与速度的方向相同。</div>
+    <div class="card key step" data-step="3">动量是<span class="chip">矢量</span>，方向与速度的方向相同。<br>一维问题先定正方向，再用带符号的末动量减初动量。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="pdef"></div></div>
 </section>
@@ -887,12 +938,39 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
+<section class="slide blank recap" data-title="把速度的方向带进计算" data-sid="recap-1">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 1 节　动量 · 课时小结</div>
+    <h2 class="title">把速度的方向带进计算</h2>
+    <p class="exit-question">一个球以原速率反向弹回。请用一句话分别说明它的动量和动能怎样变化。</p>
+    <p class="exit-answer" data-step="1">取原运动方向为正，末动量为 −mv，动量变化为 −2mv；动能仍为 ½mv²。</p>
+    <div class="card key" data-step="2">一维问题先定正方向，把同一参考系中各物体的 mv 带符号相加。</div>
+  </div>
+</section>
+
 <!-- ========== 第 2 节　动量定理 ========== -->
+<section class="slide inquiry" data-title="船舷为什么挂旧轮胎？" data-sid="intro-dock">
+  <div class="left">
+    <div class="kicker">第 2 节　动量定理</div>
+    <h2 class="title">船舷为什么挂旧轮胎？</h2>
+    <p class="lead">船身停下来时，夹在船和码头之间的旧轮胎会被压扁。</p>
+    <p class="finding" data-step="1"><b>比较两次靠岸</b>　两次靠岸的初速度相同，末速度都是零。直接碰上码头和先挤压轮胎，停船用时有什么不同？</p>
+    <div class="card key" data-step="2">如果动量的变化相同，作用时间与平均合力之间有什么关系？</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 500" role="img" aria-label="船靠近码头时轮胎受挤压">
+      <rect x="59" y="338" width="737" height="82" rx="16" fill="var(--dec-bg)"/>
+      <path d="M75 250H552L600 237Q575 313 527 334H171Q121 324 75 250Z" fill="var(--self-bg)" stroke="var(--ink)" stroke-width="6"/>
+      <path d="M185 249v-74h93v-41h95l31 115" class="outline"/><path d="M204 196h48m49-38h57" class="outline"/>
+      <path d="M698 230h96v142h-96z" fill="var(--line)"/><path d="M698 228v143m0-143h99" class="outline"/>
+      <path d="M644 243l38-59h24" class="fine"/><ellipse cx="650" cy="280" rx="43" ry="62" fill="none" stroke="var(--ink2)" stroke-width="20"/><g transform="translate(434 198) rotate(0)" class="scene-arrow"><path d="M0 0H119 M104 -11l16 11 -16 11"/></g><text x="396" y="160" class="scene-label">靠岸方向</text><text x="578" y="416" class="scene-label">旧轮胎</text>
+    </svg><figcaption>设船以相同的速度靠岸，两次都恰好停下。</figcaption></figure></div>
+</section>
+
 <section class="slide" data-title="力改变物体的动量" data-sid="p5" data-tagstep="3">
   <div class="left">
     <div class="kicker">第 2 节　动量定理</div>
     <h2 class="title">力改变物体的动量</h2>
-    <p class="lead">光滑水平面上，物体受恒力 <i>F</i> 作用，经过 Δ<i>t</i>，速度由 <i>v</i> 变为 <i>v</i>′。</p>
+    <p class="lead">光滑水平面上，物体受水平恒力 <i>F</i> 作用，经过 Δ<i>t</i>，速度由 <i>v</i> 变为 <i>v</i>′。</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="eq"><i>a</i> = <span class="fr"><span><i>v</i>′ − <i>v</i></span><span>Δ<i>t</i></span></span></span></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>F</i> = <i>ma</i> = <span class="fr"><span><i>mv</i>′ − <i>mv</i></span><span>Δ<i>t</i></span></span> = <span class="fr"><span><i>p</i>′ − <i>p</i></span><span>Δ<i>t</i></span></span></span></div></div>
     <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>F</i>Δ<i>t</i> = <i>p</i>′ − <i>p</i></span></span></div>
@@ -928,13 +1006,41 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
-<section class="slide" data-title="动量定理的应用" data-sid="p7" data-tagstep="3">
+<section class="slide inquiry" data-title="木块没动，拉力有冲量吗？" data-sid="static-pull">
+  <div class="left">
+    <div class="kicker">第 2 节　教材第 10 页 · 练习 1</div>
+    <h2 class="title">木块没动，拉力有冲量吗？</h2>
+    <p class="lead">水平粗糙地面上的木块受恒定拉力 <i>F</i>，与水平成 θ 角。经过时间 <i>t</i>，木块始终静止。</p>
+    <p class="finding" data-step="1"><b>分别看每个力</b>　拉力冲量大小为 <i>Ft</i>，沿拉力方向。静摩擦力的冲量向左，大小为 <i>Ft</i> cos θ。</p>
+    <p class="finding" data-step="2"><b>再看合力</b>　四个力平衡，合冲量为零，与 Δ<i>p</i> = 0 一致。</p>
+    <div class="card key" data-step="3">位移为零，各力做功均为零。冲量描述一个过程，恒力的冲量方向与力相同。</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 539" role="img" aria-label="静止木块的受力图">
+      <path d="M80 374H761" class="outline"/><rect x="298" y="256" width="204" height="116" rx="10" class="solid"/>
+      <circle cx="400" cy="312" r="7" fill="var(--ink)"/><g transform="rotate(-30 400 312)"><g transform="translate(400 312) rotate(0)" class="scene-arrow"><path d="M0 0H203 M188 -11l16 11 -16 11"/></g></g><path d="M410 312h155" class="guide"/><path d="M478 312a78 78 0 0 0-10-39" class="fine"/><text x="490" y="293" class="scene-label">θ</text><text x="590" y="213" class="scene-label">拉力 F</text><g data-step="1"><g transform="translate(400 312) rotate(180)" class="scene-arrow"><path d="M0 0H175 M160 -11l16 11 -16 11"/></g><text x="110" y="300" class="scene-label">静摩擦力</text><g transform="rotate(-90 400 312)"><g transform="translate(400 312) rotate(0)" class="scene-arrow"><path d="M0 0H97 M82 -11l16 11 -16 11"/></g></g><g transform="rotate(90 400 312)"><g transform="translate(400 312) rotate(0)" class="scene-arrow"><path d="M0 0H200 M185 -11l16 11 -16 11"/></g></g><text x="260" y="219" class="scene-label">支持力</text><text x="435" y="484" class="scene-label">重力</text></g>
+    </svg><figcaption>斜向右上方拉，木块始终静止。</figcaption></figure></div>
+</section>
+
+<section class="slide blank discussion" data-title="同一段运动，为什么有两种算法？" data-sid="two-theorems">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 2 节　动量定理与动能定理</div>
+    <h2 class="title">同一段运动，为什么有两种算法？</h2>
+    <p class="lead">小车在光滑水平面上受向右的恒力。从同一初态出发，要预测末态，你能测时间，也能测位移。</p>
+    <p class="finding" data-step="1"><b>测作用时间</b>　沿正方向有 F合 Δt = Δp。合力对时间的累积给出动量变化，结果带方向。</p>
+    <p class="finding" data-step="2"><b>测沿力方向的位移</b>　此时 W合 = F合 Δx = ΔEₖ。合力做功给出动能变化，结果是标量。</p>
+    <div class="card key" data-step="3">匀速圆周运动半周后，速率相同、速度反向。合力做功为零，但合冲量使动量反向。</div>
+  </div>
+</section>
+
+<section class="slide practical" data-title="动量定理的应用" data-sid="p7" data-tagstep="3">
   <div class="left">
     <div class="kicker">第 2 节　动量定理</div>
     <h2 class="title">动量定理的应用</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>玻璃杯从同样的高度落到地面或地毯上，动量的变化量相等。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>坚硬的地面作用时间短，杯子易破碎；柔软的地毯作用时间长，杯子不易破碎。</div></div>
-    <div class="card key step" data-step="3">动量的变化量一定时，作用时间越长，物体受的力<span class="chip">越小</span>。</div>
+    <p class="lead">玻璃杯从同一高度落下，两次均不反弹。保持 Δp 相同，改变接触时间。</p>
+    <p class="finding" data-step="1"><b>地毯缓冲</b>　停下用时长，平均合力小。船舷轮胎和安全气囊也能延长减速时间。</p>
+    <p class="finding" data-step="2"><b>铁锤钉钉子</b>　0.5 kg 铁锤以 4 m/s 下落，0.01 s 内停住。时间越短，同样的动量变化需要的平均合力越大。</p>
+    <div class="card key" data-step="3">向上为正，锤受平均合力 2/0.01 = 200 N。计入 5 N 重力，钉对锤的平均力为 205 N，锤对钉等大向下。</div>
+    <p class="premise" data-step="4">g 取 10 m/s²，重力冲量仅 0.05 N·s，远小于 |Δp| = 2 N·s；忽略重力得 200 N。</p>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="cushion"></div></div>
 </section>
@@ -952,7 +1058,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 <section class="slide blank" data-title="练习：蹦床运动员" data-sid="ex-tramp">
   <div class="left" style="width:1768px">
-    <div class="kicker">第 2 节　练习与应用 5 · 第 11 页</div>
+    <div class="kicker">第 2 节　练习与应用 5 · 第 11 页（进阶选讲）</div>
     <h2 class="title">练习：蹦床运动员</h2>
     <div class="lead">质量为 60 kg 的蹦床运动员，从离水平网面 3.2 m 高处自由下落，着网后沿竖直方向蹦回到离水平网面 5.0 m 高处。运动员与网接触的时间为 0.8 s，<i>g</i> 取 10 m/s<sup>2</sup>。求接触过程中动量的变化量、网对运动员的平均作用力，以及全过程中重力的冲量和弹力的冲量。</div>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>着网速度 <i>v</i><sub>1</sub> = <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gh</i><sub>1</sub></span></span> = 8 m/s，向下；离网速度 <i>v</i><sub>2</sub> = <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gh</i><sub>2</sub></span></span> = 10 m/s，向上。</div></div>
@@ -962,7 +1068,30 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
+<section class="slide blank recap" data-title="从靠岸的旧轮胎说起" data-sid="recap-2">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 2 节　动量定理 · 课时小结</div>
+    <h2 class="title">从靠岸的旧轮胎说起</h2>
+    <p class="exit-question">同一艘船以相同速度靠岸并停住。比较有、无旧轮胎的两次靠岸，什么量相同，什么量变小？</p>
+    <p class="exit-answer" data-step="1">船的动量变化和所受合冲量相同。缓冲时间较长，平均合力较小。</p>
+    <div class="card key" data-step="2">先选物体和时间段，再把各力的冲量相加，求出 Δp。</div>
+  </div>
+</section>
+
 <!-- ========== 第 3 节　动量守恒定律 ========== -->
+<section class="slide inquiry" data-title="冰壶分开后，什么仍然相同？" data-sid="intro-curling">
+  <div class="left">
+    <div class="kicker">第 3 节　动量守恒定律</div>
+    <h2 class="title">冰壶分开后，什么仍然相同？</h2>
+    <p class="lead">粘连小车的数据支持了一个猜想。冰壶相撞后各自滑走，这个猜想还成立吗？</p>
+    <p class="finding" data-step="1"><b>圈定系统</b>　把两只冰壶一起研究，只看碰撞的短暂过程，忽略冰面摩擦。</p>
+    <div class="card key" data-step="2">两只冰壶的动量各变了多少？从相互作用力出发，能否证明一个增加的动量恰好补上另一个减少的动量？</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 500" role="img" aria-label="两只冰壶在冰面上先后接触和分开">
+      <ellipse cx="538" cy="337" rx="248" ry="65" fill="var(--dec-bg)"/><ellipse cx="538" cy="337" rx="169" ry="43" fill="var(--paper)"/><ellipse cx="538" cy="337" rx="91" ry="23" fill="var(--self-bg)"/><g transform="translate(265 308)"><rect x="-73" y="-20" width="146" height="50" rx="24" class="solid"/><ellipse rx="73" ry="24" cy="-19" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/><path d="M-29-26v-16q0-13 15-13h37" class="accent-line"/></g><g transform="translate(515 308)"><rect x="-73" y="-20" width="146" height="50" rx="24" class="solid"/><ellipse rx="73" ry="24" cy="-19" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/><path d="M-29-26v-16q0-13 15-13h37" class="accent-line"/></g><g transform="translate(235 198) rotate(0)" class="scene-arrow"><path d="M0 0H121 M106 -11l16 11 -16 11"/></g><text x="181" y="150" class="scene-label">运动的冰壶</text><text x="455" y="214" class="scene-label">静止的冰壶</text>
+    </svg><figcaption>碰后分开的两只冰壶，还是同一个研究系统。</figcaption></figure></div>
+</section>
+
 <section class="slide" data-title="相互作用的两个物体" data-sid="p8" data-tagstep="4">
   <div class="left">
     <div class="kicker">第 3 节　动量守恒定律</div>
@@ -986,6 +1115,15 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>烧断细线后，两辆小车都获得了动量，总动量仍为 0。</div></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="law"></div></div>
+</section>
+
+<section class="slide blank discussion" data-title="这四个过程，哪个方向守恒？" data-sid="conditions">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 3 节　守恒条件</div>
+    <h2 class="title">这四个过程，哪个方向守恒？</h2>
+    <div class="verdict-grid"><div><b>光滑水平面上两车正碰</b><p data-step="1">取两车，重力与支持力平衡，合外力为零，总动量守恒。</p></div><div><b>粗糙轨道上两车短时相撞</b><p data-step="2">若摩擦冲量远小于碰撞时两车交换的动量，碰撞前后总动量近似相等。</p></div><div><b>球在空中分成两块，只受重力</b><p data-step="3">取两块，水平外力为零，水平动量守恒；竖直动量因重力改变。</p></div><div><b>只研究撞墙后弹回的球</b><p data-step="4">墙给球显著的外力冲量，球的水平动量改变。</p></div></div>
+    <div class="card key" data-step="5">列式前核对三件事：先定正方向；初、末各取同一时刻的全体动量；所有速度用同一惯性系，地面题通常取对地速度。</div>
+  </div>
 </section>
 
 <section class="slide" data-title="例题：货车碰撞" data-sid="ex-truck">
@@ -1047,7 +1185,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 <section class="slide blank" data-title="练习：子弹射入沙袋" data-sid="ex-sand">
   <div class="left" style="width:1768px">
-    <div class="kicker">第 3 节　练习与应用 6 · 第 16 页</div>
+    <div class="kicker">第 3 节　练习与应用 6 · 第 16 页（进阶选讲）</div>
     <h2 class="title">练习：子弹射入沙袋</h2>
     <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">细线下吊着一个质量为 <i>m</i><sub>1</sub> 的静止沙袋，沙袋到细线上端悬挂点的距离为 <i>l</i>。一颗质量为 <i>m</i> 的子弹水平射入沙袋并留在沙袋中，随沙袋一起摆动。已知沙袋摆动时摆线的最大偏角是 <i>θ</i>，求子弹射入沙袋前的速度。</div><svg viewBox="0 0 500 400" style="width:425px;height:340px;flex:none;margin:-10px 20px 0 50px" aria-label="子弹射入悬挂的沙袋">
 <path class="wr thick" d="M190 26H380"/>
@@ -1063,6 +1201,16 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>射入过程时间极短，系统动量守恒　<i>mv</i><sub>0</sub> = (<i>m</i> + <i>m</i><sub>1</sub>)<i>v</i></div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>一起摆动的过程机械能守恒　<span class="fr"><span>1</span><span>2</span></span>(<i>m</i> + <i>m</i><sub>1</sub>)<i>v</i><sup>2</sup> = (<i>m</i> + <i>m</i><sub>1</sub>)<i>gl</i>(1 − cos <i>θ</i>)</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>v</i><sub>0</sub> = <span class="chip"><span class="fr"><span><i>m</i> + <i>m</i><sub>1</sub></span><span><i>m</i></span></span> <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gl</i>(1 − cos <i>θ</i>)</span></span></span></div></div>
+  </div>
+</section>
+
+<section class="slide blank recap" data-title="先圈系统，再谈守恒" data-sid="recap-3">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 3 节　动量守恒定律 · 课时小结</div>
+    <h2 class="title">先圈系统，再谈守恒</h2>
+    <p class="exit-question">冰面上原来静止的两人相互推开。哪一个系统的水平动量仍为零？</p>
+    <p class="exit-answer" data-step="1">两人一起构成系统。如果冰面摩擦可忽略，系统水平外力为零，两人的水平动量等大反向。</p>
+    <div class="card key" data-step="2">选系统、定过程、查外力冲量，再在同一参考系中比较总动量。</div>
   </div>
 </section>
 
@@ -1096,37 +1244,67 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
-<section class="slide" data-title="气垫导轨上的滑块碰撞" data-sid="p12" data-tagstep="4">
+<section class="slide practical" data-title="气垫导轨上的滑块碰撞" data-sid="p12" data-tagstep="4">
   <div class="left">
     <div class="kicker">第 4 节　参考案例 1</div>
     <h2 class="title">气垫导轨上的滑块碰撞</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>装上弹性碰撞架，滑块碰撞后随即分开。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>装上撞针和橡皮泥，滑块碰撞后连成一体。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>烧断细线，弹簧弹开，两个滑块由静止向相反方向运动。</div></div>
-    <div class="card key step" data-step="4">速度方向与坐标轴的方向相反时，记为<span class="chip">负值</span>。</div>
+    <p class="lead">通气后轻推滑块，让同一遮光条依次通过两道光电门。</p>
+    <p class="finding" data-step="1"><b>怎样调平？</b>　调导轨倾角，直到两门的遮光时间近似相等，即两处速率近似相同。</p>
+    <p class="finding" data-step="2"><b>怎样测速？</b>　窄遮光条宽 d，挡光时间 Δt。速率 v ≈ d/Δt，再按运动方向赋正负号。</p>
+    <p class="finding" data-step="3"><b>改变碰撞方式</b>　分别试弹性碰撞架、撞针与橡皮泥、压缩弹簧弹开。</p>
+    <div class="card key" data-step="4">称量时计入附件，再比较作用前后的总动量。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="track"></div></div>
 </section>
 
-<section class="slide" data-title="斜槽末端的小球碰撞" data-sid="p13" data-tagstep="3">
+<section class="slide practical" data-title="斜槽末端的小球碰撞" data-sid="p13" data-tagstep="5">
   <div class="left">
     <div class="kicker">第 4 节　参考案例 2</div>
     <h2 class="title">斜槽末端的小球碰撞</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>入射小球每次从斜槽上同一位置滚下，在槽的末端与被碰小球碰撞。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两球下落高度相同，飞行时间相同，速度之比等于<span class="chip">水平距离之比</span>。</div></div>
-    <div class="card key step" data-step="3"><span class="eq"><i>m</i><sub>1</sub>·<i>OP</i> = <i>m</i><sub>1</sub>·<i>OM</i> + <i>m</i><sub>2</sub>·<i>ON</i></span></div>
+    <p class="lead">两球等大。单独释放得 P；碰后入射球落在 M，被碰球落在 N。</p>
+    <p class="finding"><b>为何选 m₁ > m₂？</b>　<span data-step="1">避免入射球反弹，以便两球均向前飞出。</span></p>
+    <p class="finding"><b>末端为何水平？</b>　<span data-step="2">保证平抛。同高度落下，飞行时间相同。</span></p>
+    <p class="finding"><b>为何同高静止释放？</b>　<span data-step="3">保持每次碰前速度相同。</span></p>
+    <p class="finding"><b>从哪量到哪？</b>　<span data-step="4">铅垂线定抛出点的地面投影 O。用最小圆圈住每组多次落点，取圆心为平均位置。</span></p>
+    <div class="card key" data-step="5">用水平射程检验　m₁·OP ≈ m₁·OM + m₂·ON</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="ramp"></div></div>
 </section>
 
+<section class="slide blank recap" data-title="一条纸带也能检验守恒吗？" data-sid="recap-4">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 4 节　验证动量守恒定律 · 课时小结</div>
+    <h2 class="title">一条纸带也能检验守恒吗？</h2>
+    <p class="exit-question">两辆小车碰后粘连。纸带上有碰前、碰撞中、碰后三段点迹；该用哪两段测速？</p>
+    <p class="exit-answer" data-step="1">选紧邻碰撞前后的均匀点段，用位移除以对应时间。碰后用两车总质量乘共同速度。</p>
+    <div class="card key" data-step="2">光电门测短时平均速率，平抛用等时射程比较速率；两种方案都要控制外力影响，并考虑测量误差。</div>
+  </div>
+</section>
+
 <!-- ========== 第 5 节　弹性碰撞和非弹性碰撞 ========== -->
+<section class="slide inquiry" data-title="碰撞前后的动能去了哪里？" data-sid="intro-energy">
+  <div class="left">
+    <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
+    <h2 class="title">碰撞前后的动能去了哪里？</h2>
+    <p class="lead">陨石撞击地面后留下凹坑。慢镜头里，受拍击的网球先被压扁，随后恢复形状并飞出。</p>
+    <p class="finding" data-step="1"><b>先划清系统</b>　网球能被球拍加速。只比较一个球的速度，能判断整个碰撞的动能变化吗？</p>
+    <div class="card key" data-step="2">回到水平导轨：让同样的两辆车以相同初速度碰撞，一次装弹性架，一次粘连。比较两车总动量和总动能。</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 500" role="img" aria-label="陨石撞出凹坑与网球拍击球">
+      <g transform="translate(36 50)"><path d="M28 302h76q59 81 128 0h102" class="outline"/><path d="M72 68l69 83m-95-44 63 78" class="accent-line"/><path d="M137 154l26-12 32 20 4 31-29 19-36-12-9-23z" class="solid"/></g>
+      <path d="M417 96v287" class="guide"/>
+      <g transform="rotate(28 633 250)"><ellipse cx="633" cy="209" rx="63" ry="90" class="solid"/><ellipse cx="633" cy="209" rx="50" ry="75" class="fine"/><path d="M610 150v119m24-132v145m24-129v115m-63-90h78m-85 29h91m-84 28h78m-50 64v69h20v-69" class="fine"/></g>
+      <circle cx="515" cy="232" r="26" fill="var(--acc-bg)" stroke="var(--acc)" stroke-width="5"/><text x="95" y="452" class="scene-label">陨石留下撞击坑</text><text x="480" y="452" class="scene-label">网球离开球拍</text>
+    </svg><figcaption>观察接触后的形变和运动。</figcaption></figure></div>
+</section>
+
 <section class="slide" data-title="弹性碰撞和非弹性碰撞" data-sid="p14" data-tagstep="3">
   <div class="left">
     <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
     <h2 class="title">弹性碰撞和非弹性碰撞</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>碰撞前后系统的动能不变，叫作<span class="chip">弹性碰撞</span>。钢球、玻璃球的碰撞可以看作弹性碰撞。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>碰撞后系统的动能减少，叫作<span class="chip">非弹性碰撞</span>。橡皮泥球之间的碰撞是非弹性碰撞。</div></div>
-    <div class="card key step" data-step="3">两类碰撞中，系统的动量都守恒。</div>
+    <div class="card key step" data-step="3">外力冲量可忽略时，两类碰撞的系统总动量都守恒。初态相同且总动量一定，碰后共速时动能损失最大，称为完全非弹性碰撞。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="ecol"></div></div>
 </section>
@@ -1150,16 +1328,15 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
-<section class="slide" data-title="弹性碰撞的实例分析" data-sid="p15" data-tagstep="3">
+<section class="slide practical" data-title="弹性碰撞的实例分析" data-sid="p15" data-tagstep="4">
   <div class="left">
     <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
     <h2 class="title">弹性碰撞的实例分析</h2>
-    <p class="lead">物体 <i>m</i><sub>1</sub> 以速度 <i>v</i><sub>1</sub> 与静止的物体 <i>m</i><sub>2</sub> 发生弹性正碰。</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>动量守恒
-      <span class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ = <i>m</i><sub>1</sub><i>v</i><sub>1</sub></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>没有动能损失
-      <span class="eq"><span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′<sup>2</sup> + <span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>2</sub><i>v</i><sub>2</sub>′<sup>2</sup> = <span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>1</sub><i>v</i><sub>1</sub><sup>2</sup></span></div></div>
-    <div class="card key step" data-step="3"><span class="eq"><i>v</i><sub>1</sub>′ = <span class="fr"><span><i>m</i><sub>1</sub> − <i>m</i><sub>2</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ = <span class="fr"><span>2<i>m</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub></span></div>
+    <p class="lead">正碰时，两球沿球心连线相撞，碰前、碰后速度共线。设球 2 初静止，沿球 1 初速度方向取正。</p>
+    <p class="finding" data-step="1"><b>动量守恒</b>　m₁(v₁ − v₁′) = m₂v₂′</p>
+    <p class="finding" data-step="2"><b>动能守恒</b>　消去 ½，利用平方差得到<br>m₁(v₁ − v₁′)(v₁ + v₁′) = m₂v₂′²。</p>
+    <p class="finding" data-step="3"><b>用第二式除以第一式</b>　发生动量交换时，v₁ + v₁′ = v₂′。即接近速率 v₁ 等于分离速率 v₂′ − v₁′。</p>
+    <div class="card key" data-step="4">代回动量方程，得到<span class="eq"><i>v</i><sub>1</sub>′ = <span class="fr"><span><i>m</i><sub>1</sub> − <i>m</i><sub>2</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ = <span class="fr"><span>2<i>m</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub></span></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="ratio"></div></div>
 </section>
@@ -1168,11 +1345,12 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="left">
     <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
     <h2 class="title">质量不同，结果不同</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>m</i><sub>1</sub> = <i>m</i><sub>2</sub>　两物体<span class="chip">交换速度</span>
+    <p class="premise">用弹性正碰近似比较，第二个物体初静止。选质量比，先预测再播放。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>m</i><sub>1</sub> = <i>m</i><sub>2</sub>　等质量冰壶<span class="chip">交换速度</span>
       <span class="eq"><i>v</i><sub>1</sub>′ = 0　　<i>v</i><sub>2</sub>′ = <i>v</i><sub>1</sub></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>m</i><sub>1</sub> ≫ <i>m</i><sub>2</sub>　第一个物体的速度几乎不变
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>m</i><sub>1</sub> ≫ <i>m</i><sub>2</sub>　保龄球撞乒乓球，重球几乎保持原速
       <span class="eq"><i>v</i><sub>1</sub>′ ≈ <i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ ≈ 2<i>v</i><sub>1</sub></span></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>m</i><sub>1</sub> ≪ <i>m</i><sub>2</sub>　第一个物体以原来的速率弹回
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>m</i><sub>1</sub> ≪ <i>m</i><sub>2</sub>　乒乓球撞保龄球，轻球近乎原速弹回
       <span class="eq"><i>v</i><sub>1</sub>′ ≈ −<i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ ≈ 0</span></div></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="ratio"></div></div>
@@ -1180,7 +1358,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 <section class="slide" data-title="练习：B 球的速度" data-sid="ex-range" data-tagstep="3">
   <div class="left">
-    <div class="kicker">第 5 节　练习与应用 5 · 第 24 页</div>
+    <div class="kicker">第 5 节　练习与应用 5 · 第 24 页（进阶选讲）</div>
     <h2 class="title">练习：B 球的速度</h2>
     <p class="lead">质量为 <i>m</i>、速度为 <i>v</i> 的 A 球，跟质量为 3<i>m</i> 的静止 B 球发生正碰。碰撞后 B 球的速度可能是 0.6<i>v</i> 吗？可能是 0.4<i>v</i> 吗？</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>动量守恒
@@ -1202,30 +1380,86 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   </div>
 </section>
 
+<section class="slide blank recap" data-title="总动量相同，碰撞结果就相同吗？" data-sid="recap-5">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞 · 课时小结</div>
+    <h2 class="title">总动量相同，碰撞结果就相同吗？</h2>
+    <p class="exit-question">两辆相同的小车，一动一静。预测弹性正碰与完全非弹性碰撞后的两车速度。</p>
+    <p class="exit-answer" data-step="1">初速度为 v 的车与静止车弹性正碰后交换速度；两车粘连则共同以 v/2 运动。</p>
+    <div class="card key" data-step="2">外力冲量可忽略时总动量都守恒。再比较总动能，才能区分两种碰撞。</div>
+  </div>
+</section>
+
 <!-- ========== 第 6 节　反冲现象　火箭 ========== -->
+<section class="slide inquiry" data-title="松开气球口，它往哪边走？" data-sid="intro-recoil">
+  <div class="left">
+    <div class="kicker">第 6 节　反冲现象　火箭</div>
+    <h2 class="title">松开气球口，它往哪边走？</h2>
+    <p class="lead">捏住充气气球的口，让开口朝左再松手。观察最初一瞬，气球和排出的空气各往哪边运动。</p>
+    <p class="finding" data-step="1"><b>换个情境</b>　章鱼向后喷水，身体向前游。画出喷出物与本体运动方向。</p>
+    <div class="card key" data-step="2">把气球和其中的空气一起看。初动量为零，若水平方向外力冲量可忽略，排气后两部分的动量有什么关系？</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 406" role="img" aria-label="章鱼喷水和放开气球口的反冲">
+      <path d="M125 123q-36 16-67 8m68 28q-42 19-71 13m73 19q-32 17-58 15" class="water"/>
+      <path d="M202 175q-14-44 22-73 54-47 108 2 48 42 5 88-19 21-56 23-7 38-36 50m18-50q-13 31-47 34m30-38q-17 24-49 16m33-24q-19 12-40 3" class="organism"/>
+      <path d="M224 173l-45-13-7 16 46 17" class="organism"/><circle cx="251" cy="153" r="6" fill="var(--ink)"/>
+      <path d="M451 199q-27 13-56 12m63 11q-22 10-48 12" class="water"/>
+      <path d="M493 204q15-14 22-45 21-87 108-84 80 3 80 78 0 77-76 89-47 9-103-20l-24-3-15 15-10-22z" class="organism"/><text x="120" y="345" class="scene-label">章鱼向后喷水</text><text x="440" y="345" class="scene-label">气球向后排气</text><g data-step="1"><g transform="translate(162 293) rotate(180)" class="scene-arrow"><path d="M0 0H69 M54 -11l16 11 -16 11"/></g><g transform="translate(264 293) rotate(0)" class="scene-arrow"><path d="M0 0H77 M62 -11l16 11 -16 11"/></g><g transform="translate(475 293) rotate(180)" class="scene-arrow"><path d="M0 0H69 M54 -11l16 11 -16 11"/></g><g transform="translate(620 293) rotate(0)" class="scene-arrow"><path d="M0 0H77 M62 -11l16 11 -16 11"/></g></g>
+    </svg><figcaption>先用手比出水或空气的方向，再指出章鱼或气球的运动方向。</figcaption></figure></div>
+</section>
+
 <section class="slide" data-title="反冲现象" data-sid="p17" data-tagstep="3">
   <div class="left">
     <div class="kicker">第 6 节　反冲现象　火箭</div>
     <h2 class="title">反冲现象</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>射击前，炮弹静止在炮筒中，它们的总动量为 0。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>炮弹射出后向前运动，炮身必将向后运动
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>人站在滑板上，抱着球静止。取人、板和球为系统，忽略水平外力冲量。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>取向右为正。球抛出后向右，人和滑板须向左运动，水平总动量仍为零
       <span class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> = 0</span></div></div>
-    <div class="card key step" data-step="3">炮身的这种后退运动叫作<span class="chip">反冲</span>。炮身的质量远大于炮弹的质量，所以向后的速度很小。</div>
+    <div class="card key step" data-step="3">向一侧抛出物体时，本体向另一侧运动，称为<span class="chip">反冲</span>。固定球的对地水平速度，增大人和板的质量，观察后退速率。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="recoil"></div></div>
+</section>
+
+<section class="slide inquiry" data-title="宇航员怎样靠一次抛物移动？" data-sid="space-throw">
+  <div class="left">
+    <div class="kicker">第 6 节　从一次抛物到连续喷气</div>
+    <h2 class="title">宇航员怎样靠一次抛物移动？</h2>
+    <p class="lead">宇航员与工具包起初相对飞船静止。忽略短时外力冲量，取向右为正。</p>
+    <p class="finding" data-step="1"><b>先画方向</b>　工具包质量 Δm，抛出后的速度 u < 0。人的剩余质量为 m，向右获得速度 Δv。两速度都相对飞船。</p>
+    <div class="card key" data-step="2">0 = mΔv + Δm·u，所以 Δv = −(Δm/m)u。负号使人的速度增量与抛物方向相反。</div>
+    <p class="premise" data-step="3">把工具包换成一小团燃气，连续喷出时，火箭会怎样运动？</p>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 500" role="img" aria-label="宇航员向左抛出工具包">
+      <rect x="164" y="223" width="83" height="68" rx="12" class="solid"/><path d="M183 220v-15h44v15" class="outline"/>
+      <g transform="translate(535 226) rotate(12)"><rect x="-46" y="-18" width="99" height="123" rx="19" class="solid"/><rect x="40" y="-8" width="28" height="94" rx="9" class="solid"/><circle cy="-49" r="49" class="solid"/><path d="M-34-63q32-20 63-3v25q-30 18-59 2z" fill="var(--acc-bg)" stroke="var(--ink2)" stroke-width="4"/><path d="M-42 12l-57 26-37-11m115 80-15 60-28 8m83-72 12 57 24 10" class="outline"/></g><g transform="translate(261 155) rotate(180)" class="scene-arrow"><path d="M0 0H110 M95 -11l16 11 -16 11"/></g><text x="100" y="121" class="scene-label">工具包</text><g data-step="1"><g transform="translate(567 106) rotate(0)" class="scene-arrow"><path d="M0 0H92 M77 -11l16 11 -16 11"/></g><text x="604" y="72" class="scene-label">宇航员</text></g>
+    </svg><figcaption>在抛出前与人同速的惯性系中观察。</figcaption></figure></div>
 </section>
 
 <section class="slide" data-title="火箭" data-sid="p18" data-tagstep="2">
   <div class="left">
     <div class="kicker">第 6 节　反冲现象　火箭</div>
     <h2 class="title">火箭</h2>
-    <p class="lead">以喷气前的火箭为参考系：极短时间内喷出质量为 Δ<i>m</i> 的燃气，速度为 <i>u</i>；喷气后火箭的质量为 <i>m</i>。</p>
+    <p class="lead">在随喷气前火箭匀速运动的惯性系中，取前进方向为正，忽略这段时间的外力冲量。喷出质量为 Δ<i>m</i> 的燃气，燃气在该系中的速度 <i>u</i> 为负；喷气后火箭的质量为 <i>m</i>。</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>喷气前后的总动量都为 0
       <span class="eq"><i>m</i>Δ<i>v</i> + Δ<i>mu</i> = 0</span></div></div>
     <div class="card key step" data-step="2"><span class="eq"><span class="chip">Δ<i>v</i> = −<span class="fr"><span>Δ<i>m</i></span><span><i>m</i></span></span><i>u</i></span></span></div>
-    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>喷气速度越大，喷出物质的质量与火箭质量之比越大，火箭获得的速度越大。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>向后喷气时，|u| 越大或 Δm/m 越大，这一次喷气使火箭获得的速度增量越大。</div></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="rocket"></div></div>
+</section>
+
+<section class="slide inquiry practical" data-title="燃料用尽，为什么还要分级？" data-sid="rocket-stages">
+  <div class="left">
+    <div class="kicker">第 6 节　教材第 27 页 · 科学漫步</div>
+    <h2 class="title">燃料用尽，为什么还要分级？</h2>
+    <p class="lead">假如不分离，二级工作时还要带着什么一起加速？</p>
+    <p class="finding" data-step="1"><b>看每一级的质量比</b>　质量比 = 点火时整箭质量 / 燃尽尚未分离时整箭质量。空贮箱、发动机和载荷都有质量。</p>
+    <p class="finding" data-step="2"><b>顺着图看分离</b>　一级燃尽后抛掉空级，二级点火；二级燃尽后分离，第三级带载荷继续飞行。</p>
+    <div class="card key" data-step="3">抛掉空级可减轻负担，随后喷气使上面级继续增速。级数越多，连接机构也越重。</div>
+  </div>
+  <div class="right illustration"><figure class="scene"><svg viewBox="0 0 840 530" role="img" aria-label="三级火箭逐级分离，虚线表示已分离的空级">
+      <g transform="translate(142 136)"><path d="M-34 43Q-26 10 0-14Q26 10 34 43Z" class="solid"/><rect x="-34" y="43" width="68" height="72" class="organism"/><rect x="-38" y="118" width="76" height="77" class="solid"/><rect x="-44" y="198" width="88" height="99" rx="5" class="solid"/></g><text x="56" y="477" class="scene-label">第一级工作</text><g transform="translate(406 97)"><path d="M-34 43Q-26 10 0-14Q26 10 34 43Z" class="solid"/><rect x="-34" y="43" width="68" height="72" class="organism"/><rect x="-38" y="118" width="76" height="77" class="solid"/></g><text x="320" y="477" class="scene-label">抛掉第一级</text><g transform="translate(381 325) rotate(14)"><rect x="-42" width="84" height="75" rx="4" class="discarded"/></g><g transform="translate(670 61)"><path d="M-34 43Q-26 10 0-14Q26 10 34 43Z" class="solid"/><rect x="-34" y="43" width="68" height="72" class="organism"/></g><text x="584" y="477" class="scene-label">抛掉第二级</text><g transform="translate(645 235) rotate(14)"><rect x="-42" width="84" height="75" rx="4" class="discarded"/></g>
+    </svg><figcaption>虚线标出已经分离的空级。第三级继续携带载荷。</figcaption></figure></div>
 </section>
 
 <section class="slide blank" data-title="练习：航天员返回飞船" data-sid="ex-astro">
@@ -1241,7 +1475,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 <section class="slide" data-title="练习：人在船上行走" data-sid="ex-boat" data-tagstep="3">
   <div class="left">
-    <div class="kicker">复习与提高 B 组 5 · 第 30 页</div>
+    <div class="kicker">复习与提高 B 组 5 · 第 30 页（进阶选讲）</div>
     <h2 class="title">练习：人在船上行走</h2>
     <p class="lead">长为 <i>l</i>、质量为 <i>m</i> 的小船停在静水中，质量为 <i>m</i>′ 的人从静止开始从船头走到船尾。不计水的阻力，求船和人对地面位移的大小。</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>人和船的总动量始终为 0，任一时刻
@@ -1252,6 +1486,16 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="right" data-acc="self"><div class="labhost" data-lab="boat"></div></div>
 </section>
 
+<section class="slide blank recap" data-title="没有空气，火箭怎样改变速度？" data-sid="recap-6">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 6 节　反冲现象　火箭 · 课时小结</div>
+    <h2 class="title">没有空气，火箭怎样改变速度？</h2>
+    <p class="exit-question">用“系统”和“动量”解释，为什么宇航员抛出工具包和火箭向后喷气都能前进。</p>
+    <p class="exit-answer" data-step="1">本体和抛出物组成系统。短时外力冲量可忽略时，本体向前获得的动量与抛出物向后获得的动量大小相等。</p>
+    <div class="card key" data-step="2">速度必须取同一参考系。火箭连续喷气获得速度增量，逐级分离减轻后续负担。</div>
+  </div>
+</section>
+
 <!-- ========== 小结 ========== -->
 <section class="slide" data-title="本章小结" data-sid="p19">
   <div class="left">
@@ -1259,7 +1503,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <h2 class="title">从一个物体到一个系统</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="chip">动量定理</span>　一个物体<br>合力的冲量等于动量的变化量。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="chip">动量守恒定律</span>　一个系统<br>外力的矢量和为 0，总动量保持不变。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip">碰撞</span>　动量守恒<br>动能不变，或者减少。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip">碰撞</span>　外力冲量可忽略时总动量近似守恒<br>比较碰前与碰后系统的总动能，区分弹性碰撞与非弹性碰撞。</div></div>
   </div>
   <div class="right" data-acc="self">
     <div class="sec s6"><b>1</b><div><span>动量</span><span class="s2"><i>p</i> = <i>mv</i></span></div></div>
@@ -3026,7 +3270,7 @@ LABS.pend={h:560,tabs:[['eq','质量相等'],['big','C 球质量较大']],btns:[
 
 /* ---- 1.1 两辆小车的碰撞数据（教材表格） ---- */
 var SEEK=[[0.519,0.519,0.628,0.307],[0.519,0.718,0.656,0.265],[0.718,0.519,0.572,0.321]];
-LABS.seek=tbLab({tabs:[['0','第 1 次'],['1','第 2 次'],['2','第 3 次']],btns:[{k:'go',label:'▶ 碰撞',act:1}],cw:[190,200],
+LABS.seek=tbLab({tag:'核对计算',tabs:[['0','第 1 次'],['1','第 2 次'],['2','第 3 次']],btns:[{k:'go',label:'▶ 碰撞',act:1}],cw:[190,200],
   rows:[{k:'pa',name:'碰前 <i>m</i><sub>1</sub><i>v</i> / (kg·m/s)',cls:'acc',rel:'基本不变'},{k:'pb',name:'碰后 (<i>m</i><sub>1</sub>+<i>m</i><sub>2</sub>)<i>v</i>′ / (kg·m/s)',cls:'acc',rel:'基本不变'},
         {k:'ea',name:'碰前动能之和 / J',cls:'term',rel:'减少'},{k:'eb',name:'碰后动能之和 / J',cls:'term',rel:'减少'}],
   sync:function(L){if(L.st.tab!==L.tab){L.st.tab=L.tab;L.st.t=0;L.st.run=0;}},
@@ -3085,7 +3329,7 @@ LABS.imp={h:420,x:{min:0,max:4,step:0.1,def:0,name:'Δ<i>t</i>',unit:'s'},p:{F:2
 /* ---- 1.2 缓冲：Δp 一定，Δt 越长，力越小 ---- */
 LABS.cushion={h:420,x:{min:0.05,max:0.5,step:0.01,def:0.05,dec:2,name:'Δ<i>t</i>',unit:'s'},p:{dp:0.8},defs:[['dp','Δ<i>p</i>','kg·m/s',0.4,1.2,0.2]],tag:'揭晓规律',graph:['F'],cw:[200,200],
   rows:[{k:'dp',name:'动量变化量 Δ<i>p</i> / (kg·m/s)',cls:'term',rel:'不变',f:f2},
-        {k:'F',name:'平均作用力 <i>F</i> / N',cls:'acc',rel:'<span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span>',f:f2}],
+        {k:'F',name:'平均合力大小 <i>F</i> / N',cls:'acc',rel:'<span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span>',f:f2}],
   yl:{F:it('F')+' / N'},xl:'Δ'+it('t')+' / s',
   calc:function(L){return {dp:L.p.dp,F:L.p.dp/L.x};},
   svg:function(L){var F=L.p.dp/L.x,ox=120,oy=350,kx=1300,ky=7.6,s='',d='',i,t;
@@ -3198,19 +3442,31 @@ LABS.poss={h:420,x:{min:0.1,max:0.7,step:0.01,def:0.6,dec:2,name:'<i>v</i><sub>B
     return s;}};
 
 /* ---- 1.6 反冲 ---- */
-LABS.recoil={h:420,x:{min:10,max:200,step:1,def:50,dec:0,name:'<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub>',unit:'',big:10},btns:[{k:'go',label:'▶ 发射',act:1}],tag:'揭晓规律',graph:['v2'],cw:[200,220],
-  rows:[{k:'v1',name:'炮弹速度 <i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'向前',f:f0,sg:1},
-        {k:'v2',name:'炮身速度 <i>v</i><sub>2</sub> / (m/s)',cls:'acc',rel:'−<span class="fr"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>',f:f2,sg:1},
-        {k:'sum',name:'总动量',cls:'term',rel:'不变',f:f0}],
-  yl:{v2:sb('v','2')+' / (m/s)'},xl:it('m')+'₂ / '+it('m')+'₁',
-  act:playAct,tick:function(L,dt){playTick(L,dt,3);},
-  calc:function(L){if(L.st.x0!==L.x){L.st.x0=L.x;L.st.t=0;L.st.run=0;}return {v1:600,v2:-600/L.x,sum:0};},
-  svg:function(L){var t=L.st.t||0,d=420*t,xc=330-d/L.x,xs=474+d,s='<path class="trk" d="M20 300H940"/>';
-    s+='<g class="el" data-el="v2"><rect class="bdy" x="'+n1(xc-10)+'" y="204" width="130" height="30" rx="4"/><rect class="bdy" x="'+n1(xc-120)+'" y="184" width="170" height="92" rx="9"/>'+
-      '<circle class="whl" cx="'+n1(xc-76)+'" cy="279" r="19"/><circle class="whl" cx="'+n1(xc+6)+'" cy="279" r="19"/>'+tx(xc-35,243,sb('m','2'),'tx',36)+'</g>';
-    if(xs<960) s+='<g class="el" data-el="v1"><circle class="bdy dk" cx="'+n1(xs)+'" cy="219" r="13"/></g>'+tx(xs,280,sb('m','1'),'tx',36);
-    if(t>0) s+=cvec(xc-35,146,-Math.max(6,110/L.x),sb('v','2'))+(xs<900?cvec(xs,146,110,sb('v','1')):'');
-    return s;}};
+// 只画水平运动。抛出后的球速是对地速度，质量比为人（含板）与球之比。
+LABS.recoil={
+  h:420, x:{min:10,max:200,step:1,def:50,name:'<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub>',unit:'',big:10},
+  btns:[{k:'go',label:'▶ 抛球',act:1}], tag:'揭晓规律', graph:['v2'], cw:[200,220],
+  rows:[
+    {k:'v1',name:'球的水平速度 <i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'向右',f:f1,sg:1},
+    {k:'v2',name:'人和板的水平速度 <i>v</i><sub>2</sub> / (m/s)',cls:'acc',rel:'−<i>m</i><sub>1</sub><i>v</i><sub>1</sub> / <i>m</i><sub>2</sub>',f:f2,sg:1},
+    {k:'sum',name:'总水平动量 / (kg·m/s)',cls:'term',rel:'不变',f:f0}
+  ],
+  yl:{v2:sb('v','2')+' / (m/s)'}, xl:it('m')+'₂ / '+it('m')+'₁',
+  act:playAct, tick:function(L,dt){playTick(L,dt,3);},
+  calc:function(L){return {v1:3,v2:-3/L.x,sum:0};},
+  svg:function(L){
+    var distance=144*(L.st.t||0), rider=325-distance/L.x, ball=408+distance;
+    var drawing=tx(30,55,'抛球后的水平分运动','tg cj',36,'start');
+    drawing+='<path class="trk" d="M30 330H930"/>';
+    drawing+='<g class="el" data-el="v2" transform="translate('+n1(rider)+' 0)">'+
+      '<rect class="bdy" x="-78" y="297" width="156" height="14" rx="7"/>'+
+      '<circle class="whl" cx="-46" cy="319" r="9"/><circle class="whl" cx="46" cy="319" r="9"/>'+
+      '<circle class="bdy" cy="156" r="23"/><path class="trk" d="M0 180v57l-26 56m26-56 27 56m-30-95 35 24 31-14"/></g>';
+    drawing+='<circle class="bdy dk el" data-el="v1" cx="'+n1(ball)+'" cy="202" r="20"/>';
+    if(distance>0) drawing+=vec(rider-35,146,-72,sb('v','2'))+vec(ball,146,80,sb('v','1'));
+    return drawing+tx(28,397,'表中列出抛出后的速度，箭头表示方向。','tg cj',32,'start');
+  }
+};
 
 /* ---- 1.6 火箭 ---- */
 LABS.rocket={h:420,x:{min:0,max:0.2,step:0.005,def:0.05,dec:3,name:'Δ<i>m</i> / <i>m</i>',unit:'',big:2},p:{u:-2000},defs:[['u','<i>u</i>','m/s',-5000,-2000,500]],tag:'揭晓规律',graph:['dv'],cw:[200,220],
@@ -3241,7 +3497,7 @@ LABS.boat={h:420,x:{min:0,max:1,step:0.01,def:0,dec:2,name:'相对船走过',uni
 /* ================= 实验区（右侧）通用框架 ================= */
 /* ================= 静态小部件 ================= */
 function buildStatic(root){
-  $$('.secMap',root).forEach(function(m){[['p2','动量'],['p5','动量定理'],['p8','动量守恒定律'],['p11','实验：验证动量守恒定律'],['p14','弹性碰撞和非弹性碰撞'],['p17','反冲现象　火箭']].forEach(function(a,i){
+  $$('.secMap',root).forEach(function(m){[['p2','动量'],['intro-dock','动量定理'],['intro-curling','动量守恒定律'],['p11','实验：验证动量守恒定律'],['intro-energy','弹性碰撞和非弹性碰撞'],['intro-recoil','反冲现象　火箭']].forEach(function(a,i){
       m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(i+1)+'</b>'+a[1]+'</button>');});
     m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=indexOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
 }

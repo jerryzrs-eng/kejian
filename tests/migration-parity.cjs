@@ -158,7 +158,12 @@ async function snapshot(page) {
 
 async function compareModule(browser, manifest) {
   const issues = { errors: [], external: [] };
-  const source = path.join(ROOT, manifest.original);
+  // The inquiry edition has a new teaching sequence. Compare it with its
+  // frozen v1.1 release while the legacy regression still runs against v1.0.
+  const baseline = manifest.id === 'sc1.1-momentum-conservation'
+    ? 'modules/sc1.1-momentum-conservation/动量守恒定律课件_v1.1.html'
+    : manifest.original;
+  const source = path.join(ROOT, baseline);
   const built = path.join(ROOT, 'dist', manifest.id + '.html');
   assert(fs.existsSync(built), 'Build the module first: ' + built);
   const original = await contextFor(browser, source, issues);

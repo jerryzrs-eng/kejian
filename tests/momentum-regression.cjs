@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
 const { chromium } = require('playwright');
 const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../modules/sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html');
+const revised = fs.readFileSync(source, 'utf8').includes('content="sc31-momentum-1.1"');
+const expectedPages = revised ? 47 : 32;
 let exported = '';
 const server = http.createServer((req, res) => { res.setHeader('Content-Type', 'text/html;charset=utf-8'); res.end(req.url.startsWith('/copy') ? exported : fs.readFileSync(source)); });
 (async () => {
@@ -21,7 +23,38 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
   const setX = v => p.evaluate(v => { const r = document.querySelector('.slide.active input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const val = k => p.locator(`.slide.active tr[data-row="${k}"] .num`).textContent().then(t => parseFloat(t.replace('−', '-')));
 
-  await p.goto(url); assert.equal(await p.locator('#slides > .slide').count(), 32); ok('32 页，启动无报错');
+  await p.goto(url); assert.equal(await p.locator('#slides > .slide').count(), expectedPages); ok(expectedPages + ' 页，启动无报错');
+
+  if (revised) {
+    const entries = ['p2', 'intro-dock', 'intro-curling', 'p11', 'intro-energy', 'intro-recoil'];
+    for (const [i, sid] of entries.entries()) {
+      await go(p, 'p1');
+      await p.locator('.slide.active .secMap button').nth(i).click();
+      assert.equal(await p.locator('.slide.active').getAttribute('data-sid'), sid);
+    }
+    for (const sid of ['ex-tramp', 'ex-sand', 'ex-range', 'ex-boat']) {
+      assert.match(await p.locator('section[data-sid="' + sid + '"] .kicker').textContent(), /（进阶选讲）/);
+    }
+    assert.equal(await p.locator('section.recap').count(), 6);
+    await go(p, 'p3');
+    const answer = p.locator('.slide.active tr[data-row="pa"] .num');
+    assert.equal(await answer.isVisible(), false);
+    await p.keyboard.press('PageDown');
+    await p.keyboard.press('PageDown');
+    assert(await answer.isVisible());
+    assert.equal(await val('pa'), 0.326);
+    assert.equal(await val('pb'), 0.319);
+    assert.equal(await val('ea'), 0.102);
+    assert.equal(await val('eb'), 0.049);
+    await go(p, 'p17');
+    for (const ratio of [10, 50, 200]) {
+      await setX(ratio);
+      assert.equal(await val('v1'), 3);
+      assert(Math.abs(await val('v2') + 3 / ratio) <= 0.0051);
+      assert.equal(await val('sum'), 0);
+    }
+    ok('六节入口、小结、选讲标记、小车数据揭示与滑板反冲');
+  }
 
   await go(p, 'p8');
   for (const t of [0, 1.45, 1.5, 1.55, 1.6, 2.5, 4]) { await setX(t); assert.equal(await val('sum'), 7); assert(Math.abs(await val('pA') + await val('pB') - 7) < 0.011); }
@@ -44,7 +77,7 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
 
   await p.locator('#bEdit').click(); const dl = p.waitForEvent('download'); await p.locator('#ribbon [data-c="save"]').click();
   const tmp = path.join(os.tmpdir(), 'momentum-' + Date.now() + '.html'); await (await dl).saveAs(tmp); exported = fs.readFileSync(tmp, 'utf8'); fs.unlinkSync(tmp);
-  const q = await ctx.newPage(); watch(q); await q.goto(url + '/copy'); assert.equal(await q.locator('#slides > .slide').count(), 32);
+  const q = await ctx.newPage(); watch(q); await q.goto(url + '/copy'); assert.equal(await q.locator('#slides > .slide').count(), expectedPages);
   await go(q, 'p9'); assert.equal(await q.locator('.slide.active tr[data-row]').count(), 3); ok('保存的副本可再次打开，交互区完整');
 
   assert.deepEqual(errors, []); assert.deepEqual(external, []); ok('无脚本错误，无外部请求');
