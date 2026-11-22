@@ -52,14 +52,60 @@ const {chromium} = require('playwright');
       await page.locator('#thumbs .ti>button[data-i="'+(next-1)+'"]').click();
       assert.equal(await page.locator('#slides>.slide').nth(next-1).getAttribute('data-sid'),await slide.getAttribute('data-sid'));
     }
-    for(const sid of ['p2','p6','p7','ex-loop','p8','p10','ex-turn','p12','p13','p14','p17']){
+    const views={p2:'俯视图',p6:'俯视图',p7:'主视图','ex-loop':'主视图',p8:'主视图',
+      p10:'主视图','ex-turn':'主视图',p12:'俯视图',p13:'主视图',p14:'主视图',p17:'主视图'};
+    async function checkRailGrid(flat){
+      const grid=await svg.evaluate((n,flat)=>{
+        const [right,left,other]=[...n.querySelector('.rail-guide').getAttribute('d')
+          .matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
+        const [ux,uy]=[right[0]-left[0],right[1]-left[1]];
+        const [vx,vy]=[other[0]-left[0],other[1]-left[1]];
+        const det=ux*vy-uy*vx;
+        return [...n.querySelectorAll('.rail-field')].map((line,i)=>{
+          const box=line.getBBox();
+          const p=flat?{x:box.x+box.width/2,y:box.y+box.height/2}:line.getPointAtLength(line.getTotalLength());
+          if(!flat){
+            const crossing=n.querySelectorAll('.rail-crossing')[i];
+            if(Math.hypot(p.x-crossing.cx.baseVal.value,p.y-crossing.cy.baseVal.value)>.11)
+              throw new Error('Field shaft misses the rail plane marker');
+          }
+          const x=p.x-left[0],y=p.y-left[1];
+          return [(x*vy-y*vx)/det,(ux*y-uy*x)/det];
+        });
+      },flat);
+      assert.equal(grid.length,27);
+      for(const [i,[along,across]] of grid.entries()){
+        assert(Math.abs(along-(i%9+1)*60/550)<.002);
+        assert(Math.abs(across-(Math.floor(i/9)+1)/4)<.002);
+      }
+    }
+    for(const [sid,view] of Object.entries(views)){
       await go(sid);
+      assert.equal(await slide.locator('[data-k="flat"]').textContent(),view);
       const before=await model();await orbit();
       assert.notEqual(await model(),before,sid+' orbits');
+      if(sid==='p12') await checkRailGrid(false);
       await svg.dblclick({position:{x:20,y:20}});
       assert.equal(await model(),before,sid+' restores its original view');
       const rows=await slide.locator('.num').allTextContents();
-      await press('flat');assert(await svg.evaluate(n=>n.classList.contains('is-flat')));
+      for(const flat of [false,true]){
+        if(flat){
+          await press('flat');assert(await svg.evaluate(n=>n.classList.contains('is-flat')));
+          assert.equal(await slide.locator('[data-k="flat"]').textContent(),'立体图');
+        }
+        if(sid==='p12') await checkRailGrid(flat);
+        if(sid==='p14'){
+          assert(await svg.evaluate(n=>{
+            const red=getComputedStyle(n.querySelector('.space-inner')).stroke;
+            const strokes=[...n.querySelectorAll('.circuit-a .wr,.circuit-a .varr line')];
+            const fills=[...n.querySelectorAll('.circuit-a .ink,.circuit-a .varr polygon')];
+            return strokes.length>=5 && fills.length===3 &&
+              strokes.every(el=>getComputedStyle(el).stroke===red) &&
+              fills.every(el=>getComputedStyle(el).fill===red) &&
+              getComputedStyle(n.querySelector('.space-wire-front')).stroke!==red;
+          }),'A leads, battery, switch and rheostat use the A winding colour');
+        }
+      }
       await press('flat');assert.deepEqual(await slide.locator('.num').allTextContents(),rows);
       assert.equal(await model(),before,sid+' switches without losing the experiment state');
     }
@@ -259,23 +305,23 @@ const {chromium} = require('playwright');
     }
     const arcRadii=()=>svg.locator('path.fl').evaluateAll(paths=>paths.map(p=>p.getBBox().width/2));
     const arrowAngles=()=>svg.locator('.tgo polygon').evaluateAll(tips=>tips.map(p=>p.transform.baseVal.getItem(1).angle));
+    const spatialRadii=(await arcRadii()).slice(0,4);
     for(const flat of [false,true]){
       if(flat) await press('flat');
       await checkField(false);await toggleField();await checkField(true);
       const arcs=await arcRadii();
-      assert.equal(arcs.length,8);
-      const radii=arcs.slice(0,4);
-      checkRings(radii);
-      assert.deepEqual(arcs.slice(4),radii);
+      assert.equal(arcs.length,flat?0:8);
+      checkRings(spatialRadii);
+      if(!flat) assert.deepEqual(arcs.slice(4),spatialRadii);
       if(flat){
         const plan=await svg.locator('circle.fl').evaluateAll(c=>c.map(p=>p.r.baseVal.value));
         checkRings(plan);
-        for(let i=0;i<4;i++) assert(Math.abs(radii[i]/radii[3]-plan[i]/plan[3])<.001);
+        for(let i=0;i<4;i++) assert(Math.abs(spatialRadii[i]/spatialRadii[3]-plan[i]/plan[3])<.001);
       }
       const before=await arrowAngles();await press('rev');
       assert.deepEqual(await arcRadii(),arcs);
       const after=await arrowAngles();
-      assert.equal(after.length,flat?12:8);
+      assert.equal(after.length,8);
       after.forEach((angle,i)=>assert(Math.cos((angle-before[i])*Math.PI/180)<-.999,'field tangent reverses'));
       await checkField(true);await toggleField();await checkField(false);
     }
@@ -315,14 +361,16 @@ const {chromium} = require('playwright');
     }
     for(const sid of ['p8','p10','p12','p13','p14','p15','p17','p20']){
       await go(sid);
-      const units=slide.locator('.reading-unit');
+      const units=slide.locator('.val-unit');
       assert(await units.count()>0,sid+' has physical readings');
+      assert.equal(await slide.locator('.reading-unit').count(),0);
       assert(await units.evaluateAll(nodes=>nodes.every(unit=>{
-        const row=unit.closest('tr'),b=unit.getBoundingClientRect(),arrow=unit.nextElementSibling;
-        return unit.previousElementSibling.matches('.num') && !row.querySelector('.nm').textContent.includes(' / ')
-          && arrow.matches('.arw') && arrow.getBoundingClientRect().left>=b.right-1
-          && arrow.getBoundingClientRect().right<row.querySelector('.hb').getBoundingClientRect().left;
-      })),sid+' units fit between the values and trend arrows');
+        const row=unit.closest('tr'),b=unit.getBoundingClientRect(),num=unit.previousElementSibling;
+        return num.matches('.num') && !row.querySelector('.nm').textContent.includes(' / ')
+          && b.left>=num.getBoundingClientRect().right-1
+          && b.right<=unit.closest('td').getBoundingClientRect().right
+          && parseFloat(getComputedStyle(unit).fontSize)<parseFloat(getComputedStyle(num).fontSize);
+      })),sid+' units appear once, smaller and within the value cell');
     }
     const highlightedPages=await page.locator('#slides>.slide').evaluateAll(pages=>pages
       .filter(sl=>sl.querySelector('.chip .fr,.chip sup')).map(sl=>sl.dataset.sid));

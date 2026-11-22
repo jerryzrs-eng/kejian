@@ -202,13 +202,14 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
 input[type=range]::-webkit-slider-thumb{border-color:var(--acc)}
 input[type=range]::-moz-range-thumb{border-color:var(--acc)}
-.ltable{font-size:38px}
+.ltable{font-size:38px;table-layout:fixed}
 .ltable td{height:64px}
-.ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:left;padding:0 0 0 20px;white-space:nowrap}
+.ltable td.nm{padding-left:18px;white-space:normal}
+.ltable td.cell{text-align:left;padding:0 4px 0 12px;white-space:nowrap}
 .ltable td.cell.dis{color:var(--ink)}
-.reading-unit{font-size:.85em;white-space:nowrap}
-.arw{width:1.1em;color:var(--ink)}
+.ltable .val-unit{font-size:.63em;margin-inline-start:.3em;color:var(--ink2)}
+.ltable .arw{width:.85em;font-size:.82em;color:var(--ink)}
+.ltable .arw:empty{display:none}
 .arw.zero{color:var(--ink2)}
 .rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
 .rel.acc{background:var(--acc-bg);color:var(--acc)}
@@ -287,6 +288,7 @@ div.sec{height:164px;margin-bottom:18px}
 .space-wire-front,.space-wire-back{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .space-wire-back{stroke:var(--ink2);stroke-width:4}
 .space-field{fill:none;stroke:var(--dec);stroke-width:2.5;opacity:.78}
+.space-field.rail-field-below{stroke-dasharray:4 3;opacity:.55}
 .space-guide{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:7 7}
 .space-shadow,.space-area,.space-prism-selected{fill:var(--acc-bg,var(--dec-bg));stroke:var(--acc,var(--dec));stroke-width:3}
 .space-face,.space-prism-face{fill:var(--card);fill-opacity:.63;stroke:var(--wire);stroke-width:4;stroke-linejoin:round}
@@ -327,3 +329,12 @@ div.sec{height:164px;margin-bottom:18px}
 #stage .flux-normal-toggle:disabled{opacity:.8;color:var(--ink2);border-style:dashed;cursor:default}
 .flux-sin-copy,.slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-cos-copy{display:none}
 .slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-sin-copy{display:inline}
+
+
+/* Use the winding colour for the entire primary circuit. */
+.circuit-a .wr,.circuit-a .varr line{stroke:var(--inc)}
+.circuit-a .ink,.circuit-a .varr polygon{fill:var(--inc)}
+.circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
+
+.frame-example .lead,.frame-example .item>div,.frame-example .card{text-align:justify;text-justify:inter-ideograph}
+.frame-example .item{margin-bottom:.5em}

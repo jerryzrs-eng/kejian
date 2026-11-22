@@ -121,21 +121,16 @@ LABS.wire={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
   // For a long straight wire B varies as 1/r. Equal flux through successive
   // radial strips of equal axial length gives a geometric sequence of radii.
   radii:Array.from({length:4},(_,i)=>240*Math.pow(0.6,3-i)),
-  svg:function(L){var up=!L.st.rev,cx=190,cy=310,ox=690,oy=310;
-    var rear='',front='',sideMarks='',top='',topMarks='';
+  svg:function(L){
+    const up=!L.st.rev, cx=480, cy=310;
+    let rings='', arrows='';
     for(const r of this.radii){
-      const rx=r*.70,ry=rx*.44;
-      const arc='M'+n1(cx-rx)+' '+cy+'A'+n1(rx)+' '+n1(ry)+' 0 0 ';
-      rear+='<path class="fl" d="'+arc+'1 '+n1(cx+rx)+' '+cy+'"/>';
-      front+='<path class="fl" d="'+arc+'0 '+n1(cx+rx)+' '+cy+'"/>';
-      const t=Math.PI/4,angle=Math.atan2(-ry*Math.cos(t),rx*Math.sin(t))*180/Math.PI;
-      sideMarks+=ah(cx+rx*Math.cos(t),cy+ry*Math.sin(t),angle+(up?0:180),9,'fa');
-      top+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+n1(r)+'"/>';
-      topMarks+=ah(ox,oy-r,up?180:0,12,'fa')+ah(ox,oy+r,up?0:180,12,'fa');
+      rings+='<circle class="fl" cx="'+cx+'" cy="'+cy+'" r="'+n1(r)+'"/>';
+      arrows+=ah(cx,cy-r,up?180:0,12,'fa')+ah(cx,cy+r,up?0:180,12,'fa');
     }
-    var s=rear+'<path class="wr thick" d="M190 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>'+front+
-      ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42)+top+'<g class="tgo">'+sideMarks+topMarks+'</g>';
-    s+=curSym(ox,oy,22,up);L.flows={m:2};return s;}};
+    return rings+'<g class="tgo">'+arrows+'</g>'+curSym(cx,cy,22,up);
+  }};
+
 
 /* ---- 环形电流、通电螺线管（过轴线的截面） ---- */
 var CG={};
@@ -255,14 +250,24 @@ function induce(L,dt,phi,k){var s=L.st;if(s.phi==null) s.phi=phi;
   var on=Math.abs(s.a)>0.06;if(on!==!!s.on){s.on=on;if(L.cells.i) L.cells.i.num.textContent=on?'有':'无';}}
 function iNow(L){return L.st.on?'有':'无';}
 
+// Distances in drawing units, with the origin at the left crosspiece's centre.
+const railGeometry={
+  length:550, halfGap:100, unitsPerMetre:1000,
+  crossings:[-50,0,50].flatMap(depth=>Array.from({length:9},(_,i)=>[60*(i+1),depth]))
+};
 LABS.rail={h:420,x:{min:0.1,max:0.5,step:0.01,def:0.2,dec:2,name:'<i>x</i>',unit:'m'},tag:'揭晓规律',graph:['S','Phi'],k:0.9,
   rows:[{k:'B',name:'磁感应强度 <i>B</i>',unit:'T',cls:'term',rel:'不变',f:f2},{k:'S',name:'回路面积 <i>S</i>',unit:'m<sup>2</sup>',cls:'term',rel:'变化'},
         {k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−2</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{S:it('S')+' / m²',Phi:it('Φ')+' / 10⁻² Wb'},xl:it('x')+' / m',
-  calc:function(L){var S=0.2*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
-  svg:function(L){var xb=110+1000*L.x,d='',x,y,s='';
-    for(y=160;y<=260;y+=50) for(x=170;x<=650;x+=60) d+=xmark(x,y,8);
-    s+='<path class="xm" d="'+d+'"/><path class="wr" d="M660 110H110V310H660"/>';
+  calc:function(L){var S=2*railGeometry.halfGap/railGeometry.unitsPerMetre*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
+  svg:function(L){
+    const {length,halfGap,unitsPerMetre,crossings}=railGeometry, left=110, mid=210;
+    const top=mid-halfGap, bottom=mid+halfGap, right=left+length, xb=left+unitsPerMetre*L.x;
+    let s='';
+    for(const [x,depth] of crossings){
+      s+='<path class="xm rail-field" d="'+xmark(left+x,mid+depth,8)+'"/>';
+    }
+    s+='<path class="wr rail-guide" d="M'+right+' '+top+'L'+left+' '+top+'L'+left+' '+bottom+'L'+right+' '+bottom+'"/>';
     s+='<circle class="pf" cx="110" cy="210" r="27"/><circle class="wr" style="stroke-width:3.5" cx="110" cy="210" r="27"/>'+tx(110,221,'G','tx',30);
     s+='<path class="acs" style="stroke-width:10" d="M'+n1(xb)+' 92V328"/>';
     s+=tx(xb,76,'B','tx',38)+tx(xb,374,'A','tx',38)+tx(74,104,'C','tx',38)+tx(74,340,'D','tx',38);
@@ -294,17 +299,37 @@ LABS.ab={h:420,x:{min:5,max:50,step:1,def:20,dec:0,name:'<i>R</i>',unit:'Ω'},bt
   tick:function(L,dt){var s=L.st,tg=s.sw?6/L.x:0,o=s.Ia||0;s.Ia=o+(tg-o)*Math.min(1,dt*7);if(Math.abs(s.Ia-tg)<0.002) s.Ia=tg;
     if(s.Ia!==o) updateLab(L,'slide');induce(L,dt,5*s.Ia,this.k);}};
 
-function phiFrame(x){var xl=60+10*x,ov=Math.max(0,Math.min(xl+160,550)-Math.max(xl,250));return 0.5*0.16*ov/1000*1000;}
-LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+const frameStart=60, fieldLeft=250, fieldRight=550, frameTravel=575;
+function frameLeft(L){return frameStart+L.x*L.c.frameScale;}
+function phiFrame(L){
+  const left=frameLeft(L), width=L.c.frameWidth;
+  const overlap=Math.max(0,Math.min(left+width,fieldRight)-Math.max(left,fieldLeft));
+  return 0.5*width*overlap/1000; // mWb, with 1000 drawing units per metre
+}
+LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+  frameScale:10,frameWidth:100,
   rows:[{k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−3</sup> Wb',cls:'acc',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:it('Φ')+' / 10⁻³ Wb'},xl:it('x')+' / cm',
-  calc:function(L){return {Phi:phiFrame(L.x),i:iNow(L)};},
-  svg:function(L){var xl=60+10*L.x,xr=xl+160,d='',x,y,s='';
-    for(y=90;y<=330;y+=60) for(x=275;x<=525;x+=50) d+=xmark(x,y,8);
-    s+='<rect class="gy dash" x="250" y="50" width="300" height="320"/><path class="xm" d="'+d+'"/>';
-    s+='<rect class="acs" x="'+n1(xl)+'" y="130" width="160" height="160"/>';
-    return s+dial(L,858,210,88);},
-  tick:function(L,dt){induce(L,dt,phiFrame(L.x),this.k);}};
+  calc:function(L){return {Phi:phiFrame(L),i:iNow(L)};},
+  svg:function(L){
+    const width=L.c.frameWidth;
+    let marks='';
+    for(let y=90;y<=330;y+=60) for(let x=fieldLeft+25;x<fieldRight;x+=50) marks+=xmark(x,y,8);
+    return '<rect class="gy dash" x="'+fieldLeft+'" y="50" width="'+(fieldRight-fieldLeft)+'" height="320"/>'+
+      '<path class="xm" d="'+marks+'"/>'+
+      '<rect class="acs" x="'+n1(frameLeft(L))+'" y="'+(210-width/2)+'" width="'+width+'" height="'+width+'"/>'+
+      dial(L,858,210,88);
+  },
+  tick:function(L,dt){
+    const phi=phiFrame(L);
+    if(phi===0){
+      // Once completely outside, settle the teaching meter at zero immediately.
+      L.st.phi=0;
+      L.st.a=0;
+    }
+    induce(L,dt,phi,this.k);
+  }};
+
 
 /* ---- 电磁波 ---- */
 var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通信；微波用于卫星通信'],['红外线',-3,-6.12,'波长 760 nm ~ 1 mm','加热理疗、遥控'],
@@ -313,15 +338,7 @@ var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通
 function bandOf(f){var l=Math.log(3e8/f)/Math.LN10,i;for(i=0;i<BANDS.length;i++) if(l>BANDS[i][2]) return BANDS[i][0];return BANDS[5][0];}
 LABS.wave={h:420,x:{min:5,max:20,step:0.05,def:14.75,name:'<i>f</i>',unit:'Hz',fmt:function(u){return sci(Math.pow(10,u));}},tag:'揭晓规律',
   rows:[{k:'lam',name:'波长 <i>λ</i>',unit:'m',cls:'acc',rel:'与 <i>f</i> 成反比',f:sci},{k:'c',name:'波速 <i>c</i>',unit:'m/s',cls:'term',rel:'不变',f:sci}],
-  calc:function(L){var f=Math.pow(10,L.x);return {lam:3e8/f,c:3e8};},
-  svg:function(L){var lp=560-(L.x-5)/15*440,s='',e='',b='',se='',sb='',x,ph;
-    for(x=150;x<=850;x+=4){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);e+=(e?'L':'M')+x+' '+n1(220-100*Math.sin(ph));b+=(b?'L':'M')+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
-    for(x=150;x<=850;x+=lp/8){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);se+='M'+n1(x)+' 220V'+n1(220-100*Math.sin(ph));sb+='M'+n1(x)+' 220L'+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
-    s+='<path class="wr" style="stroke-width:3" d="M150 220H900"/>'+ah(908,220,0,13,'ink')+tx(916,270,it('c'),'tx',40);
-    s+='<path class="rw sp" d="'+se+'"/><path class="bw sp" d="'+sb+'"/><path class="rw" d="'+e+'"/><path class="bw" d="'+b+'"/>';
-    s+='<path class="rw" d="M70 220V112"/>'+ah(70,104,-90,12,'cf')+tx(70,84,it('E'),'tI',42);
-    s+='<path class="bw" d="M70 220L34 273"/>'+ah(30,279,124,12,'fa')+tx(40,330,it('B'),'tB',42);
-    return s+tx(900,60,bandOf(Math.pow(10,L.x)),'tx cj bd',40,'end');}};
+  calc:function(L){var f=Math.pow(10,L.x);return {lam:3e8/f,c:3e8};}};
 
 /* ---- 热辐射：铁块 ---- */
 var IRON=[[300,74,78,84],[750,82,58,56],[900,122,30,24],[1050,186,40,28],[1200,232,82,32],[1350,246,150,52],[1500,252,214,120],[1650,255,244,214]];
@@ -374,13 +391,20 @@ LABS.exturn=Object.assign({},LABS.flux,{
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
+  frameScale:frameTravel/100,
   rows:[{k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',f:f2},
         {k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:{top:'Φ',bottom:'BS'}},xl:'位置 / %',
-  calc:function(L){return {Phi:phiFrame(L.x*0.53)/12.8,i:iNow(L)};},
-  svg:function(L){var x=L.x;L.x=x*0.53;var s=LABS.frame.svg(L);L.x=x;
-    return s+tx(135,405,'1','tx',34)+tx(670,405,'2','tx',34)+tx(565,78,it('B'),'tB',38,'start');},
-  tick:function(L,dt){induce(L,dt,phiFrame(L.x*0.53),this.k);}});
+  calc:function(L){
+    const fullFlux=0.5*L.c.frameWidth**2/1000;
+    return {Phi:phiFrame(L)/fullFlux,i:iNow(L)};
+  },
+  svg:function(L){
+    const centre=frameStart+L.c.frameWidth/2;
+    return LABS.frame.svg(L)+tx(centre,405,'1','tx',34)
+      +tx(centre+L.c.frameScale*L.c.x.max,405,'2','tx',34)+tx(fieldRight+15,78,it('B'),'tB',38,'start');
+  }});
+
 
 /* ================= 静态图与小部件 ================= */
 function buildStatic(root){
@@ -415,7 +439,7 @@ function buildStatic(root){
     draw();});
 }
 
-var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector});
+var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railGeometry:railGeometry});
 // Retain the chapter's original graph titles and number formatting. The shared
 // panel supplies controls and table mechanics, not variable semantics.
 Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;
@@ -425,9 +449,6 @@ Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;
   }
   c.init=function(L){
     L.flows={};L.off={};
-    for(const row of c.rows||[]){
-      if(row.unit) L.cells[row.k].num.insertAdjacentHTML('afterend','<span class="reading-unit"> '+row.unit+'</span>');
-    }
     if(init) init(L);
   };
 });

@@ -204,7 +204,41 @@ const server = http.createServer((req, res) => {
       assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'No current moving entirely inside');
     }
     await movingCurrent(65, 85);
+    if (fs.readFileSync(source, 'utf8').includes('frameWidth:100')) {
+      for (const positions of [[86, 90, 95, 100], [0, 5, 10, 15]]) {
+        for (const position of positions) {
+          await range(p, position);
+          await p.waitForTimeout(45);
+          assert.equal(Number(await cell(p, 'Phi').textContent()), 0);
+          assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'No current moving outside at ' + position);
+        }
+      }
+    }
     check('线圈进入和离开时产生电流，完全场内平移及场内外静止时无电流');
+
+    if(await active(p).evaluate(sl=>sl.classList.contains('frame-example'))){
+      const frameBox=()=>active(p).locator('svg.circ rect.acs').evaluate(rect=>
+        ['x','y','width','height'].map(name=>Number(rect.getAttribute(name))));
+      const positions=[0,20,40,80,100], example=[];
+      for(const position of positions){
+        await range(p,position);
+        example.push({box:await frameBox(),ratio:Number(await cell(p,'Phi').textContent())});
+      }
+      await go(p,'p15');
+      for(const [i,position] of positions.entries()){
+        await range(p,position*0.575);
+        assert.deepEqual(await frameBox(),example[i].box);
+        assert(Math.abs(Number(await cell(p,'Phi').textContent())/5-example[i].ratio)<0.01);
+      }
+      await movingCurrent(8,18);
+      await movingCurrent(38,48);
+      for(const position of [50,54,57.5,0,3,8]){
+        await range(p,position);
+        await p.waitForFunction(()=>document.querySelector('.slide.active [data-row="i"] .num').textContent==='无');
+        assert.equal(Number(await cell(p,'Phi').textContent()),0);
+      }
+      check('第 22、23 页线框和轨迹一致，磁通量读数与感应电流判定一致');
+    }
 
     await p.setViewportSize({ width: 1280, height: 720 });
     for (const sid of examples) {

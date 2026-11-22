@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.3.4</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.3.9</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -624,13 +624,14 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
 input[type=range]::-webkit-slider-thumb{border-color:var(--acc)}
 input[type=range]::-moz-range-thumb{border-color:var(--acc)}
-.ltable{font-size:38px}
+.ltable{font-size:38px;table-layout:fixed}
 .ltable td{height:64px}
-.ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:left;padding:0 0 0 20px;white-space:nowrap}
+.ltable td.nm{padding-left:18px;white-space:normal}
+.ltable td.cell{text-align:left;padding:0 4px 0 12px;white-space:nowrap}
 .ltable td.cell.dis{color:var(--ink)}
-.reading-unit{font-size:.85em;white-space:nowrap}
-.arw{width:1.1em;color:var(--ink)}
+.ltable .val-unit{font-size:.63em;margin-inline-start:.3em;color:var(--ink2)}
+.ltable .arw{width:.85em;font-size:.82em;color:var(--ink)}
+.ltable .arw:empty{display:none}
 .arw.zero{color:var(--ink2)}
 .rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
 .rel.acc{background:var(--acc-bg);color:var(--acc)}
@@ -709,6 +710,7 @@ div.sec{height:164px;margin-bottom:18px}
 .space-wire-front,.space-wire-back{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .space-wire-back{stroke:var(--ink2);stroke-width:4}
 .space-field{fill:none;stroke:var(--dec);stroke-width:2.5;opacity:.78}
+.space-field.rail-field-below{stroke-dasharray:4 3;opacity:.55}
 .space-guide{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:7 7}
 .space-shadow,.space-area,.space-prism-selected{fill:var(--acc-bg,var(--dec-bg));stroke:var(--acc,var(--dec));stroke-width:3}
 .space-face,.space-prism-face{fill:var(--card);fill-opacity:.63;stroke:var(--wire);stroke-width:4;stroke-linejoin:round}
@@ -749,6 +751,15 @@ div.sec{height:164px;margin-bottom:18px}
 #stage .flux-normal-toggle:disabled{opacity:.8;color:var(--ink2);border-style:dashed;cursor:default}
 .flux-sin-copy,.slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-cos-copy{display:none}
 .slide:has(.flux-switch [data-formula="sin"][aria-pressed="true"]) .flux-sin-copy{display:inline}
+
+
+/* Use the winding colour for the entire primary circuit. */
+.circuit-a .wr,.circuit-a .varr line{stroke:var(--inc)}
+.circuit-a .ink,.circuit-a .varr polygon{fill:var(--inc)}
+.circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
+
+.frame-example .lead,.frame-example .item>div,.frame-example .card{text-align:justify;text-justify:inter-ideograph}
+.frame-example .item{margin-bottom:.5em}
 
 #readingResume{
   --resume-duration:10s;
@@ -796,7 +807,7 @@ div.sec{height:164px;margin-bottom:18px}
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-release" content="v1.3.4">
+<meta name="courseware-release" content="v1.3.9">
 <meta name="courseware-version" content="em13-1.3-codex">
 </head>
 <body>
@@ -1092,23 +1103,23 @@ div.sec{height:164px;margin-bottom:18px}
     <div class="kicker">第 3 节　电磁感应现象及应用</div>
     <h2 class="title">产生感应电流的条件</h2>
     <div class="card key">穿过<b>闭合</b>导体回路的<span class="chip">磁通量发生变化</span>，回路中就产生感应电流。</div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>线框进入磁场：<i>Φ</i> 增大，有感应电流。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>线框完全在磁场外时无感应电流。进入磁场时，<i>Φ</i> 增大，有感应电流。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>全部在磁场中：<i>Φ</i> 不变，无感应电流。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>线框离开磁场：<i>Φ</i> 减小，有感应电流。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>线框离开磁场时，<i>Φ</i> 减小，有感应电流。完全离开后，电流归零。</div></div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="frame"></div></div>
 </section>
 
 <!-- ========== 16 电磁场 ========== -->
-<section class="slide" data-title="例题：线圈穿过磁场" data-sid="ex-frame">
+<section class="slide frame-example" data-title="例题：线圈穿过磁场" data-sid="ex-frame">
   <div class="left">
     <div class="kicker">第 3 节　练习与应用 3 · 第118页</div>
     <h2 class="title">例题：线圈穿过磁场</h2>
-    <p class="lead">垂直纸面的匀强磁场局限在虚线框内。闭合线圈由位置 1 穿过磁场，运动到位置 2。</p>
-    <p class="lead">运动过程中，什么时候有感应电流，什么时候没有？为什么？</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>进入磁场：磁通量增大，<span class="chip">有</span>感应电流。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>完全处在磁场内：磁通量不变，<span class="chip">无</span>感应电流。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>离开磁场：磁通量减小，有感应电流；完全离开后，无感应电流。</div></div>
+    <p class="lead">虚线框内是垂直纸面的匀强磁场。闭合线圈从位置 1 移到位置 2，何时有感应电流？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><b>进入磁场</b>，磁通量增大，<span class="chip">有电流</span>。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><b>完全在场内</b>，磁通量不变，<span class="chip">无电流</span>。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><b>离开磁场</b>，磁通量减小，<span class="chip">有电流</span>。</div></div>
+    <div class="card key step" data-step="3">线圈完全在磁场外移动时，磁通量始终为零，无感应电流。</div>
   </div>
   <div class="right" data-acc="self"><div class="labhost" data-lab="exframe"></div></div>
 </section>
@@ -2919,7 +2930,7 @@ return {mount:makeLab,activity:activity,update:updateLab,setX:setX,setTab:setTab
 Courseware.electromagnetismViews = function(labs, api, parts) {
   'use strict';
   const {n1, it, ah, tx} = api;
-  const {update, dial, bandOf, forceVector} = parts;
+  const {update, dial, bandOf, forceVector, railGeometry} = parts;
   const tau = 2 * Math.PI;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function samples(count, point, start = 0, end = tau) {
@@ -2992,9 +3003,9 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     });
     return reset;
   }
-  function install(key, view, draw) {
+  function install(key, flatLabel, view, draw) {
     const lab=labs[key], planar=lab.svg||draw, init=lab.init;
-    lab.btns=[{k:'flat',label:'平面图',on:'立体图'},...(lab.btns||[])];
+    lab.btns=[{k:'flat',label:flatLabel,on:'立体图'},...(lab.btns||[])];
     lab.init=function(L){
       if(init) init(L);
       L.resetView=svgCamera(L.svg,L.st,view,()=>update(L,'drag'),()=>!L.st.flat);
@@ -3032,7 +3043,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     L.flows={m:L.x};
     return s;
   }
-  install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
+  install('oer','俯视图',[.66,.54,.25,1.12,.19,1.23],oersted);
 
   // Fig. 13.1-2 and Fig. 13.1-3. Approach the new position smoothly when the
   // supply changes, including reversal or disconnection during movement.
@@ -3154,7 +3165,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +head(P,[0,sign*148,0],[0,sign*197,0],'cf',20)
       +label(P,[0,sign*197,0],it('I'),'tI',32,11);
   }
-  install('wire',[.37,.52,-1.5,1.5,.12,1.34],wireField);
+  install('wire','俯视图',[.37,.52,-1.5,1.5,.12,1.34],wireField);
 
   // Meridional streamlines of circular currents. Integrate Biot–Savart around each
   // turn, then use mirror symmetry about x=0 to close the return path smoothly.
@@ -3217,7 +3228,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     L.flows={m:sign*2};
     return back+field+tags(marks)+front;
   }
-  install('coil',[.60,.18,.25,1.03,.08,.55],coil);
+  install('coil','主视图',[.60,.18,.25,1.03,.08,.55],coil);
 
   function loopNeedle(L) {
     const P=project(L.st,480,289), sign=L.st.rev?-1:1;
@@ -3240,7 +3251,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     const symbol='<circle class="fl" cx="298" cy="562" r="18"/>'+(sign>0?'<circle class="fa" cx="298" cy="562" r="5"/>':'<path class="xm" d="M290 554l16 16m0 -16l-16 16"/>');
     return s+tags(poles+symbol+tx(523,576,sign>0?'N 极朝向观察者':'N 极背向观察者','tB cj bd',38));
   }
-  install('exloop',[1.08,.22,.28,1.18,-.38,.55],loopNeedle);
+  install('exloop','主视图',[1.08,.22,.28,1.18,-.38,.55],loopNeedle);
 
   function forces(L,sol) {
     let s='';
@@ -3259,7 +3270,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     return s;
   }
-  install('fil',[.51,.54,.26,.85,.24,.82],forces);
+  install('fil','主视图',[.51,.54,.26,.85,.24,.82],forces);
 
   function fluxGrid(L,{cos,sin}){
     const r=100*Math.sqrt(L.p.S/.2);
@@ -3358,28 +3369,34 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +fluxAngles(P,L,sol,showNormal)+label(P,[reach,rows.at(-1).y,0],it('B'),'tB',24,-9);
   }
   const fluxView=[-.65,.11];
-  install('flux',fluxView,flux);
-  install('exturn',fluxView,flux);
+  install('flux','主视图',fluxView,flux);
+  install('exturn','主视图',fluxView,flux);
 
   function rail(L) {
-    const P=project(L.st,360,215), left=-232, right=280, bar=left+900*L.x, z=95;
-    let s='';
-    for(const x of [-170,-22,126,274]){
-      s+=arrow(P,[x,90,-42],[x,-59,-42],'space-field','fa',10);
+    const {length,halfGap:z,unitsPerMetre,crossings}=railGeometry;
+    const screen=project(L.st,360,215), P=([x,y,depth])=>screen([x-232,y,depth]);
+    const bar=unitsPerMetre*L.x, fieldHeight=38;
+    let below='', above='';
+    for(const [x,depth] of crossings){
+      const crossing=[x,0,depth], bottom=[x,-fieldHeight,depth];
+      below+=arrow(P,crossing,bottom,'space-field rail-field-below','fa',7);
+      above+=path(P,[[x,fieldHeight,depth],crossing],'space-field rail-field');
+      const [cx,cy]=P(crossing);
+      above+='<circle class="fa rail-crossing" cx="'+n1(cx)+'" cy="'+n1(cy)+'" r="3"/>';
     }
-    s+=path(P,[[left,0,-z],[bar,0,-z],[bar,0,z],[left,0,z]],'space-area',true)
-      +path(P,[[right,0,-z],[left,0,-z],[left,0,z],[right,0,z]],'wr');
-    const [gx,gy]=P([left,0,0]);
+    let s=below+path(P,[[0,0,-z],[bar,0,-z],[bar,0,z],[0,0,z]],'space-area',true)+above
+      +path(P,[[length,0,-z],[0,0,-z],[0,0,z],[length,0,z]],'wr rail-guide');
+    const [gx,gy]=P([0,0,0]);
     s+='<circle class="space-top" cx="'+n1(gx)+'" cy="'+n1(gy)+'" r="20"/>'+tx(gx,gy+9,'G','tx',26);
     s+=path(P,[[bar,0,-z-14],[bar,0,z+14]],'acs')
       +label(P,[bar,0,z+14],'A','tx',8,37)
       +label(P,[bar,0,-z-14],'B','tx',0,-12)
-      +label(P,[left,0,-z],'C','tx',-17,-12)
-      +label(P,[left,0,z],'D','tx',-19,36)
-      +label(P,[274,90,-42],it('B'),'tB',25,32);
+      +label(P,[0,0,-z],'C','tx',-17,-12)
+      +label(P,[0,0,z],'D','tx',-19,36)
+      +label(P,[length,fieldHeight,-z/2],it('B'),'tB',24,-10);
     return s+dial(L,838,210,82);
   }
-  install('rail',[.48,.60,.29,.65,.40,.78],rail);
+  install('rail','俯视图',[.48,.60,.29,.65,.40,.78],rail);
 
   function magnet(L) {
     const P=project(L.st,349,205), r=77, start=99, pitch=18, turns=8;
@@ -3406,7 +3423,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     return leads+back+block+front+dial(L,838,210,82);
   }
-  install('mag2',[.46,.26,.23,.76,.09,.43],magnet);
+  install('mag2','主视图',[.46,.26,.23,.76,.09,.43],magnet);
 
   // Textbook Fig. 13.3-3: A lies inside B. Only A has a battery, switch and rheostat.
   function nested(L,flat) {
@@ -3429,24 +3446,25 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     const toBattery='M'+aHigh+'H72V342H115';
     const toSwitch='M'+aLow+'H283V269H393V342H244';
     const on=L.st.sw;
-    let circuit='<path class="wr" d="'+toBattery+'M142 342H187'+toSwitch+'"/>'+
+    const circuitA='<g class="circuit-a"><path class="wr" d="'+toBattery+'M142 342H187'+toSwitch+'"/>'+
       '<path class="flow" data-b="m" d="'+toSwitch+'M187 342H142M115 342H72V'+n1(P(A(6*tau))[1])+'H'+n1(P(A(6*tau))[0])+'"/>'+
       '<path class="wr" d="M117 317V367"/><path class="wr thick" d="M138 330V354"/>'+
       '<path class="wr" d="M187 342L'+(on?'244 342':'239 315')+'"/>'+
       '<circle class="ink" cx="187" cy="342" r="5"/><circle class="ink" cx="244" cy="342" r="5"/>'+
-      parts.resBox(321,342,77)+'<g class="varr"><line x1="275" y1="375" x2="354" y2="316"/><polygon points="365,308 357,324 349,315"/></g>'+
-      '<path class="wr" d="M'+bHigh+'H681V311H800V279M'+bLow+'V375H878V279"/>';
+      parts.resBox(321,342,77)+'<g class="varr"><line x1="275" y1="375" x2="354" y2="316"/><polygon points="365,308 357,324 349,315"/></g></g>';
+    const circuitB='<path class="wr" d="M'+bHigh+'H681V311H800V279M'+bLow+'V375H878V279"/>';
     L.flows={m:(L.st.Ia||0)*4};
-    return circuit+outer.far+inner.far+inner.near+outer.near
+    return circuitA+circuitB+outer.far+inner.far+inner.near+outer.near
       +label(P,[-55,111,0],'A','tI bd',-21,-8)
       +label(P,[106,55,0],'B','tx bd',18,0)+dial(L,838,210,82);
   }
   labs.ab.svg=L=>nested(L,true);
-  install('ab',[.31,.38,.12,.60,.16,.66],L=>nested(L,false));
+  install('ab','主视图',[.31,.38,.12,.60,.16,.66],L=>nested(L,false));
 
   // Two transverse components, with E(y) × B(z) along the direction of propagation (+x).
   function wave(L) {
-    const P=project(L.st,487,212), wavelength=309, phase=L.st.phase||0;
+    const flat=L.st.flat, P=project(flat?{yaw:0,pitch:0}:L.st,487,212);
+    const wavelength=309, phase=L.st.phase||0;
     function fields(x) {
       const a=110*Math.sin(tau*(x+280)/wavelength-phase);
       return [[x,a,0],[x,0,a]];
@@ -3460,13 +3478,22 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     for(let x=-280;x<=340;x+=wavelength/12){
       const f=fields(x);
-      s+=path(P,[[x,0,0],f[0]],'rw sp')+path(P,[[x,0,0],f[1]],'bw sp');
+      s+=path(P,[[x,0,0],f[0]],'rw sp');
+      if(!flat) s+=path(P,[[x,0,0],f[1]],'bw sp');
+      else if(Math.abs(f[1][2])>1){
+        const [u,v]=P([x,0,0]);
+        const r=3+6*Math.abs(f[1][2])/110;
+        s+='<circle class="fl" cx="'+n1(u)+'" cy="'+n1(v)+'" r="'+n1(r)+'" style="fill:var(--paper);stroke-width:2"/>';
+        s+=f[1][2]>0?'<circle class="fa" cx="'+n1(u)+'" cy="'+n1(v)+'" r="2.5"/>'
+          :path(P,[[x-3,-3,0],[x+3,3,0]],'fl')+path(P,[[x-3,3,0],[x+3,-3,0]],'fl');
+      }
     }
-    s+=path(P,ends[0],'rw')+path(P,ends[1],'bw');
+    s+=path(P,ends[0],'rw');
     const O=[-346,0,0],e=[-346,106,0],b=[-346,0,112];
-    s+=arrow(P,O,e,'rw','cf')+label(P,e,it('E'),'tI',-23,14)
-      +arrow(P,O,b,'bw','fa')+label(P,b,it('B'),'tB',-14,36);
-    const ruler=project(L.st,487,212), a=ruler([-280,0,0]), z=ruler([-280+wavelength,0,0]);
+    s+=arrow(P,O,e,'rw','cf')+label(P,e,it('E'),'tI',-23,14);
+    s+=flat?tx(810,345,it('B')+'：⊙ 朝向观察者　⊗ 背向观察者','tB cj',28,'end')
+      :path(P,ends[1],'bw')+arrow(P,O,b,'bw','fa')+label(P,b,it('B'),'tB',-14,36);
+    const a=P([-280,0,0]), z=P([-280+wavelength,0,0]);
     // Two periods fill the window at every frequency. This scale bar gives the
     // physical length of one period, including when the range spans many decades.
     const y=367, exp=api.sci(3e8/10**L.x).replace(/<sup>(.*?)<\/sup>/,'<tspan baseline-shift="super" font-size="21">$1</tspan>');
@@ -3475,7 +3502,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +tx(912,45,bandOf(10**L.x),'tx cj',36,'end');
   }
   labs.wave.btns=[{k:'playing',label:'播放波形',on:'暂停波形'}];
-  install('wave',[-.46,.37,-.65,-.20,.18,.43],wave);
+  install('wave','主视图',[-.46,.37,-.65,-.20,.18,.43],wave);
   labs.wave.tick=function(L,dt){
     if(!L.st.playing) return;
     L.st.elapsed=(L.st.elapsed||0)+dt;
@@ -3650,21 +3677,16 @@ LABS.wire={h:620,btns:[{k:'rev',label:'电流反向'}],tag:'磁场方向',
   // For a long straight wire B varies as 1/r. Equal flux through successive
   // radial strips of equal axial length gives a geometric sequence of radii.
   radii:Array.from({length:4},(_,i)=>240*Math.pow(0.6,3-i)),
-  svg:function(L){var up=!L.st.rev,cx=190,cy=310,ox=690,oy=310;
-    var rear='',front='',sideMarks='',top='',topMarks='';
+  svg:function(L){
+    const up=!L.st.rev, cx=480, cy=310;
+    let rings='', arrows='';
     for(const r of this.radii){
-      const rx=r*.70,ry=rx*.44;
-      const arc='M'+n1(cx-rx)+' '+cy+'A'+n1(rx)+' '+n1(ry)+' 0 0 ';
-      rear+='<path class="fl" d="'+arc+'1 '+n1(cx+rx)+' '+cy+'"/>';
-      front+='<path class="fl" d="'+arc+'0 '+n1(cx+rx)+' '+cy+'"/>';
-      const t=Math.PI/4,angle=Math.atan2(-ry*Math.cos(t),rx*Math.sin(t))*180/Math.PI;
-      sideMarks+=ah(cx+rx*Math.cos(t),cy+ry*Math.sin(t),angle+(up?0:180),9,'fa');
-      top+='<circle class="fl" cx="'+ox+'" cy="'+oy+'" r="'+n1(r)+'"/>';
-      topMarks+=ah(ox,oy-r,up?180:0,12,'fa')+ah(ox,oy+r,up?0:180,12,'fa');
+      rings+='<circle class="fl" cx="'+cx+'" cy="'+cy+'" r="'+n1(r)+'"/>';
+      arrows+=ah(cx,cy-r,up?180:0,12,'fa')+ah(cx,cy+r,up?0:180,12,'fa');
     }
-    var s=rear+'<path class="wr thick" d="M190 40V580"/><path class="flow" data-b="m" d="'+(up?'M190 580V40':'M190 40V580')+'"/>'+front+
-      ah(cx,96,up?-90:90,24,'cf')+tx(cx+44,112,it('I'),'tI',42)+top+'<g class="tgo">'+sideMarks+topMarks+'</g>';
-    s+=curSym(ox,oy,22,up);L.flows={m:2};return s;}};
+    return rings+'<g class="tgo">'+arrows+'</g>'+curSym(cx,cy,22,up);
+  }};
+
 
 /* ---- 环形电流、通电螺线管（过轴线的截面） ---- */
 var CG={};
@@ -3784,14 +3806,24 @@ function induce(L,dt,phi,k){var s=L.st;if(s.phi==null) s.phi=phi;
   var on=Math.abs(s.a)>0.06;if(on!==!!s.on){s.on=on;if(L.cells.i) L.cells.i.num.textContent=on?'有':'无';}}
 function iNow(L){return L.st.on?'有':'无';}
 
+// Distances in drawing units, with the origin at the left crosspiece's centre.
+const railGeometry={
+  length:550, halfGap:100, unitsPerMetre:1000,
+  crossings:[-50,0,50].flatMap(depth=>Array.from({length:9},(_,i)=>[60*(i+1),depth]))
+};
 LABS.rail={h:420,x:{min:0.1,max:0.5,step:0.01,def:0.2,dec:2,name:'<i>x</i>',unit:'m'},tag:'揭晓规律',graph:['S','Phi'],k:0.9,
   rows:[{k:'B',name:'磁感应强度 <i>B</i>',unit:'T',cls:'term',rel:'不变',f:f2},{k:'S',name:'回路面积 <i>S</i>',unit:'m<sup>2</sup>',cls:'term',rel:'变化'},
         {k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−2</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{S:it('S')+' / m²',Phi:it('Φ')+' / 10⁻² Wb'},xl:it('x')+' / m',
-  calc:function(L){var S=0.2*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
-  svg:function(L){var xb=110+1000*L.x,d='',x,y,s='';
-    for(y=160;y<=260;y+=50) for(x=170;x<=650;x+=60) d+=xmark(x,y,8);
-    s+='<path class="xm" d="'+d+'"/><path class="wr" d="M660 110H110V310H660"/>';
+  calc:function(L){var S=2*railGeometry.halfGap/railGeometry.unitsPerMetre*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
+  svg:function(L){
+    const {length,halfGap,unitsPerMetre,crossings}=railGeometry, left=110, mid=210;
+    const top=mid-halfGap, bottom=mid+halfGap, right=left+length, xb=left+unitsPerMetre*L.x;
+    let s='';
+    for(const [x,depth] of crossings){
+      s+='<path class="xm rail-field" d="'+xmark(left+x,mid+depth,8)+'"/>';
+    }
+    s+='<path class="wr rail-guide" d="M'+right+' '+top+'L'+left+' '+top+'L'+left+' '+bottom+'L'+right+' '+bottom+'"/>';
     s+='<circle class="pf" cx="110" cy="210" r="27"/><circle class="wr" style="stroke-width:3.5" cx="110" cy="210" r="27"/>'+tx(110,221,'G','tx',30);
     s+='<path class="acs" style="stroke-width:10" d="M'+n1(xb)+' 92V328"/>';
     s+=tx(xb,76,'B','tx',38)+tx(xb,374,'A','tx',38)+tx(74,104,'C','tx',38)+tx(74,340,'D','tx',38);
@@ -3823,17 +3855,37 @@ LABS.ab={h:420,x:{min:5,max:50,step:1,def:20,dec:0,name:'<i>R</i>',unit:'Ω'},bt
   tick:function(L,dt){var s=L.st,tg=s.sw?6/L.x:0,o=s.Ia||0;s.Ia=o+(tg-o)*Math.min(1,dt*7);if(Math.abs(s.Ia-tg)<0.002) s.Ia=tg;
     if(s.Ia!==o) updateLab(L,'slide');induce(L,dt,5*s.Ia,this.k);}};
 
-function phiFrame(x){var xl=60+10*x,ov=Math.max(0,Math.min(xl+160,550)-Math.max(xl,250));return 0.5*0.16*ov/1000*1000;}
-LABS.frame={h:420,x:{min:0,max:53,step:0.5,def:2,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+const frameStart=60, fieldLeft=250, fieldRight=550, frameTravel=575;
+function frameLeft(L){return frameStart+L.x*L.c.frameScale;}
+function phiFrame(L){
+  const left=frameLeft(L), width=L.c.frameWidth;
+  const overlap=Math.max(0,Math.min(left+width,fieldRight)-Math.max(left,fieldLeft));
+  return 0.5*width*overlap/1000; // mWb, with 1000 drawing units per metre
+}
+LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',unit:'cm'},graph:['Phi'],k:0.09,
+  frameScale:10,frameWidth:100,
   rows:[{k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−3</sup> Wb',cls:'acc',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:it('Φ')+' / 10⁻³ Wb'},xl:it('x')+' / cm',
-  calc:function(L){return {Phi:phiFrame(L.x),i:iNow(L)};},
-  svg:function(L){var xl=60+10*L.x,xr=xl+160,d='',x,y,s='';
-    for(y=90;y<=330;y+=60) for(x=275;x<=525;x+=50) d+=xmark(x,y,8);
-    s+='<rect class="gy dash" x="250" y="50" width="300" height="320"/><path class="xm" d="'+d+'"/>';
-    s+='<rect class="acs" x="'+n1(xl)+'" y="130" width="160" height="160"/>';
-    return s+dial(L,858,210,88);},
-  tick:function(L,dt){induce(L,dt,phiFrame(L.x),this.k);}};
+  calc:function(L){return {Phi:phiFrame(L),i:iNow(L)};},
+  svg:function(L){
+    const width=L.c.frameWidth;
+    let marks='';
+    for(let y=90;y<=330;y+=60) for(let x=fieldLeft+25;x<fieldRight;x+=50) marks+=xmark(x,y,8);
+    return '<rect class="gy dash" x="'+fieldLeft+'" y="50" width="'+(fieldRight-fieldLeft)+'" height="320"/>'+
+      '<path class="xm" d="'+marks+'"/>'+
+      '<rect class="acs" x="'+n1(frameLeft(L))+'" y="'+(210-width/2)+'" width="'+width+'" height="'+width+'"/>'+
+      dial(L,858,210,88);
+  },
+  tick:function(L,dt){
+    const phi=phiFrame(L);
+    if(phi===0){
+      // Once completely outside, settle the teaching meter at zero immediately.
+      L.st.phi=0;
+      L.st.a=0;
+    }
+    induce(L,dt,phi,this.k);
+  }};
+
 
 /* ---- 电磁波 ---- */
 var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通信；微波用于卫星通信'],['红外线',-3,-6.12,'波长 760 nm ~ 1 mm','加热理疗、遥控'],
@@ -3842,15 +3894,7 @@ var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通
 function bandOf(f){var l=Math.log(3e8/f)/Math.LN10,i;for(i=0;i<BANDS.length;i++) if(l>BANDS[i][2]) return BANDS[i][0];return BANDS[5][0];}
 LABS.wave={h:420,x:{min:5,max:20,step:0.05,def:14.75,name:'<i>f</i>',unit:'Hz',fmt:function(u){return sci(Math.pow(10,u));}},tag:'揭晓规律',
   rows:[{k:'lam',name:'波长 <i>λ</i>',unit:'m',cls:'acc',rel:'与 <i>f</i> 成反比',f:sci},{k:'c',name:'波速 <i>c</i>',unit:'m/s',cls:'term',rel:'不变',f:sci}],
-  calc:function(L){var f=Math.pow(10,L.x);return {lam:3e8/f,c:3e8};},
-  svg:function(L){var lp=560-(L.x-5)/15*440,s='',e='',b='',se='',sb='',x,ph;
-    for(x=150;x<=850;x+=4){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);e+=(e?'L':'M')+x+' '+n1(220-100*Math.sin(ph));b+=(b?'L':'M')+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
-    for(x=150;x<=850;x+=lp/8){ph=2*Math.PI*(x-150)/lp-(L.st.phase||0);se+='M'+n1(x)+' 220V'+n1(220-100*Math.sin(ph));sb+='M'+n1(x)+' 220L'+n1(x-30*Math.sin(ph))+' '+n1(220+44*Math.sin(ph));}
-    s+='<path class="wr" style="stroke-width:3" d="M150 220H900"/>'+ah(908,220,0,13,'ink')+tx(916,270,it('c'),'tx',40);
-    s+='<path class="rw sp" d="'+se+'"/><path class="bw sp" d="'+sb+'"/><path class="rw" d="'+e+'"/><path class="bw" d="'+b+'"/>';
-    s+='<path class="rw" d="M70 220V112"/>'+ah(70,104,-90,12,'cf')+tx(70,84,it('E'),'tI',42);
-    s+='<path class="bw" d="M70 220L34 273"/>'+ah(30,279,124,12,'fa')+tx(40,330,it('B'),'tB',42);
-    return s+tx(900,60,bandOf(Math.pow(10,L.x)),'tx cj bd',40,'end');}};
+  calc:function(L){var f=Math.pow(10,L.x);return {lam:3e8/f,c:3e8};}};
 
 /* ---- 热辐射：铁块 ---- */
 var IRON=[[300,74,78,84],[750,82,58,56],[900,122,30,24],[1050,186,40,28],[1200,232,82,32],[1350,246,150,52],[1500,252,214,120],[1650,255,244,214]];
@@ -3903,13 +3947,20 @@ LABS.exturn=Object.assign({},LABS.flux,{
 
 LABS.exframe=Object.assign({},LABS.frame,{
   x:{min:0,max:100,step:0.5,def:0,dec:1,name:'位置',unit:'%'},
+  frameScale:frameTravel/100,
   rows:[{k:'Phi',name:'磁通量比 <span class="fr"><span><i>Φ</i></span><span><i>BS</i></span></span>',cls:'acc',f:f2},
         {k:'i',name:'感应电流',cls:'term'}],
   yl:{Phi:{top:'Φ',bottom:'BS'}},xl:'位置 / %',
-  calc:function(L){return {Phi:phiFrame(L.x*0.53)/12.8,i:iNow(L)};},
-  svg:function(L){var x=L.x;L.x=x*0.53;var s=LABS.frame.svg(L);L.x=x;
-    return s+tx(135,405,'1','tx',34)+tx(670,405,'2','tx',34)+tx(565,78,it('B'),'tB',38,'start');},
-  tick:function(L,dt){induce(L,dt,phiFrame(L.x*0.53),this.k);}});
+  calc:function(L){
+    const fullFlux=0.5*L.c.frameWidth**2/1000;
+    return {Phi:phiFrame(L)/fullFlux,i:iNow(L)};
+  },
+  svg:function(L){
+    const centre=frameStart+L.c.frameWidth/2;
+    return LABS.frame.svg(L)+tx(centre,405,'1','tx',34)
+      +tx(centre+L.c.frameScale*L.c.x.max,405,'2','tx',34)+tx(fieldRight+15,78,it('B'),'tB',38,'start');
+  }});
+
 
 /* ================= 静态图与小部件 ================= */
 function buildStatic(root){
@@ -3944,7 +3995,7 @@ function buildStatic(root){
     draw();});
 }
 
-var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector});
+var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railGeometry:railGeometry});
 // Retain the chapter's original graph titles and number formatting. The shared
 // panel supplies controls and table mechanics, not variable semantics.
 Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;
@@ -3954,9 +4005,6 @@ Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;
   }
   c.init=function(L){
     L.flows={};L.off={};
-    for(const row of c.rows||[]){
-      if(row.unit) L.cells[row.k].num.insertAdjacentHTML('afterend','<span class="reading-unit"> '+row.unit+'</span>');
-    }
     if(init) init(L);
   };
 });
