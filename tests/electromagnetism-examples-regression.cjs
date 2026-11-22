@@ -204,6 +204,16 @@ const server = http.createServer((req, res) => {
       assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'No current moving entirely inside');
     }
     await movingCurrent(65, 85);
+    if (fs.readFileSync(source, 'utf8').includes('frameWidth:100')) {
+      for (const positions of [[86, 90, 95, 100], [0, 5, 10, 15]]) {
+        for (const position of positions) {
+          await range(p, position);
+          await p.waitForTimeout(45);
+          assert.equal(Number(await cell(p, 'Phi').textContent()), 0);
+          assert.equal((await cell(p, 'i').textContent()).trim(), '无', 'No current moving outside at ' + position);
+        }
+      }
+    }
     check('线圈进入和离开时产生电流，完全场内平移及场内外静止时无电流');
 
     await p.setViewportSize({ width: 1280, height: 720 });

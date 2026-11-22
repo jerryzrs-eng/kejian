@@ -2,7 +2,7 @@
 Courseware.electromagnetismViews = function(labs, api, parts) {
   'use strict';
   const {n1, it, ah, tx} = api;
-  const {update, dial, bandOf, forceVector} = parts;
+  const {update, dial, bandOf, forceVector, railField} = parts;
   const tau = 2 * Math.PI;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function samples(count, point, start = 0, end = tau) {
@@ -75,9 +75,9 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     });
     return reset;
   }
-  function install(key, view, draw) {
+  function install(key, flatLabel, view, draw) {
     const lab=labs[key], planar=lab.svg||draw, init=lab.init;
-    lab.btns=[{k:'flat',label:'平面图',on:'立体图'},...(lab.btns||[])];
+    lab.btns=[{k:'flat',label:flatLabel,on:'立体图'},...(lab.btns||[])];
     lab.init=function(L){
       if(init) init(L);
       L.resetView=svgCamera(L.svg,L.st,view,()=>update(L,'drag'),()=>!L.st.flat);
@@ -115,7 +115,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     L.flows={m:L.x};
     return s;
   }
-  install('oer',[.66,.54,.25,1.12,.19,1.23],oersted);
+  install('oer','俯视图',[.66,.54,.25,1.12,.19,1.23],oersted);
 
   // Fig. 13.1-2 and Fig. 13.1-3. Approach the new position smoothly when the
   // supply changes, including reversal or disconnection during movement.
@@ -237,7 +237,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +head(P,[0,sign*148,0],[0,sign*197,0],'cf',20)
       +label(P,[0,sign*197,0],it('I'),'tI',32,11);
   }
-  install('wire',[.37,.52,-1.5,1.5,.12,1.34],wireField);
+  install('wire','俯视图',[.37,.52,-1.5,1.5,.12,1.34],wireField);
 
   // Meridional streamlines of circular currents. Integrate Biot–Savart around each
   // turn, then use mirror symmetry about x=0 to close the return path smoothly.
@@ -300,7 +300,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     L.flows={m:sign*2};
     return back+field+tags(marks)+front;
   }
-  install('coil',[.60,.18,.25,1.03,.08,.55],coil);
+  install('coil','主视图',[.60,.18,.25,1.03,.08,.55],coil);
 
   function loopNeedle(L) {
     const P=project(L.st,480,289), sign=L.st.rev?-1:1;
@@ -323,7 +323,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     const symbol='<circle class="fl" cx="298" cy="562" r="18"/>'+(sign>0?'<circle class="fa" cx="298" cy="562" r="5"/>':'<path class="xm" d="M290 554l16 16m0 -16l-16 16"/>');
     return s+tags(poles+symbol+tx(523,576,sign>0?'N 极朝向观察者':'N 极背向观察者','tB cj bd',38));
   }
-  install('exloop',[1.08,.22,.28,1.18,-.38,.55],loopNeedle);
+  install('exloop','主视图',[1.08,.22,.28,1.18,-.38,.55],loopNeedle);
 
   function forces(L,sol) {
     let s='';
@@ -342,7 +342,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     return s;
   }
-  install('fil',[.51,.54,.26,.85,.24,.82],forces);
+  install('fil','主视图',[.51,.54,.26,.85,.24,.82],forces);
 
   function fluxGrid(L,{cos,sin}){
     const r=100*Math.sqrt(L.p.S/.2);
@@ -441,14 +441,14 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +fluxAngles(P,L,sol,showNormal)+label(P,[reach,rows.at(-1).y,0],it('B'),'tB',24,-9);
   }
   const fluxView=[-.65,.11];
-  install('flux',fluxView,flux);
-  install('exturn',fluxView,flux);
+  install('flux','主视图',fluxView,flux);
+  install('exturn','主视图',fluxView,flux);
 
   function rail(L) {
-    const P=project(L.st,360,215), left=-232, right=280, bar=left+900*L.x, z=95;
+    const P=project(L.st,360,215), left=-232, right=left+550, bar=left+1000*L.x, z=100;
     let s='';
-    for(const x of [-170,-22,126,274]){
-      s+=arrow(P,[x,90,-42],[x,-59,-42],'space-field','fa',10);
+    for(const row of railField.rows) for(const col of railField.columns){
+      s+=arrow(P,[left+col,82,row],[left+col,-82,row],'space-field rail-field','fa',9);
     }
     s+=path(P,[[left,0,-z],[bar,0,-z],[bar,0,z],[left,0,z]],'space-area',true)
       +path(P,[[right,0,-z],[left,0,-z],[left,0,z],[right,0,z]],'wr');
@@ -459,10 +459,10 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +label(P,[bar,0,-z-14],'B','tx',0,-12)
       +label(P,[left,0,-z],'C','tx',-17,-12)
       +label(P,[left,0,z],'D','tx',-19,36)
-      +label(P,[274,90,-42],it('B'),'tB',25,32);
+      +label(P,[left+railField.columns.at(-1),82,railField.rows[0]],it('B'),'tB',25,32);
     return s+dial(L,838,210,82);
   }
-  install('rail',[.48,.60,.29,.65,.40,.78],rail);
+  install('rail','俯视图',[.48,.60,.29,.65,.40,.78],rail);
 
   function magnet(L) {
     const P=project(L.st,349,205), r=77, start=99, pitch=18, turns=8;
@@ -489,7 +489,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     return leads+back+block+front+dial(L,838,210,82);
   }
-  install('mag2',[.46,.26,.23,.76,.09,.43],magnet);
+  install('mag2','主视图',[.46,.26,.23,.76,.09,.43],magnet);
 
   // Textbook Fig. 13.3-3: A lies inside B. Only A has a battery, switch and rheostat.
   function nested(L,flat) {
@@ -512,24 +512,25 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     const toBattery='M'+aHigh+'H72V342H115';
     const toSwitch='M'+aLow+'H283V269H393V342H244';
     const on=L.st.sw;
-    let circuit='<path class="wr" d="'+toBattery+'M142 342H187'+toSwitch+'"/>'+
+    const circuitA='<g class="circuit-a"><path class="wr" d="'+toBattery+'M142 342H187'+toSwitch+'"/>'+
       '<path class="flow" data-b="m" d="'+toSwitch+'M187 342H142M115 342H72V'+n1(P(A(6*tau))[1])+'H'+n1(P(A(6*tau))[0])+'"/>'+
       '<path class="wr" d="M117 317V367"/><path class="wr thick" d="M138 330V354"/>'+
       '<path class="wr" d="M187 342L'+(on?'244 342':'239 315')+'"/>'+
       '<circle class="ink" cx="187" cy="342" r="5"/><circle class="ink" cx="244" cy="342" r="5"/>'+
-      parts.resBox(321,342,77)+'<g class="varr"><line x1="275" y1="375" x2="354" y2="316"/><polygon points="365,308 357,324 349,315"/></g>'+
-      '<path class="wr" d="M'+bHigh+'H681V311H800V279M'+bLow+'V375H878V279"/>';
+      parts.resBox(321,342,77)+'<g class="varr"><line x1="275" y1="375" x2="354" y2="316"/><polygon points="365,308 357,324 349,315"/></g></g>';
+    const circuitB='<path class="wr" d="M'+bHigh+'H681V311H800V279M'+bLow+'V375H878V279"/>';
     L.flows={m:(L.st.Ia||0)*4};
-    return circuit+outer.far+inner.far+inner.near+outer.near
+    return circuitA+circuitB+outer.far+inner.far+inner.near+outer.near
       +label(P,[-55,111,0],'A','tI bd',-21,-8)
       +label(P,[106,55,0],'B','tx bd',18,0)+dial(L,838,210,82);
   }
   labs.ab.svg=L=>nested(L,true);
-  install('ab',[.31,.38,.12,.60,.16,.66],L=>nested(L,false));
+  install('ab','主视图',[.31,.38,.12,.60,.16,.66],L=>nested(L,false));
 
   // Two transverse components, with E(y) × B(z) along the direction of propagation (+x).
   function wave(L) {
-    const P=project(L.st,487,212), wavelength=309, phase=L.st.phase||0;
+    const flat=L.st.flat, P=project(flat?{yaw:0,pitch:0}:L.st,487,212);
+    const wavelength=309, phase=L.st.phase||0;
     function fields(x) {
       const a=110*Math.sin(tau*(x+280)/wavelength-phase);
       return [[x,a,0],[x,0,a]];
@@ -543,13 +544,22 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
     }
     for(let x=-280;x<=340;x+=wavelength/12){
       const f=fields(x);
-      s+=path(P,[[x,0,0],f[0]],'rw sp')+path(P,[[x,0,0],f[1]],'bw sp');
+      s+=path(P,[[x,0,0],f[0]],'rw sp');
+      if(!flat) s+=path(P,[[x,0,0],f[1]],'bw sp');
+      else if(Math.abs(f[1][2])>1){
+        const [u,v]=P([x,0,0]);
+        const r=3+6*Math.abs(f[1][2])/110;
+        s+='<circle class="fl" cx="'+n1(u)+'" cy="'+n1(v)+'" r="'+n1(r)+'" style="fill:var(--paper);stroke-width:2"/>';
+        s+=f[1][2]>0?'<circle class="fa" cx="'+n1(u)+'" cy="'+n1(v)+'" r="2.5"/>'
+          :path(P,[[x-3,-3,0],[x+3,3,0]],'fl')+path(P,[[x-3,3,0],[x+3,-3,0]],'fl');
+      }
     }
-    s+=path(P,ends[0],'rw')+path(P,ends[1],'bw');
+    s+=path(P,ends[0],'rw');
     const O=[-346,0,0],e=[-346,106,0],b=[-346,0,112];
-    s+=arrow(P,O,e,'rw','cf')+label(P,e,it('E'),'tI',-23,14)
-      +arrow(P,O,b,'bw','fa')+label(P,b,it('B'),'tB',-14,36);
-    const ruler=project(L.st,487,212), a=ruler([-280,0,0]), z=ruler([-280+wavelength,0,0]);
+    s+=arrow(P,O,e,'rw','cf')+label(P,e,it('E'),'tI',-23,14);
+    s+=flat?tx(810,345,it('B')+'：⊙ 朝向观察者　⊗ 背向观察者','tB cj',28,'end')
+      :path(P,ends[1],'bw')+arrow(P,O,b,'bw','fa')+label(P,b,it('B'),'tB',-14,36);
+    const a=P([-280,0,0]), z=P([-280+wavelength,0,0]);
     // Two periods fill the window at every frequency. This scale bar gives the
     // physical length of one period, including when the range spans many decades.
     const y=367, exp=api.sci(3e8/10**L.x).replace(/<sup>(.*?)<\/sup>/,'<tspan baseline-shift="super" font-size="21">$1</tspan>');
@@ -558,7 +568,7 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
       +tx(912,45,bandOf(10**L.x),'tx cj',36,'end');
   }
   labs.wave.btns=[{k:'playing',label:'播放波形',on:'暂停波形'}];
-  install('wave',[-.46,.37,-.65,-.20,.18,.43],wave);
+  install('wave','主视图',[-.46,.37,-.65,-.20,.18,.43],wave);
   labs.wave.tick=function(L,dt){
     if(!L.st.playing) return;
     L.st.elapsed=(L.st.elapsed||0)+dt;
