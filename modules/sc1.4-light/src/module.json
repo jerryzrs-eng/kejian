@@ -1,8 +1,8 @@
 {
-  "id": "sc3.1-momentum-conservation",
-  "original": "modules/sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html",
-  "originalSha256": "b3fd87501e28f1ca8718c4b97070bfe98c0199b781bad25c78b2403a34120b32",
-  "template": "modules/sc3.1-momentum-conservation/src/content.html",
+  "id": "sc1.4-light",
+  "original": "modules/sc3.4-light/光课件_v1.0.html",
+  "originalSha256": "f5a3dad0fa26aa29758fc22d27a06787ae321930c4bed311dda8e3da64cc8270",
+  "template": "modules/sc1.4-light/src/content.html",
   "styles": [
     "shared/ui/base.css",
     "shared/ui/formula.css",
@@ -10,13 +10,14 @@
     "shared/ui/editor.css",
     "shared/ui/lab-panel.css",
     "shared/graphics/plot.css",
-    "modules/sc3.1-momentum-conservation/src/styles.css"
+    "modules/sc1.4-light/src/styles.css",
+    "shared/ui/formula-modern.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",
     "shared/graphics/plot.js",
     "shared/ui/lab-panel.js",
-    "modules/sc3.1-momentum-conservation/src/chapter.js"
+    "modules/sc1.4-light/src/chapter.js"
   ],
   "config": {
     "contentSelector": ".right",

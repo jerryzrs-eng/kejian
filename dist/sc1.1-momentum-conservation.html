@@ -2,11 +2,11 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="sjbz-doc" content="sc34-light-v1.0">
+<meta name="sjbz-doc" content="sc31-momentum-v1.0">
 <meta name="sjbz-rev" content="0">
-<title>第四章　光 · v1.0</title>
-<!-- v1.0 · 2026-11-14
-     人教版（2019）选择性必修第一册 第四章 光；框架沿用第一章《动量守恒定律》课件。 -->
+<title>第一章　动量守恒定律 · v1.0</title>
+<!-- v1.0 · 2026-11-13
+     人教版（2019）选择性必修第一册 第一章 动量守恒定律；框架沿用第十三章课件。 -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -764,33 +764,6 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .ltable .fr{font-size:.82em}
 .rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 
-/* ================= 振动与波 ================= */
-.acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.acl.dash{stroke-dasharray:10 8}
-.acl.thick{stroke-width:6}
-.sh{fill:var(--card)}
-.sP{color:var(--inc)} .sM{color:var(--dec)}
-.secMap[data-map="top"]{margin-top:250px}
-.secMap[data-map="top"] .sec{height:180px;margin-bottom:34px;font-size:54px;font-weight:700}
-.secMap[data-map="c3"]{margin-top:130px}
-.sgrid3{margin-top:210px}
-.tg2 .fr{font-size:.8em} .tg2 .fr>span{line-height:1.05;border-bottom-width:1.5px}
-.rval .fr{font-size:.8em}
-.card.key .eq{margin-bottom:.25em}
-.sumtight div.sec.s6{min-height:126px;margin-bottom:8px;padding-top:6px;padding-bottom:6px}
-.sumtight .fr{font-size:.86em}
-
-
-/* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
-.sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
-.sq .sqs,.sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12.4L2.3 10.9L4.2 16.2L8.9 0H10V1.3H9.7L4.6 20H3.5L1.4 13.1L.5 13.7Z'/%3E%3C/svg%3E") no-repeat center/100% 100%}
-.sqb{display:inline-block;border-top:.065em solid currentColor;padding:.06em .1em 0 .06em;line-height:1.25}
-.fr .sq{margin-top:.16em}
-.sq .fr{margin-top:.1em}
-.chip.cb{display:inline-block;padding:.14em .32em;white-space:nowrap}
-
 #readingResume{
   --resume-duration:10s;
   --resume-bottom:106px;
@@ -837,7 +810,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-version" content="sc34-light-1.0">
+<meta name="courseware-version" content="sc31-momentum-1.0">
 </head>
 <body>
 <div id="stage">
@@ -845,469 +818,456 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 
 
 <!-- ========== 封面 ========== -->
-<section class="slide" data-title="光" data-sid="p1">
+<section class="slide" data-title="动量守恒定律" data-sid="p1">
   <div class="left">
-    <div class="kicker">选择性必修第一册　第四章</div>
-    <h1 class="title">光</h1>
-    <p class="lead">几何光学研究光的传播规律；物理光学研究光的本性。</p>
-    <p class="lead step" data-step="1">光怎样<span class="chip">传播</span>？光<span class="chip">是什么</span>？</p>
+    <div class="kicker">选择性必修第一册　第一章</div>
+    <h1 class="title">动量守恒定律</h1>
+    <p class="lead">追寻守恒量，是物理学研究物质世界的重要方法之一。</p>
+    <p class="lead step" data-step="1">碰撞前后，什么量是<span class="chip">不变</span>的？</p>
   </div>
-  <div class="right" data-acc="self"><div class="secMap" data-map="c4"></div></div>
+  <div class="right" data-acc="self"><div class="secMap"></div></div>
 </section>
 
-<!-- ========== 4.1 光的折射 ========== -->
-<section class="slide" data-title="折射定律" data-sid="r1" data-tagstep="3">
+<!-- ========== 第 1 节　动量 ========== -->
+<section class="slide" data-title="碰撞中，什么量不变" data-sid="p2">
   <div class="left">
-    <div class="kicker">第 1 节　光的折射</div>
-    <h2 class="title">折射定律</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>光射到两种介质的分界面时，一部分光返回原来的介质，另一部分光进入第 2 种介质。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>折射光线与入射光线、法线处在同一平面内，分别位于法线的两侧。</div></div>
-    <div class="card key step" data-step="3">入射角的正弦与折射角的正弦成正比
-      <span class="eq"><span class="chip"><span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <i>n</i><sub>12</sub></span></span>在折射现象中，光路是可逆的。</div>
+    <div class="kicker">第 1 节　动量</div>
+    <h2 class="title">碰撞中，什么量不变</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>两个完全相同的钢球：碰撞后 A 球静止，B 球摆到 A 球被拉起时同样的高度。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>换成质量较大的 C 球：B 球摆起的最大高度，大于 C 球被拉起时的高度。</div></div>
+    <div class="card key step" data-step="3">两球碰撞前后的<span class="chip">速度之和</span>并不相等。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="refr"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="pend"></div></div>
 </section>
 
-<section class="slide" data-title="折射率" data-sid="r2" data-tagstep="3">
+<section class="slide" data-title="寻求碰撞中的不变量" data-sid="p3" data-tagstep="2">
   <div class="left">
-    <div class="kicker">第 1 节　光的折射</div>
-    <h2 class="title">折射率</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>光从真空射入某种介质时，入射角的正弦与折射角的正弦之比，叫作这种介质的<span class="chip">折射率</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>水 1.33　玻璃 1.5 ~ 1.8　金刚石 2.42<br>空气的折射率近似为 1。</div></div>
-    <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>n</i> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></span>任何介质的折射率都大于 1。</div>
+    <div class="kicker">第 1 节　动量</div>
+    <h2 class="title">寻求碰撞中的不变量</h2>
+    <p class="lead">运动的小车碰撞静止的小车，碰撞后两辆小车粘在一起运动。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>碰撞前后，两辆小车的动能之和并不相等。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>质量与速度的乘积之和，却基本不变。</div></div>
+    <div class="card key step" data-step="3"><span class="chip"><i>mv</i></span> 这个物理量具有特别的意义。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="nidx"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="seek"></div></div>
 </section>
 
-<section class="slide" data-title="测量玻璃的折射率" data-sid="r3" data-tagstep="3">
+<section class="slide" data-title="动量" data-sid="p4" data-tagstep="1">
   <div class="left">
-    <div class="kicker">第 1 节　光的折射</div>
-    <h2 class="title">测量玻璃的折射率</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>大头针 <i>A</i>、<i>B</i> 确定射入玻璃砖的光线。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在另一侧插 <i>C</i>，使它把 <i>A</i>、<i>B</i> 都挡住；再插 <i>D</i>，把前三个都挡住。<i>C</i>、<i>D</i> 确定射出的光线。</div></div>
-    <div class="card key step" data-step="3">连接 <i>OO</i>′，测出入射角和折射角
-      <span class="eq"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span></span></div>
+    <div class="kicker">第 1 节　动量</div>
+    <h2 class="title">动量</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>质量和速度的乘积，叫作物体的动量
+      <span class="eq"><i>p</i> = <i>mv</i></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>单位是千克米每秒，符号是 kg·m/s。</div></div>
+    <div class="card key step" data-step="3">动量是<span class="chip">矢量</span>，方向与速度的方向相同。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="slab"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="pdef"></div></div>
 </section>
 
-<section class="slide" data-title="例题：储油桶" data-sid="ex-oil-a">
+<section class="slide" data-title="例题：钢球碰墙" data-sid="ex-wall" data-tagstep="3">
   <div class="left">
-    <div class="kicker">第 1 节　例题 · 第 88 页</div>
-    <h2 class="title">例题：储油桶</h2>
-    <p class="lead">储油桶的底面直径与高均为 <i>d</i>。桶内没有油时，从 <i>A</i> 点恰能看到桶底边缘的 <i>B</i> 点。油的深度等于桶高的一半时，仍沿 <i>AB</i> 方向看去，恰好看到桶底上的 <i>C</i> 点，<span class="sq"><i>C</i>、<i>B</i> 相距 <span class="fr"><span><i>d</i></span><span>4</span></span>。</span>求油的折射率和光在油中传播的速度。</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>来自 <i>C</i> 点的光沿 <i>CO</i> 到达油面，沿 <i>OA</i> 射入空气。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光路可逆：把 ∠<i>AON</i> 当作入射角，∠<i>CON</i>′ 当作折射角。</div></div>
+    <div class="kicker">第 1 节　例题 · 第 4 页</div>
+    <h2 class="title">例题：钢球碰墙</h2>
+    <p class="lead">质量为 0.1 kg 的钢球，以 6 m/s 的速度水平向右运动，碰到坚硬的墙壁后弹回，沿同一直线以 6 m/s 的速度水平向左运动。碰撞前后钢球的动量变化了多少？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>取水平向右为坐标轴的方向
+      <span class="eq"><i>p</i> = <i>mv</i> = 0.6 kg·m/s</span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>p</i>′ = <i>mv</i>′ = −0.6 kg·m/s</span></div></div>
+    <div class="card key step" data-step="3">Δ<i>p</i> = <i>p</i>′ − <i>p</i> = <span class="chip">−1.2 kg·m/s</span><br>方向水平向左。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="oil"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="wall"></div></div>
 </section>
 
-<section class="slide" data-title="例题：油的折射率" data-sid="ex-oil-b">
-  <div class="left">
-    <div class="kicker">第 1 节　例题 · 第 88 页</div>
-    <h2 class="title">例题：油的折射率</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>底面直径与桶高相等　∠<i>AON</i> = 45°</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>ON</i>′ = 2<i>CN</i>′　sin ∠<i>CON</i>′ = <span class="fr"><span>1</span><span><span class="sq"><span class="sqs">√</span><span class="sqb">5</span></span></span></span></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>n</i> = <span class="fr"><span>sin ∠<i>AON</i></span><span>sin ∠<i>CON</i>′</span></span> = <span class="fr"><span><span class="sq"><span class="sqs">√</span><span class="sqb">10</span></span></span><span>2</span></span> = <span class="chip">1.58</span></div></div>
-    <div class="card key step" data-step="4"><i>v</i> = <span class="fr"><span><i>c</i></span><span><i>n</i></span></span> = <span class="fr"><span>3.0×10<sup>8</sup></span><span>1.58</span></span> m/s<br>　= <span class="chip">1.9×10<sup>8</sup> m/s</span></div>
+<section class="slide blank" data-title="练习：动量与动能" data-sid="ex-pk">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 1 节　练习与应用 1 · 第 5 页</div>
+    <h2 class="title">练习：动量与动能</h2>
+    <div class="item"><span class="no"><b>1</b></span><div>质量为 2 kg 的物体，速度由 3 m/s 增大为 6 m/s，它的动量和动能各增大为原来的几倍？<br><span class="step" data-step="1">动量增大为原来的 <span class="chip">2 倍</span>，动能增大为原来的 <span class="chip">4 倍</span>。</span></div></div>
+    <div class="item"><span class="no"><b>2</b></span><div>质量为 2 kg 的物体，速度由向东的 3 m/s 变为向西的 3 m/s，它的动量和动能是否发生变化？<br><span class="step" data-step="2">取向东为正方向　Δ<i>p</i> = (−6 − 6) kg·m/s = <span class="chip">−12 kg·m/s</span>，方向向西；动能不变。</span></div></div>
+    <div class="item"><span class="no"><b>3</b></span><div>A 物体质量是 2 kg，速度是 3 m/s，方向向东；B 物体质量是 3 kg，速度是 4 m/s，方向向西。它们动量的矢量和是多少？动能之和是多少？<br><span class="step" data-step="3"><i>p</i> = (2×3 − 3×4) kg·m/s = <span class="chip">−6 kg·m/s</span>，方向向西；<i>E</i><sub>k</sub> = 9 J + 24 J = <span class="chip">33 J</span>。</span></div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="oil" data-x="0.5"></div></div>
 </section>
 
-<section class="slide" data-title="练习：坦克的观察孔" data-sid="ex-tank" data-tagstep="3">
+<!-- ========== 第 2 节　动量定理 ========== -->
+<section class="slide" data-title="力改变物体的动量" data-sid="p5" data-tagstep="3">
   <div class="left">
-    <div class="kicker">第 1 节　练习与应用 4 · 第 89 页</div>
-    <h2 class="title">练习：坦克的观察孔</h2>
-    <p class="lead">坦克壁厚 20 cm，壁上的孔左右两边距离 12 cm，孔内安装一块折射率为 1.52、厚度与壁厚相同的玻璃。坦克内的人通过这块玻璃能看到的外界角度范围为多大？</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>最边缘的光线从外侧一边射入，恰好到达内侧的另一边<br>sin <i>θ</i><sub>2</sub> = <span class="fr"><span>12</span><span><span class="sq"><span class="sqs">√</span><span class="sqb">12<sup>2</sup> + 20<sup>2</sup></span></span></span></span> = 0.514</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>sin <i>θ</i><sub>1</sub> = 1.52×0.514　<i>θ</i><sub>1</sub> ≈ 51.4°</div></div>
-    <div class="card key step" data-step="3">两侧对称，角度范围　2<i>θ</i><sub>1</sub> ≈ <span class="chip">103°</span></div>
+    <div class="kicker">第 2 节　动量定理</div>
+    <h2 class="title">力改变物体的动量</h2>
+    <p class="lead">光滑水平面上，物体受恒力 <i>F</i> 作用，经过 Δ<i>t</i>，速度由 <i>v</i> 变为 <i>v</i>′。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="eq"><i>a</i> = <span class="fr"><span><i>v</i>′ − <i>v</i></span><span>Δ<i>t</i></span></span></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>F</i> = <i>ma</i> = <span class="fr"><span><i>mv</i>′ − <i>mv</i></span><span>Δ<i>t</i></span></span> = <span class="fr"><span><i>p</i>′ − <i>p</i></span><span>Δ<i>t</i></span></span></span></div></div>
+    <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>F</i>Δ<i>t</i> = <i>p</i>′ − <i>p</i></span></span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tank"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="imp"></div></div>
 </section>
 
-<!-- ========== 4.2 全反射 ========== -->
-<section class="slide" data-title="全反射" data-sid="t1">
+<section class="slide" data-title="冲量　动量定理" data-sid="p6">
   <div class="left">
-    <div class="kicker">第 2 节　全反射</div>
-    <h2 class="title">全反射</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>折射率较小的介质叫光疏介质，折射率较大的叫<span class="chip">光密介质</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光从光密介质射入光疏介质，入射角增大，折射光越来越弱，反射光越来越强。</div></div>
-    <div class="card key step" data-step="3">折射角达到 90° 时，折射光完全消失，只剩下反射光，这种现象叫作<span class="chip">全反射</span>。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tir" data-hide="C"></div></div>
-</section>
-
-<section class="slide" data-title="临界角" data-sid="t2" data-tagstep="2">
-  <div class="left">
-    <div class="kicker">第 2 节　全反射</div>
-    <h2 class="title">临界角</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>折射角等于 90° 时的入射角，叫作<span class="chip">临界角</span> <i>C</i>。</div></div>
-    <div class="card key step" data-step="2">光从介质射入空气（真空）
-      <span class="eq"><span class="chip">sin <i>C</i> = <span class="fr"><span>1</span><span><i>n</i></span></span></span></span></div>
-    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>光从光密介质射入光疏介质，入射角等于或大于临界角，就发生全反射。</div></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tir"></div></div>
-</section>
-
-<section class="slide" data-title="例题：潜水员看岸上" data-sid="ex-diver" data-tagstep="2">
-  <div class="left">
-    <div class="kicker">第 2 节　例题 · 第 92 页</div>
-    <h2 class="title">例题：潜水员看岸上</h2>
-    <p class="lead">在潜水员看来，岸上的所有景物都出现在一个倒立的圆锥里，为什么？这个圆锥的顶角是多大？</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>岸上景物发出的光，入射角在 0° 到 90° 之间，射入水中后折射角都在 0° 至临界角 <i>C</i> 之间。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>C</i> = arcsin <span class="fr"><span>1</span><span>1.33</span></span> = 48.8°</div></div>
-    <div class="card key step" data-step="3">圆锥的顶角　<i>α</i> = 2<i>C</i> = <span class="chip">97.6°</span></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="diver"></div></div>
-</section>
-
-<section class="slide" data-title="全反射棱镜" data-sid="t3">
-  <div class="left">
-    <div class="kicker">第 2 节　全反射</div>
-    <h2 class="title">全反射棱镜</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>玻璃棱镜的截面为等腰直角三角形。光垂直于玻璃面射入，不发生偏折。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在玻璃内部，光射向界面的入射角为 45°，大于临界角，发生全反射。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>与平面镜相比，它的反射率高，几乎可达 <span class="chip">100%</span>。</div></div>
+    <div class="kicker">第 2 节　动量定理</div>
+    <h2 class="title">冲量　动量定理</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>力与力的作用时间的乘积，叫作力的<span class="chip">冲量</span>，单位是 N·s
+      <span class="eq"><i>I</i> = <i>F</i>Δ<i>t</i></span></div></div>
+    <div class="card key step" data-step="2">物体在一个过程中所受合力的冲量，等于它在这个过程始末的动量变化量
+      <span class="eq"><i>I</i> = <i>p</i>′ − <i>p</i></span></div>
+    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>变力作用时，<i>F</i> 取作用时间内的平均值。</div></div>
   </div>
   <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 700" style="height:700px;margin-top:130px">
-      <path class="acb" d="M120 120V480H480Z"/>
-      <path class="wr" d="M20 240H120"/><path class="ink" d="M82 240l-20 -10v20z"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M120 240H240V480M240 480V620"/><path class="ink" d="M240 560l-10 -20h20z"/>
-        <path class="gy dash" d="M170 170L310 310"/>
-        <path class="gy" d="M205 240A35 35 0 0 1 215 215"/><text class="tx" x="176" y="222" font-size="30" text-anchor="middle">45°</text>
+    <svg viewBox="0 0 960 600" style="height:600px;margin-top:170px">
+      <defs><clipPath id="ftclip"><path d="M240 500C340 500 400 150 520 150S700 500 800 500Z"/></clipPath></defs>
+      <g class="step" data-step="3">
+        <rect class="acb" x="240" y="325" width="560" height="175"/>
+        <path class="gy" clip-path="url(#ftclip)" d="M280 100V500M320 100V500M360 100V500M400 100V500M440 100V500M480 100V500M520 100V500M560 100V500M600 100V500M640 100V500M680 100V500M720 100V500M760 100V500"/>
       </g>
-      <path class="acb" d="M600 100V500L800 300Z"/>
-      <path class="wr" d="M460 200H600"/><path class="ink" d="M546 200l-20 -10v20z"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M600 200H700V400H460"/><path class="ink" d="M700 310l-10 -20h20z"/><path class="ink" d="M520 400l20 -10v20z"/>
-      </g>
-      <text class="tg cj" x="240" y="680" font-size="36" text-anchor="middle">方向改变 90°</text>
-      <text class="tg cj" x="660" y="680" font-size="36" text-anchor="middle">方向改变 180°</text>
+      <path class="wr" style="stroke-width:3" d="M140 60V500H890"/>
+      <path class="ink" d="M140 46l-9 18h18zM904 500l-18 -9v18z"/>
+      <path class="wr" d="M240 500C340 500 400 150 520 150S700 500 800 500"/>
+      <text class="tx" x="174" y="80" font-size="40" font-style="italic">F</text>
+      <text class="tx" x="110" y="548" font-size="40" font-style="italic">O</text>
+      <text class="tx" x="240" y="548" font-size="40" font-style="italic" text-anchor="middle">t</text>
+      <text class="tx" x="800" y="548" font-size="40" font-style="italic" text-anchor="middle">t′</text>
     </svg>
   </div>
 </section>
 
-<section class="slide" data-title="光导纤维" data-sid="t4">
+<section class="slide" data-title="动量定理的应用" data-sid="p7" data-tagstep="3">
   <div class="left">
-    <div class="kicker">第 2 节　全反射</div>
-    <h2 class="title">光导纤维</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>光导纤维由内芯和外套组成，内芯的折射率比外套的<span class="chip">大</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光在内芯与外套的界面上发生全反射，沿着锯齿形路线传播。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>内窥镜用光纤束传送图像；光纤通信传输容量大、衰减小、抗干扰性强。</div></div>
+    <div class="kicker">第 2 节　动量定理</div>
+    <h2 class="title">动量定理的应用</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>玻璃杯从同样的高度落到地面或地毯上，动量的变化量相等。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>坚硬的地面作用时间短，杯子易破碎；柔软的地毯作用时间长，杯子不易破碎。</div></div>
+    <div class="card key step" data-step="3">动量的变化量一定时，作用时间越长，物体受的力<span class="chip">越小</span>。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fiber"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="cushion"></div></div>
 </section>
 
-<section class="slide blank" data-title="练习：玻璃丝导光" data-sid="ex-fiber">
+<section class="slide" data-title="例题：球棒击球" data-sid="ex-bat" data-tagstep="2">
+  <div class="left">
+    <div class="kicker">第 2 节　例题 · 第 8 页</div>
+    <h2 class="title">例题：球棒击球</h2>
+    <p class="lead">质量为 0.18 kg 的垒球，以 25 m/s 的水平速度飞向球棒，被击打后反向水平飞回，速度大小为 45 m/s。作用时间为 0.002 s，球棒对垒球的平均作用力是多大？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>沿垒球飞来的方向建立坐标轴<br><i>p</i> = <i>mv</i> = 4.5 kg·m/s<br><i>p</i>′ = <i>mv</i>′ = −8.1 kg·m/s</div></div>
+    <div class="card key step" data-step="2"><i>F</i> = <span class="fr"><span><i>p</i>′ − <i>p</i></span><span>Δ<i>t</i></span></span> = <span class="chip">−6 300 N</span><br>力的方向与垒球飞来的方向相反。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="bat"></div></div>
+</section>
+
+<section class="slide blank" data-title="练习：蹦床运动员" data-sid="ex-tramp">
   <div class="left" style="width:1768px">
-    <div class="kicker">第 2 节　练习与应用 4 · 第 94 页</div>
-    <h2 class="title">练习：玻璃丝导光</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">光导纤维可简化为长玻璃丝，玻璃丝长为 <i>l</i>，折射率为 <i>n</i>（<i>n</i> &lt; <span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span>），<i>AB</i> 代表端面。为使光能从玻璃丝的 <i>AB</i> 端面传播到另一端面，求光在端面 <i>AB</i> 上的入射角应满足的条件。</div><svg viewBox="0 0 640 270" style="width:640px;height:270px;flex:none;margin:-10px 0 0 60px" aria-label="光在玻璃丝中的传播">
-<rect class="acb" x="120" y="80" width="490" height="100"/>
-<path class="gy dash" d="M20 130H240M208 30V130"/>
-<path class="wr" d="M40 197L120 130L208 80L384 180L560 80L610 108"/><path class="ink" d="M88 157l-19 4l9 -17z"/><path class="ink" d="M300 132l-19 -3l11 -14z"/>
-<path class="gy" d="M70 130A50 50 0 0 0 82 162"/><text class="tx" x="46" y="160" font-size="34" font-style="italic" text-anchor="middle">i</text>
-<path class="gy" d="M176 130A56 56 0 0 0 169 102"/><text class="tx" x="196" y="122" font-size="32" font-style="italic" text-anchor="middle">r</text>
-<path class="gy" d="M208 40A40 40 0 0 0 173 60"/><text class="tx" x="180" y="40" font-size="32" font-style="italic" text-anchor="middle">θ</text>
-<text class="tx" x="104" y="74" font-size="34" font-style="italic" text-anchor="middle">A</text><text class="tx" x="104" y="212" font-size="34" font-style="italic" text-anchor="middle">B</text>
+    <div class="kicker">第 2 节　练习与应用 5 · 第 11 页</div>
+    <h2 class="title">练习：蹦床运动员</h2>
+    <div class="lead">质量为 60 kg 的蹦床运动员，从离水平网面 3.2 m 高处自由下落，着网后沿竖直方向蹦回到离水平网面 5.0 m 高处。运动员与网接触的时间为 0.8 s，<i>g</i> 取 10 m/s<sup>2</sup>。求接触过程中动量的变化量、网对运动员的平均作用力，以及全过程中重力的冲量和弹力的冲量。</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>着网速度 <i>v</i><sub>1</sub> = <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gh</i><sub>1</sub></span></span> = 8 m/s，向下；离网速度 <i>v</i><sub>2</sub> = <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gh</i><sub>2</sub></span></span> = 10 m/s，向上。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>取竖直向上为正方向　Δ<i>p</i> = <i>mv</i><sub>2</sub> − (−<i>mv</i><sub>1</sub>) = <span class="chip">1 080 kg·m/s</span>，方向竖直向上。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>(<i>F</i> − <i>mg</i>)Δ<i>t</i> = Δ<i>p</i>　　<i>F</i> = <span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span> + <i>mg</i> = 1 350 N + 600 N = <span class="chip">1 950 N</span></div></div>
+    <div class="item step" data-step="4"><span class="no"><b>4</b></span><div>全过程 <i>t</i> = 0.8 s + 0.8 s + 1.0 s = 2.6 s　　重力的冲量 <i>mgt</i> = <span class="chip">1 560 N·s</span>，向下；弹力的冲量 <i>F</i>Δ<i>t</i> = <span class="chip">1 560 N·s</span>，向上。</div></div>
+  </div>
+</section>
+
+<!-- ========== 第 3 节　动量守恒定律 ========== -->
+<section class="slide" data-title="相互作用的两个物体" data-sid="p8" data-tagstep="4">
+  <div class="left">
+    <div class="kicker">第 3 节　动量守恒定律</div>
+    <h2 class="title">相互作用的两个物体</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>对 A 应用动量定理
+      <span class="eq"><i>F</i><sub>1</sub>Δ<i>t</i> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ − <i>m</i><sub>1</sub><i>v</i><sub>1</sub></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>对 B 应用动量定理
+      <span class="eq"><i>F</i><sub>2</sub>Δ<i>t</i> = <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ − <i>m</i><sub>2</sub><i>v</i><sub>2</sub></span></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>牛顿第三定律　<i>F</i><sub>1</sub> = −<i>F</i><sub>2</sub></div></div>
+    <div class="card key step" data-step="4"><span class="eq"><span class="chip"><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub></span></span></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="deriv"></div></div>
+</section>
+
+<section class="slide" data-title="动量守恒定律" data-sid="p9" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 3 节　动量守恒定律</div>
+    <h2 class="title">动量守恒定律</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>相互作用的物体构成<span class="chip">系统</span>。系统中物体间的作用力叫内力，系统以外的物体施加的力叫外力。</div></div>
+    <div class="card key step" data-step="2">如果一个系统不受外力，或者所受外力的矢量和为 0，这个系统的总动量保持不变。</div>
+    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>烧断细线后，两辆小车都获得了动量，总动量仍为 0。</div></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="law"></div></div>
+</section>
+
+<section class="slide" data-title="例题：货车碰撞" data-sid="ex-truck">
+  <div class="left">
+    <div class="kicker">第 3 节　例题 1 · 第 14 页</div>
+    <h2 class="title">例题：货车碰撞</h2>
+    <p class="lead">质量为 1.8×10<sup>4</sup> kg 的货车以 2 m/s 的速度运动，碰上一辆质量为 2.2×10<sup>4</sup> kg 的静止货车，碰撞后结合在一起继续运动。求碰撞后的速度。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>两车组成系统，摩擦力远小于内力，动量守恒
+      <span class="eq">(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i> = <i>m</i><sub>1</sub><i>v</i><sub>1</sub></span></div></div>
+    <div class="card key step" data-step="2"><i>v</i> = <span class="fr"><span><i>m</i><sub>1</sub><i>v</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span> = <span class="chip">0.9 m/s</span><br>两车结合后仍然向右运动。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="truck"></div></div>
+</section>
+
+<section class="slide blank" data-title="例题：火箭炸裂" data-sid="ex-rocket">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 3 节　例题 2 · 第 15 页</div>
+    <h2 class="title">例题：火箭炸裂</h2>
+    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">一枚在空中飞行的火箭质量为 <i>m</i>，在某时刻的速度为 <i>v</i>，方向水平，燃料即将耗尽。此时火箭突然炸裂成两块，其中质量为 <i>m</i><sub>1</sub> 的一块沿着与 <i>v</i> 相反的方向飞去，速度为 <i>v</i><sub>1</sub>。求炸裂后另一块的速度 <i>v</i><sub>2</sub>。</div><svg viewBox="0 0 580 400" style="width:464px;height:320px;flex:none;margin:0 20px 0 50px" aria-label="火箭炸裂前后的速度">
+<path class="bdy" d="M170 70H350L400 95L350 120H170Z"/><text class="tx" x="262" y="108" font-size="36" font-style="italic" text-anchor="middle">m</text>
+<path class="aP" d="M420 95H494"/><path class="fP" d="M514 95l-22 -10v20z"/><text class="tP" x="468" y="72" font-size="38" font-style="italic" text-anchor="middle">v</text>
+<path class="bdy" d="M130 220H210V270H130Z"/><text class="tx" x="170" y="258" font-size="36" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">1</tspan></text>
+<path class="aM" d="M112 245H56"/><path class="fM" d="M36 245l22 -10v20z"/><text class="tM" x="76" y="222" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">1</tspan></text>
+<path class="bdy" d="M300 220H400L450 245L400 270H300Z"/>
+<path class="aP" d="M468 245H532"/><path class="fP" d="M552 245l-22 -10v20z"/><text class="tP" x="510" y="222" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">2</tspan></text>
+<path class="wr" style="stroke-width:3" d="M40 340H520"/><path class="ink" d="M538 340l-18 -9v18z"/>
+<text class="tx" x="46" y="386" font-size="36" font-style="italic" text-anchor="middle">O</text><text class="tx" x="556" y="352" font-size="36" font-style="italic" text-anchor="middle">x</text>
 </svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>在端面折射　sin <i>i</i> = <i>n</i> sin <i>r</i>　　光射到侧面的入射角　<i>θ</i> = 90° − <i>r</i></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在侧面发生全反射　sin <i>θ</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span>　　即　cos <i>r</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>sin <i>i</i> = <i>n</i> <span class="sq"><span class="sqs">√</span><span class="sqb">1 − cos<sup>2</sup> <i>r</i></span></span>　　<span class="chip">sin <i>i</i> ≤ <span class="sq"><span class="sqs">√</span><span class="sqb"><i>n</i><sup>2</sup> − 1</span></span></span></div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>重力远小于爆炸时的作用力，炸裂过程系统动量守恒　<i>m</i><sub>1</sub><i>v</i><sub>1</sub> + (<i>m</i> − <i>m</i><sub>1</sub>)<i>v</i><sub>2</sub> = <i>mv</i></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>v</i><sub>2</sub> = <span class="chip"><span class="fr"><span><i>mv</i> − <i>m</i><sub>1</sub><i>v</i><sub>1</sub></span><span><i>m</i> − <i>m</i><sub>1</sub></span></span></span></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>沿 <i>v</i> 的方向建立坐标轴，<i>v</i> 为正值，<i>v</i><sub>1</sub> 为负值，所以 <i>v</i><sub>2</sub> 为正值：另一块沿原来的方向飞去。</div></div>
   </div>
 </section>
 
-<!-- ========== 4.3 光的干涉 ========== -->
-<section class="slide" data-title="光的双缝干涉" data-sid="i1">
+<section class="slide" data-title="动量守恒定律的普适性" data-sid="p10">
   <div class="left">
-    <div class="kicker">第 3 节　光的干涉</div>
-    <h2 class="title">光的双缝干涉</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>单色光照射两条相距很近的狭缝。两条狭缝成了两个波源，频率、相位和振动方向总是相同的。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两列光波在屏上叠加，在一些位置相互加强，在另一些位置相互削弱。</div></div>
-    <div class="card key step" data-step="3">屏上出现<span class="chip">明暗相间</span>的条纹。杨氏双缝干涉实验证明了光是一种波。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="young"></div></div>
-</section>
-
-<section class="slide" data-title="亮条纹和暗条纹" data-sid="i2" data-tagstep="2">
-  <div class="left">
-    <div class="kicker">第 3 节　光的干涉</div>
-    <h2 class="title">亮条纹和暗条纹</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>路程差等于半波长的偶数倍（波长的整数倍），两列光波相互加强，出现<span class="chip">亮条纹</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>路程差等于半波长的奇数倍，两列光波相互削弱，出现<span class="chip">暗条纹</span>。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>P</i><sub>0</sub> 点到两条狭缝的距离相等，路程差为 0，是亮条纹。</div></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="young"></div></div>
-</section>
-
-<section class="slide" data-title="条纹间距与波长" data-sid="i3">
-  <div class="left">
-    <div class="kicker">第 3 节　光的干涉</div>
-    <h2 class="title">条纹间距与波长</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>d</i> 远小于 <i>l</i>
-      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> = <i>d</i> sin <i>θ</i></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>x</i> = <i>l</i> tan <i>θ</i> ≈ <i>l</i> sin <i>θ</i>
-      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> = <i>d</i> <span class="fr"><span><i>x</i></span><span><i>l</i></span></span></span></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>亮条纹　<i>d</i> <span class="fr"><span><i>x</i></span><span><i>l</i></span></span> = <i>nλ</i>　　<i>x</i> = <i>n</i> <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></div></div>
-    <div class="card key step" data-step="4"><span class="eq"><span class="chip">Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></span></span></div>
-  </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 620" style="height:620px;margin-top:160px">
-      <path class="wr thick" d="M160 80V236M160 264V376M160 404V560"/>
-      <path class="wr thick" d="M820 60V580"/>
-      <path class="gy dash" d="M160 320H820M160 320L820 120"/>
-      <path class="rw" d="M160 250L820 120"/><path class="bw" d="M160 390L820 120"/>
-      <text class="tP" x="470" y="160" font-size="38" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tM" x="500" y="302" font-size="38" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="26" dy="9">2</tspan></text>
-      <text class="tx" x="120" y="262" font-size="38" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tx" x="120" y="402" font-size="38" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="26" dy="9">2</tspan></text>
-      <text class="tx" x="862" y="132" font-size="38" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tx" x="862" y="332" font-size="38" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan font-size="26" dy="9">0</tspan></text>
-      <text class="tx" x="136" y="334" font-size="36" font-style="italic" text-anchor="middle">O</text>
-      <path class="gy" d="M60 250V390M48 250H72M48 390H72"/><text class="tx" x="34" y="332" font-size="38" font-style="italic" text-anchor="middle">d</text>
-      <path class="gy" d="M160 600H820M160 588V612M820 588V612"/><text class="tx" x="490" y="590" font-size="38" font-style="italic" text-anchor="middle">l</text>
-      <path class="gy" d="M910 120V320M898 120H922M898 320H922"/><text class="tx" x="936" y="232" font-size="38" font-style="italic" text-anchor="middle">x</text>
-      <g class="step" data-step="1">
-        <path class="gy dash" d="M160 250L197 375"/>
-        <path class="acl thick" d="M160 390L197 375"/>
-        <text class="tA" x="214" y="418" font-size="34" font-style="italic" text-anchor="middle">M</text>
-        <path class="gy" d="M250 320A90 90 0 0 0 246 293"/><text class="tx" x="282" y="314" font-size="34" font-style="italic" text-anchor="middle">θ</text>
-      </g>
-    </svg>
-  </div>
-</section>
-
-<section class="slide" data-title="不同色光的干涉条纹" data-sid="i4" data-tagstep="2">
-  <div class="left">
-    <div class="kicker">第 3 节　光的干涉</div>
-    <h2 class="title">不同色光的干涉条纹</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>条纹之间的距离与光的波长成<span class="chip">正比</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>用黄光时，条纹之间的距离比用红光时小；用蓝光时更小。</div></div>
-    <div class="card key step" data-step="3">根据 Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i> 可以测出光的波长。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fringe"></div></div>
-</section>
-
-<section class="slide blank" data-title="练习：亮条纹还是暗条纹" data-sid="ex-bright">
-  <div class="left" style="width:1768px">
-    <div class="kicker">第 3 节　练习与应用 3 · 第 100 页</div>
-    <h2 class="title">练习：亮条纹还是暗条纹</h2>
-    <div class="lead">在双缝干涉实验中，光屏上某点 <i>P</i> 到双缝 <i>S</i><sub>1</sub> 和 <i>S</i><sub>2</sub> 的路程差为 7.5×10<sup>−7</sup> m，如果用频率为 6.0×10<sup>14</sup> Hz 的光照射双缝，试通过计算分析 <i>P</i> 点出现的是亮条纹还是暗条纹。</div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>λ</i> = <span class="fr"><span><i>c</i></span><span><i>f</i></span></span> = <span class="fr"><span>3.0×10<sup>8</sup></span><span>6.0×10<sup>14</sup></span></span> m = 5.0×10<sup>−7</sup> m</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>路程差与半波长之比　<span class="fr"><span>7.5×10<sup>−7</sup></span><span>2.5×10<sup>−7</sup></span></span> = 3</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>路程差是半波长的奇数倍，<i>P</i> 点出现<span class="chip">暗条纹</span>。</div></div>
-  </div>
-</section>
-
-<section class="slide" data-title="薄膜干涉" data-sid="i5">
-  <div class="left">
-    <div class="kicker">第 3 节　光的干涉</div>
-    <h2 class="title">薄膜干涉</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>液膜前后两个面反射的光相互叠加，发生干涉。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>不同位置的液膜厚度不同，两列反射光的路程差不同，出现亮条纹和暗条纹。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>不同颜色的光，亮条纹的位置不同，相互交错，看上去是<span class="chip">彩色</span>条纹。</div></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="film"></div></div>
-</section>
-
-<!-- ========== 4.4 实验：用双缝干涉测量光的波长 ========== -->
-<section class="slide" data-title="用双缝干涉测量光的波长" data-sid="m1">
-  <div class="left">
-    <div class="kicker">第 4 节　实验：用双缝干涉测量光的波长</div>
-    <h2 class="title">用双缝干涉测量光的波长</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>滤光片使光成为单色光；单缝相当于一个线光源，它把双缝照亮。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>用刻度尺测出双缝到屏的距离 <i>l</i>，用测量头测出相邻两条亮条纹间的距离 Δ<i>x</i>。</div></div>
-    <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i></span></span></div>
-  </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 520" style="height:520px;margin-top:210px">
-      <path class="gy dash" d="M40 260H930"/>
-      <circle class="bdy" cx="80" cy="260" r="34"/><path class="gy" d="M62 260h36M80 242v36"/>
-      <ellipse class="bdy" cx="210" cy="260" rx="16" ry="74"/>
-      <rect class="acb" x="300" y="190" width="14" height="140"/>
-      <path class="wr thick" d="M390 180V252M390 268V340"/>
-      <path class="wr thick" d="M470 180V240M470 250V270M470 280V340"/>
-      <path class="wr" d="M470 180H800M470 340H800"/>
-      <rect class="gf" x="800" y="170" width="12" height="180"/>
-      <path class="bdy" d="M850 220H910V300H850Z"/>
-      <text class="tx cj" x="80" y="130" font-size="34" text-anchor="middle">光源</text>
-      <text class="tx cj" x="210" y="420" font-size="34" text-anchor="middle">透镜</text>
-      <text class="tx cj" x="307" y="130" font-size="34" text-anchor="middle">滤光片</text>
-      <text class="tx cj" x="390" y="420" font-size="34" text-anchor="middle">单缝</text>
-      <text class="tx cj" x="470" y="130" font-size="34" text-anchor="middle">双缝</text>
-      <text class="tx cj" x="635" y="270" font-size="34" text-anchor="middle">遮光筒</text>
-      <text class="tx cj" x="790" y="130" font-size="34" text-anchor="middle">毛玻璃屏</text>
-      <text class="tx cj" x="880" y="420" font-size="34" text-anchor="middle">目镜</text>
-      <g class="step" data-step="2">
-        <path class="acl" d="M470 470H806M470 456V484M806 456V484"/>
-        <text class="tA" x="638" y="456" font-size="42" font-style="italic" text-anchor="middle">l</text>
-      </g>
-    </svg>
-  </div>
-</section>
-
-<section class="slide" data-title="条纹间距的测量" data-sid="m2">
-  <div class="left">
-    <div class="kicker">第 4 节　实验：用双缝干涉测量光的波长</div>
-    <h2 class="title">条纹间距的测量</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>转动手轮，使分划板的中心刻线与亮条纹的中心对齐，记下手轮上的读数。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>测出 <i>n</i> 条亮条纹间的距离 <i>a</i>，可以减小测量误差。</div></div>
-    <div class="card key step" data-step="3"><span class="eq"><span class="chip">Δ<i>x</i> = <span class="fr"><span><i>a</i></span><span><i>n</i> − 1</span></span></span></span></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="meas"></div></div>
-</section>
-
-<section class="slide" data-title="数据分析" data-sid="m3">
-  <div class="left">
-    <div class="kicker">第 4 节　实验：用双缝干涉测量光的波长</div>
-    <h2 class="title">数据分析</h2>
-    <p class="lead">双缝间的距离为 0.3 mm，双缝到屏的距离为 1.2 m。分划板中心刻线先后与第 1 条、第 6 条亮纹的中心对齐。</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>a</i> = 12.68 mm − 1.13 mm = 11.55 mm</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>Δ<i>x</i> = <span class="fr"><span><i>a</i></span><span>6 − 1</span></span> = 2.31 mm</div></div>
-    <div class="card key step" data-step="3"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i> = <span class="fr"><span>0.3×2.31</span><span>1.2×10<sup>3</sup></span></span> mm<br>　= <span class="chip">5.8×10<sup>−7</sup> m</span></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="meas"></div></div>
-</section>
-
-<section class="slide" data-title="练习：条纹间距怎样变化" data-sid="ex-dx" data-tagstep="3">
-  <div class="left">
-    <div class="kicker">第 4 节　练习与应用 1 · 第 103 页</div>
-    <h2 class="title">练习：条纹间距怎样变化</h2>
-    <p class="lead">双缝之间的距离是 0.2 mm，用绿色滤光片，从目镜中可以看到绿色干涉条纹。</p>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>把毛玻璃屏向远离双缝的方向移动，<i>l</i> 增大，相邻亮条纹中心的距离<span class="chip">增大</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>换成红色滤光片，距离增大了：红光的波长<span class="chip">较长</span>。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>改用间距为 0.3 mm 的双缝，<i>d</i> 增大，距离<span class="chip">减小</span>。</div></div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fringe2"></div></div>
-</section>
-
-<!-- ========== 4.5 光的衍射 ========== -->
-<section class="slide" data-title="光的衍射" data-sid="d1" data-tagstep="3">
-  <div class="left">
-    <div class="kicker">第 5 节　光的衍射</div>
-    <h2 class="title">光的衍射</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>缝比较宽时，光沿着直线通过狭缝，在屏上产生一条与缝宽相当的亮条纹。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>缝调到很窄时，亮条纹的宽度反而<span class="chip">增大</span>，还出现了明暗相间的条纹。</div></div>
-    <div class="card key step" data-step="3">光绕过缝的边缘，传播到相当宽的地方，这就是光的衍射现象。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="slit"></div></div>
-</section>
-
-<section class="slide" data-title="衍射光栅" data-sid="d2">
-  <div class="left">
-    <div class="kicker">第 5 节　光的衍射</div>
-    <h2 class="title">衍射光栅</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>障碍物或狭缝的尺寸很大时，衍射现象不明显，可以近似认为光沿直线传播。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>单缝衍射的条纹比较宽，远离中央的条纹亮度很低。</div></div>
-    <div class="card key step" data-step="3">增加狭缝的个数，衍射条纹的宽度变窄，亮度增加。许多等宽的狭缝等距离排列，就是<span class="chip">衍射光栅</span>。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="pat"></div></div>
-</section>
-
-<!-- ========== 4.6 光的偏振　激光 ========== -->
-<section class="slide" data-title="偏振" data-sid="z1">
-  <div class="left">
-    <div class="kicker">第 6 节　光的偏振　激光</div>
-    <h2 class="title">偏振</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>横波的振动方向与传播方向垂直。传播方向相同，振动方向也可能不同，这叫作<span class="chip">偏振现象</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>狭缝与振动方向平行，绳上的横波能穿过；狭缝与振动方向垂直，则不能。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>纵波无论狭缝的取向如何，都能穿过。</div></div>
-  </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 680" style="height:680px;margin-top:140px">
-      <path class="wr" d="M40.0 170.0L44.0 161.2L48.0 152.6L52.0 144.2L56.0 136.3L60.0 128.9L64.0 122.1L68.0 116.1L72.0 110.9L76.0 106.7L80.0 103.4L84.0 101.2L88.0 100.1L92.0 100.1L96.0 101.2L100.0 103.4L104.0 106.7L108.0 110.9L112.0 116.1L116.0 122.1L120.0 128.9L124.0 136.3L128.0 144.2L132.0 152.6L136.0 161.2L140.0 170.0L144.0 178.8L148.0 187.4L152.0 195.8L156.0 203.7L160.0 211.1L164.0 217.9L168.0 223.9L172.0 229.1L176.0 233.3L180.0 236.6L184.0 238.8L188.0 239.9L192.0 239.9L196.0 238.8L200.0 236.6L204.0 233.3L208.0 229.1L212.0 223.9L216.0 217.9L220.0 211.1L224.0 203.7L228.0 195.8L232.0 187.4L236.0 178.8L240.0 170.0L244.0 161.2L248.0 152.6L252.0 144.2L256.0 136.3L260.0 128.9L264.0 122.1L268.0 116.1L272.0 110.9L276.0 106.7L280.0 103.4L284.0 101.2L288.0 100.1L292.0 100.1L296.0 101.2L300.0 103.4L304.0 106.7L308.0 110.9L312.0 116.1L316.0 122.1L320.0 128.9L324.0 136.3L328.0 144.2L332.0 152.6L336.0 161.2L340.0 170.0L344.0 178.8L348.0 187.4L352.0 195.8L356.0 203.7L360.0 211.1L364.0 217.9L368.0 223.9L372.0 229.1L376.0 233.3L380.0 236.6L384.0 238.8L388.0 239.9L392.0 239.9L396.0 238.8L400.0 236.6L404.0 233.3L408.0 229.1L412.0 223.9L416.0 217.9L420.0 211.1L424.0 203.7L428.0 195.8L432.0 187.4L436.0 178.8L440.0 170.0M520.0 170.0L524.0 161.2L528.0 152.6L532.0 144.2L536.0 136.3L540.0 128.9L544.0 122.1L548.0 116.1L552.0 110.9L556.0 106.7L560.0 103.4L564.0 101.2L568.0 100.1L572.0 100.1L576.0 101.2L580.0 103.4L584.0 106.7L588.0 110.9L592.0 116.1L596.0 122.1L600.0 128.9L604.0 136.3L608.0 144.2L612.0 152.6L616.0 161.2L620.0 170.0L624.0 178.8L628.0 187.4L632.0 195.8L636.0 203.7L640.0 211.1L644.0 217.9L648.0 223.9L652.0 229.1L656.0 233.3L660.0 236.6L664.0 238.8L668.0 239.9L672.0 239.9L676.0 238.8L680.0 236.6L684.0 233.3L688.0 229.1L692.0 223.9L696.0 217.9L700.0 211.1L704.0 203.7L708.0 195.8L712.0 187.4L716.0 178.8L720.0 170.0L724.0 161.2L728.0 152.6L732.0 144.2L736.0 136.3L740.0 128.9L744.0 122.1L748.0 116.1L752.0 110.9L756.0 106.7L760.0 103.4L764.0 101.2L768.0 100.1L772.0 100.1L776.0 101.2L780.0 103.4L784.0 106.7L788.0 110.9L792.0 116.1L796.0 122.1L800.0 128.9L804.0 136.3L808.0 144.2L812.0 152.6L816.0 161.2L820.0 170.0L824.0 178.8L828.0 187.4L832.0 195.8L836.0 203.7L840.0 211.1L844.0 217.9L848.0 223.9L852.0 229.1L856.0 233.3L860.0 236.6L864.0 238.8L868.0 239.9L872.0 239.9L876.0 238.8L880.0 236.6L884.0 233.3L888.0 229.1L892.0 223.9L896.0 217.9L900.0 211.1L904.0 203.7L908.0 195.8L912.0 187.4L916.0 178.8L920.0 170.0"/>
-      <path class="bdy" d="M440 40H520V300H440Z"/><path class="acl thick" d="M480 70V270"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M40.0 510.0L44.0 501.2L48.0 492.6L52.0 484.2L56.0 476.3L60.0 468.9L64.0 462.1L68.0 456.1L72.0 450.9L76.0 446.7L80.0 443.4L84.0 441.2L88.0 440.1L92.0 440.1L96.0 441.2L100.0 443.4L104.0 446.7L108.0 450.9L112.0 456.1L116.0 462.1L120.0 468.9L124.0 476.3L128.0 484.2L132.0 492.6L136.0 501.2L140.0 510.0L144.0 518.8L148.0 527.4L152.0 535.8L156.0 543.7L160.0 551.1L164.0 557.9L168.0 563.9L172.0 569.1L176.0 573.3L180.0 576.6L184.0 578.8L188.0 579.9L192.0 579.9L196.0 578.8L200.0 576.6L204.0 573.3L208.0 569.1L212.0 563.9L216.0 557.9L220.0 551.1L224.0 543.7L228.0 535.8L232.0 527.4L236.0 518.8L240.0 510.0L244.0 501.2L248.0 492.6L252.0 484.2L256.0 476.3L260.0 468.9L264.0 462.1L268.0 456.1L272.0 450.9L276.0 446.7L280.0 443.4L284.0 441.2L288.0 440.1L292.0 440.1L296.0 441.2L300.0 443.4L304.0 446.7L308.0 450.9L312.0 456.1L316.0 462.1L320.0 468.9L324.0 476.3L328.0 484.2L332.0 492.6L336.0 501.2L340.0 510.0L344.0 518.8L348.0 527.4L352.0 535.8L356.0 543.7L360.0 551.1L364.0 557.9L368.0 563.9L372.0 569.1L376.0 573.3L380.0 576.6L384.0 578.8L388.0 579.9L392.0 579.9L396.0 578.8L400.0 576.6L404.0 573.3L408.0 569.1L412.0 563.9L416.0 557.9L420.0 551.1L424.0 543.7L428.0 535.8L432.0 527.4L436.0 518.8L440.0 510.0M520 510H920"/>
-        <path class="bdy" d="M440 380H520V640H440Z"/><path class="acl thick" d="M452 510H508"/>
-      </g>
-    </svg>
-  </div>
-</section>
-
-<section class="slide" data-title="光的偏振" data-sid="z2" data-tagstep="3">
-  <div class="left">
-    <div class="kicker">第 6 节　光的偏振　激光</div>
-    <h2 class="title">光的偏振</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>太阳、日光灯发出的光，包含沿一切方向振动的光，各个方向的强度都相同，是<span class="chip">自然光</span>。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>通过偏振片 <i>P</i> 的光只沿透振方向振动，是<span class="chip">偏振光</span>。</div></div>
-    <div class="card key step" data-step="3">两个偏振片的透振方向平行，光能透过 <i>Q</i>；垂直，光不能透过 <i>Q</i>。光是一种<span class="chip">横波</span>。</div>
-  </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="polar"></div></div>
-</section>
-
-<section class="slide" data-title="偏振现象的应用" data-sid="z3">
-  <div class="left">
-    <div class="kicker">第 6 节　光的偏振　激光</div>
-    <h2 class="title">偏振现象的应用</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>自然光在玻璃、水面等表面反射时，反射光和折射光都是偏振光。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在照相机镜头前装一片偏振滤光片，让它的透振方向与反射光的偏振方向垂直，可以减弱反射光。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>观看立体电影的眼镜，是一对透振方向互相垂直的偏振片。</div></div>
+    <div class="kicker">第 3 节　动量守恒定律</div>
+    <h2 class="title">动量守恒定律的普适性</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>牛顿运动定律涉及整个过程中的力；动量守恒定律只涉及过程<span class="chip">始末两个状态</span>，与过程中力的细节无关。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在高速、微观领域，牛顿运动定律不再适用，动量守恒定律仍然正确。</div></div>
   </div>
   <div class="right" data-acc="self">
-    <div class="sgrid3">
-      <div class="sec s6 step" data-step="1"><b>1</b><div><span>反射光</span><span class="s2">玻璃、水面的反射光是偏振光</span></div></div>
-      <div class="sec s6 step" data-step="2"><b>2</b><div><span>偏振滤光片</span><span class="s2">减弱水面、玻璃表面的反射光</span></div></div>
-      <div class="sec s6 step" data-step="3"><b>3</b><div><span>立体电影</span><span class="s2">左右眼各看到一幅偏振光图像</span></div></div>
+    <div class="sgrid2">
+      <div class="sum neu"><div class="big">牛顿运动定律</div>宏观、低速</div>
+      <div class="sum acc step" data-step="2"><div class="big">动量守恒定律</div>宏观、低速<br>高速、微观</div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="激光" data-sid="l1">
-  <div class="left">
-    <div class="kicker">第 6 节　光的偏振　激光</div>
-    <h2 class="title">激光</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>普通光源发出的光，频率、相位、偏振以及传播方向各不相同。两个独立的普通光源发出的光不会发生干涉。</div></div>
-    <div class="card key step" data-step="2">激光是频率相同、相位差恒定、振动方向一致的光波，具有高度的<span class="chip">相干性</span>。</div>
-  </div>
-  <div class="right" data-acc="self">
-    <div class="sgrid3" style="margin-top:250px">
-      <div class="sec s6 step" data-step="2"><b>1</b><div><span>相干性高</span><span class="s2">光纤通信</span></div></div>
-      <div class="sec s6 step" data-step="3"><b>2</b><div><span>平行度好</span><span class="s2">精确测距</span></div></div>
-      <div class="sec s6 step" data-step="4"><b>3</b><div><span>亮度高</span><span class="s2">切割、焊接、医用“光刀”</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide blank" data-title="练习：洛埃镜实验" data-sid="ex-lloyd">
+<section class="slide blank" data-title="练习：子弹打木块" data-sid="ex-bullet">
   <div class="left" style="width:1768px">
-    <div class="kicker">复习与提高 B 组 4 · 第 115 页</div>
-    <h2 class="title">练习：洛埃镜实验</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1"><i>S</i> 为单色光源。<i>S</i> 发出的光直接照在光屏上，同时还通过平面镜反射在光屏上。光源 <i>S</i> 到平面镜的距离和到光屏的距离分别为 <i>a</i> 和 <i>l</i>，光的波长为 <i>λ</i>。写出相邻两条亮纹（或暗纹）间距离 Δ<i>x</i> 的表达式。</div><svg viewBox="0 0 660 400" style="width:660px;height:400px;flex:none;margin:-30px 0 0 60px" aria-label="洛埃镜实验装置">
-<path class="wr thick" d="M130 250H520"/><path class="gy" d="M150 256l-14 16M210 256l-14 16M270 256l-14 16M330 256l-14 16M390 256l-14 16M450 256l-14 16M510 256l-14 16"/>
-<path class="wr thick" d="M600 50V340"/>
-<path class="gy dash" d="M60 250H130M60 310L300 250"/>
-<path class="wr" d="M60 190L600 110M60 190L300 250L600 175"/><path class="ink" d="M360 146l-21 -7l3 20z"/><path class="ink" d="M196 224l-21 -15l-5 19z"/><path class="ink" d="M462 210l-22 -4l5 19z"/>
-<circle class="ink" cx="60" cy="190" r="8"/><circle class="pring" cx="60" cy="310" r="8"/>
-<text class="tx" x="60" y="164" font-size="36" font-style="italic" text-anchor="middle">S</text>
-<text class="tx" x="60" y="358" font-size="36" text-anchor="middle"><tspan font-style="italic">S</tspan>′</text>
-<path class="gy" d="M24 190V250M14 190H34M14 250H34"/><text class="tx" x="-2" y="232" font-size="34" font-style="italic">a</text>
-<path class="gy" d="M60 386H600M60 374V398M600 374V398"/><text class="tx" x="330" y="378" font-size="36" font-style="italic" text-anchor="middle">l</text>
-</svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>从平面镜反射的光，相当于 <i>S</i> 在平面镜中的虚像 <i>S</i>′ 发出的。<i>S</i> 和 <i>S</i>′ 是两个相干光源。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两个光源之间的距离　<i>d</i> = 2<i>a</i></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i> = <span class="chip"><span class="fr"><span><i>l</i></span><span>2<i>a</i></span></span><i>λ</i></span></div></div>
+    <div class="kicker">第 3 节　练习与应用 3 · 第 16 页</div>
+    <h2 class="title">练习：子弹打木块</h2>
+    <div class="lead">质量是 10 g 的子弹，以 300 m/s 的速度射入质量是 24 g、静止在光滑水平桌面上的木块。</div>
+    <div class="item"><span class="no"><b>1</b></span><div>如果子弹留在木块中，木块运动的速度是多大？<br><span class="step" data-step="1"><i>mv</i><sub>0</sub> = (<i>m</i> + <i>M</i>)<i>v</i>　　<i>v</i> = <span class="fr"><span><i>mv</i><sub>0</sub></span><span><i>m</i> + <i>M</i></span></span> = <span class="fr"><span>0.010×300</span><span>0.010 + 0.024</span></span> m/s ≈ <span class="chip">88.2 m/s</span></span></div></div>
+    <div class="item"><span class="no"><b>2</b></span><div>如果子弹把木块打穿，子弹穿过后的速度为 100 m/s，这时木块的速度又是多大？<br><span class="step" data-step="2"><i>mv</i><sub>0</sub> = <i>mv</i><sub>1</sub> + <i>Mv</i><sub>2</sub>　　<i>v</i><sub>2</sub> = <span class="fr"><span><i>m</i>(<i>v</i><sub>0</sub> − <i>v</i><sub>1</sub>)</span><span><i>M</i></span></span> = <span class="fr"><span>0.010×(300 − 100)</span><span>0.024</span></span> m/s ≈ <span class="chip">83.3 m/s</span></span></div></div>
   </div>
 </section>
 
-<section class="slide" data-title="本章小结" data-sid="sum4">
+<section class="slide blank" data-title="练习：子弹射入沙袋" data-sid="ex-sand">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 3 节　练习与应用 6 · 第 16 页</div>
+    <h2 class="title">练习：子弹射入沙袋</h2>
+    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">细线下吊着一个质量为 <i>m</i><sub>1</sub> 的静止沙袋，沙袋到细线上端悬挂点的距离为 <i>l</i>。一颗质量为 <i>m</i> 的子弹水平射入沙袋并留在沙袋中，随沙袋一起摆动。已知沙袋摆动时摆线的最大偏角是 <i>θ</i>，求子弹射入沙袋前的速度。</div><svg viewBox="0 0 500 400" style="width:425px;height:340px;flex:none;margin:-10px 20px 0 50px" aria-label="子弹射入悬挂的沙袋">
+<path class="wr thick" d="M190 26H380"/>
+<path class="wr" style="stroke-width:2.5" d="M285 30V290"/>
+<path class="gy dash" d="M285 30L440 240"/>
+<rect class="gy dash" x="-40" y="-28" width="80" height="56" rx="6" transform="translate(457 263) rotate(-36.4)"/>
+<rect class="bdy" x="245" y="290" width="80" height="56" rx="6"/><text class="tx" x="285" y="330" font-size="34" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">1</tspan></text>
+<path class="gy" d="M285 106A76 76 0 0 0 330 91"/><text class="tx" x="312" y="146" font-size="36" font-style="italic" text-anchor="middle">θ</text>
+<text class="tx" x="262" y="190" font-size="36" font-style="italic" text-anchor="middle">l</text>
+<rect class="bdy dk" x="40" y="311" width="34" height="14" rx="7"/><text class="tx" x="57" y="366" font-size="34" font-style="italic" text-anchor="middle">m</text>
+<path class="aP" d="M92 318H170"/><path class="fP" d="M190 318l-22 -10v20z"/><text class="tP" x="140" y="296" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">0</tspan></text>
+</svg></div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>射入过程时间极短，系统动量守恒　<i>mv</i><sub>0</sub> = (<i>m</i> + <i>m</i><sub>1</sub>)<i>v</i></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>一起摆动的过程机械能守恒　<span class="fr"><span>1</span><span>2</span></span>(<i>m</i> + <i>m</i><sub>1</sub>)<i>v</i><sup>2</sup> = (<i>m</i> + <i>m</i><sub>1</sub>)<i>gl</i>(1 − cos <i>θ</i>)</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>v</i><sub>0</sub> = <span class="chip"><span class="fr"><span><i>m</i> + <i>m</i><sub>1</sub></span><span><i>m</i></span></span> <span class="sq"><span class="sqs">√</span><span class="sqb">2<i>gl</i>(1 − cos <i>θ</i>)</span></span></span></div></div>
+  </div>
+</section>
+
+<!-- ========== 第 4 节　实验：验证动量守恒定律 ========== -->
+<section class="slide" data-title="实验思路" data-sid="p11">
+  <div class="left">
+    <div class="kicker">第 4 节　实验：验证动量守恒定律</div>
+    <h2 class="title">实验思路</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>两个物体碰撞时，作用时间很短，相互作用力很大，可以近似认为满足动量守恒的条件。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>测量两个物体的质量，以及碰撞前后各自的速度。</div></div>
+    <div class="card key step" data-step="3">检验碰撞前后的总动量是否相等
+      <span class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub></span></div>
+  </div>
+  <div class="right stat" data-acc="self">
+    <svg viewBox="0 0 960 600" style="height:600px;margin-top:170px">
+      <text class="tg cj" x="30" y="58" font-size="38">碰撞前</text>
+      <path class="trk" d="M20 230H940"/>
+      <rect class="bdy" x="200" y="168" width="140" height="62" rx="7"/><text class="tx" x="270" y="211" font-size="36" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">1</tspan></text>
+      <rect class="bdy" x="620" y="168" width="110" height="62" rx="7"/><text class="tx" x="675" y="211" font-size="36" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">2</tspan></text>
+      <path class="aP" d="M210 140H306"/><path class="fP" d="M330 140l-24 -10v20z"/><text class="tP" x="270" y="118" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">1</tspan></text>
+      <path class="aP" d="M650 140H684"/><path class="fP" d="M704 140l-22 -10v20z"/><text class="tP" x="675" y="118" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">2</tspan></text>
+      <g class="step" data-step="2">
+        <text class="tg cj" x="30" y="368" font-size="38">碰撞后</text>
+        <path class="trk" d="M20 540H940"/>
+        <rect class="bdy" x="330" y="478" width="140" height="62" rx="7"/><text class="tx" x="400" y="521" font-size="36" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">1</tspan></text>
+        <rect class="bdy" x="560" y="478" width="110" height="62" rx="7"/><text class="tx" x="615" y="521" font-size="36" text-anchor="middle"><tspan font-style="italic">m</tspan><tspan font-size="24" dy="8">2</tspan></text>
+        <path class="aP" d="M374 450H406"/><path class="fP" d="M426 450l-22 -10v20z"/><text class="tP" x="400" y="428" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">1</tspan><tspan dy="-8">′</tspan></text>
+        <path class="aP" d="M560 450H646"/><path class="fP" d="M670 450l-24 -10v20z"/><text class="tP" x="615" y="428" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan><tspan font-size="26" dy="8">2</tspan><tspan dy="-8">′</tspan></text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" data-title="气垫导轨上的滑块碰撞" data-sid="p12" data-tagstep="4">
+  <div class="left">
+    <div class="kicker">第 4 节　参考案例 1</div>
+    <h2 class="title">气垫导轨上的滑块碰撞</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>装上弹性碰撞架，滑块碰撞后随即分开。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>装上撞针和橡皮泥，滑块碰撞后连成一体。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>烧断细线，弹簧弹开，两个滑块由静止向相反方向运动。</div></div>
+    <div class="card key step" data-step="4">速度方向与坐标轴的方向相反时，记为<span class="chip">负值</span>。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="track"></div></div>
+</section>
+
+<section class="slide" data-title="斜槽末端的小球碰撞" data-sid="p13" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 4 节　参考案例 2</div>
+    <h2 class="title">斜槽末端的小球碰撞</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>入射小球每次从斜槽上同一位置滚下，在槽的末端与被碰小球碰撞。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两球下落高度相同，飞行时间相同，速度之比等于<span class="chip">水平距离之比</span>。</div></div>
+    <div class="card key step" data-step="3"><span class="eq"><i>m</i><sub>1</sub>·<i>OP</i> = <i>m</i><sub>1</sub>·<i>OM</i> + <i>m</i><sub>2</sub>·<i>ON</i></span></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="ramp"></div></div>
+</section>
+
+<!-- ========== 第 5 节　弹性碰撞和非弹性碰撞 ========== -->
+<section class="slide" data-title="弹性碰撞和非弹性碰撞" data-sid="p14" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
+    <h2 class="title">弹性碰撞和非弹性碰撞</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>碰撞前后系统的动能不变，叫作<span class="chip">弹性碰撞</span>。钢球、玻璃球的碰撞可以看作弹性碰撞。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>碰撞后系统的动能减少，叫作<span class="chip">非弹性碰撞</span>。橡皮泥球之间的碰撞是非弹性碰撞。</div></div>
+    <div class="card key step" data-step="3">两类碰撞中，系统的动量都守恒。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="ecol"></div></div>
+</section>
+
+<section class="slide blank" data-title="例题：碰撞后粘在一起" data-sid="ex-stick">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 5 节　例题 · 第 22 页</div>
+    <h2 class="title">例题：碰撞后粘在一起</h2>
+    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">在光滑水平面上，两个物体的质量都是 <i>m</i>，碰撞前一个物体静止，另一个以速度 <i>v</i> 向它撞去。碰撞后两个物体粘在一起，成为一个质量为 2<i>m</i> 的物体，以一定速度继续前进。碰撞后该系统的总动能是否会有损失？</div><svg viewBox="0 0 560 330" style="width:476px;height:280px;flex:none;margin:0 20px 0 50px" aria-label="两个物体碰撞前后">
+<path class="trk" d="M20 130H540"/>
+<rect class="bdy" x="70" y="70" width="100" height="60" rx="6"/><text class="tx" x="120" y="112" font-size="36" font-style="italic" text-anchor="middle">m</text>
+<rect class="bdy" x="340" y="70" width="100" height="60" rx="6"/><text class="tx" x="390" y="112" font-size="36" font-style="italic" text-anchor="middle">m</text>
+<path class="aP" d="M186 100H256"/><path class="fP" d="M278 100l-24 -10v20z"/><text class="tP" x="230" y="78" font-size="38" font-style="italic" text-anchor="middle">v</text>
+<path class="trk" d="M20 300H540"/>
+<rect class="bdy" x="200" y="240" width="200" height="60" rx="6"/><text class="tx" x="300" y="282" font-size="36" text-anchor="middle">2<tspan font-style="italic">m</tspan></text>
+<path class="aP" d="M416 270H448"/><path class="fP" d="M468 270l-22 -10v20z"/><text class="tP" x="446" y="248" font-size="38" text-anchor="middle"><tspan font-style="italic">v</tspan>′</text>
+</svg></div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>根据动量守恒定律　2<i>mv</i>′ = <i>mv</i>　　<i>v</i>′ = <span class="fr"><span>1</span><span>2</span></span><i>v</i></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>碰撞前的总动能　<i>E</i><sub>k</sub> = <span class="fr"><span>1</span><span>2</span></span><i>mv</i><sup>2</sup></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>碰撞后的总动能　<i>E</i><sub>k</sub>′ = <span class="fr"><span>1</span><span>2</span></span>(2<i>m</i>)<i>v</i>′<sup>2</sup> = <span class="chip"><span class="fr"><span>1</span><span>2</span></span><i>E</i><sub>k</sub></span>，总动能减少了。</div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="弹性碰撞的实例分析" data-sid="p15" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
+    <h2 class="title">弹性碰撞的实例分析</h2>
+    <p class="lead">物体 <i>m</i><sub>1</sub> 以速度 <i>v</i><sub>1</sub> 与静止的物体 <i>m</i><sub>2</sub> 发生弹性正碰。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>动量守恒
+      <span class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ = <i>m</i><sub>1</sub><i>v</i><sub>1</sub></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>没有动能损失
+      <span class="eq"><span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′<sup>2</sup> + <span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>2</sub><i>v</i><sub>2</sub>′<sup>2</sup> = <span class="fr"><span>1</span><span>2</span></span><i>m</i><sub>1</sub><i>v</i><sub>1</sub><sup>2</sup></span></div></div>
+    <div class="card key step" data-step="3"><span class="eq"><i>v</i><sub>1</sub>′ = <span class="fr"><span><i>m</i><sub>1</sub> − <i>m</i><sub>2</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ = <span class="fr"><span>2<i>m</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub></span></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="ratio"></div></div>
+</section>
+
+<section class="slide" data-title="质量不同，结果不同" data-sid="p16" data-tagstep="1">
+  <div class="left">
+    <div class="kicker">第 5 节　弹性碰撞和非弹性碰撞</div>
+    <h2 class="title">质量不同，结果不同</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>m</i><sub>1</sub> = <i>m</i><sub>2</sub>　两物体<span class="chip">交换速度</span>
+      <span class="eq"><i>v</i><sub>1</sub>′ = 0　　<i>v</i><sub>2</sub>′ = <i>v</i><sub>1</sub></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>m</i><sub>1</sub> ≫ <i>m</i><sub>2</sub>　第一个物体的速度几乎不变
+      <span class="eq"><i>v</i><sub>1</sub>′ ≈ <i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ ≈ 2<i>v</i><sub>1</sub></span></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>m</i><sub>1</sub> ≪ <i>m</i><sub>2</sub>　第一个物体以原来的速率弹回
+      <span class="eq"><i>v</i><sub>1</sub>′ ≈ −<i>v</i><sub>1</sub>　　<i>v</i><sub>2</sub>′ ≈ 0</span></div></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="ratio"></div></div>
+</section>
+
+<section class="slide" data-title="练习：B 球的速度" data-sid="ex-range" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 5 节　练习与应用 5 · 第 24 页</div>
+    <h2 class="title">练习：B 球的速度</h2>
+    <p class="lead">质量为 <i>m</i>、速度为 <i>v</i> 的 A 球，跟质量为 3<i>m</i> 的静止 B 球发生正碰。碰撞后 B 球的速度可能是 0.6<i>v</i> 吗？可能是 0.4<i>v</i> 吗？</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>动量守恒
+      <span class="eq"><i>mv</i> = <i>mv</i><sub>A</sub> + 3<i>mv</i><sub>B</sub></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>碰撞后的总动能不会增加；A 球不会穿过 B 球。</div></div>
+    <div class="card key step" data-step="3">0.25<i>v</i> ≤ <i>v</i><sub>B</sub> ≤ 0.5<i>v</i><br>0.4<i>v</i> <span class="chip">可能</span>，0.6<i>v</i> <span class="chip">不可能</span>。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="poss"></div></div>
+</section>
+
+<section class="slide blank" data-title="练习：中子的发现" data-sid="ex-neutron">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 5 节　练习与应用 4 · 第 24 页</div>
+    <h2 class="title">练习：中子的发现</h2>
+    <div class="lead">一种未知粒子跟静止的氢原子核正碰，测出碰撞后氢原子核的速度是 3.3×10<sup>7</sup> m/s。该未知粒子跟静止的氮原子核正碰时，测出碰撞后氮原子核的速度是 4.4×10<sup>6</sup> m/s。已知氢原子核的质量是 <i>m</i><sub>H</sub>，氮原子核的质量是 14<i>m</i><sub>H</sub>，上述碰撞都是弹性碰撞，求未知粒子的质量。</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>未知粒子质量为 <i>m</i>、速度为 <i>v</i>，弹性正碰　<i>v</i><sub>H</sub> = <span class="fr"><span>2<i>m</i></span><span><i>m</i> + <i>m</i><sub>H</sub></span></span><i>v</i>　　<i>v</i><sub>N</sub> = <span class="fr"><span>2<i>m</i></span><span><i>m</i> + 14<i>m</i><sub>H</sub></span></span><i>v</i></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两式相比　<span class="fr"><span><i>v</i><sub>H</sub></span><span><i>v</i><sub>N</sub></span></span> = <span class="fr"><span><i>m</i> + 14<i>m</i><sub>H</sub></span><span><i>m</i> + <i>m</i><sub>H</sub></span></span> = <span class="fr"><span>3.3×10<sup>7</sup></span><span>4.4×10<sup>6</sup></span></span> = 7.5</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip"><i>m</i> = <i>m</i><sub>H</sub></span>　　查德威克由此发现了中子。</div></div>
+  </div>
+</section>
+
+<!-- ========== 第 6 节　反冲现象　火箭 ========== -->
+<section class="slide" data-title="反冲现象" data-sid="p17" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">第 6 节　反冲现象　火箭</div>
+    <h2 class="title">反冲现象</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>射击前，炮弹静止在炮筒中，它们的总动量为 0。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>炮弹射出后向前运动，炮身必将向后运动
+      <span class="eq"><i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> = 0</span></div></div>
+    <div class="card key step" data-step="3">炮身的这种后退运动叫作<span class="chip">反冲</span>。炮身的质量远大于炮弹的质量，所以向后的速度很小。</div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="recoil"></div></div>
+</section>
+
+<section class="slide" data-title="火箭" data-sid="p18" data-tagstep="2">
+  <div class="left">
+    <div class="kicker">第 6 节　反冲现象　火箭</div>
+    <h2 class="title">火箭</h2>
+    <p class="lead">以喷气前的火箭为参考系：极短时间内喷出质量为 Δ<i>m</i> 的燃气，速度为 <i>u</i>；喷气后火箭的质量为 <i>m</i>。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>喷气前后的总动量都为 0
+      <span class="eq"><i>m</i>Δ<i>v</i> + Δ<i>mu</i> = 0</span></div></div>
+    <div class="card key step" data-step="2"><span class="eq"><span class="chip">Δ<i>v</i> = −<span class="fr"><span>Δ<i>m</i></span><span><i>m</i></span></span><i>u</i></span></span></div>
+    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>喷气速度越大，喷出物质的质量与火箭质量之比越大，火箭获得的速度越大。</div></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="rocket"></div></div>
+</section>
+
+<section class="slide blank" data-title="练习：航天员返回飞船" data-sid="ex-astro">
+  <div class="left" style="width:1768px">
+    <div class="kicker">第 6 节　练习与应用 2 · 第 28 页</div>
+    <h2 class="title">练习：航天员返回飞船</h2>
+    <div class="lead">一个连同装备共有 100 kg 的航天员，脱离宇宙飞船后，在离飞船 45 m 的位置与飞船处于相对静止的状态。装备中有一个高压气源，能以 50 m/s 的速度喷出气体。航天员为了能在 10 min 内返回飞船，他需要在开始返回的瞬间一次性向后喷出多少气体？</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>返回飞船所需的最小速度　<i>v</i> = <span class="fr"><span>45 m</span><span>600 s</span></span> = 0.075 m/s</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>喷气前总动量为 0，喷气过程动量守恒，取大小　(<i>M</i> − Δ<i>m</i>)<i>v</i> = Δ<i>mu</i></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>Δ<i>m</i> = <span class="fr"><span><i>Mv</i></span><span><i>u</i> + <i>v</i></span></span> = <span class="fr"><span>100×0.075</span><span>50 + 0.075</span></span> kg ≈ <span class="chip">0.15 kg</span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="练习：人在船上行走" data-sid="ex-boat" data-tagstep="3">
+  <div class="left">
+    <div class="kicker">复习与提高 B 组 5 · 第 30 页</div>
+    <h2 class="title">练习：人在船上行走</h2>
+    <p class="lead">长为 <i>l</i>、质量为 <i>m</i> 的小船停在静水中，质量为 <i>m</i>′ 的人从静止开始从船头走到船尾。不计水的阻力，求船和人对地面位移的大小。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>人和船的总动量始终为 0，任一时刻
+      <span class="eq"><i>m</i>′<i>v</i><sub>人</sub> = <i>mv</i><sub>船</sub></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="eq"><i>m</i>′<i>x</i><sub>人</sub> = <i>mx</i><sub>船</sub>　　<i>x</i><sub>人</sub> + <i>x</i><sub>船</sub> = <i>l</i></span></div></div>
+    <div class="card key step" data-step="3"><span class="eq"><i>x</i><sub>船</sub> = <span class="fr"><span><i>m</i>′</span><span><i>m</i> + <i>m</i>′</span></span><i>l</i>　　<i>x</i><sub>人</sub> = <span class="fr"><span><i>m</i></span><span><i>m</i> + <i>m</i>′</span></span><i>l</i></span></div>
+  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="boat"></div></div>
+</section>
+
+<!-- ========== 小结 ========== -->
+<section class="slide" data-title="本章小结" data-sid="p19">
   <div class="left">
     <div class="kicker">本章小结</div>
-    <h2 class="title">光怎样传播，光是什么</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="chip">传播</span>　折射定律、全反射</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="chip">波</span>　干涉和衍射说明光是一种波。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip">横波</span>　偏振现象说明光是横波。</div></div>
+    <h2 class="title">从一个物体到一个系统</h2>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><span class="chip">动量定理</span>　一个物体<br>合力的冲量等于动量的变化量。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><span class="chip">动量守恒定律</span>　一个系统<br>外力的矢量和为 0，总动量保持不变。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip">碰撞</span>　动量守恒<br>动能不变，或者减少。</div></div>
   </div>
-  <div class="right sumtight" data-acc="self">
-    <div class="sec s6"><b>1</b><div><span>光的折射</span><span class="s2"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></div></div>
-    <div class="sec s6"><b>2</b><div><span>全反射</span><span class="s2">sin <i>C</i> = <span class="fr"><span>1</span><span><i>n</i></span></span></span></div></div>
-    <div class="sec s6"><b>3</b><div><span>光的干涉</span><span class="s2">Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></span></div></div>
-    <div class="sec s6"><b>4</b><div><span>用双缝干涉测量光的波长</span><span class="s2"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i></span></div></div>
-    <div class="sec s6"><b>5</b><div><span>光的衍射</span><span class="s2">缝越窄，衍射越明显</span></div></div>
-    <div class="sec s6"><b>6</b><div><span>光的偏振　激光</span><span class="s2">光是横波</span></div></div>
+  <div class="right" data-acc="self">
+    <div class="sec s6"><b>1</b><div><span>动量</span><span class="s2"><i>p</i> = <i>mv</i></span></div></div>
+    <div class="sec s6"><b>2</b><div><span>动量定理</span><span class="s2"><i>F</i>Δ<i>t</i> = <i>p</i>′ − <i>p</i></span></div></div>
+    <div class="sec s6"><b>3</b><div><span>动量守恒定律</span><span class="s2"><i>m</i><sub>1</sub><i>v</i><sub>1</sub>′ + <i>m</i><sub>2</sub><i>v</i><sub>2</sub>′ = <i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub></span></div></div>
+    <div class="sec s6"><b>4</b><div><span>实验：验证动量守恒定律</span><span class="s2">气垫导轨　斜槽</span></div></div>
+    <div class="sec s6"><b>5</b><div><span>弹性碰撞和非弹性碰撞</span><span class="s2">动能不变　动能减少</span></div></div>
+    <div class="sec s6"><b>6</b><div><span>反冲现象　火箭</span><span class="s2">Δ<i>v</i> = −<span class="fr"><span>Δ<i>m</i></span><span><i>m</i></span></span><i>u</i></span></div></div>
   </div>
 </section>
 
@@ -2975,222 +2935,314 @@ function activity(L){return {
 return {mount:makeLab,activity:activity,update:updateLab,setX:setX,setTab:setTab,setTags:setTags,hideRow:hideRow,stop:stopSweep,start:startSweep};
 };
 
-Courseware.chapters["sc3.4-light"]=function(api){
+Courseware.chapters["sc1.1-momentum-conservation"]=function(api){
 'use strict';
 var {$,$$,go,indexOf,fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx,numTxt,f0,plot}=api;
 /* ================= 通用工具 ================= */
 /* ================= 函数图像 ================= */
 
-/* ================= 通用绘图 ================= */
-var PI2=2*Math.PI,RS='<span class="rsi">↺</span> 复位';
-function f3(v){return v.toFixed(3);}
+/* ================= 方向语义：沿坐标轴正方向为红，负方向为蓝 ================= */
+function sgn(v){return v>1e-9?'P':v<-1e-9?'M':'Z';}
 function su(s,cj){return '<tspan font-size="68%" dy="10"'+(cj?' class="cj"':'')+'>'+s+'</tspan><tspan dy="-10">​</tspan>';}
 function sb(b,s,cj){return it(b)+su(s,cj);}
-function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
-/* 箭头：c 取 P（正方向，红）/ M（负方向，蓝）/ Z（灰）/ A（本页重点色） */
-function arr(x1,y1,x2,y2,c,lab,o){o=o||{};var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy);if(l<3) return '';
-  var hs=Math.min(o.hs||15,l*.5),ux=dx/l,uy=dy/l,A=c==='A';
-  return '<path class="'+(A?'acs':'a'+c)+'" style="stroke-width:'+(o.w||6)+'" d="M'+n1(x1)+' '+n1(y1)+'L'+n1(x2-ux*hs*1.3)+' '+n1(y2-uy*hs*1.3)+'"/>'+
-    ah(x2-ux*hs,y2-uy*hs,Math.atan2(dy,dx)*180/Math.PI,hs,A?'acf':'f'+c)+(lab?tx((x1+x2)/2+(o.lx||0),(y1+y2)/2+(o.ly||0),lab,A?'tA':'t'+c,o.fs||38):'');}
-function pth(fn,a,b,X,Y,n){var d='',i,u;n=n||120;for(i=0;i<=n;i++){u=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(u))+' '+n1(Y(fn(u)));}return d;}
-function dash(d){return '<path class="gy dash" d="'+d+'"/>';}
-function dot(x,y,r,c){return '<circle class="'+(c||'ink')+'" cx="'+n1(x)+'" cy="'+n1(y)+'" r="'+(r||8)+'"/>';}
-function dim(x1,x2,y,lab,lc,tc){return '<path class="'+(lc||'gy')+'" d="M'+n1(x1)+' '+(y-11)+'v22M'+n1(x2)+' '+(y-11)+'v22M'+n1(x1)+' '+y+'H'+n1(x2)+'"/>'+tx((x1+x2)/2,y-16,lab,tc||'tx',38);}
-/* ================= 光：通用绘图 ================= */
-var D2R=Math.PI/180;
-function th(s){return '<i>θ</i><sub>'+s+'</sub>';}
-/* 光线：c 取 I（墨色）/ A（本页重点色）/ G（灰） */
-function ray(x0,y0,x1,y1,c,o){o=o||{};var k=o.at||.55,cl=c==='A'?'acl':c==='G'?'gy':'wr',hc=c==='A'?'acf':c==='G'?'fZ':'ink';
-  return '<g'+(o.op!==undefined?' style="opacity:'+o.op.toFixed(2)+'"':'')+'><path class="'+cl+'" d="M'+n1(x0)+' '+n1(y0)+'L'+n1(x1)+' '+n1(y1)+'"/>'+(o.noh?'':ah(x0+(x1-x0)*k,y0+(y1-y0)*k,Math.atan2(y1-y0,x1-x0)*180/Math.PI,o.hs||14,hc))+'</g>';}
-/* 圆弧：d0、d1 为屏幕方向角（弧度），画劣弧 */
-function arcA(cx,cy,r,d0,d1,cls){var dd=((d1-d0)%PI2+PI2)%PI2;return '<path class="'+(cls||'gy')+'" d="M'+n1(cx+r*Math.cos(d0))+' '+n1(cy+r*Math.sin(d0))+'A'+r+' '+r+' 0 0 '+(dd<Math.PI?1:0)+' '+n1(cx+r*Math.cos(d1))+' '+n1(cy+r*Math.sin(d1))+'"/>';}
-function wedge(cx,cy,r,d0,d1){return '<path class="hit" d="M'+cx+' '+cy+'L'+n1(cx+r*Math.cos(d0))+' '+n1(cy+r*Math.sin(d0))+'L'+n1(cx+r*Math.cos(d1))+' '+n1(cy+r*Math.sin(d1))+'Z"/>';}
-var UP=-Math.PI/2,DN=Math.PI/2;
-/* 波长（nm）对应的颜色 */
-function wl(l){var r=0,g=0,b=0,f;
-  if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;
-  f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;
-  return 'rgb('+[r,g,b].map(function(v){return Math.round(255*Math.pow(Math.max(0,v*f),.8));}).join(',')+')';}
-/* 屏上的光强分布：暗底 + 竖条 */
-function strip(x0,x1,y,h,fn,col,w){var s='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="'+h+'" fill="#0b0d10"/>',x,v;w=w||3;
-  for(x=x0;x<x1;x+=w){v=fn(x+w/2);if(v>.012) s+='<rect x="'+x+'" y="'+y+'" width="'+(w+.6)+'" height="'+h+'" fill="'+(typeof col==='function'?col(x+w/2):col)+'"'+(typeof col==='function'?'':' opacity="'+Math.min(1,v).toFixed(3)+'"')+'/>';}
+function vec(x,y,len,lab,o){o=o||{};var a=Math.abs(len),d=len<0?-1:1,c=sgn(len),hs=Math.min(o.hs||15,a*.5),s='';
+  if(a<2) return '';
+  s+='<path class="a'+c+'" style="stroke-width:'+(o.w||6)+'" d="M'+n1(x)+' '+n1(y)+'H'+n1(x+len-d*hs*1.3)+'"/>'+ah(x+len-d*hs,y,d>0?0:180,hs,'f'+c);
+  if(lab) s+=tx(x+len/2+(o.lx||0),y+(o.ly||-20),lab,'t'+c,o.fs||38);
   return s;}
-function ruler(x0,pxmm,n,y,step){var s='<path class="gy" d="M'+x0+' '+y+'H'+(x0+n*pxmm)+'"/>',i,d='';
-  for(i=0;i<=n;i++) d+='M'+n1(x0+i*pxmm)+' '+y+'v'+(i%step?8:16);
-  s+='<path class="gy" d="'+d+'"/>';for(i=0;i<=n;i+=step) s+=tx(x0+i*pxmm,y+48,i,'tg',30);
-  return s+tx(x0+n*pxmm+52,y+48,'mm','tg',30);}
+function cvec(cx,y,len,lab,o){return vec(cx-len/2,y,len,lab,o);}
+function xaxis(y,x0,x1){return '<path class="wr" style="stroke-width:3" d="M'+x0+' '+y+'H'+x1+'"/>'+ah(x1+8,y,0,12,'ink')+tx(x1+36,y+12,it('x'),'tx',38);}
+function spring(x0,x1,y){var d='M'+n1(x0)+' '+y,k,L=x1-x0;for(k=0;k<10;k++) d+='L'+n1(x0+L*(k+.5)/10)+' '+(y+(k%2?11:-11));return '<path class="wr" style="stroke-width:3" d="'+d+'L'+n1(x1)+' '+y+'"/>';}
+function cart(cx,ty,hw,lab,key,wh){var top=ty-(wh?24:0)-62,s='<g class="el" data-el="'+key+'"><rect class="bdy" x="'+n1(cx-hw)+'" y="'+top+'" width="'+n1(2*hw)+'" height="62" rx="7"/>';
+  if(wh) s+='<circle class="whl" cx="'+n1(cx-hw*.55)+'" cy="'+(ty-14)+'" r="12.5"/><circle class="whl" cx="'+n1(cx+hw*.55)+'" cy="'+(ty-14)+'" r="12.5"/>';
+  return s+tx(cx,top+43,lab,'tx',36)+'</g>';}
 
+/* ================= 一维两物体相互作用：碰撞（弹性 / 粘连）与弹开 ================= */
+var CAPS=['碰撞前','碰撞中','碰撞后'],PU=it('p')+' / (kg·m/s)',TX={min:0,max:4,step:0.02,def:0,dec:2,name:'<i>t</i>',unit:'s',time:1,big:10};
+function tbFit(P){
+  var M=P.m1+P.m2,du=P.u1-P.u2,e=P.mode==='st'?0:1,T=P.T=P.T||4,tc=P.tc=P.tc||(P.mode==='bu'?0.6:1.4),ta=T-tc,k,lo,hi,x0=40,x1=920,b0,dv;
+  if(P.mode==='bu'){P.v1=P.u1-P.J/P.m1;P.v2=P.u2+P.J/P.m2;}
+  else if(P.w1!=null){P.v1=P.w1;P.v2=P.w2;}
+  else{P.v1=(P.m1*P.u1+P.m2*P.u2-P.m2*e*du)/M;P.v2=(P.m1*P.u1+P.m2*P.u2+P.m1*e*du)/M;}
+  P.b=P.mode==='st'?30:36;b0=P.b0=P.mode==='bu'?8:P.b;
+  for(k=P.kmax||400;k>2;k*=.97){
+    lo=Math.max(x0+b0+2*P.h1+k*P.u1*tc,x0+b0+2*P.h1-k*P.v1*ta,x0+k*P.u2*tc,x0-k*P.v2*ta);
+    hi=Math.min(x1+b0+k*P.u1*tc,x1+b0-k*P.v1*ta,x1-2*P.h2+k*P.u2*tc,x1-2*P.h2-k*P.v2*ta);
+    if(lo<=hi) break;}
+  P.k=k;P.c=(lo+hi)/2;
+  dv=P.mode==='bu'?P.J*(1/P.m1+1/P.m2):du;
+  P.tau=Math.min(ta*.8,(P.mode==='bu'?2*(P.b-b0):P.mode==='st'?2*P.b:1.8*P.b)/(k*dv));
+  return P;}
+function tbKin(P,t){
+  var tc=P.tc,ta=P.tau,s=(t-tc)/ta,g,G,ph;
+  if(s<=0){g=0;G=0;ph=0;}else if(s>=1){g=1;G=t-tc-ta/2;ph=2;}else{g=(1-Math.cos(Math.PI*s))/2;G=ta*(s/2-Math.sin(Math.PI*s)/(2*Math.PI));ph=1;}
+  return {ph:ph,f:ph===1?Math.sin(Math.PI*s):0,v1:P.u1+(P.v1-P.u1)*g,v2:P.u2+(P.v2-P.u2)*g,
+    x1:P.c-P.b0-P.h1+P.k*(P.u1*(t-tc)+(P.v1-P.u1)*G),x2:P.c+P.h2+P.k*(P.u2*(t-tc)+(P.v2-P.u2)*G)};}
+function tbDraw(P,K,o){
+  var ty=262,wh=o.wh!==false,top=ty-(wh?24:0)-62,mid=top+31,xa=K.x1+P.h1,xb=K.x2-P.h2,ay=top-28,s='<path class="trk" d="M20 '+ty+'H940"/>';
+  if(o.axis) s+=xaxis(ty+56,60,866)+tx(60,ty+104,it('O'),'tx',38);
+  if(P.mode==='st') s+='<path class="wr" d="M'+n1(xa)+' '+mid+'H'+n1(xb)+'"/>';
+  else s+=spring(xa,Math.min(xa+P.b,xb),mid);
+  if(o.cord&&K.ph===0) s+='<path class="gy" d="M'+n1(xa-6)+' '+(top+12)+'H'+n1(xb+6)+'"/>';
+  s+=cart(K.x1,ty,P.h1,o.n1,o.k1,wh)+cart(K.x2,ty,P.h2,o.n2,o.k2,wh);
+  var p=o.arr==='p',qm=Math.max(Math.abs(P.u1*(p?P.m1:1)),Math.abs(P.v1*(p?P.m1:1)),Math.abs(P.u2*(p?P.m2:1)),Math.abs(P.v2*(p?P.m2:1)))||1,ka=100/qm;
+  if(o.joint&&K.ph===2) s+=cvec((K.x1+K.x2)/2,ay,K.v1*ka,o.lab(2,K));
+  else s+=cvec(K.x1,ay,K.v1*(p?P.m1:1)*ka,o.lab(0,K))+cvec(K.x2,ay,K.v2*(p?P.m2:1)*ka,o.lab(1,K));
+  if(o.force&&K.f>0.02){var fl=96*K.f,d1=P.v1<P.u1?-1:1;s+=cvec(K.x1,ty+44,d1*fl,o.f1,{ly:54})+cvec(K.x2,ty+44,-d1*fl,o.f2,{ly:54});}
+  if(o.caps) s+=tx(30,58,o.caps[K.ph],o.capc||'tg cj',38,'start');
+  if(o.cap2) s+=tx(30,ty+122,o.cap2(K),'tx',38,'start');
+  return s;}
+function tbT(L){return L.c.x&&L.c.x.time?L.x:(L.st.t||0);}
+function playAct(L,k){stopSweep(L);L.st.t=0;L.st.run=k==='reset'?0:1;updateLab(L,'btn');}
+function playTick(L,dt,T){if(!L.st.run) return;L.st.t=(L.st.t||0)+dt;if(L.st.t>=T){L.st.t=T;L.st.run=0;}updateLab(L,'slide');}
+function tbLab(o){
+  var c=Object.assign({h:420,tag:'揭晓规律'},o);
+  function PK(L){if(o.sync) o.sync(L);var P=o.P(L);P.T=o.T||4;tbFit(P);return [P,tbKin(P,tbT(L))];}
+  c.calc=function(L){var a=PK(L);return o.vals(a[0],a[1],L);};
+  c.svg=function(L){var a=PK(L);return tbDraw(a[0],a[1],o.draw(L,a[0],a[1]));};
+  if(!o.x){c.act=o.act||playAct;c.tick=function(L,dt){playTick(L,dt,o.T||4);};}
+  return c;}
+function vlab(i,K,j){return K.ph===1?'':i===2?it('v')+(j||''):sb('v',i+1)+(K.ph===2?'′':'');}
+function mvlab(a,b){return function(i,K){var n=i?b:a;return K.ph===1?'':it('m')+su(n)+it('v')+su(n)+(K.ph===2?'′':'');};}
 var LABS={};
 
-/* ---- 4.1 折射定律 / 折射率 ---- */
-function refrLab(byN){var c={h:500,tag:'揭晓规律',
-  calc:function(L){var n=byN?L.x:L.p.n,a=byN?L.p.t1:L.x,b=Math.asin(Math.sin(a*D2R)/n)/D2R;return {n:n,t1:a,t2:b,k:Math.sin(a*D2R)/Math.sin(b*D2R),v:3/n};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,cx=480,cy=250,R=225,s;
-    s='<rect class="sh" x="20" y="'+cy+'" width="920" height="240"/><path class="gy" d="M20 '+cy+'H940"/>'+dash('M'+cx+' 16V486')+tx(40,60,byN?'真空':'空气','tg cj',34,'start')+tx(40,466,'介质','tg cj',34,'start');
-    s+=ray(cx-R*Math.sin(a),cy-R*Math.cos(a),cx,cy,'I')+ray(cx,cy,cx+R*Math.sin(a),cy-R*Math.cos(a),'G',{op:.55})+ray(cx,cy,cx+R*Math.sin(b),cy+R*Math.cos(b),'A');
-    s+='<g class="el" data-el="t1">'+arcA(cx,cy,74,UP,UP-a)+wedge(cx,cy,100,UP,UP-a)+'</g>'+tx(cx-118*Math.sin(a<.75?a+.3:a/2)-8,cy-118*Math.cos(a<.75?a+.3:a/2)+10,sb('θ','1'),'tx',36);
-    return s+'<g class="el" data-el="t2">'+arcA(cx,cy,74,DN,DN-b,'acl')+wedge(cx,cy,100,DN,DN-b)+'</g>'+tx(cx+124*Math.sin(b<.75?b+.3:b/2)+10,cy+124*Math.cos(b<.75?b+.3:b/2)+14,sb('θ','2'),'tA',36);}};
-  if(byN){c.x={min:1,max:2.5,step:0.01,def:1.33,dec:2,name:'<i>n</i>',unit:'',big:10};c.p={t1:60};c.defs=[['t1',th(1),'°',20,80,10]];c.graph=['t2','v'];c.xl=it('n');
-    c.yl={t2:sb('θ','2')+' / °',v:it('v')+' / (10<tspan font-size="68%" dy="-14">8</tspan><tspan dy="14"> m/s)</tspan>'};
-    c.rows=[{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',rel:'<i>n</i> 越大越小',f:f1},{k:'v',name:'光速 <i>v</i> / (10<sup>8</sup> m/s)',gt:'介质中的光速',cls:'acc',rel:FR('<i>c</i>','<i>n</i>'),f:f2}];}
-  else{c.x={min:5,max:85,step:1,def:45,dec:0,name:th(1),unit:'°',big:5};c.p={n:1.33};c.defs=[['n','<i>n</i>','',1.2,2.4,0.1]];c.graph=['t2'];c.xl=sb('θ','1')+' / °';c.yl={t2:sb('θ','2')+' / °'};
-    c.rows=[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',f:f1},{k:'k',name:'sin '+th(1)+' / sin '+th(2),cls:'acc',rel:'不变',f:f2}];}
-  return c;}
-LABS.refr=refrLab(0);LABS.nidx=refrLab(1);
+/* ---- 1.1 两个摆球的碰撞 ---- */
+LABS.pend={h:560,tabs:[['eq','质量相等'],['big','C 球质量较大']],btns:[{k:'go',label:'▶ 释放',act:1}],
+  reset:function(L){var s=L.st;s.tab=L.tab;s.a=-0.61;s.wa=0;s.b=0;s.wb=0;s.ph=0;s.run=0;s.fa=0;s.fb=1;},
+  init:function(L){this.reset(L);},
+  act:function(L){this.reset(L);L.st.run=1;updateLab(L,'btn');},
+  tick:function(L,dt){var s=L.st,n,h=dt/8,r,w;if(!s.run) return;
+    for(n=0;n<8;n++){
+      if(!s.fa){s.wa-=9*Math.sin(s.a)*h;s.a+=s.wa*h;}
+      if(!s.fb){s.wb-=9*Math.sin(s.b)*h;s.b+=s.wb*h;}
+      if(s.ph===0&&s.a>=0){r=L.tab==='big'?2:1;w=s.wa;s.a=0;s.wa=(r-1)/(r+1)*w;s.wb=2*r/(r+1)*w;s.fb=0;s.ph=1;if(s.wa<1e-6){s.wa=0;s.fa=1;}}
+      else if(s.ph===1){if(!s.fa&&s.wa<=0) s.fa=1;if(!s.fb&&s.wb<=0) s.fb=1;}}
+    if(s.fa&&s.fb) s.run=0;updateLab(L,'drag');},
+  svg:function(L){var s=L.st;if(s.tab!==L.tab) this.reset(L);
+    var l=400,px=444,py=50,r=36,big=L.tab==='big',o='<path class="wr thick" d="M300 '+py+'H660"/><path class="gy dash" d="M120 '+n1(py+l*Math.cos(0.61))+'H880"/>';
+    function ball(ox,a,lab,dk){var x=ox+l*Math.sin(a),y=py+l*Math.cos(a);
+      return '<path class="wr" style="stroke-width:2.5" d="M'+ox+' '+py+'L'+n1(x)+' '+n1(y)+'"/><circle class="bdy'+(dk?' dk':'')+'" cx="'+n1(x)+'" cy="'+n1(y)+'" r="'+r+'"/>'+tx(x,y+13,lab,dk?'tpp':'tx',38);}
+    return o+ball(px,s.a,big?'C':'A',big)+ball(px+2*r,s.b,'B');}};
 
-/* ---- 4.1 测量玻璃的折射率 ---- */
-LABS.slab={h:500,x:{min:10,max:70,step:1,def:45,dec:0,name:th(1),unit:'°',big:5},tag:'揭晓规律',
-  rows:[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',f:f1},{k:'k',name:'sin '+th(1)+' / sin '+th(2),cls:'acc',rel:'<i>n</i>',f:f2}],
-  calc:function(L){var b=Math.asin(Math.sin(L.x*D2R)/1.5)/D2R;return {t1:L.x,t2:b,k:1.5};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,ox=400,y1=170,y2=350,px=ox+180*Math.tan(b),sa=Math.sin(a),ca=Math.cos(a),s;
-    function pin(x,y,n,k){return dot(x,y,8)+tx(x+k*34*ca,y-k*34*sa+12,it(n),'tx',36);}
-    s='<rect class="acb" x="150" y="'+y1+'" width="700" height="180"/>'+tx(170,y1-14,it('a'),'tg',34,'start')+tx(170,y2+40,it('a')+'′','tg',34,'start')+dash('M'+ox+' 20V'+(y2+60));
-    s+=ray(ox-175*sa,y1-175*ca,ox,y1,'I',{at:.3})+ray(ox,y1,px,y2,'A')+ray(px,y2,px+150*sa,y2+150*ca,'I',{at:.75})+dash('M'+ox+' '+y1+'L'+n1(ox+310*sa)+' '+n1(y1+310*ca));
-    s+=pin(ox-150*sa,y1-150*ca,'A',-1)+pin(ox-70*sa,y1-70*ca,'B',-1)+pin(px+50*sa,y2+50*ca,'C',1)+pin(px+125*sa,y2+125*ca,'D',1);
-    s+=tx(ox+26,y1-14,it('O'),'tx',36)+tx(px-30,y2+42,it('O')+'′','tx',36);
-    s+='<g class="el" data-el="t1">'+arcA(ox,y1,56,UP,UP-a)+wedge(ox,y1,80,UP,UP-a)+'</g><g class="el" data-el="t2">'+arcA(ox,y1,70,DN,DN-b,'acl')+wedge(ox,y1,90,DN,DN-b)+'</g>';
+/* ---- 1.1 两辆小车的碰撞数据（教材表格） ---- */
+var SEEK=[[0.519,0.519,0.628,0.307],[0.519,0.718,0.656,0.265],[0.718,0.519,0.572,0.321]];
+LABS.seek=tbLab({tabs:[['0','第 1 次'],['1','第 2 次'],['2','第 3 次']],btns:[{k:'go',label:'▶ 碰撞',act:1}],cw:[190,200],
+  rows:[{k:'pa',name:'碰前 <i>m</i><sub>1</sub><i>v</i> / (kg·m/s)',cls:'acc',rel:'基本不变'},{k:'pb',name:'碰后 (<i>m</i><sub>1</sub>+<i>m</i><sub>2</sub>)<i>v</i>′ / (kg·m/s)',cls:'acc',rel:'基本不变'},
+        {k:'ea',name:'碰前动能之和 / J',cls:'term',rel:'减少'},{k:'eb',name:'碰后动能之和 / J',cls:'term',rel:'减少'}],
+  sync:function(L){if(L.st.tab!==L.tab){L.st.tab=L.tab;L.st.t=0;L.st.run=0;}},
+  P:function(L){var d=SEEK[+L.tab];return {m1:d[0],m2:d[1],u1:d[2],u2:0,w1:d[3],w2:d[3],mode:'st',h1:10+80*d[0],h2:10+80*d[1]};},
+  vals:function(P,K,L){var d=SEEK[+L.tab];return {pa:d[0]*d[2],pb:(d[0]+d[1])*d[3],ea:.5*d[0]*d[2]*d[2],eb:.5*(d[0]+d[1])*d[3]*d[3]};},
+  draw:function(L){var d=SEEK[+L.tab];return {n1:sb('m','1'),n2:sb('m','2'),joint:1,
+    lab:function(i,K){return K.ph===1?'':i===2?it('v')+'′':i?'':it('v');},
+    cap2:function(K){return it('v')+' = '+d[2].toFixed(3)+' m/s'+(K.ph===2?'　　'+it('v')+'′ = '+d[3].toFixed(3)+' m/s':'');},
+    capc:'tx',caps:[0,1,2].map(function(){return sb('m','1')+' = '+d[0].toFixed(3)+' kg　　'+sb('m','2')+' = '+d[1].toFixed(3)+' kg';})};}});
+
+/* ---- 1.1 动量与动能 ---- */
+LABS.pdef={h:420,x:{min:-6,max:6,step:0.1,def:3,name:'<i>v</i>',unit:'m/s'},p:{m:2},defs:[['m','<i>m</i>','kg',1,4,1]],tag:'揭晓规律',graph:['p','ek'],
+  rows:[{k:'p',name:'动量 <i>p</i> / (kg·m/s)',cls:'acc',rel:'<i>mv</i>',f:f2,sg:1},
+        {k:'ek',name:'动能 <i>E</i><sub>k</sub> / J',cls:'term',rel:'<span class="fr"><span>1</span><span>2</span></span><i>mv</i><sup>2</sup>',f:f2}],
+  yl:{p:PU,ek:sb('E','k')+' / J'},xl:it('v')+' / (m/s)',
+  calc:function(L){var m=L.p.m,v=L.x;return {p:m*v,ek:.5*m*v*v};},
+  svg:function(L){var m=L.p.m,v=L.x,r=30+9*m;
+    return cvec(480,74,v*36,it('v'))+'<g class="el" data-el="p"><circle class="bdy" cx="480" cy="170" r="'+r+'"/>'+tx(480,183,it('m'),'tx',38)+'</g>'+
+      cvec(480,282,m*v*16,it('p'),{ly:52})+xaxis(382,60,866);}};
+
+/* ---- 例题：碰墙、击球 ---- */
+function hitLab(c){var r=30,xs=170,xw=760-r,vm=Math.max(c.v,-c.v2),si=380*c.v/vm,so=-380*c.v2/vm,t1=(xw-xs)/si,T=t1+.25+(xw-xs)/so;
+  return {h:560,btns:[{k:'go',label:'▶ 播放',act:1}],tag:'动量的变化',act:playAct,tick:function(L,dt){playTick(L,dt,T);},
+    svg:function(L){var t=L.st.t||0,x=xs+si*t,v=c.v,sq=0,s='',p=c.m*c.v,p2=c.m*c.v2,kp=560/(p-p2),x0=320-p2*kp,after=t>=t1+.25;
+      if(t>=t1){x=xw;v=0;sq=Math.sin(Math.PI*Math.min(1,(t-t1)/.25))*.28;}
+      if(after){x=xw-so*(t-t1-.25);v=c.v2;}
+      s+=c.bat?'<rect class="bdy dk" x="762" y="42" width="28" height="216" rx="14" transform="rotate(7 776 150)"/>':
+        '<rect class="gf" x="760" y="30" width="44" height="240"/><path class="gy" d="M760 30V270"/>';
+      s+=xaxis(250,90,680);
+      s+='<ellipse class="bdy" cx="'+n1(x+r*sq)+'" cy="150" rx="'+n1(r*(1-sq))+'" ry="'+n1(r*(1+sq*.6))+'"/>';
+      s+=cvec(x,92,v*110/vm,it('v')+(after?'′':''));
+      function row(y,lab,val){return tx(40,y+13,lab+' = '+val.toFixed(1).replace('-','−'),'tx',38,'start');}
+      s+='<path class="gy dash" d="M'+n1(x0)+' 318V528"/>'+tx(920,548,'kg·m/s','tg',30,'end');
+      s+=row(350,it('p'),p)+vec(x0,350,p*kp);
+      s+='<g'+(after?'':' class="tgo"')+'>'+row(425,it('p')+'′',p2)+vec(x0,425,p2*kp)+'</g>';
+      s+='<g class="tgo"><path class="gy dash" d="M'+n1(x0+p*kp)+' 362V500M'+n1(x0+p2*kp)+' 437V500"/>'+row(500,'Δ'+it('p'),p2-p)+vec(x0+p*kp,500,(p2-p)*kp)+'</g>';
+      return s;}};}
+LABS.wall=hitLab({m:0.1,v:6,v2:-6});
+LABS.bat=hitLab({m:0.18,v:25,v2:-45,bat:1});
+
+/* ---- 1.2 恒力的冲量 ---- */
+LABS.imp={h:420,x:{min:0,max:4,step:0.1,def:0,name:'Δ<i>t</i>',unit:'s'},p:{F:2,m:2,v:1},
+  defs:[['F','<i>F</i>','N',-3,3,1],['m','<i>m</i>','kg',1,4,1],['v','<i>v</i>','m/s',-3,3,1]],tag:'揭晓规律',graph:['I','p2'],
+  rows:[{k:'p',name:'初动量 <i>p</i> / (kg·m/s)',cls:'term',rel:'不变',f:f2,sg:1},{k:'I',name:'冲量 <i>F</i>Δ<i>t</i> / (N·s)',cls:'term',rel:'∝ Δ<i>t</i>',f:f2,sg:1},
+        {k:'p2',name:'末动量 <i>p</i>′ / (kg·m/s)',cls:'acc',rel:'<i>p</i> + <i>F</i>Δ<i>t</i>',f:f2,sg:1}],
+  yl:{I:it('F')+'Δ'+it('t')+' / (N·s)',p2:it('p')+'′ / (kg·m/s)'},xl:'Δ'+it('t')+' / s',
+  calc:function(L){var p=L.p;return {p:p.m*p.v,I:p.F*L.x,p2:p.m*p.v+p.F*L.x};},
+  svg:function(L){var p=L.p,t=L.x,v=p.v+p.F*t/p.m,off=-((p.v*t+.5*p.F/p.m*t*t)*40)%80,s='',d='',x;
+    for(x=off-80;x<960;x+=80) if(x>24&&x<936) d+='M'+n1(x)+' 300V318';
+    s+='<path class="trk" d="M20 300H940"/><path class="gy" d="'+d+'"/>';
+    s+='<g class="el" data-el="p2"><rect class="bdy" x="400" y="208" width="160" height="90" rx="7"/>'+tx(480,266,it('m'),'tx',38)+'</g>';
+    s+=cvec(480,150,v*28,it('v')+(t>0?'′':''));
+    if(p.F) s+='<g class="el" data-el="I">'+vec(p.F>0?562:398,253,p.F*46,it('F'))+'</g>';
     return s;}};
 
-/* ---- 例题：储油桶 ---- */
-LABS.oil={h:500,x:{min:0,max:0.5,step:0.01,def:0,dec:2,name:'油的深度',unit:'<i>d</i>',big:5},cw:[40,200],
-  rows:[{k:'s',name:'看到的点到 <i>B</i> 的距离 / <i>d</i>',cls:'acc',f:f3}],
-  calc:function(L){return {s:L.x/2};},
-  svg:function(L){var H=360*L.x,xl=300,yb=430,ox=xl+H,oy=yb-H,sx=xl+H/2,s;
-    s=(H>0?'<rect class="sh" x="'+xl+'" y="'+n1(oy)+'" width="360" height="'+n1(H)+'"/><path class="gy" d="M'+xl+' '+n1(oy)+'h360"/>':'')+'<path class="wr thick" d="M'+xl+' 70V'+yb+'H660V70"/>';
-    if(H>0) s+=dash('M'+n1(ox)+' '+n1(oy-110)+'V'+yb+'M'+n1(ox)+' '+n1(oy)+'L'+xl+' '+yb)+tx(ox+26,oy-84,it('N'),'tg',34)+(Math.abs(ox-390)>44?tx(ox,yb+44,it('N')+'′','tg',34):'')+tx(ox+30,oy+8,it('O'),'tx',36);
-    s+=(H>0?ray(sx,yb,ox,oy,'A'):'')+ray(ox,oy,740,-10,'I',{at:.6});
-    s+=dot(sx,yb,9,'acf')+tx(xl-4,yb+44,it('B'),'tx',38)+tx(390,yb+44,it('C'),'tx',38)+'<path class="gy" d="M390 '+(yb-10)+'v20"/>'+tx(724,72,it('A'),'tx',38);
-    return s+'<path class="gy" d="M'+xl+' 50H660M'+xl+' 38v24M660 38v24M240 70V'+yb+'M228 70h24M228 '+yb+'h24"/>'+tx(480,40,it('d'),'tx',36)+tx(210,262,it('d'),'tx',36);}};
+/* ---- 1.2 缓冲：Δp 一定，Δt 越长，力越小 ---- */
+LABS.cushion={h:420,x:{min:0.05,max:0.5,step:0.01,def:0.05,dec:2,name:'Δ<i>t</i>',unit:'s'},p:{dp:0.8},defs:[['dp','Δ<i>p</i>','kg·m/s',0.4,1.2,0.2]],tag:'揭晓规律',graph:['F'],cw:[200,200],
+  rows:[{k:'dp',name:'动量变化量 Δ<i>p</i> / (kg·m/s)',cls:'term',rel:'不变',f:f2},
+        {k:'F',name:'平均作用力 <i>F</i> / N',cls:'acc',rel:'<span class="fr"><span>Δ<i>p</i></span><span>Δ<i>t</i></span></span>',f:f2}],
+  yl:{F:it('F')+' / N'},xl:'Δ'+it('t')+' / s',
+  calc:function(L){return {dp:L.p.dp,F:L.p.dp/L.x};},
+  svg:function(L){var F=L.p.dp/L.x,ox=120,oy=350,kx=1300,ky=7.6,s='',d='',i,t;
+    function X(t){return ox+t*kx;} function Y(f){return oy-f*ky;}
+    for(i=1;i<=5;i++) s+='<path class="gy" d="M'+X(i/10)+' '+oy+'v10"/>'+tx(X(i/10),oy+44,(i/10).toFixed(1),'tg',28);
+    for(i=10;i<=40;i+=10) s+='<path class="gy" d="M'+ox+' '+Y(i)+'h-10"/>'+tx(ox-18,Y(i)+10,i,'tg',28,'end');
+    s+='<path class="wr" style="stroke-width:3" d="M'+ox+' 34V'+oy+'H900"/>'+ah(ox,22,-90,12,'ink')+ah(912,oy,0,12,'ink')+tx(ox+30,40,it('F')+' / N','tx',34,'start')+tx(918,oy-18,it('t')+' / s','tx',34,'end');
+    s+='<g class="el" data-el="F"><rect class="acb" x="'+ox+'" y="'+n1(Y(F))+'" width="'+n1(L.x*kx)+'" height="'+n1(F*ky)+'"/></g>';
+    for(i=0;i<=60;i++){t=L.x*i/60;d+=(i?'L':'M')+n1(X(t))+' '+n1(Y(Math.PI/2*F*Math.sin(Math.PI*i/60)));}
+    return s+'<path class="wr" d="'+d+'"/>';}};
 
-/* ---- 练习：坦克的观察孔（俯视图） ---- */
-LABS.tank={h:500,tabs:[['g','装玻璃'],['e','不装玻璃']],x:{min:0,max:80,step:0.1,def:20,dec:1,name:th(1),unit:'°',big:50},tag:'画出视野',cw:[40,230],
-  rows:[{k:'t2',name:'孔内光线与法线的夹角 / °',cls:'term',f:f1},{k:'x',name:'到达内侧时偏过的距离 / cm',cls:'term',f:f1},{k:'st',name:'这条光线',cls:'acc'}],
-  calc:function(L){var n=L.tab==='e'?1:1.52,b=Math.asin(Math.sin(L.x*D2R)/n),x=20*Math.tan(b);return {n:n,t2:b/D2R,x:x,st:x<=12.005?'能进入坦克':'被孔壁挡住',m:Math.asin(Math.min(1,n*Math.sin(Math.atan(.6))))};},
-  svg:function(L,q){var k=14,xl=396,xr=564,yt=130,yb=410,a=L.x*D2R,b=q.t2*D2R,ok=q.x<=12.005,ex=xl+q.x*k,m=q.m,s;
-    s='<rect class="gf" x="60" y="'+yt+'" width="'+(xl-60)+'" height="280"/><rect class="gf" x="'+xr+'" y="'+yt+'" width="'+(860-xr)+'" height="280"/>'+(q.n>1?'<rect class="acb" x="'+xl+'" y="'+yt+'" width="168" height="280"/>':'');
-    s+=tx(80,yt-20,'坦克外部','tg cj',32,'start')+tx(80,yb+44,'坦克内部','tg cj',32,'start')+dash('M'+xl+' 10V'+(yb+60));
-    s+='<g class="tgo"><path class="acl dash" d="M'+n1(xl-150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xl+' '+yt+'M'+n1(xr+150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xr+' '+yt+'"/>'+tx(480,70,(2*m/D2R).toFixed(0)+'°','tA',40)+'</g>';
-    s+=ray(xl-115*Math.sin(a),yt-115*Math.cos(a),xl,yt,'I');
-    if(ok) s+=ray(xl,yt,ex,yb,'A')+ray(ex,yb,ex+70*Math.sin(a),yb+70*Math.cos(a),'A',{at:.7});
-    else s+=ray(xl,yt,xr,yt+168/Math.tan(b),'G')+dot(xr,yt+168/Math.tan(b),8,'fZ');
-    s+='<g class="el" data-el="t2">'+arcA(xl,yt,80,DN,DN-b,'acl')+wedge(xl,yt,100,DN,DN-b)+'</g>'+arcA(xl,yt,56,UP,UP-a);
-    return s+'<path class="gy" d="M'+xl+' '+(yb+30)+'H'+xr+'M'+xl+' '+(yb+18)+'v24M'+xr+' '+(yb+18)+'v24M900 '+yt+'V'+yb+'M888 '+yt+'h24M888 '+yb+'h24"/>'+tx(480,yb+72,'12 cm','tg',30)+tx(880,280,'20 cm','tg',30,'end');}};
+/* ---- 1.3 相互作用的两个物体：B 追上 A ---- */
+LABS.deriv=tbLab({x:TX,p:{m1:3,m2:1,v1:1,v2:4},
+  defs:[['m1','<i>m</i><sub>1</sub>','kg',1,5,1],['m2','<i>m</i><sub>2</sub>','kg',1,5,1],['v1','<i>v</i><sub>1</sub>','m/s',0,2,0.5],['v2','<i>v</i><sub>2</sub>','m/s',3,6,0.5]],graph:['pA','pB','sum'],
+  rows:[{k:'pA',name:'A：<i>m</i><sub>1</sub><i>v</i><sub>1</sub> / (kg·m/s)',gt:'A 的动量',cls:'term',rel:'变化',f:f2,sg:1},
+        {k:'pB',name:'B：<i>m</i><sub>2</sub><i>v</i><sub>2</sub> / (kg·m/s)',gt:'B 的动量',cls:'term',rel:'变化',f:f2,sg:1},
+        {k:'sum',name:'动量之和 / (kg·m/s)',cls:'acc',rel:'不变',f:f2,sg:1}],
+  yl:{pA:PU,pB:PU,sum:PU},xl:it('t')+' / s',
+  P:function(L){var p=L.p;return {m1:p.m2,m2:p.m1,u1:p.v2,u2:p.v1,mode:'el',h1:40+8*p.m2,h2:40+8*p.m1};},
+  vals:function(P,K){return {pA:P.m2*K.v2,pB:P.m1*K.v1,sum:P.m1*K.v1+P.m2*K.v2};},
+  draw:function(){return {k1:'pB',k2:'pA',n1:'B',n2:'A',arr:'p',force:1,f1:sb('F','2'),f2:sb('F','1'),caps:CAPS,lab:mvlab('2','1')};}});
 
-/* ---- 4.2 全反射与临界角 ---- */
-function fD(v){return isFinite(v)?v.toFixed(1):'—';}
-LABS.tir={h:500,x:{min:0,max:85,step:0.5,def:20,dec:1,name:'入射角',unit:'°',big:10},p:{n:1.5},defs:[['n','<i>n</i>','',1.3,2.4,0.1]],tag:'揭晓规律',cw:[250,200],
-  rows:[{k:'i',name:'入射角 / °',cls:'term',f:f1},{k:'r',name:'折射角 / °',cls:'term',rel:function(L){return L.p.n*Math.sin(L.x*D2R)>=1?'全反射':'大于入射角';},f:fD},{k:'C',name:'临界角 <i>C</i> / °',cls:'acc',rel:'sin <i>C</i> = '+FR('1','<i>n</i>'),f:f1}],
-  calc:function(L){var n=L.p.n,s=n*Math.sin(L.x*D2R);return {i:L.x,r:s<1?Math.asin(s)/D2R:NaN,C:Math.asin(1/n)/D2R};},
-  svg:function(L,q){var n=L.p.n,a=q.i*D2R,cx=480,cy=230,R=210,ca=Math.cos(a),sa=Math.sin(a),T=0,b,cb,rs,rp,s;
-    if(isFinite(q.r)){b=q.r*D2R;cb=Math.cos(b);rs=(n*ca-cb)/(n*ca+cb);rp=(ca-n*cb)/(ca+n*cb);T=1-(rs*rs+rp*rp)/2;}
-    s='<path class="sh" d="M'+(cx-R)+' '+cy+'A'+R+' '+R+' 0 0 0 '+(cx+R)+' '+cy+'Z"/><path class="gy" d="M'+(cx-R)+' '+cy+'A'+R+' '+R+' 0 0 0 '+(cx+R)+' '+cy+'M40 '+cy+'H920"/>'+dash('M'+cx+' 20V'+(cy+R+30));
-    s+=tx(60,cy-24,'空气','tg cj',34,'start')+tx(cx-R+30,cy+50,'玻璃','tg cj',34,'start');
-    s+=ray(cx-270*sa,cy+270*ca,cx,cy,'I',{at:.45})+ray(cx,cy,cx+270*sa,cy+270*ca,'I',{at:.6,op:.12+.88*(1-T)});
-    if(T>0) s+=ray(cx,cy,cx+200*Math.sin(b),cy-200*cb,'A',{op:.12+.88*T})+'<g class="el" data-el="r">'+arcA(cx,cy,64,UP,UP+b,'acl')+wedge(cx,cy,90,UP,UP+b)+'</g>';
-    return s+'<g class="el" data-el="i">'+arcA(cx,cy,64,DN,DN+a)+wedge(cx,cy,90,DN,DN+a)+'</g>';}};
+/* ---- 1.3 弹簧使静止小车分开 ---- */
+LABS.law=tbLab({T:3.4,btns:[{k:'go',label:'▶ 烧断细线',act:1},{k:'reset',label:'<span class="rsi">↺</span> 复位',act:1}],p:{m1:1,m2:2},defs:[['m1','<i>m</i><sub>1</sub>','kg',1,4,1],['m2','<i>m</i><sub>2</sub>','kg',1,4,1]],
+  rows:[{k:'p1',name:'<i>m</i><sub>1</sub><i>v</i><sub>1</sub> / (kg·m/s)',cls:'term',rel:'变化',f:f2,sg:1},{k:'p2',name:'<i>m</i><sub>2</sub><i>v</i><sub>2</sub> / (kg·m/s)',cls:'term',rel:'变化',f:f2,sg:1},
+        {k:'sum',name:'总动量 / (kg·m/s)',cls:'acc',rel:'不变',f:f2,sg:1}],
+  P:function(L){var p=L.p;return {m1:p.m1,m2:p.m2,u1:0,u2:0,mode:'bu',J:Math.sqrt(6/(1/p.m1+1/p.m2)),h1:40+8*p.m1,h2:40+8*p.m2};},
+  vals:function(P,K){return {p1:P.m1*K.v1,p2:P.m2*K.v2,sum:P.m1*K.v1+P.m2*K.v2};},
+  draw:function(){return {k1:'p1',k2:'p2',n1:sb('m','1'),n2:sb('m','2'),arr:'p',cord:1,lab:function(i,K){return K.ph===2?it('m')+su(i+1)+it('v')+su(i+1):'';}};}});
 
-/* ---- 例题：潜水员看岸上 ---- */
-LABS.diver={h:500,x:{min:0,max:89,step:1,def:30,dec:0,name:th(1),unit:'°',big:5},tag:'画出圆锥',cw:[260,200],
-  rows:[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'acc',rel:'不超过 48.8°',f:f1}],
-  calc:function(L){return {t1:L.x,t2:Math.asin(Math.sin(L.x*D2R)/1.33)/D2R};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,ys=140,ex=480,ey=420,D=ey-ys,px=ex-D*Math.tan(b),w=D*Math.tan(Math.asin(1/1.33)),s;
-    s='<rect class="sh" x="20" y="'+ys+'" width="920" height="'+(490-ys)+'"/><path class="gy" d="M20 '+ys+'H940"/>'+tx(920,ys-24,'空气','tg cj',34,'end')+tx(920,ys+50,'水','tg cj',34,'end');
-    s+='<g class="tgo"><path class="acl dash" d="M'+n1(ex-w)+' '+ys+'L'+ex+' '+ey+'L'+n1(ex+w)+' '+ys+'"/>'+arcA(ex,ey,70,UP-.851,UP+.851,'acl')+tx(ex,ey-86,'2'+it('C'),'tA',36)+'</g>';
-    s+=dash('M'+n1(px)+' '+(ys-110)+'V'+(ys+90))+ray(px-120*Math.sin(a),ys-120*Math.cos(a),px,ys,'I')+ray(px,ys,ex,ey,'A');
-    s+='<g class="el" data-el="t1">'+arcA(px,ys,50,UP,UP-a)+wedge(px,ys,76,UP,UP-a)+'</g><g class="el" data-el="t2">'+arcA(px,ys,56,DN,DN-b,'acl')+wedge(px,ys,80,DN,DN-b)+'</g>';
-    return s+dot(ex,ey,12)+tx(ex,ey+52,'潜水员','tx cj',36);}};
+/* ---- 1.3 例题 1：货车碰撞后结合 ---- */
+LABS.truck=tbLab({x:TX,graph:['v1','v2','sum'],tag:'',cw:[200,210],
+  rows:[{k:'v1',name:'货车 1 的速度 / (m/s)',cls:'term',f:f2,sg:1},{k:'v2',name:'货车 2 的速度 / (m/s)',cls:'term',f:f2,sg:1},
+        {k:'sum',name:'总动量 / (10<sup>4</sup> kg·m/s)',cls:'acc',f:f2,sg:1}],
+  yl:{v1:it('v')+' / (m/s)',v2:it('v')+' / (m/s)',sum:it('p')+' / (10⁴ kg·m/s)'},xl:it('t')+' / s',
+  P:function(){return {m1:1.8,m2:2.2,u1:2,u2:0,mode:'st',h1:66,h2:80};},
+  vals:function(P,K){return {v1:K.v1,v2:K.v2,sum:P.m1*K.v1+P.m2*K.v2};},
+  draw:function(){return {k1:'v1',k2:'v2',n1:sb('m','1'),n2:sb('m','2'),joint:1,axis:1,lab:function(i,K){return K.ph===1?'':i===2?it('v'):i?'':sb('v','1');}};}});
 
-/* ---- 4.2 光导纤维 ---- */
-LABS.fiber={h:420,x:{min:0,max:89,step:1,def:40,dec:0,name:'端面入射角',unit:'°',big:5},p:{n:1.5},defs:[['n','<i>n</i>','',1.1,1.8,0.1]],tag:'揭晓规律',cw:[220,220],
-  rows:[{k:'s',name:'侧面入射角 / °',cls:'term',f:f1},{k:'C',name:'临界角 / °',cls:'term',f:f1},{k:'st',name:'光在侧面',cls:'acc',rel:'不小于临界角'}],
-  calc:function(L){var r=Math.asin(Math.sin(L.x*D2R)/L.p.n)/D2R,C=Math.asin(1/L.p.n)/D2R;return {r:r,s:90-r,C:C,st:90-r>=C-1e-9?'全反射':'有光漏出'};},
-  svg:function(L,q){var a=L.x*D2R,r=q.r*D2R,x0=190,x1=900,yt=150,yb=270,ym=210,ok=q.st==='全反射',s,x=x0,y=ym,dir=-1,t=Math.tan(r),d='M'+x0+' '+ym,nx,k=0;
-    s='<rect class="gf" x="'+x0+'" y="'+(yt-22)+'" width="'+(x1-x0)+'" height="22"/><rect class="gf" x="'+x0+'" y="'+yb+'" width="'+(x1-x0)+'" height="22"/><rect class="acb" x="'+x0+'" y="'+yt+'" width="'+(x1-x0)+'" height="'+(yb-yt)+'"/>'+dash('M40 '+ym+'H'+(x0+150));
-    s+=ray(x0-150*Math.cos(a),ym+150*Math.sin(a),x0,ym,'I')+arcA(x0,ym,70,Math.PI,Math.PI-a);
-    if(t<.02) d+='H'+x1;
-    else while(x<x1&&k++<60){nx=x+(dir<0?y-yt:yb-y)/t;if(nx>=x1){d+='L'+x1+' '+n1(y+dir*(x1-x)*t);break;}
-      x=nx;y=dir<0?yt:yb;d+='L'+n1(x)+' '+y;
-      if(!ok){var sp=L.p.n*Math.cos(r);s+=ray(x,y,x+100*sp,y+dir*100*Math.sqrt(1-sp*sp),'G',{at:.7});break;}
-      dir=-dir;}
-    return s+'<path class="acl" d="'+d+'"/>'+tx(x0+40,yt-36,'外套','tg cj',30,'start')+tx(x1-20,ym+12,'内芯','tg cj',30,'end');}};
+/* ---- 1.4 气垫导轨上的滑块 ---- */
+LABS.track=tbLab({tabs:[['el','弹性碰撞架'],['st','撞针和橡皮泥'],['bu','弹簧弹开']],btns:[{k:'go',label:'▶ 开始',act:1},{k:'reset',label:'<span class="rsi">↺</span>',title:'复位',act:1}],p:{m1:0.4,m2:0.2},cw:[190,210],
+  defs:[['m1','<i>m</i><sub>1</sub>','kg',0.2,0.6,0.1],['m2','<i>m</i><sub>2</sub>','kg',0.2,0.6,0.1]],
+  rows:[{k:'v1',name:'<i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'变化',sg:1},{k:'v2',name:'<i>v</i><sub>2</sub> / (m/s)',cls:'term',rel:'变化',sg:1},
+        {k:'sum',name:'<i>m</i><sub>1</sub><i>v</i><sub>1</sub> + <i>m</i><sub>2</sub><i>v</i><sub>2</sub> / (kg·m/s)',cls:'acc',rel:'不变',sg:1}],
+  sync:function(L){if(L.st.tab!==L.tab){L.st.tab=L.tab;L.st.t=0;L.st.run=0;}},
+  P:function(L){var p=L.p,bu=L.tab==='bu';return {m1:p.m1,m2:p.m2,u1:bu?0:0.5,u2:0,mode:L.tab,J:Math.sqrt(0.06/(1/p.m1+1/p.m2)),h1:30+70*p.m1,h2:30+70*p.m2};},
+  vals:function(P,K){return {v1:K.v1,v2:K.v2,sum:P.m1*K.v1+P.m2*K.v2};},
+  draw:function(L){return {k1:'v1',k2:'v2',n1:sb('m','1'),n2:sb('m','2'),wh:false,joint:L.tab==='st',cord:L.tab==='bu',lab:function(i,K){return K.ph===1?'':i===2?it('v')+'′':L.tab==='bu'?(K.ph?sb('v',i+1):''):vlab(i,K);}};}});
 
-/* ---- 4.3 双缝干涉：路程差与亮暗 ---- */
-LABS.young={h:480,x:{min:-3,max:3,step:0.05,def:0,dec:2,name:'路程差',unit:'<i>λ</i>',big:10},tag:'揭晓规律',graph:['I'],cw:[330,190],
-  rows:[{k:'I',name:'光的强弱（最亮为 1）',gt:'光的强弱',cls:'acc',rel:'波长整数倍时最亮',f:f2}],
-  yl:{I:'<tspan class="cj">强弱</tspan>'},xl:'<tspan class="cj">路程差</tspan> / '+it('λ'),
-  calc:function(L){var c=Math.cos(Math.PI*L.x);return {I:c*c};},
-  svg:function(L){var sx=170,xs=760,y0=240,py=y0-L.x*52,s,y,v;
-    s='<path class="wr thick" d="M'+sx+' 60V178M'+sx+' 192V288M'+sx+' 302V420"/><path class="wr thick" d="M'+xs+' 30V450"/>';
-    s+=arr(24,200,104,200,'Z',0,{w:4})+arr(24,280,104,280,'Z',0,{w:4})+tx(64,250,'单色光','tg cj',32);
-    for(y=34;y<446;y+=4){v=Math.cos(Math.PI*(y0-y-2)/52);v*=v;if(v>.02) s+='<rect class="acf" x="'+(xs+14)+'" y="'+y+'" width="70" height="4.6" opacity="'+v.toFixed(3)+'"/>';}
-    s+=dash('M'+sx+' '+y0+'H'+xs)+'<path class="rw" d="M'+sx+' 185L'+xs+' '+n1(py)+'"/><path class="bw" d="M'+sx+' 295L'+xs+' '+n1(py)+'"/>';
-    s+=tx(sx-40,150,sb('S','1'),'tP',38)+tx(sx-40,356,sb('S','2'),'tM',38)+tx(xs+130,y0+13,sb('P','0'),'tx',38);
-    return s+'<g class="el" data-el="I">'+dot(xs,py,11,'acf')+'</g>'+(Math.abs(L.x)>.95?tx(xs+130,py+13,it('P'),'tA',38):'');}};
+/* ---- 1.4 斜槽末端小球的碰撞 ---- */
+LABS.ramp={h:600,btns:[{k:'a',label:'▶ 单独滚下',act:1},{k:'b',label:'▶ 碰撞',act:1},{k:'reset',label:'<span class="rsi">↺</span> 复位',act:1}],p:{m1:30,m2:10},cw:[150,220],tag:'揭晓规律',
+  defs:[['m1','<i>m</i><sub>1</sub>','g',30,50,5],['m2','<i>m</i><sub>2</sub>','g',10,20,5]],
+  rows:[{k:'a',name:'<i>m</i><sub>1</sub>·<i>OP</i> / (g·cm)',cls:'acc',rel:'相等',f:f1},{k:'b',name:'<i>m</i><sub>1</sub>·<i>OM</i> + <i>m</i><sub>2</sub>·<i>ON</i> / (g·cm)',cls:'acc',rel:'相等',f:f1}],
+  fr:function(L){var p=L.p;return [(p.m1-.9*p.m2)/(p.m1+p.m2),1.9*p.m1/(p.m1+p.m2)];},
+  sync:function(L){var s=L.st,k=L.p.m1+'_'+L.p.m2;if(s.pk!==k){s.pk=k;s.da=s.db=0;s.mode='';s.t=0;s.run=0;}},
+  act:function(L,k){stopSweep(L);var s=L.st;s.t=0;if(k==='reset'){s.mode='';s.da=s.db=0;s.run=0;}else{s.mode=k;s.run=1;}updateLab(L,'btn');},
+  tick:function(L,dt){var s=L.st;if(!s.run) return;s.t+=dt;if(s.t>=2){s.run=0;s['d'+s.mode]=1;}updateLab(L,'slide');},
+  calc:function(L){this.sync(L);var s=L.st,f=this.fr(L),p=L.p;return {a:s.da?p.m1*35:'—',b:s.db?p.m1*35*f[0]+p.m2*35*f[1]:'—'};},
+  svg:function(L){this.sync(L);var st=L.st,f=this.fr(L),r=14,ey=184,gy=540,H=gy-r-ey,t=st.run?st.t:-1,m=st.mode,s='',g1=m==='b'?f[0]:1;
+    function fly(d,q){q=Math.max(0,Math.min(1,q));return [300+d*q,ey+H*q*q];}
+    function arc(d){return '<path class="gy dash" d="M300 '+ey+'Q'+n1(300+d/2)+' '+ey+' '+n1(300+d)+' '+(gy-r)+'"/>';}
+    function ball(p,dk){return '<circle class="bdy'+(dk?' dk':'')+'" cx="'+n1(p[0])+'" cy="'+n1(p[1])+'" r="'+r+'"/>';}
+    function mark(d,lab){return '<path class="wr" style="stroke-width:3" d="M'+n1(300+d)+' '+gy+'v12"/>'+tx(300+d,gy+48,it(lab),'tx',38);}
+    s+='<path class="wr thick" d="M70 60Q150 200 272 200H300"/><path class="wr" d="M120 148V'+gy+'M250 200V'+gy+'"/><path class="trk" d="M20 '+gy+'H940"/>';
+    s+='<path class="gy dash" d="M300 206V'+gy+'"/>'+mark(0,'O');
+    if(st.da||(m==='a'&&t>1.55)) s+=arc(350)+mark(350,'P');
+    if(st.db||(m==='b'&&t>1.9)) s+=arc(350*f[0])+arc(350*f[1])+mark(350*f[0],'M')+mark(350*f[1],'N');
+    var p1,p2=null,u,tr=28/(583*g1),q;
+    if(t<0){p1=st.db&&m==='b'?fly(350*f[0],1):st.da&&m==='a'?fly(350,1):[70+16,60-r-2+4];if(st.db&&m==='b') p2=fly(350*f[1],1);}
+    else if(t<.9){u=t*t/.81;q=1-u;p1=[q*q*70+2*u*q*150+u*u*272+(1-u)*16,q*q*60+2*u*q*200+u*u*200-r-2+(1-u)*4];if(m==='b') p2=[300,ey];}
+    else{p1=t<.9+tr?[272+28*(t-.9)/tr,ey]:fly(350*g1,(t-.9-tr)/.6);if(m==='b') p2=fly(350*f[1],(t-.9)/.6);}
+    if(st.da&&!(m==='a'&&t<0)) s+='<circle class="bdy dk" style="opacity:.35" cx="650" cy="'+(gy-r)+'" r="'+r+'"/>';
+    if(p2) s+=ball(p2);
+    return s+ball(p1,1)+tx(40,56,sb('m','1'),'tx',38)+(p2&&(t<0.9&&t>=0)?tx(340,164,sb('m','2'),'tx',38):'');}};
 
-/* ---- 4.3 / 4.4 条纹间距 ---- */
-function fringeLab(d0,ds,lam0){return {h:420,x:{min:400,max:700,step:5,def:lam0,dec:0,name:'<i>λ</i>',unit:'nm',big:4},p:{d:d0,l:1},defs:[['d','<i>d</i>','mm',ds[0],ds[1],ds[2]],['l','<i>l</i>','m',0.6,1.4,0.2]],tag:'揭晓规律',graph:['dx'],
-  rows:[{k:'dx',name:'条纹间距 Δ<i>x</i> / mm',cls:'acc',rel:FR('<i>l</i>','<i>d</i>')+'<i>λ</i>',f:f2}],
-  yl:{dx:'Δ'+it('x')+' / mm'},xl:it('λ')+' / nm',
-  calc:function(L){return {dx:L.p.l*L.x/(1000*L.p.d)};},
-  svg:function(L,q){var k=40,cx=480,w=q.dx*k;
-    return strip(80,880,50,190,function(x){var c=Math.cos(Math.PI*(x-cx)/w);return c*c;},wl(L.x))+ruler(80,k,20,270,5)+'<g class="el" data-el="dx">'+dim(cx,cx+w,370,'Δ'+it('x'),'acl','tA')+'</g>';}};}
-LABS.fringe=fringeLab(0.36,[0.18,0.36,0.18],630);LABS.fringe2=fringeLab(0.2,[0.2,0.3,0.1],540);
+/* ---- 1.5 弹性碰撞与非弹性碰撞 ---- */
+LABS.ecol=tbLab({x:TX,p:{m1:1,m2:1},defs:[['m1','<i>m</i><sub>1</sub>','kg',1,3,1],['m2','<i>m</i><sub>2</sub>','kg',1,3,1]],btns:[{k:'stick',label:'碰后粘在一起'}],graph:['sum','ek'],cw:[230,220],
+  rows:[{k:'sum',name:'总动量 / (kg·m/s)',cls:'term',rel:'不变',f:f2,sg:1},
+        {k:'ek',name:'总动能 / J',cls:'acc',rel:function(L){return L.st.stick?'减少':'碰撞前后不变';},f:f2}],
+  yl:{sum:PU,ek:sb('E','k')+' / J'},xl:it('t')+' / s',
+  P:function(L){var p=L.p;return {m1:p.m1,m2:p.m2,u1:2,u2:0,mode:L.st.stick?'st':'el',h1:38+12*p.m1,h2:38+12*p.m2};},
+  vals:function(P,K){return {sum:P.m1*K.v1+P.m2*K.v2,ek:.5*P.m1*K.v1*K.v1+.5*P.m2*K.v2*K.v2};},
+  draw:function(L){return {n1:sb('m','1'),n2:sb('m','2'),joint:!!L.st.stick,caps:CAPS,lab:function(i,K){return vlab(i,K,'′');}};}});
 
-/* ---- 4.3 薄膜干涉 ---- */
-LABS.film={h:480,tabs:[['m','单色光'],['w','白光']],x:{min:400,max:700,step:5,def:590,dec:0,name:'<i>λ</i>',unit:'nm',big:4},
-  svg:function(L){var wt=L.tab==='w',y0=50,y1=430,s,y,t,c;
-    function I(y,l){var v=Math.sin(Math.PI*(y-y0)*9/l);return v*v;}
-    s='<path class="acb" d="M150 '+y0+'L132 '+y1+'H168Z"/>'+tx(150,y1+40,'液膜','tg cj',32)+'<rect x="330" y="'+y0+'" width="520" height="'+(y1-y0)+'" fill="#0b0d10"/>';
-    for(y=y0;y<y1;y+=3){if(wt) s+='<rect x="330" y="'+y+'" width="520" height="3.6" fill="rgb('+[630,540,460].map(function(l){return Math.round(255*I(y+1.5,l));}).join(',')+')"/>';
-      else{t=I(y+1.5,L.x);if(t>.02) s+='<rect x="330" y="'+y+'" width="520" height="3.6" fill="'+wl(L.x)+'" opacity="'+t.toFixed(3)+'"/>';}}
-    return s+arr(240,150,176,150,'Z',0,{w:4})+arr(176,200,240,200,'Z',0,{w:4})+arr(176,230,240,230,'Z',0,{w:4});}};
+/* ---- 1.5 运动物体与静止物体的弹性碰撞 ---- */
+LABS.ratio=tbLab({x:{min:-2,max:2,step:0.02,def:0,name:'<i>m</i><sub>1</sub> / <i>m</i><sub>2</sub>',unit:'',big:5,
+    fmt:function(u){var r=Math.pow(10,u);return r>=9.95?String(Math.round(r)):r>=0.995?r.toFixed(1):r.toFixed(2);}},noSweep:1,graph:['a','b'],
+  btns:[{k:'go',label:'▶ 碰撞',act:1},{k:'0',label:'1∶1',act:1},{k:'2',label:'100∶1',act:1},{k:'-2',label:'1∶100',act:1}],
+  rows:[{k:'a',name:'<i>v</i><sub>1</sub>′ / <i>v</i><sub>1</sub>',gt:'<i>v</i><sub>1</sub>′ 与 <i>v</i><sub>1</sub> 之比',cls:'term',rel:'<span class="fr"><span><i>m</i><sub>1</sub> − <i>m</i><sub>2</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span>',f:f2,sg:1},
+        {k:'b',name:'<i>v</i><sub>2</sub>′ / <i>v</i><sub>1</sub>',gt:'<i>v</i><sub>2</sub>′ 与 <i>v</i><sub>1</sub> 之比',cls:'term',rel:'<span class="fr"><span>2<i>m</i><sub>1</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span>',f:f2,sg:1}],
+  yl:{a:it('v')+'₁′ / '+it('v')+'₁',b:it('v')+'₂′ / '+it('v')+'₁'},xl:'lg('+it('m')+'₁ / '+it('m')+'₂)',
+  act:function(L,k){if(k==='go') playAct(L);else{L.st.run=0;setX(L,+k);}},
+  tick:function(L,dt){playTick(L,dt,4);},
+  sync:function(L){if(L.st.x0!==L.x){L.st.x0=L.x;L.st.t=0;L.st.run=0;}},
+  P:function(L){return {m1:Math.pow(10,L.x),m2:1,u1:1,u2:0,mode:'el',h1:Math.max(36,Math.min(84,56+14*L.x)),h2:Math.max(36,Math.min(84,56-14*L.x))};},
+  vals:function(P){return {a:(P.m1-1)/(P.m1+1),b:2*P.m1/(P.m1+1)};},
+  draw:function(){return {k1:'a',k2:'b',n1:sb('m','1'),n2:sb('m','2'),lab:vlab,caps:CAPS};}});
 
-/* ---- 4.4 测量头读数 ---- */
-LABS.meas={h:420,x:{min:0,max:15,step:0.01,def:0,dec:2,name:'手轮读数',unit:'mm',big:10},noSweep:1,
-  btns:[{k:'1.13',label:'对齐第 1 条',act:1},{k:'12.68',label:'对齐第 6 条',act:1}],
-  act:function(L,k){setX(L,+k);},
-  svg:function(L){var k=52,x0=90,cx=x0+L.x*k,s,i;
-    s=strip(x0,x0+15*k,60,210,function(x){var c=Math.cos(Math.PI*((x-x0)/k-1.13)/2.31);return c*c;},wl(578));
-    for(i=0;i<6;i++) s+=tx(x0+(1.13+2.31*i)*k,46,i+1,'tg',30);
-    return s+'<path d="M'+n1(cx)+' 60V270M'+n1(cx-60)+' 165H'+n1(cx+60)+'" stroke="#fff" stroke-width="2.5" fill="none"/>'+ruler(x0,k,15,300,5);}};
+/* ---- 练习：碰撞后 B 球速度的可能值 ---- */
+LABS.poss={h:420,x:{min:0.1,max:0.7,step:0.01,def:0.6,dec:2,name:'<i>v</i><sub>B</sub>',unit:'<i>v</i>'},btns:[{k:'0.6',label:'0.6<i>v</i>',act:1},{k:'0.4',label:'0.4<i>v</i>',act:1}],tag:'揭晓规律',graph:['ek'],cw:[170,190],
+  rows:[{k:'va',name:'A 球速度 <i>v</i><sub>A</sub> / <i>v</i>',cls:'term',rel:'<i>v</i> − 3<i>v</i><sub>B</sub>',f:f2,sg:1},
+        {k:'ek',name:'碰后总动能 / 碰前总动能',gt:'碰后总动能与碰前总动能之比',cls:'acc',rel:'不大于 1',f:f2},{k:'ok',name:'这样的碰撞',cls:'term'}],
+  yl:{ek:sb('E','k')+'′ / '+sb('E','k')},xl:sb('v','B')+' / '+it('v'),
+  act:function(L,k){stopSweep(L);setX(L,+k);},
+  calc:function(L){var b=L.x,a=1-3*b,e=a*a+3*b*b;return {va:a,ek:e,ok:e<=1+1e-9&&a<=b+1e-9?'可能':'不可能'};},
+  svg:function(L){var b=L.x,a=1-3*b,s='';
+    function pair(y,va,vb,pr){return '<circle class="bdy" cx="340" cy="'+y+'" r="26"/>'+tx(340,y+13,'A','tx',34)+'<circle class="bdy" cx="650" cy="'+y+'" r="37"/>'+tx(650,y+13,'B','tx',34)+
+      cvec(340,y-50,va*100,pr?sb('v','A'):it('v'))+cvec(650,y-61,vb*100,sb('v','B'));}
+    s+=tx(30,133,'碰撞前','tg cj',38,'start')+pair(120,1,0,0)+tx(30,323,'碰撞后','tg cj',38,'start')+pair(310,a,b,1);
+    return s;}};
 
-/* ---- 4.5 单缝衍射 ---- */
-function sinc2(u){if(Math.abs(u)<1e-6) return 1;var v=Math.sin(u)/u;return v*v;}
-LABS.slit={h:420,x:{min:0.1,max:1,step:0.01,def:0.8,dec:2,name:'缝宽',unit:'mm',big:5},tag:'揭晓规律',graph:['w'],cw:[240,200],
-  rows:[{k:'w',name:'中央亮条纹宽度 / mm',cls:'acc',rel:'缝越窄越宽',f:f2}],
-  yl:{w:'<tspan class="cj">宽度</tspan> / mm'},xl:'<tspan class="cj">缝宽</tspan> / mm',
-  calc:function(L){return {w:1.3/L.x};},
-  svg:function(L,q){var k=40,cx=480,h=q.w*k/2,I=function(x){return sinc2(Math.PI*(x-cx)/h);};
-    return '<path class="gy" d="M80 200H880"/><path class="acl" d="'+pth(I,80,880,function(x){return x;},function(v){return 200-v*160;},400)+'"/>'+strip(80,880,220,90,function(x){return Math.pow(I(x),.45);},wl(650))+ruler(80,k,20,330,5);}};
+/* ---- 1.6 反冲 ---- */
+LABS.recoil={h:420,x:{min:10,max:200,step:1,def:50,dec:0,name:'<i>m</i><sub>2</sub> / <i>m</i><sub>1</sub>',unit:'',big:10},btns:[{k:'go',label:'▶ 发射',act:1}],tag:'揭晓规律',graph:['v2'],cw:[200,220],
+  rows:[{k:'v1',name:'炮弹速度 <i>v</i><sub>1</sub> / (m/s)',cls:'term',rel:'向前',f:f0,sg:1},
+        {k:'v2',name:'炮身速度 <i>v</i><sub>2</sub> / (m/s)',cls:'acc',rel:'−<span class="fr"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span><i>v</i><sub>1</sub>',f:f2,sg:1},
+        {k:'sum',name:'总动量',cls:'term',rel:'不变',f:f0}],
+  yl:{v2:sb('v','2')+' / (m/s)'},xl:it('m')+'₂ / '+it('m')+'₁',
+  act:playAct,tick:function(L,dt){playTick(L,dt,3);},
+  calc:function(L){if(L.st.x0!==L.x){L.st.x0=L.x;L.st.t=0;L.st.run=0;}return {v1:600,v2:-600/L.x,sum:0};},
+  svg:function(L){var t=L.st.t||0,d=420*t,xc=330-d/L.x,xs=474+d,s='<path class="trk" d="M20 300H940"/>';
+    s+='<g class="el" data-el="v2"><rect class="bdy" x="'+n1(xc-10)+'" y="204" width="130" height="30" rx="4"/><rect class="bdy" x="'+n1(xc-120)+'" y="184" width="170" height="92" rx="9"/>'+
+      '<circle class="whl" cx="'+n1(xc-76)+'" cy="279" r="19"/><circle class="whl" cx="'+n1(xc+6)+'" cy="279" r="19"/>'+tx(xc-35,243,sb('m','2'),'tx',36)+'</g>';
+    if(xs<960) s+='<g class="el" data-el="v1"><circle class="bdy dk" cx="'+n1(xs)+'" cy="219" r="13"/></g>'+tx(xs,280,sb('m','1'),'tx',36);
+    if(t>0) s+=cvec(xc-35,146,-Math.max(6,110/L.x),sb('v','2'))+(xs<900?cvec(xs,146,110,sb('v','1')):'');
+    return s;}};
 
-/* ---- 4.5 双缝、单缝与光栅的图样 ---- */
-LABS.pat={h:480,tabs:[['d','双缝干涉'],['s','单缝衍射'],['g','光栅']],
-  svg:function(L){var cx=480,t=L.tab,I=function(x){var u=Math.PI*(x-cx),v;
-      if(t==='s') return sinc2(u/90);
-      if(t==='g'){v=Math.sin(u/70);return Math.abs(v)<1e-6?1:Math.pow(Math.sin(8*u/70)/(8*v),2);}
-      v=Math.cos(u/70);return v*v*sinc2(u/520);};
-    return '<path class="gy" d="M80 250H880"/><path class="acl" d="'+pth(I,80,880,function(x){return x;},function(v){return 250-v*200;},800)+'"/>'+strip(80,880,290,130,function(x){return Math.pow(I(x),.5);},wl(650),2);}};
+/* ---- 1.6 火箭 ---- */
+LABS.rocket={h:420,x:{min:0,max:0.2,step:0.005,def:0.05,dec:3,name:'Δ<i>m</i> / <i>m</i>',unit:'',big:2},p:{u:-2000},defs:[['u','<i>u</i>','m/s',-5000,-2000,500]],tag:'揭晓规律',graph:['dv'],cw:[200,220],
+  rows:[{k:'u',name:'燃气速度 <i>u</i> / (m/s)',cls:'term',rel:'不变',f:f0,sg:1},
+        {k:'dv',name:'火箭速度增量 Δ<i>v</i> / (m/s)',cls:'acc',rel:'−<span class="fr"><span>Δ<i>m</i></span><span><i>m</i></span></span><i>u</i>',f:f1,sg:1}],
+  yl:{dv:'Δ'+it('v')+' / (m/s)'},xl:'Δ'+it('m')+' / '+it('m'),
+  calc:function(L){return {u:L.p.u,dv:-L.x*L.p.u};},
+  svg:function(L){var q=L.x,u=L.p.u,k=0.06,s='';
+    s+='<g class="el" data-el="dv"><path class="bdy" d="M520 190H730L800 230L730 270H520Z M560 190L520 150V190Z M560 270L520 310V270Z"/>'+tx(640,244,it('m'),'tx',38)+'</g>';
+    if(q>0) s+='<g class="el" data-el="u"><ellipse class="gf" cx="'+n1(470-40-q*500)+'" cy="230" rx="'+n1(26+q*500)+'" ry="'+n1(16+q*170)+'"/>'+tx(470-40-q*500,243,q>0.04?'Δ'+it('m'):'','tx',34)+'</g>'+
+      cvec(470-40-q*500,120,u*k,it('u'))+cvec(660,120,-q*u*k,'Δ'+it('v'));
+    return s;}};
 
-/* ---- 4.6 光通过两个偏振片 ---- */
-LABS.polar={h:460,x:{min:0,max:180,step:5,def:0,dec:0,name:'<i>Q</i> 转过',unit:'°',big:3},tag:'揭晓规律',graph:['I'],cw:[300,190],
-  rows:[{k:'I',name:'透过 <i>Q</i> 的光强',gt:'透过 Q 的光强（最强为 1）',cls:'acc',rel:'平行最强，垂直为 0',f:f2}],
-  yl:{I:'<tspan class="cj">光强</tspan>'},xl:'<tspan class="cj">转过的角度</tspan> / °',
-  calc:function(L){var c=Math.cos(L.x*D2R);return {I:c*c};},
-  svg:function(L,q){var a=L.x*D2R,cy=200,s='',c=Math.cos(a);
-    function vib(cx,dirs,len,op){var o='<circle class="gy dash" cx="'+cx+'" cy="'+cy+'" r="62"/>';dirs.forEach(function(d){var ux=Math.sin(d)*len,uy=-Math.cos(d)*len;if(len>4) o+='<g style="opacity:'+op+'">'+arr(cx,cy,cx+ux,cy+uy,'A',0,{w:5,hs:12})+arr(cx,cy,cx-ux,cy-uy,'A',0,{w:5,hs:12})+'</g>';});return o;}
-    function disc(cx,d,n){var o='<circle class="gf" cx="'+cx+'" cy="'+cy+'" r="84"/>',k,hl,ux=Math.sin(d),uy=-Math.cos(d);
-      for(k=-3;k<=3;k++){hl=Math.sqrt(84*84-k*k*400)-8;o+='<path class="gy" d="M'+n1(cx+k*20*uy-ux*hl)+' '+n1(cy-k*20*ux-uy*hl)+'L'+n1(cx+k*20*uy+ux*hl)+' '+n1(cy-k*20*ux+uy*hl)+'"/>';}
-      return o+tx(cx,cy+138,it(n),'tx',38);}
-    s+=vib(90,[0,Math.PI/4,Math.PI/2,3*Math.PI/4],50,1)+tx(90,cy+138,'自然光','tg cj',32)+arr(162,cy,196,cy,'Z',0,{w:4})+disc(290,0,'P')+arr(384,cy,418,cy,'Z',0,{w:4});
-    s+=vib(490,[0],50,1)+arr(562,cy,596,cy,'Z',0,{w:4})+disc(690,a,'Q')+arr(784,cy,818,cy,'Z',0,{w:4});
-    return s+'<g class="el" data-el="I">'+vib(880,[a],50*Math.abs(c),1)+'</g><rect class="gy" x="820" y="'+(cy+158)+'" width="120" height="40" rx="6"/><rect class="acf" x="820" y="'+(cy+158)+'" width="120" height="40" rx="6" opacity="'+q.I.toFixed(3)+'"/>';}};
+/* ---- 练习：人在船上行走 ---- */
+LABS.boat={h:420,x:{min:0,max:1,step:0.01,def:0,dec:2,name:'相对船走过',unit:'<i>l</i>',big:10},p:{k:0.5},defs:[['k','<i>m</i>′ / <i>m</i>','',0.25,2,0.25]],tag:'揭晓规律',graph:['xp','xb'],cw:[190,200],
+  rows:[{k:'xp',name:'人对地面的位移 / <i>l</i>',gt:'人对地面的位移',cls:'term',rel:'<span class="fr"><span><i>m</i></span><span><i>m</i> + <i>m</i>′</span></span><i>l</i>',f:f2,sg:1},
+        {k:'xb',name:'船对地面的位移 / <i>l</i>',gt:'船对地面的位移',cls:'term',rel:'<span class="fr"><span><i>m</i>′</span><span><i>m</i> + <i>m</i>′</span></span><i>l</i>',f:f2,sg:1}],
+  yl:{xp:sb('x','人',1)+' / '+it('l'),xb:sb('x','船',1)+' / '+it('l')},xl:'人相对船走过的距离 / '+it('l'),
+  calc:function(L){var k=L.p.k;return {xp:-L.x/(1+k),xb:L.x*k/(1+k)};},
+  svg:function(L){var k=L.p.k,Lb=380,sh=L.x*k/(1+k)*Lb,x0=150,xp=x0+Lb-30+sh-L.x*(Lb-60),xi=x0+Lb-30,s='';
+    function hull(x,c){return '<path class="'+c+'" d="M'+n1(x)+' 250H'+n1(x+Lb)+'L'+n1(x+Lb-34)+' 304H'+n1(x+34)+'Z"/>';}
+    s+=hull(x0,'gy dash')+'<path class="gy dash" d="M'+xi+' 150V250"/>';
+    s+='<g class="el" data-el="xb">'+hull(x0+sh,'bdy')+'</g><path class="gy" d="M20 290H'+n1(x0+sh+12)+'M'+n1(x0+sh+Lb-12)+' 290H940"/>';
+    s+='<g class="el" data-el="xp"><circle class="bdy" cx="'+n1(xp)+'" cy="172" r="15"/><path class="inks" style="stroke-width:4" d="M'+n1(xp)+' 187V226M'+n1(xp)+' 226l-12 24M'+n1(xp)+' 226l12 24M'+n1(xp-15)+' 204h30"/></g>';
+    s+=vec(xi,112,xp-xi,sb('x','人',1))+vec(x0+Lb,350,sh,sb('x','船',1),{ly:54});
+    return s;}};
 
 /* ================= 实验区（右侧）通用框架 ================= */
 /* ================= 静态小部件 ================= */
-var MAPS={c4:[['r1','光的折射'],['t1','全反射'],['i1','光的干涉'],['m1','实验：用双缝干涉测量光的波长'],['d1','光的衍射'],['z1','光的偏振　激光']]};
 function buildStatic(root){
-  $$('.secMap',root).forEach(function(m){(MAPS[m.getAttribute('data-map')]||[]).forEach(function(a,i){
-      m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(a[2]||i+1)+'</b>'+a[1]+'</button>');});
+  $$('.secMap',root).forEach(function(m){[['p2','动量'],['p5','动量定理'],['p8','动量守恒定律'],['p11','实验：验证动量守恒定律'],['p14','弹性碰撞和非弹性碰撞'],['p17','反冲现象　火箭']].forEach(function(a,i){
+      m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(i+1)+'</b>'+a[1]+'</button>');});
     m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=indexOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
 }
 
@@ -3221,6 +3273,6 @@ return {mount:function(sl){var region=$('.right',sl);if(!region) return [];
 
 };
 
-Courseware.start(Object.assign({"contentSelector":".right","legacyTextSelector":".left","textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {moduleId: "sc3.4-light", createChapter: Courseware.chapters["sc3.4-light"]}));
+Courseware.start(Object.assign({"contentSelector":".right","legacyTextSelector":".left","textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {moduleId: "sc1.1-momentum-conservation", createChapter: Courseware.chapters["sc1.1-momentum-conservation"]}));
 </script>
 </body></html>

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const source = path.resolve(process.env.COURSEWARE_FILE || path.join(__dirname, '../dist/sc3.2-3-vibration-waves.html'));
+const source = path.resolve(process.env.COURSEWARE_FILE || path.join(__dirname, '../dist/sc1.2-3-vibration-waves.html'));
 const protocol = process.env.COURSEWARE_PROTOCOL || 'file';
 assert(['file', 'http'].includes(protocol));
 

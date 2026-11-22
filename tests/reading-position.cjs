@@ -86,7 +86,7 @@ async function allModules(context) {
 async function navigateAndTime(browser) {
   const context = await prepare(await browser.newContext(options));
   const first = await context.newPage(), second = await context.newPage();
-  const wave = 'sc3.2-3-vibration-waves', electromagnetic = 'sc2.4-electromagnetic-oscillations';
+  const wave = 'sc1.2-3-vibration-waves', electromagnetic = 'sc2.4-electromagnetic-oscillations';
   await first.goto(course(wave));
   await first.keyboard.press('End');
   await position(first, wave);
@@ -157,7 +157,7 @@ async function noticeClearance(browser) {
   for (const [id, pageNumber, caption] of [
     ['sc2.1-magnetic-forces', 9, 'B = 0.50 T'],
     ['sc2.2', 5, '感应电流（俯视）'],
-    ['sc3.2-3-vibration-waves', 25, '驱动力频率等于固有频率']
+    ['sc1.2-3-vibration-waves', 25, '驱动力频率等于固有频率']
   ]) {
     const page = await context.newPage();
     await page.goto(course(id));
@@ -187,7 +187,7 @@ async function noticeClearance(browser) {
 }
 
 async function changedPagesAndExport(browser) {
-  const id = 'sc3.4-light';
+  const id = 'sc1.4-light';
   const file = path.join(profile, 'revised.html');
   const original = fs.readFileSync(path.join(ROOT, 'dist', `${id}.html`), 'utf8');
   const section = original.match(/<section\b[^>]*data-sid="ex-diver"[^>]*>[\s\S]*?<\/section>/)[0];
@@ -206,7 +206,7 @@ async function changedPagesAndExport(browser) {
   await page.reload();
   await pageNumber(page, 1);
   assert.equal(await page.locator(snackbar).count(), 0);
-  await page.evaluate(() => localStorage.setItem('sjbz_reading_position_sc3.4-light', '{broken'));
+  await page.evaluate(() => localStorage.setItem('sjbz_reading_position_sc1.4-light', '{broken'));
   await page.reload();
   await pageNumber(page, 1);
   assert.equal(await page.locator(snackbar).count(), 0);
