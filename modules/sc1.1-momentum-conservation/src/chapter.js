@@ -97,7 +97,11 @@ LABS.seek=tbLab({tag:'核对计算',resetTagsOnTab:true,tabs:[['0','第 1 次'],
   vals:function(P,K,L){var d=SEEK[+L.tab];return {pa:d[0]*d[2],pb:(d[0]+d[1])*d[3],ea:.5*d[0]*d[2]*d[2],eb:.5*(d[0]+d[1])*d[3]*d[3]};},
   draw:function(L){var d=SEEK[+L.tab];return {n1:sb('m','1'),n2:sb('m','2'),joint:1,
     lab:function(i,K){return K.ph===1?'':i===2?it('v')+'′':i?'':it('v');},
-    cap2:function(K){return it('v')+' = '+d[2].toFixed(3)+' m/s　　'+it('v')+'′ = '+d[3].toFixed(3)+' m/s';},
+    cap2:function(K){
+      var before=it('v')+' = '+d[2].toFixed(3)+' m/s';
+      if(K.ph!==2) return before;
+      return before+'　　'+it('v')+'′ = '+d[3].toFixed(3)+' m/s';
+    },
     capc:'tx',caps:[0,1,2].map(function(){return sb('m','1')+' = '+d[0].toFixed(3)+' kg　　'+sb('m','2')+' = '+d[1].toFixed(3)+' kg';})};}});
 
 /* ---- 1.1 动量与动能 ---- */

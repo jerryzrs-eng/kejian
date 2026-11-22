@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="sjbz-doc" content="sc31-momentum-v1.0">
 <meta name="sjbz-rev" content="1">
-<title>第一章　动量守恒定律 · v1.1.1</title>
-<!-- 人教版选择性必修第一册 · 第一章 · 新授课 v1.1.1 -->
+<title>第一章　动量守恒定律 · v1.1.2</title>
+<!-- 人教版选择性必修第一册 · 第一章 · 新授课 v1.1.2 -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -868,7 +868,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-version" content="sc31-momentum-1.1.1">
+<meta name="courseware-version" content="sc31-momentum-1.1.2">
 </head>
 <body>
 <div id="stage">
@@ -909,7 +909,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <h2 class="title">寻求碰撞中的不变量</h2>
     <p class="lead">小车 1 撞上静止的小车 2 后粘连。取车 1 原运动方向为正，速度逆向时取负值。</p>
     <p class="premise">只比两个瞬间：即将接触时与碰撞刚结束时。</p>
-    <p class="finding" data-step="1"><b>先算第 1 次</b>　读出两车的质量及碰前、碰后速度，分别算出两车的总动能和 <i>mv</i> 之和。</p>
+    <p class="finding" data-step="1"><b>先算第 1 次</b>　播放碰撞，记录质量和碰前、碰后速度。分别计算总动能与 <i>mv</i> 之和。</p>
     <p class="finding" data-step="2"><b>核对计算</b>　比较右侧表格的两组结果。哪一组变化更小？</p>
     <div class="card key" data-step="3">换第 2、3 次数据复核：动能明显减少，<i>mv</i> 的代数和在实验误差范围内近似相等。</div>
   </div>
@@ -3307,7 +3307,11 @@ LABS.seek=tbLab({tag:'核对计算',resetTagsOnTab:true,tabs:[['0','第 1 次'],
   vals:function(P,K,L){var d=SEEK[+L.tab];return {pa:d[0]*d[2],pb:(d[0]+d[1])*d[3],ea:.5*d[0]*d[2]*d[2],eb:.5*(d[0]+d[1])*d[3]*d[3]};},
   draw:function(L){var d=SEEK[+L.tab];return {n1:sb('m','1'),n2:sb('m','2'),joint:1,
     lab:function(i,K){return K.ph===1?'':i===2?it('v')+'′':i?'':it('v');},
-    cap2:function(K){return it('v')+' = '+d[2].toFixed(3)+' m/s　　'+it('v')+'′ = '+d[3].toFixed(3)+' m/s';},
+    cap2:function(K){
+      var before=it('v')+' = '+d[2].toFixed(3)+' m/s';
+      if(K.ph!==2) return before;
+      return before+'　　'+it('v')+'′ = '+d[3].toFixed(3)+' m/s';
+    },
     capc:'tx',caps:[0,1,2].map(function(){return sb('m','1')+' = '+d[0].toFixed(3)+' kg　　'+sb('m','2')+' = '+d[1].toFixed(3)+' kg';})};}});
 
 /* ---- 1.1 动量与动能 ---- */
