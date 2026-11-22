@@ -54,21 +54,46 @@ const {chromium} = require('playwright');
     }
     const views={p2:'俯视图',p6:'俯视图',p7:'主视图','ex-loop':'主视图',p8:'主视图',
       p10:'主视图','ex-turn':'主视图',p12:'俯视图',p13:'主视图',p14:'主视图',p17:'主视图'};
+    async function checkRailGrid(flat){
+      const grid=await svg.evaluate((n,flat)=>{
+        const [right,left,other]=[...n.querySelector('.rail-guide').getAttribute('d')
+          .matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
+        const [ux,uy]=[right[0]-left[0],right[1]-left[1]];
+        const [vx,vy]=[other[0]-left[0],other[1]-left[1]];
+        const det=ux*vy-uy*vx;
+        return [...n.querySelectorAll('.rail-field')].map((line,i)=>{
+          const box=line.getBBox();
+          const p=flat?{x:box.x+box.width/2,y:box.y+box.height/2}:line.getPointAtLength(line.getTotalLength());
+          if(!flat){
+            const crossing=n.querySelectorAll('.rail-crossing')[i];
+            if(Math.hypot(p.x-crossing.cx.baseVal.value,p.y-crossing.cy.baseVal.value)>.11)
+              throw new Error('Field shaft misses the rail plane marker');
+          }
+          const x=p.x-left[0],y=p.y-left[1];
+          return [(x*vy-y*vx)/det,(ux*y-uy*x)/det];
+        });
+      },flat);
+      assert.equal(grid.length,27);
+      for(const [i,[along,across]] of grid.entries()){
+        assert(Math.abs(along-(i%9+1)*60/550)<.002);
+        assert(Math.abs(across-(Math.floor(i/9)+1)/4)<.002);
+      }
+    }
     for(const [sid,view] of Object.entries(views)){
       await go(sid);
       assert.equal(await slide.locator('[data-k="flat"]').textContent(),view);
       const before=await model();await orbit();
       assert.notEqual(await model(),before,sid+' orbits');
+      if(sid==='p12') await checkRailGrid(false);
       await svg.dblclick({position:{x:20,y:20}});
       assert.equal(await model(),before,sid+' restores its original view');
       const rows=await slide.locator('.num').allTextContents();
-      if(sid==='p12') assert.equal(await svg.locator('path.rail-field').count(),27);
       for(const flat of [false,true]){
         if(flat){
           await press('flat');assert(await svg.evaluate(n=>n.classList.contains('is-flat')));
           assert.equal(await slide.locator('[data-k="flat"]').textContent(),'立体图');
         }
-        if(sid==='p12') assert.equal(await svg.locator('path.rail-field').count(),27);
+        if(sid==='p12') await checkRailGrid(flat);
         if(sid==='p14'){
           assert(await svg.evaluate(n=>{
             const red=getComputedStyle(n.querySelector('.space-inner')).stroke;

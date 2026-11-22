@@ -5,7 +5,7 @@
 <meta name="sjbz-doc" content="em13-courseware-v1.1-codex">
 <meta name="sjbz-rev" content="0">
 <meta name="author" content="OpenAI Codex">
-<title>第十三章　电磁感应与电磁波初步 · v1.3.7</title>
+<title>第十三章　电磁感应与电磁波初步 · v1.3.8</title>
 <!-- v1.2 立体演示版 · OpenAI Codex · 2026-11-18 -->
 <!-- v1.1 教材例题版 · OpenAI Codex · 2026-11-13
      基于原 v1.0 课件，新增人教2019版必修第三册第十三章教材题。 -->
@@ -710,6 +710,7 @@ div.sec{height:164px;margin-bottom:18px}
 .space-wire-front,.space-wire-back{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .space-wire-back{stroke:var(--ink2);stroke-width:4}
 .space-field{fill:none;stroke:var(--dec);stroke-width:2.5;opacity:.78}
+.space-field.rail-field-below{stroke-dasharray:4 3;opacity:.55}
 .space-guide{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:7 7}
 .space-shadow,.space-area,.space-prism-selected{fill:var(--acc-bg,var(--dec-bg));stroke:var(--acc,var(--dec));stroke-width:3}
 .space-face,.space-prism-face{fill:var(--card);fill-opacity:.63;stroke:var(--wire);stroke-width:4;stroke-linejoin:round}
@@ -803,7 +804,7 @@ div.sec{height:164px;margin-bottom:18px}
 #videoDialog button,#videoDialog input{font:inherit}
 
 </style>
-<meta name="courseware-release" content="v1.3.7">
+<meta name="courseware-release" content="v1.3.8">
 <meta name="courseware-version" content="em13-1.3-codex">
 </head>
 <body>
@@ -2926,7 +2927,7 @@ return {mount:makeLab,activity:activity,update:updateLab,setX:setX,setTab:setTab
 Courseware.electromagnetismViews = function(labs, api, parts) {
   'use strict';
   const {n1, it, ah, tx} = api;
-  const {update, dial, bandOf, forceVector, railField} = parts;
+  const {update, dial, bandOf, forceVector, railGeometry} = parts;
   const tau = 2 * Math.PI;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function samples(count, point, start = 0, end = tau) {
@@ -3369,21 +3370,27 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   install('exturn','主视图',fluxView,flux);
 
   function rail(L) {
-    const P=project(L.st,360,215), left=-232, right=left+550, bar=left+1000*L.x, z=100;
-    let s='';
-    for(const row of railField.rows) for(const col of railField.columns){
-      s+=arrow(P,[left+col,82,row],[left+col,-82,row],'space-field rail-field','fa',9);
+    const {length,halfGap:z,unitsPerMetre,crossings}=railGeometry;
+    const screen=project(L.st,360,215), P=([x,y,depth])=>screen([x-232,y,depth]);
+    const bar=unitsPerMetre*L.x, fieldHeight=38;
+    let below='', above='';
+    for(const [x,depth] of crossings){
+      const crossing=[x,0,depth], bottom=[x,-fieldHeight,depth];
+      below+=arrow(P,crossing,bottom,'space-field rail-field-below','fa',7);
+      above+=path(P,[[x,fieldHeight,depth],crossing],'space-field rail-field');
+      const [cx,cy]=P(crossing);
+      above+='<circle class="fa rail-crossing" cx="'+n1(cx)+'" cy="'+n1(cy)+'" r="3"/>';
     }
-    s+=path(P,[[left,0,-z],[bar,0,-z],[bar,0,z],[left,0,z]],'space-area',true)
-      +path(P,[[right,0,-z],[left,0,-z],[left,0,z],[right,0,z]],'wr');
-    const [gx,gy]=P([left,0,0]);
+    let s=below+path(P,[[0,0,-z],[bar,0,-z],[bar,0,z],[0,0,z]],'space-area',true)+above
+      +path(P,[[length,0,-z],[0,0,-z],[0,0,z],[length,0,z]],'wr rail-guide');
+    const [gx,gy]=P([0,0,0]);
     s+='<circle class="space-top" cx="'+n1(gx)+'" cy="'+n1(gy)+'" r="20"/>'+tx(gx,gy+9,'G','tx',26);
     s+=path(P,[[bar,0,-z-14],[bar,0,z+14]],'acs')
       +label(P,[bar,0,z+14],'A','tx',8,37)
       +label(P,[bar,0,-z-14],'B','tx',0,-12)
-      +label(P,[left,0,-z],'C','tx',-17,-12)
-      +label(P,[left,0,z],'D','tx',-19,36)
-      +label(P,[left+railField.columns.at(-1),82,railField.rows[0]],it('B'),'tB',25,32);
+      +label(P,[0,0,-z],'C','tx',-17,-12)
+      +label(P,[0,0,z],'D','tx',-19,36)
+      +label(P,[length,fieldHeight,-z/2],it('B'),'tB',24,-10);
     return s+dial(L,838,210,82);
   }
   install('rail','俯视图',[.48,.60,.29,.65,.40,.78],rail);
@@ -3796,21 +3803,24 @@ function induce(L,dt,phi,k){var s=L.st;if(s.phi==null) s.phi=phi;
   var on=Math.abs(s.a)>0.06;if(on!==!!s.on){s.on=on;if(L.cells.i) L.cells.i.num.textContent=on?'有':'无';}}
 function iNow(L){return L.st.on?'有':'无';}
 
-// The plan and spatial views use the same points on the rail plane.
-const railField={
-  columns:Array.from({length:9},(_,i)=>60*(i+1)),
-  rows:[-50,0,50]
+// Distances in drawing units, with the origin at the left crosspiece's centre.
+const railGeometry={
+  length:550, halfGap:100, unitsPerMetre:1000,
+  crossings:[-50,0,50].flatMap(depth=>Array.from({length:9},(_,i)=>[60*(i+1),depth]))
 };
 LABS.rail={h:420,x:{min:0.1,max:0.5,step:0.01,def:0.2,dec:2,name:'<i>x</i>',unit:'m'},tag:'揭晓规律',graph:['S','Phi'],k:0.9,
   rows:[{k:'B',name:'磁感应强度 <i>B</i>',unit:'T',cls:'term',rel:'不变',f:f2},{k:'S',name:'回路面积 <i>S</i>',unit:'m<sup>2</sup>',cls:'term',rel:'变化'},
         {k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−2</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{S:it('S')+' / m²',Phi:it('Φ')+' / 10⁻² Wb'},xl:it('x')+' / m',
-  calc:function(L){var S=0.2*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
-  svg:function(L){var xb=110+1000*L.x,s='';
-    for(const row of railField.rows) for(const col of railField.columns){
-      s+='<path class="xm rail-field" d="'+xmark(110+col,210+row,8)+'"/>';
+  calc:function(L){var S=2*railGeometry.halfGap/railGeometry.unitsPerMetre*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
+  svg:function(L){
+    const {length,halfGap,unitsPerMetre,crossings}=railGeometry, left=110, mid=210;
+    const top=mid-halfGap, bottom=mid+halfGap, right=left+length, xb=left+unitsPerMetre*L.x;
+    let s='';
+    for(const [x,depth] of crossings){
+      s+='<path class="xm rail-field" d="'+xmark(left+x,mid+depth,8)+'"/>';
     }
-    s+='<path class="wr" d="M660 110H110V310H660"/>';
+    s+='<path class="wr rail-guide" d="M'+right+' '+top+'L'+left+' '+top+'L'+left+' '+bottom+'L'+right+' '+bottom+'"/>';
     s+='<circle class="pf" cx="110" cy="210" r="27"/><circle class="wr" style="stroke-width:3.5" cx="110" cy="210" r="27"/>'+tx(110,221,'G','tx',30);
     s+='<path class="acs" style="stroke-width:10" d="M'+n1(xb)+' 92V328"/>';
     s+=tx(xb,76,'B','tx',38)+tx(xb,374,'A','tx',38)+tx(74,104,'C','tx',38)+tx(74,340,'D','tx',38);
@@ -3983,7 +3993,7 @@ function buildStatic(root){
     draw();});
 }
 
-var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railField:railField});
+var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railGeometry:railGeometry});
 // Retain the chapter's original graph titles and number formatting. The shared
 // panel supplies controls and table mechanics, not variable semantics.
 Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;

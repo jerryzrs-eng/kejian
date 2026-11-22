@@ -250,21 +250,24 @@ function induce(L,dt,phi,k){var s=L.st;if(s.phi==null) s.phi=phi;
   var on=Math.abs(s.a)>0.06;if(on!==!!s.on){s.on=on;if(L.cells.i) L.cells.i.num.textContent=on?'有':'无';}}
 function iNow(L){return L.st.on?'有':'无';}
 
-// The plan and spatial views use the same points on the rail plane.
-const railField={
-  columns:Array.from({length:9},(_,i)=>60*(i+1)),
-  rows:[-50,0,50]
+// Distances in drawing units, with the origin at the left crosspiece's centre.
+const railGeometry={
+  length:550, halfGap:100, unitsPerMetre:1000,
+  crossings:[-50,0,50].flatMap(depth=>Array.from({length:9},(_,i)=>[60*(i+1),depth]))
 };
 LABS.rail={h:420,x:{min:0.1,max:0.5,step:0.01,def:0.2,dec:2,name:'<i>x</i>',unit:'m'},tag:'揭晓规律',graph:['S','Phi'],k:0.9,
   rows:[{k:'B',name:'磁感应强度 <i>B</i>',unit:'T',cls:'term',rel:'不变',f:f2},{k:'S',name:'回路面积 <i>S</i>',unit:'m<sup>2</sup>',cls:'term',rel:'变化'},
         {k:'Phi',name:'磁通量 <i>Φ</i>',unit:'× 10<sup>−2</sup> Wb',cls:'acc',rel:'变化',f:f2},{k:'i',name:'感应电流',cls:'term'}],
   yl:{S:it('S')+' / m²',Phi:it('Φ')+' / 10⁻² Wb'},xl:it('x')+' / m',
-  calc:function(L){var S=0.2*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
-  svg:function(L){var xb=110+1000*L.x,s='';
-    for(const row of railField.rows) for(const col of railField.columns){
-      s+='<path class="xm rail-field" d="'+xmark(110+col,210+row,8)+'"/>';
+  calc:function(L){var S=2*railGeometry.halfGap/railGeometry.unitsPerMetre*L.x;return {B:0.5,S:S,Phi:50*S,i:iNow(L)};},
+  svg:function(L){
+    const {length,halfGap,unitsPerMetre,crossings}=railGeometry, left=110, mid=210;
+    const top=mid-halfGap, bottom=mid+halfGap, right=left+length, xb=left+unitsPerMetre*L.x;
+    let s='';
+    for(const [x,depth] of crossings){
+      s+='<path class="xm rail-field" d="'+xmark(left+x,mid+depth,8)+'"/>';
     }
-    s+='<path class="wr" d="M660 110H110V310H660"/>';
+    s+='<path class="wr rail-guide" d="M'+right+' '+top+'L'+left+' '+top+'L'+left+' '+bottom+'L'+right+' '+bottom+'"/>';
     s+='<circle class="pf" cx="110" cy="210" r="27"/><circle class="wr" style="stroke-width:3.5" cx="110" cy="210" r="27"/>'+tx(110,221,'G','tx',30);
     s+='<path class="acs" style="stroke-width:10" d="M'+n1(xb)+' 92V328"/>';
     s+=tx(xb,76,'B','tx',38)+tx(xb,374,'A','tx',38)+tx(74,104,'C','tx',38)+tx(74,340,'D','tx',38);
@@ -437,7 +440,7 @@ function buildStatic(root){
     draw();});
 }
 
-var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railField:railField});
+var prismActivity=Courseware.electromagnetismViews(LABS,api,{update:updateLab,dial:dial,bandOf:bandOf,resBox:resBox,forceVector:forceVector,railGeometry:railGeometry});
 // Retain the chapter's original graph titles and number formatting. The shared
 // panel supplies controls and table mechanics, not variable semantics.
 Object.keys(LABS).forEach(function(key){var c=LABS[key],init=c.init;

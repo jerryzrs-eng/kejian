@@ -2,7 +2,7 @@
 Courseware.electromagnetismViews = function(labs, api, parts) {
   'use strict';
   const {n1, it, ah, tx} = api;
-  const {update, dial, bandOf, forceVector, railField} = parts;
+  const {update, dial, bandOf, forceVector, railGeometry} = parts;
   const tau = 2 * Math.PI;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function samples(count, point, start = 0, end = tau) {
@@ -445,21 +445,27 @@ Courseware.electromagnetismViews = function(labs, api, parts) {
   install('exturn','主视图',fluxView,flux);
 
   function rail(L) {
-    const P=project(L.st,360,215), left=-232, right=left+550, bar=left+1000*L.x, z=100;
-    let s='';
-    for(const row of railField.rows) for(const col of railField.columns){
-      s+=arrow(P,[left+col,82,row],[left+col,-82,row],'space-field rail-field','fa',9);
+    const {length,halfGap:z,unitsPerMetre,crossings}=railGeometry;
+    const screen=project(L.st,360,215), P=([x,y,depth])=>screen([x-232,y,depth]);
+    const bar=unitsPerMetre*L.x, fieldHeight=38;
+    let below='', above='';
+    for(const [x,depth] of crossings){
+      const crossing=[x,0,depth], bottom=[x,-fieldHeight,depth];
+      below+=arrow(P,crossing,bottom,'space-field rail-field-below','fa',7);
+      above+=path(P,[[x,fieldHeight,depth],crossing],'space-field rail-field');
+      const [cx,cy]=P(crossing);
+      above+='<circle class="fa rail-crossing" cx="'+n1(cx)+'" cy="'+n1(cy)+'" r="3"/>';
     }
-    s+=path(P,[[left,0,-z],[bar,0,-z],[bar,0,z],[left,0,z]],'space-area',true)
-      +path(P,[[right,0,-z],[left,0,-z],[left,0,z],[right,0,z]],'wr');
-    const [gx,gy]=P([left,0,0]);
+    let s=below+path(P,[[0,0,-z],[bar,0,-z],[bar,0,z],[0,0,z]],'space-area',true)+above
+      +path(P,[[length,0,-z],[0,0,-z],[0,0,z],[length,0,z]],'wr rail-guide');
+    const [gx,gy]=P([0,0,0]);
     s+='<circle class="space-top" cx="'+n1(gx)+'" cy="'+n1(gy)+'" r="20"/>'+tx(gx,gy+9,'G','tx',26);
     s+=path(P,[[bar,0,-z-14],[bar,0,z+14]],'acs')
       +label(P,[bar,0,z+14],'A','tx',8,37)
       +label(P,[bar,0,-z-14],'B','tx',0,-12)
-      +label(P,[left,0,-z],'C','tx',-17,-12)
-      +label(P,[left,0,z],'D','tx',-19,36)
-      +label(P,[left+railField.columns.at(-1),82,railField.rows[0]],it('B'),'tB',25,32);
+      +label(P,[0,0,-z],'C','tx',-17,-12)
+      +label(P,[0,0,z],'D','tx',-19,36)
+      +label(P,[length,fieldHeight,-z/2],it('B'),'tB',24,-10);
     return s+dial(L,838,210,82);
   }
   install('rail','俯视图',[.48,.60,.29,.65,.40,.78],rail);

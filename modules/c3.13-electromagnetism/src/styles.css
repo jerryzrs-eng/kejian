@@ -288,6 +288,7 @@ div.sec{height:164px;margin-bottom:18px}
 .space-wire-front,.space-wire-back{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .space-wire-back{stroke:var(--ink2);stroke-width:4}
 .space-field{fill:none;stroke:var(--dec);stroke-width:2.5;opacity:.78}
+.space-field.rail-field-below{stroke-dasharray:4 3;opacity:.55}
 .space-guide{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:7 7}
 .space-shadow,.space-area,.space-prism-selected{fill:var(--acc-bg,var(--dec-bg));stroke:var(--acc,var(--dec));stroke-width:3}
 .space-face,.space-prism-face{fill:var(--card);fill-opacity:.63;stroke:var(--wire);stroke-width:4;stroke-linejoin:round}
