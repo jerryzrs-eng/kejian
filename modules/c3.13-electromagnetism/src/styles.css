@@ -75,7 +75,7 @@
 .route{margin:.15em 0;padding:.2em .5em;border-left:6px solid var(--line)}
 .route .no b{margin-right:.5em}
 .hint{color:var(--ink2);margin-top:.7em}
-.eq{display:block;text-align:center;margin:.2em 0 .25em;font-family:"Times New Roman",Georgia,serif;white-space:normal}
+.eq{display:block;text-align:center;margin:.2em 0 .25em;font-family:"Times New Roman",Georgia,serif;white-space:nowrap}
 .fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em}
 .fr>span{display:block;padding:0 .18em;line-height:1.22}
 .fr>span:first-child{border-bottom:2px solid currentColor}
@@ -177,12 +177,20 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .slide{--acc:var(--dec);--acc-bg:var(--dec-bg)}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="self"]{--acc:var(--self);--acc-bg:var(--self-bg)}
-.chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{white-space:nowrap;padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .chip:has(.fr){display:inline-flex;align-items:center;vertical-align:middle;padding:.28em .3em .12em}
 .chip:has(sup){padding-top:.28em}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
+.left,.layer .obj[data-kind="text"]>.txt,.sum,.binfo{
+  text-align:justify;
+  text-justify:inter-ideograph;
+  line-break:strict;
+  text-wrap:pretty;
+}
+.left :is(.lead,.card,.item>div),.layer .txt :is(.lead,.card,.item>div){overflow-wrap:break-word}
+.math-inline{white-space:nowrap}
 .kicker{margin-bottom:10px}
 .title{margin:0 0 34px;line-height:1.25}
 .lead{margin:0 0 .8em}
@@ -336,5 +344,4 @@ div.sec{height:164px;margin-bottom:18px}
 .circuit-a .ink,.circuit-a .varr polygon{fill:var(--inc)}
 .circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
 
-.frame-example .lead,.frame-example .item>div,.frame-example .card{text-align:justify;text-justify:inter-ideograph}
 .frame-example .item{margin-bottom:.5em}
