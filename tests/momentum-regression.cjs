@@ -4,6 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), os = require('node:os');
 const { chromium } = require('playwright');
 const source = process.env.COURSEWARE_FILE || path.join(__dirname, '../modules/sc3.1-momentum-conservation/动量守恒定律课件_v1.0.html');
+const markup = fs.readFileSync(source, 'utf8');
+const revised = /content="sc31-momentum-1\.1(?:\.\d+)?"/.test(markup);
+const groupedResults = markup.includes('resetTagsOnTab:true');
+const expectedPages = revised ? 47 : 32;
 let exported = '';
 const server = http.createServer((req, res) => { res.setHeader('Content-Type', 'text/html;charset=utf-8'); res.end(req.url.startsWith('/copy') ? exported : fs.readFileSync(source)); });
 (async () => {
@@ -21,7 +25,80 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
   const setX = v => p.evaluate(v => { const r = document.querySelector('.slide.active input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
   const val = k => p.locator(`.slide.active tr[data-row="${k}"] .num`).textContent().then(t => parseFloat(t.replace('−', '-')));
 
-  await p.goto(url); assert.equal(await p.locator('#slides > .slide').count(), 32); ok('32 页，启动无报错');
+  await p.goto(url); assert.equal(await p.locator('#slides > .slide').count(), expectedPages); ok(expectedPages + ' 页，启动无报错');
+
+  if (revised) {
+    const entries = ['p2', 'intro-dock', 'intro-curling', 'p11', 'intro-energy', 'intro-recoil'];
+    for (const [i, sid] of entries.entries()) {
+      await go(p, 'p1');
+      await p.locator('.slide.active .secMap button').nth(i).click();
+      assert.equal(await p.locator('.slide.active').getAttribute('data-sid'), sid);
+    }
+    for (const sid of ['ex-tramp', 'ex-sand', 'ex-range', 'ex-boat']) {
+      assert.match(await p.locator('section[data-sid="' + sid + '"] .kicker').textContent(), /（进阶选讲）/);
+    }
+    assert.equal(await p.locator('section.recap').count(), 6);
+    await go(p, 'p3');
+    const active = p.locator('.slide.active');
+    const rows = active.locator('tr[data-row]');
+    const answer = rows.first().locator('.num');
+    assert.equal(await answer.isVisible(), false);
+    await p.keyboard.press('PageDown');
+    await p.keyboard.press('PageDown');
+    if (groupedResults) {
+      const check = active.getByRole('button', { name: '核对计算' });
+      const shownRelations = active.locator('.rel:visible');
+      const trials = active.locator('button[data-tab]');
+      const play = active.locator('.bX[data-k="go"]');
+      const commonSpeed = active.locator('svg.circ text').filter({ hasText: /v′\s*=/ });
+      assert.equal(await answer.isVisible(), false);
+      assert.equal(await shownRelations.count(), 0);
+      for (let trial = 0; trial < 3; trial++) {
+        await trials.nth(trial).click();
+        assert.equal(await answer.isVisible(), false);
+        assert.equal(await shownRelations.count(), 0);
+        assert.equal(await commonSpeed.count(), 0);
+        await check.click();
+        assert(await answer.isVisible());
+        assert.equal(await commonSpeed.count(), 0);
+        assert.deepEqual(await shownRelations.allTextContents(), ['基本不变', '减少']);
+        assert.deepEqual(await shownRelations.evaluateAll(labels => labels.map(label => label.closest('td').rowSpan)), [2, 2]);
+        assert.deepEqual(await active.locator('.val-unit:visible').allTextContents(), ['kg·m/s', 'kg·m/s', 'J', 'J']);
+        assert.equal(await val('pa'), [0.326, 0.34, 0.411][trial]);
+        await play.click();
+        assert.equal(await commonSpeed.count(), 0);
+        await commonSpeed.waitFor();
+        const expectedSpeed = ['0.307', '0.265', '0.321'][trial];
+        assert((await commonSpeed.textContent()).endsWith("v′ = " + expectedSpeed + " m/s"));
+      }
+      await play.click();
+      assert.equal(await commonSpeed.count(), 0);
+      for (let i = 0; i < 4; i++) {
+        await rows.nth(i).locator('.hb').click();
+        assert.deepEqual(await shownRelations.allTextContents(), [i < 2 ? '减少' : '基本不变']);
+        await active.getByRole('button', { name: '全部显示' }).click();
+        assert.deepEqual(await shownRelations.allTextContents(), ['基本不变', '减少']);
+      }
+      await trials.nth(2).click();
+      assert.equal(await answer.isVisible(), false);
+      assert.equal(await shownRelations.count(), 0);
+      await trials.first().click();
+      await check.click();
+    }
+    assert(await answer.isVisible());
+    assert.equal(await val('pa'), 0.326);
+    assert.equal(await val('pb'), 0.319);
+    assert.equal(await val('ea'), 0.102);
+    assert.equal(await val('eb'), 0.049);
+    await go(p, 'p17');
+    for (const ratio of [10, 50, 200]) {
+      await setX(ratio);
+      assert.equal(await val('v1'), 3);
+      assert(Math.abs(await val('v2') + 3 / ratio) <= 0.0051);
+      assert.equal(await val('sum'), 0);
+    }
+    ok('六节入口、小结、选讲标记、小车数据揭示与滑板反冲');
+  }
 
   await go(p, 'p8');
   for (const t of [0, 1.45, 1.5, 1.55, 1.6, 2.5, 4]) { await setX(t); assert.equal(await val('sum'), 7); assert(Math.abs(await val('pA') + await val('pB') - 7) < 0.011); }
@@ -44,7 +121,7 @@ const server = http.createServer((req, res) => { res.setHeader('Content-Type', '
 
   await p.locator('#bEdit').click(); const dl = p.waitForEvent('download'); await p.locator('#ribbon [data-c="save"]').click();
   const tmp = path.join(os.tmpdir(), 'momentum-' + Date.now() + '.html'); await (await dl).saveAs(tmp); exported = fs.readFileSync(tmp, 'utf8'); fs.unlinkSync(tmp);
-  const q = await ctx.newPage(); watch(q); await q.goto(url + '/copy'); assert.equal(await q.locator('#slides > .slide').count(), 32);
+  const q = await ctx.newPage(); watch(q); await q.goto(url + '/copy'); assert.equal(await q.locator('#slides > .slide').count(), expectedPages);
   await go(q, 'p9'); assert.equal(await q.locator('.slide.active tr[data-row]').count(), 3); ok('保存的副本可再次打开，交互区完整');
 
   assert.deepEqual(errors, []); assert.deepEqual(external, []); ok('无脚本错误，无外部请求');

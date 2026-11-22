@@ -9,7 +9,7 @@
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
 | 电磁感应 | `dist/sc2.2.html` | 38 |
 | 闭合电路动态分析 | `dist/circuit.html` | 8 |
-| 动量守恒 | `dist/sc1.1-momentum-conservation.html` | 32 |
+| 动量守恒 | `dist/sc1.1-momentum-conservation.html` | 47 |
 | 机械振动与机械波 | `dist/sc1.2-3-vibration-waves.html` | 47 |
 | 光 | `dist/sc1.4-light.html` | 31 |
 | 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 34 |
