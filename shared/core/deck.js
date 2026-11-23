@@ -25,6 +25,7 @@ function applyStep(){
   var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
   list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
     if(a.id==='@tags'){if(!E.on) activities(cur).forEach(function(L){if(L.reveal) L.reveal(on);});return;}
+    if(a.kind==='exit'){if(on&&!E.on) hide[a.id]=1;return;}
     fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
   $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
   Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
