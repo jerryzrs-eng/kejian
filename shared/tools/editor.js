@@ -261,7 +261,7 @@ function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h=''
       (a.id==='@tags'?'<span class="fl" style="color:var(--ink2);font-size:18px">—</span>':'<select class="fl" data-f="fx">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
       '<select data-f="with"><option value="0"'+(a.with?'':' selected')+'>单击时</option><option value="1"'+(a.with?' selected':'')+'>与上一项同时</option></select>'+
       '<button data-a="up" title="上移">▲</button><button data-a="down" title="下移">▼</button><button data-a="del" class="adel" title="删除这条动画（对象保留）">✕</button></div></div>';});
-  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“＋ 给选中对象加动画”。</div>';
+  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“+动画”。</div>';
   markPane();drawOv();}
 function markPane(){if(!E.on) return;var ids=E.sel.map(function(o){return o.dataset.id;}),list=animOf(cur);
   $$('#alist .arow').forEach(function(r){var a=list[+r.getAttribute('data-i')];r.classList.toggle('sel',!!a&&ids.indexOf(a.id)>=0);});

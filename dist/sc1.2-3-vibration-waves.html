@@ -1558,7 +1558,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 </div>
 <div id="apane">
   <div class="aph"><b>动画窗格</b><button data-a="close" title="关闭">✕</button></div>
-  <div class="apbtns"><button data-a="add">＋ 给选中对象加动画</button><button data-a="play">▶ 放映本页</button></div>
+  <div class="apbtns"><button data-a="add">+动画</button><button data-a="play">▶ 放映本页</button></div>
   <div id="alist"></div>
   <div class="aptip">删除动画只去掉“出现效果”，对象本身保留。数字＝第几次单击出现。</div>
 </div>
@@ -2575,7 +2575,7 @@ function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h=''
       (a.id==='@tags'?'<span class="fl" style="color:var(--ink2);font-size:18px">—</span>':'<select class="fl" data-f="fx">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
       '<select data-f="with"><option value="0"'+(a.with?'':' selected')+'>单击时</option><option value="1"'+(a.with?' selected':'')+'>与上一项同时</option></select>'+
       '<button data-a="up" title="上移">▲</button><button data-a="down" title="下移">▼</button><button data-a="del" class="adel" title="删除这条动画（对象保留）">✕</button></div></div>';});
-  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“＋ 给选中对象加动画”。</div>';
+  $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“+动画”。</div>';
   markPane();drawOv();}
 function markPane(){if(!E.on) return;var ids=E.sel.map(function(o){return o.dataset.id;}),list=animOf(cur);
   $$('#alist .arow').forEach(function(r){var a=list[+r.getAttribute('data-i')];r.classList.toggle('sel',!!a&&ids.indexOf(a.id)>=0);});
