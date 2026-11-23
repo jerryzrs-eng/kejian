@@ -94,6 +94,7 @@ function renderStandalone(manifest) {
     .map(name => expandIncludes(`shared/tools/${name}.js`)).join('\n');
   html = html.slice(0, start) + editor + '\n' + html.slice(end);
   html = substitute(html, '<span id="rPg">1 / 1</span>', '<button id="rPg" data-c="pageNav" title="页面导航" aria-controls="toc">1 / 1</button>');
+  html = substitute(html, '<button data-a="add">＋ 给选中对象加动画</button>', '<button data-a="add">+动画</button>');
   insertBefore('<button data-c="formula">', '<button data-c="video">视频</button>');
   insertBefore('  activities(cur).forEach(stopActivity);', '  if(i!==cur) pauseSlideVideos();\n');
   insertBefore("      presentation.mode='board'", '      pauseSlideVideos();\n');
