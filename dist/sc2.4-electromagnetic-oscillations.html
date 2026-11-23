@@ -1046,8 +1046,8 @@ path.scope-trace{fill:none}
 
 <div id="ribbon">
   <div class="rrow">
-    <div class="rg"><button data-c="pgPrev" title="上一页（PgUp）">◀</button><span id="rPg">1 / 1</span><button data-c="pgNext" title="下一页（PgDn）">▶</button><input id="rTitle" title="本页标题（显示在底栏和目录）" placeholder="页标题"><button data-c="pageMenu">页面 ▾</button></div>
-    <div class="rg"><span class="rl">插入</span><button data-c="text">文本框</button><button data-c="shapeMenu">形状 ▾</button><button data-c="image">图片</button><button data-c="video">插入视频</button><button data-c="formula">公式</button></div>
+    <div class="rg"><button data-c="pgPrev" title="上一页（PgUp）">◀</button><button id="rPg" data-c="pageNav" title="页面导航" aria-controls="toc">1 / 1</button><button data-c="pgNext" title="下一页（PgDn）">▶</button><input id="rTitle" title="本页标题（显示在底栏和目录）" placeholder="页标题"><button data-c="pageMenu">页面 ▾</button></div>
+    <div class="rg"><span class="rl">插入</span><button data-c="text">文本框</button><button data-c="shapeMenu">形状 ▾</button><button data-c="image">图片</button><button data-c="video">视频</button><button data-c="formula">公式</button></div>
     <div class="rg"><button data-c="undo" title="撤销（Ctrl+Z）">↶ 撤销</button><button data-c="redo" title="重做（Ctrl+Y）">↷ 重做</button></div>
     <span class="sp"></span>
     <div class="rg"><span id="rDirty"></span><button data-c="pane" id="rPane">动画窗格</button><button data-c="play" title="退出编辑，从本页开始放映">▶ 放映本页</button><button data-c="save" class="pri save-button" title="Ctrl+S"><span class="button-label">保存</span></button><button data-c="exit" class="pri2">退出编辑</button></div>
@@ -1820,7 +1820,7 @@ async function saveFile(){
 function enterEdit(){if(E.on||!courseControls()) return;setPen(false);if(spotOn) setSpot(false);closeTray();closeToc();closeThumbs();black(false);$('#bEdit').setAttribute('aria-pressed','true');
   E.on=true;syncVideoControls();stage.classList.add('edit-mode');edLayout();edEnterSlide();applyStep();layoutRibbon();}
 function exitEdit(){if(!E.on) return;if(E.ed) stopText(true);commit();setSel([]);closePop();hideMenu();$('#bEdit').setAttribute('aria-pressed','false');
-  hideRibbonTip();closeRibbonMore(false);E.on=false;syncVideoControls();stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
+  closeToc();hideRibbonTip();closeRibbonMore(false);E.on=false;syncVideoControls();stage.classList.remove('edit-mode');slidesBox.style.transform='';ov.innerHTML='';st=0;applyStep();}
 function edLayout(){var pw=E.pane?440:0,top=112,aw=1920-pw-48,ah=1080-top-28,k=Math.min(aw/1920,ah/1008);E.k=k;
   slidesBox.style.transformOrigin='0 0';slidesBox.style.transform='translate('+Math.round(24+(aw-1920*k)/2)+'px,'+Math.round(top+14+(ah-1008*k)/2)+'px) scale('+k+')';
   apane.classList.toggle('show',E.pane);$('#rPane').classList.toggle('on',E.pane);drawOv();}
@@ -2216,6 +2216,40 @@ document.addEventListener('paste',function(e){if(!E.on||inField(e.target)) retur
   pasteClip();});
 
 
+// Use the same step sequence as the presenter keys. Leave scrollable lesson
+// content, native controls, horizontal gestures and browser zoom to the browser.
+var lastWheelTime=-Infinity,lastWheelDirection=0;
+slidesBox.addEventListener('wheel',function(event){
+  if(E.on||!canNavigate()||event.defaultPrevented||event.ctrlKey||event.metaKey||
+     !event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+  if(document.querySelector('#toc.open,#thumbs.open,#tray.open,#modal.open,#fx.open')) return;
+  if(event.target.closest('input,textarea,select,video,[contenteditable=true],[data-kind=video],[data-course-keyboard=local]')) return;
+  for(var node=event.target;node&&node!==slidesBox;node=node.parentElement){
+    if(node.scrollHeight>node.clientHeight+1&&/^(auto|scroll)$/.test(getComputedStyle(node).overflowY)) return;
+  }
+  event.preventDefault();
+  var now=performance.now(),direction=Math.sign(event.deltaY);
+  var repeat=direction===lastWheelDirection&&now-lastWheelTime<150;
+  lastWheelTime=now;lastWheelDirection=direction;
+  if(!repeat){if(direction>0) next();else prev();}
+},{passive:false});
+
+function toggleEditorNavigation(){
+  if($('#toc').classList.contains('open')){closeToc();return;}
+  if(E.ed) stopText(true);
+  closePop();hideMenu();openToc();
+  var current=$('#tocList .cur');
+  if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'nearest'});}
+}
+// The shared outside-click handler dismisses the directory after other clicks.
+$('#rPg').addEventListener('click',function(event){
+  event.stopPropagation();
+  toggleEditorNavigation();
+});
+$('#toc').addEventListener('keydown',function(event){
+  if(E.on&&event.key==='Escape'){closeToc();$('#rPg').focus();event.preventDefault();}
+});
+
 /* Responsive ribbon: keep original controls and selection/disabled state intact. */
 var ribbonRows=[],ribbonMore=null;
 var ribbonMenu=document.createElement('div');
@@ -2251,7 +2285,7 @@ function layoutRibbon(){
     if(row.scrollWidth<=row.clientWidth+1) return;
     state.more.hidden=false;
     // Secondary actions collapse first; save and exit remain directly available.
-    var candidates=state.entries.filter(function(item){return !/^(save|exit|color)$/.test(item.button.dataset.c);})
+    var candidates=state.entries.filter(function(item){return !/^(save|exit|color|pageNav)$/.test(item.button.dataset.c);})
       .sort(function(a,b){return a.priority-b.priority;});
     for(var i=0;i<candidates.length&&row.scrollWidth>row.clientWidth+1;i++){
       var item=candidates[i];item.hidden=true;item.button.classList.add('r-overflowed');

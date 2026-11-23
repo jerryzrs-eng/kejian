@@ -2,7 +2,7 @@ Courseware.chapters['circuit']=function(api){
 'use strict';
 var {$,$$,go,indexOf}=api;
 var FLOW=false;
-var flowButton=api.addTool({id:'tFlow',label:'电流动画',text:'已关闭',onClick:function(){setFlow(!FLOW);}});
+var flowButton=api.addTool({id:'tFlow',label:'动画',text:'已关闭',onClick:function(){setFlow(!FLOW);}});
 function setFlow(on){
   FLOW=!!on;$('#stage').classList.toggle('flow-on',FLOW);
   flowButton.textContent=FLOW?'已开启':'已关闭';flowButton.classList.toggle('on',FLOW);

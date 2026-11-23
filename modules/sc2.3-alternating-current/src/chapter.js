@@ -2,7 +2,7 @@ Courseware.chapters['sc2.3-alternating-current']=function(api){
 'use strict';
 const {$,$$}=api, P=Courseware.acPhysics;
 let FLOW=false;
-const flowTool=api.addTool({id:'tFlow',label:'电流动画',text:'已关闭',onClick:()=>{
+const flowTool=api.addTool({id:'tFlow',label:'动画',text:'已关闭',onClick:()=>{
  FLOW=!FLOW;$('#stage').classList.toggle('flow-on',FLOW);
  flowTool.textContent=FLOW?'已开启':'已关闭';flowTool.classList.toggle('on',FLOW);
  flowTool.setAttribute('aria-pressed',String(FLOW));
