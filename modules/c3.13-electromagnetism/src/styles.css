@@ -272,10 +272,23 @@ div.sec{height:164px;margin-bottom:18px}
 .sgrid2 .sum+.sum{margin-left:26px}
 .binfo{margin-top:26px;background:var(--card);border-radius:12px;border-left:8px solid var(--acc);padding:22px 30px;font-size:38px;line-height:1.5;min-height:200px}
 .binfo b{font-size:46px;color:var(--acc)}
-.band{cursor:pointer}
-.band rect{fill:var(--card);stroke:var(--ink2);stroke-width:2}
-.band.on rect{fill:var(--acc-bg);stroke:var(--acc);stroke-width:4}
-.band.on text{fill:var(--acc)}
+.band { cursor:pointer; }
+.band[data-i="0"] { --band-color:#137f91; }
+.band[data-i="1"] { --band-color:#b34032; }
+.band[data-i="2"] { --band-color:#287044; }
+.band[data-i="3"] { --band-color:#8447af; }
+.band[data-i="4"] { --band-color:#356dc0; }
+.band[data-i="5"] { --band-color:#a33874; }
+.band rect:first-child {
+  fill:color-mix(in srgb,var(--band-color) 22%,var(--paper));
+  stroke:var(--band-color); stroke-width:2; pointer-events:fill;
+}
+.band[data-i="2"] rect:first-child { fill:url(#visible-band-spectrum); }
+.band text,.specBox .binfo b { fill:currentColor; color:color-mix(in srgb,var(--band-color) 65%,var(--ink)); }
+.band.on rect:first-child { stroke:var(--ink); stroke-width:4; }
+.band.on text { font-weight:800; text-decoration:underline; }
+.band-label-hit { fill:transparent; stroke:none; }
+.specBox .binfo { border-color:var(--band-color); }
 .lvb{display:flex;justify-content:center;margin-top:14px}
 .lvb .tg2{height:60px;border-radius:30px;font-size:34px;padding:0 30px;margin:0 12px}
 .stat svg{display:block;width:960px}
@@ -345,3 +358,9 @@ div.sec{height:164px;margin-bottom:18px}
 .circuit-a .flow{stroke:color-mix(in srgb,var(--inc) 42%,var(--paper))}
 
 .frame-example .item{margin-bottom:.5em}
+
+.science-photo { display: grid; place-items: center; }
+.science-photo figure { width: 90%; margin: 0; }
+.science-photo img { display: block; width: 100%; height: 570px; object-fit: contain; }
+.science-photo figcaption { margin-top: 22px; text-align: center; font-size: 36px; color: var(--ink); }
+.science-photo small { display: block; margin-top: 8px; font-size: 25px; color: var(--ink2); }

@@ -411,19 +411,19 @@ function buildStatic(root){
   $$('.secMap',root).forEach(function(m){[['p2','磁场　磁感线'],['p8','磁感应强度　磁通量'],['p11','电磁感应现象及应用'],['p16','电磁波的发现及应用'],['p19','能量量子化']].forEach(function(a,i){
       m.insertAdjacentHTML('beforeend','<button class="sec" data-sid="'+a[0]+'"><b>'+(i+1)+'</b>'+a[1]+'</button>');});
     m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=indexOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
-  $$('.specBox',root).forEach(function(sp){var s='',X=function(l){return 60+(3-l)*52.5;},up=[1,0,1,0,1,0];
+  $$('.specBox',root).forEach(function(sp){var s='<defs><linearGradient id="visible-band-spectrum"><stop stop-color="#df4545"/><stop offset="28%" stop-color="#ffc44d"/><stop offset="52%" stop-color="#5caf6c"/><stop offset="76%" stop-color="#528ddd"/><stop offset="100%" stop-color="#925bb5"/></linearGradient></defs>',X=function(l){return 60+(3-l)*52.5;},up=[1,0,1,0,1,0];
     BANDS.forEach(function(b,i){var x0=X(b[1]),x1=X(b[2]),cx=(x0+x1)/2;
       s+='<g class="band" data-i="'+i+'"><rect x="'+n1(x0)+'" y="150" width="'+n1(x1-x0)+'" height="90"/>'+
         (i===2?'<path class="gy" d="M'+n1(cx)+' 150V112"/>':'')+
         '<text class="tx cj" x="'+n1(cx)+'" y="'+(up[i]?100:298)+'" text-anchor="middle" font-size="38">'+b[0]+'</text>'+
-        '<rect x="'+n1(Math.min(x0,cx-70))+'" y="'+(up[i]?56:150)+'" width="'+n1(Math.max(x1-x0,140))+'" height="'+(up[i]?184:160)+'" style="fill:transparent;stroke:none"/></g>';});
+        '<rect class="band-label-hit" x="'+n1(cx-(b[0].length*38+12)/2)+'" y="'+(up[i]?56:254)+'" width="'+(b[0].length*38+12)+'" height="56"/></g>';});
     s+='<path class="gy" d="M60 352H896"/>'+ah(904,352,0,11,'tg')+tx(28,404,it('λ')+'/m','tx',34);
     for(var e=2;e>=-12;e-=2){var xt=X(e);s+='<path class="gy" d="M'+n1(xt)+' 352V366"/>'+
       '<text class="tx" x="'+n1(xt)+'" y="406" text-anchor="middle" font-size="38">10<tspan font-size="26" dy="-15">'+String(e).replace('-','−')+'</tspan></text>';}
     sp.innerHTML='<svg viewBox="0 0 960 430" style="display:block;width:960px;height:430px;margin-top:70px">'+s+'</svg><div class="binfo" style="visibility:hidden"></div>';
     sp.addEventListener('click',function(e){var g=e.target.closest('.band');if(!g) return;var b=BANDS[+g.getAttribute('data-i')],on=!g.classList.contains('on');
       $$('.band',sp).forEach(function(q){q.classList.remove('on');});g.classList.toggle('on',on);
-      var bi=$('.binfo',sp);bi.style.visibility=on?'visible':'hidden';bi.innerHTML='<b>'+b[0]+'</b>　'+b[3]+'<br>'+b[4];});});
+      var bi=$('.binfo',sp);bi.style.setProperty('--band-color',getComputedStyle(g).getPropertyValue('--band-color'));bi.style.visibility=on?'visible':'hidden';bi.innerHTML='<b>'+b[0]+'</b>　'+b[3]+'<br>'+b[4];});});
   $$('.lvBox',root).forEach(function(lv){var TR=[['32','3','2',1.89,300,110,210],['21','2','1',10.2,430,210,400],['31','3','1',12.09,560,110,400]],on={};
     var draw=function(){var s='',XE=function(e){return 200+e*52;};
       [['3',110,'−1.51'],['2',210,'−3.40'],['1',400,'−13.6']].forEach(function(a){
