@@ -7,7 +7,7 @@ $$('.rrow',ribbon).forEach(function(row,index){
   var entries=$$('button',row).map(function(button){
     var home=document.createComment('ribbon-control');button.before(home);
     var command=button.dataset.c;
-    var priority=['front','back','dup','del','sup','sub','clear','alL','alC','alR','pane','play','video'].indexOf(command);
+    var priority=['front','back','dup','del','sup','sub','clear','alL','alC','alR','pane','play','video','tableMenu'].indexOf(command);
     return {button:button,home:home,priority:priority<0?100:priority,hidden:false};
   });
   var more=document.createElement('button');more.className='r-more';more.textContent='更多 ⋯';

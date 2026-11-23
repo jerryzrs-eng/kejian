@@ -96,7 +96,7 @@ function renderStandalone(manifest) {
   html = substitute(html, '<span id="rPg">1 / 1</span>', '<button id="rPg" data-c="pageNav" title="页面导航" aria-controls="toc">1 / 1</button>');
   html = substitute(html, '<button data-a="add">＋ 给选中对象加动画</button>', '<button data-a="add">+动画</button>');
   html = substitute(html, "为选中对象添加“单击出现”动画", "为选中对象依次添加出现、消失动画");
-  insertBefore('<button data-c="formula">', '<button data-c="video">视频</button>');
+  insertBefore('<button data-c="formula">', '<button data-c="tableMenu">表格 ▾</button><button data-c="video">视频</button>');
   insertBefore("    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;", "    if(a.kind==='exit'){if(on&&!E.on) hide[a.id]=1;return;}\n");
   insertBefore('  activities(cur).forEach(stopActivity);', '  if(i!==cur) pauseSlideVideos();\n');
   insertBefore("      presentation.mode='board'", '      pauseSlideVideos();\n');
