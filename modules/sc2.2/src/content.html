@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="sjbz-doc" content="sc2.2-electromagnetic-induction-v1">
+<meta name="sjbz-rev" content="0">
+<title>第二章　电磁感应</title>
+<!-- 人教版 2019 选择性必修第二册 第二章 电磁感应 · 新授课交互课件 -->
+<!-- courseware:styles -->
+</head><body>
+<div id="stage"><div id="slides">
+
+<section class="slide split" data-sid="cover" data-title="电磁感应" data-acc="self" data-anim='[{"id":"cover-b1","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="secMap"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="cover-k" style="left:76px;top:200px;width:780px"><div class="txt"><p class="kicker">选择性必修第二册　第二章</p></div></div>
+<div class="obj" data-kind="text" data-id="cover-t" style="left:76px;top:276px;width:780px"><div class="txt"><h1 class="cover-title">电磁感应</h1></div></div>
+<div class="obj" data-kind="text" data-id="cover-b0" style="left:76px;top:470px;width:780px"><div class="txt"><p class="lead">三峡水电站的 32 台巨型发电机，总装机容量 2 250 万千瓦。</p></div></div>
+<div class="obj" data-kind="text" data-id="cover-b1" style="left:76px;top:640px;width:780px"><div class="txt"><p class="lead">发电机怎么会发出这么多电来？<br><span class="chip">磁生电</span>有什么规律？</p></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="l-question" data-title="感应电流的方向" data-acc="self" data-anim='[{"id":"l-question-b0","fx":"fade","with":false},{"id":"l-question-b1","fx":"fade","with":false},{"id":"l-question-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="probe"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="l-question-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="l-question-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">感应电流的方向</h2></div></div>
+<div class="obj" data-kind="text" data-id="l-question-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>把磁体的 N 极插入线圈、再抽出，电流表指针的偏转方向不同。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="l-question-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>感应电流的方向与哪些因素有关？</div></div></div></div>
+<div class="obj" data-kind="text" data-id="l-question-b2" style="left:76px;top:452px;width:780px"><div class="txt"><div class="card key">磁通量变化是产生感应电流的条件，方向可能与<span class="chip">磁通量的变化</span>有关。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="l-record" data-title="记录四种情况" data-acc="self" data-anim='[{"id":"l-record-b1","fx":"fade","with":false},{"id":"l-record-b2","fx":"fade","with":false},{"id":"l-record-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="lenz4"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="l-record-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="l-record-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">记录四种情况</h2></div></div>
+<div class="obj" data-kind="text" data-id="l-record-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">标出磁极的运动方向和感应电流的方向（俯视）。</p></div></div>
+<div class="obj" data-kind="text" data-id="l-record-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>甲、乙：<i>Φ</i> 都增大，感应电流的方向不同。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="l-record-b2" style="left:76px;top:514px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>丙、丁：<i>Φ</i> 都减小，感应电流的方向也不同。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="l-record-b3" style="left:76px;top:666px;width:780px"><div class="txt"><div class="card key">感应电流的方向与磁通量的变化，<span class="chip">不能直接</span>建立联系。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="l-compare" data-title="比较两个磁场" data-acc="self" data-anim='[{"id":"l-compare-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"l-compare-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="lenzB"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="l-compare-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="l-compare-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">比较两个磁场</h2></div></div>
+<div class="obj" data-kind="text" data-id="l-compare-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">磁体的磁场记为 <i>B</i><sub>0</sub>，感应电流的磁场记为 <i>B</i><sub>i</sub>，由右手螺旋定则判定。</p></div></div>
+<div class="obj" data-kind="text" data-id="l-compare-b1" style="left:76px;top:366px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><i>Φ</i> 增大时，<i>B</i><sub>i</sub> 与 <i>B</i><sub>0</sub> 方向<span class="chip">相反</span>，阻碍 <i>Φ</i> 的增加。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="l-compare-b2" style="left:76px;top:518px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><i>Φ</i> 减小时，<i>B</i><sub>i</sub> 与 <i>B</i><sub>0</sub> 方向<span class="chip">相同</span>，阻碍 <i>Φ</i> 的减小。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="lenz-law" data-title="楞次定律" data-acc="self" data-anim='[{"id":"lenz-law-b1","fx":"fade","with":false},{"id":"lenz-law-b2","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="probeBi"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="lenz-law-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="lenz-law-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">楞次定律</h2></div></div>
+<div class="obj" data-kind="text" data-id="lenz-law-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="card key">感应电流具有这样的方向，即感应电流的磁场总要<span class="chip">阻碍</span>引起感应电流的磁通量的变化。</div></div></div>
+<div class="obj" data-kind="text" data-id="lenz-law-b1" style="left:76px;top:462px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>1834 年，楞次分析了许多实验事实后得出这一规律。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="lenz-law-b2" style="left:76px;top:612px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>判定思路：<i>B</i><sub>0</sub> 的方向 → <i>Φ</i> 怎样变化 → <i>B</i><sub>i</sub> 的方向 → 感应电流的方向。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="lenz-ring" data-title="磁体靠近或远离铝环" data-acc="self" data-anim='[{"id":"lenz-ring-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"lenz-ring-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="ring"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="lenz-ring-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="lenz-ring-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">磁体靠近或远离铝环</h2></div></div>
+<div class="obj" data-kind="text" data-id="lenz-ring-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">用绳吊起铝环，用磁体的任意一极靠近、远离铝环。</p></div></div>
+<div class="obj" data-kind="text" data-id="lenz-ring-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>靠近：<i>Φ</i> 增大，<i>B</i><sub>i</sub> 与 <i>B</i><sub>0</sub> 反向，铝环被<span class="chip">推开</span>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="lenz-ring-b2" style="left:76px;top:514px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>远离：<i>Φ</i> 减小，<i>B</i><sub>i</sub> 与 <i>B</i><sub>0</sub> 同向，铝环被<span class="chip">吸引</span>。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="lenz-energy" data-title="阻碍与能量守恒" data-acc="self" data-anim='[{"id":"lenz-energy-b0","fx":"fade","with":false},{"id":"en-heat","fx":"fade","with":true},{"id":"lenz-energy-b1","fx":"fade","with":false},{"id":"en-mech","fx":"fade","with":true},{"id":"en-a1","fx":"fade","with":true},{"id":"en-elec","fx":"fade","with":true},{"id":"en-a2","fx":"fade","with":true},{"id":"lenz-energy-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="stat"><svg viewBox="0 0 960 760" style="height:760px;margin-top:110px">
+<g data-id="en-mech"><rect class="chainbox " x="355" y="60" width="250" height="120" rx="14"/><text class="tx cj bd" x="480" y="134" text-anchor="middle" font-size="44">机械能</text></g>
+<g data-id="en-a1"><path class="gy" style="stroke-width:4" d="M480 180V300"/><polygon class="ink" points="480,322 468,300 492,300"/><text class="tx cj" x="510" y="262" font-size="36">克服阻碍做功</text></g>
+<g data-id="en-elec"><rect class="chainbox acc" x="355" y="330" width="250" height="120" rx="14"/><text class="tx cj bd" x="480" y="404" text-anchor="middle" font-size="44">电能</text></g>
+<g data-id="en-a2"><path class="gy" style="stroke-width:4" d="M480 450V570"/><polygon class="ink" points="480,592 468,570 492,570"/><text class="tx cj" x="510" y="532" font-size="36">电流通过电阻</text></g>
+<g data-id="en-heat"><rect class="chainbox " x="355" y="600" width="250" height="120" rx="14"/><text class="tx cj bd" x="480" y="674" text-anchor="middle" font-size="44">内能</text></g>
+</svg></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="lenz-energy-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="lenz-energy-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">阻碍与能量守恒</h2></div></div>
+<div class="obj" data-kind="text" data-id="lenz-energy-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>感应电流在回路中流动会产生热量，这些能量从哪里来？</div></div></div></div>
+<div class="obj" data-kind="text" data-id="lenz-energy-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>磁体插入或抽出线圈时，推力或拉力都必须做功。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="lenz-energy-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="card key">机械能转化为电能——楞次定律是<span class="chip">能量守恒定律</span>的必然结果。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ex1" data-title="例题 1：法拉第的实验" data-acc="self" data-anim='[{"id":"ex1-b1","fx":"fade","with":false},{"id":"ex1-b2","fx":"fade","with":false},{"id":"ex1-b3","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="faraday"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex1-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　例题 1</p></div></div>
+<div class="obj" data-kind="text" data-id="ex1-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">例题 1：法拉第的实验</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex1-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">软铁环上绕有 M、N 两个线圈。线圈 M 电路中的开关断开的瞬间，线圈 N 中的感应电流沿什么方向？</p></div></div>
+<div class="obj" data-kind="text" data-id="ex1-b1" style="left:76px;top:422px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>研究对象：线圈 N 与电流表组成的闭合回路。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex1-b2" style="left:76px;top:572px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>铁环中磁感线沿顺时针方向，N 中 <i>B</i><sub>0</sub> 向下；断开瞬间 <i>Φ</i> 减小。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex1-b3" style="left:76px;top:726px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div><i>B</i><sub>i</sub> 与 <i>B</i><sub>0</sub> 同向，也向下，由右手螺旋定则得 <i>I</i><sub>i</sub> 的方向。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ex2" data-title="例题 2：直导线旁的线圈" data-acc="self" data-anim='[{"id":"ex2-b1","fx":"fade","with":false},{"id":"ex2-b2","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"ex2-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="ex2"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex2-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　例题 2</p></div></div>
+<div class="obj" data-kind="text" data-id="ex2-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">例题 2：直导线旁的线圈</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex2-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">长直导线中电流 <i>I</i> 向上，距导线越近磁场越强。线圈 <i>ABCD</i> 在导线右侧左右平移，产生 <i>A</i>→<i>B</i>→<i>C</i>→<i>D</i>→<i>A</i> 的电流。线圈向哪个方向移动？</p></div></div>
+<div class="obj" data-kind="text" data-id="ex2-b1" style="left:76px;top:488px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>导线右侧的磁场垂直纸面向里。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex2-b2" style="left:76px;top:578px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>由电流方向，<i>B</i><sub>i</sub> 垂直纸面向外，与原磁场反向。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex2-b3" style="left:76px;top:730px;width:780px"><div class="txt"><div class="card key">磁通量在增大——线圈<span class="chip">向左</span>移动。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="rhr-think" data-title="导体棒切割磁感线" data-acc="self" data-anim='[{"id":"rhr-think-b1","fx":"fade","with":false},{"id":"rhr-think-b2","fx":"fade","with":false},{"id":"rhr-think-b3","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"rhr-think-b4","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="rails"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="rhr-think-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　思考与讨论</p></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">导体棒切割磁感线</h2></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">导体棒 <i>CD</i> 向右运动。</p></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-b1" style="left:76px;top:304px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>研究的闭合回路：<i>CDEF</i>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-b2" style="left:76px;top:396px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>回路面积增大，<i>Φ</i> 增大。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-b3" style="left:76px;top:488px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div><i>B</i><sub>i</sub> 垂直纸面向外。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="rhr-think-b4" style="left:76px;top:580px;width:780px"><div class="txt"><div class="item"><span class="no"><b>4</b></span><div><i>CD</i> 中的感应电流由 <i>C</i> 流向 <i>D</i>。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="rhr" data-title="右手定则" data-acc="self" data-anim='[{"id":"rhr-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"rhr-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="rails2"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="rhr-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　楞次定律</p></div></div>
+<div class="obj" data-kind="text" data-id="rhr-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">右手定则</h2></div></div>
+<div class="obj" data-kind="text" data-id="rhr-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="card key">伸开右手，拇指与四指垂直并在同一平面内；磁感线从掌心进入，拇指指向导线运动的方向，<span class="chip">四指</span>所指就是感应电流的方向。</div></div></div>
+<div class="obj" data-kind="text" data-id="rhr-b1" style="left:76px;top:522px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>与楞次定律的判定结果一致，判定导线切割磁感线时更便捷。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="rhr-b2" style="left:76px;top:672px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>磁场反向或运动反向，感应电流都反向。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ex-frame2" data-title="练习：两个回路" data-acc="self" data-anim='[{"id":"ex-frame2-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"ex-frame2-b2","fx":"fade","with":false},{"id":"ex-frame2-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="frame2"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-frame2-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　练习与应用 2</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-frame2-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">练习：两个回路</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-frame2-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">金属框 <i>CDEF</i> 内有匀强磁场，导体 <i>MN</i> 向右移动。判断 <i>MNDC</i> 和 <i>MNEF</i> 两个电路中感应电流的方向。</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-frame2-b1" style="left:76px;top:426px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><i>MNDC</i>：面积减小，<i>B</i><sub>i</sub> 向里，电流沿 <i>M</i>→<i>C</i>→<i>D</i>→<i>N</i>→<i>M</i>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-frame2-b2" style="left:76px;top:580px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><i>MNEF</i>：面积增大，<i>B</i><sub>i</sub> 向外，电流沿 <i>M</i>→<i>F</i>→<i>E</i>→<i>N</i>→<i>M</i>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-frame2-b3" style="left:76px;top:734px;width:780px"><div class="txt"><div class="card key">两个回路中，<i>MN</i> 里的电流都由 <i>N</i> 流向 <i>M</i>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ex-pole" data-title="练习：经过 N 极附近" data-acc="self" data-anim='[{"id":"ex-pole-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"ex-pole-b2","fx":"fade","with":false},{"id":"ex-pole-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="pole"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-pole-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 1 节　练习与应用 4</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-pole-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">练习：经过 N 极附近</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-pole-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">线圈在条形磁体 N 极附近竖直下落，始终保持水平；在 <i>B</i> 处磁感线与线圈平面平行。判断 <i>A</i>、<i>B</i>、<i>C</i> 处感应电流的方向（俯视）。</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-pole-b1" style="left:76px;top:426px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><i>A</i>→<i>B</i>：向上穿过线圈的 <i>Φ</i> 减小，<i>B</i><sub>i</sub> 向上。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-pole-b2" style="left:76px;top:578px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><i>B</i>→<i>C</i>：向下穿过线圈的 <i>Φ</i> 增大，<i>B</i><sub>i</sub> 仍向上。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-pole-b3" style="left:76px;top:730px;width:780px"><div class="txt"><div class="card key"><i>A</i>、<i>B</i>、<i>C</i> 三处感应电流方向相同：俯视<span class="chip">逆时针</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="f-question" data-title="感应电流的大小" data-acc="focus" data-anim='[{"id":"f-question-b0","fx":"fade","with":false},{"id":"f-question-b1","fx":"fade","with":false},{"id":"f-question-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="drop"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="f-question-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="f-question-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">感应电流的大小</h2></div></div>
+<div class="obj" data-kind="text" data-id="f-question-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>导线切割磁感线越快、磁场越强，感应电流越大。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="f-question-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>磁体插入线圈越快、磁场越强，感应电流越大。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="f-question-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="card key">电阻一定时，感应电流的大小可能与<span class="chip">磁通量变化的快慢</span>有关。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="emf" data-title="感应电动势" data-acc="focus" data-anim='[{"id":"emf-b0","fx":"fade","with":false},{"id":"emf-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"emf-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="emf"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="emf-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="emf-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">感应电动势</h2></div></div>
+<div class="obj" data-kind="text" data-id="emf-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>电路中有感应电流，就一定有电动势。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="emf-b1" style="left:76px;top:302px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>电路不闭合时没有感应电流，但电动势依然存在。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="emf-b2" style="left:76px;top:452px;width:780px"><div class="txt"><div class="card key">电磁感应中产生的电动势叫<span class="chip">感应电动势</span>，产生它的那部分导体相当于电源。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="faraday-law" data-title="法拉第电磁感应定律" data-acc="focus" data-anim='[{"id":"faraday-law-b0","fx":"fade","with":false},{"id":"faraday-law-b1","fx":"fade","with":false},{"id":"faraday-law-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="phit"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="faraday-law-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="faraday-law-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">法拉第电磁感应定律</h2></div></div>
+<div class="obj" data-kind="text" data-id="faraday-law-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>闭合电路中感应电动势的大小，跟穿过这一电路的磁通量的变化率成正比。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="faraday-law-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>国际单位制中比例常量 <i>k</i> = 1<span class="eq"><i>E</i> = <span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="faraday-law-b2" style="left:76px;top:564px;width:780px"><div class="txt"><div class="card key"><i>n</i> 匝线圈相当于 <i>n</i> 个单匝线圈串联<span class="eq"><i>E</i> = <i>n</i><span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span></span></div></div></div>
+</div>
+</section>
+
+<section class="slide wide" data-sid="ex-coil" data-title="例题：线圈中的感应电动势" data-acc="focus" data-anim='[{"id":"ex-coil-b1","fx":"fade","with":false},{"id":"ex-coil-b2","fx":"fade","with":false}]'>
+<div data-course-content></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-coil-k" style="left:76px;top:44px;width:1768px"><div class="txt"><p class="kicker">第 2 节　练习与应用 1</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-coil-t" style="left:76px;top:108px;width:1768px"><div class="txt"><h2 class="title">例题：线圈中的感应电动势</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-coil-b0" style="left:76px;top:212px;width:1768px"><div class="txt"><p class="lead">1 000 匝的线圈，在 0.4 s 内穿过它的磁通量从 0.02 Wb 增加到 0.09 Wb，求感应电动势。<br>线圈电阻为 10 Ω，两端接上电阻为 990 Ω 的电热器，通过电热器的电流是多大？</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-coil-b1" style="left:76px;top:362px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><span class="eqs"><i>E</i> = <i>n</i><span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span> = 1 000 × <span class="fr"><span>0.09 − 0.02</span><span>0.4</span></span> V = <span class="chip">175 V</span></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-coil-b2" style="left:76px;top:492px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="eqs"><i>I</i> = <span class="fr"><span><i>E</i></span><span><i>R</i> + <i>r</i></span></span> = <span class="fr"><span>175</span><span>990 + 10</span></span> A = <span class="chip">0.175 A</span></span></div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="blv" data-title="导线切割磁感线" data-acc="focus" data-anim='[{"id":"blv-b1","fx":"fade","with":false},{"id":"blv-b2","fx":"fade","with":false},{"id":"blv-b3","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="blv"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="blv-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="blv-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">导线切割磁感线</h2></div></div>
+<div class="obj" data-kind="text" data-id="blv-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">导体棒 <i>MN</i> 长 <i>l</i>，以速度 <i>v</i> 垂直于磁感线向右运动。</p></div></div>
+<div class="obj" data-kind="text" data-id="blv-b1" style="left:76px;top:364px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>Δ<i>t</i> 内面积的变化量　<span class="eqs">Δ<i>S</i> = <i>lv</i>Δ<i>t</i></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="blv-b2" style="left:76px;top:456px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>磁通量的变化量<span class="eq">Δ<i>Φ</i> = <i>B</i>Δ<i>S</i> = <i>Blv</i>Δ<i>t</i></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="blv-b3" style="left:76px;top:616px;width:780px"><div class="txt"><div class="card key">由 <span class="eqs"><i>E</i> = <span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span></span> 得<span class="eq"><i>E</i> = <i>Blv</i></span></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="blv-angle" data-title="速度与磁感线不垂直" data-acc="focus" data-anim='[{"id":"blv-angle-b1","fx":"fade","with":false},{"id":"blv-angle-b2","fx":"fade","with":false},{"id":"blv-angle-b3","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="angle"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="blv-angle-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="blv-angle-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">速度与磁感线不垂直</h2></div></div>
+<div class="obj" data-kind="text" data-id="blv-angle-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">导线与 <i>v</i> 垂直，<i>v</i> 与 <i>B</i> 的夹角为 <i>θ</i>。</p></div></div>
+<div class="obj" data-kind="text" data-id="blv-angle-b1" style="left:76px;top:304px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><span class="eqs"><i>v</i><sub>1</sub> = <i>v</i> sin <i>θ</i></span>，垂直于磁感线，切割磁感线。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="blv-angle-b2" style="left:76px;top:456px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="eqs"><i>v</i><sub>2</sub> = <i>v</i> cos <i>θ</i></span>，平行于磁感线，不产生感应电动势。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="blv-angle-b3" style="left:76px;top:608px;width:780px"><div class="txt"><div class="card key"><span class="eq"><i>E</i> = <i>Bl</i><i>v</i><sub>1</sub> = <i>Blv</i> sin <i>θ</i></span></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="motional" data-title="导体棒中的自由电荷" data-acc="focus" data-anim='[{"id":"motional-b0","fx":"fade","with":false},{"id":"motional-b1","fx":"fade","with":false},{"id":"motional-b2","fx":"fade","with":false},{"id":"motional-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="charges"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="motional-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　思考与讨论</p></div></div>
+<div class="obj" data-kind="text" data-id="motional-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">导体棒中的自由电荷</h2></div></div>
+<div class="obj" data-kind="text" data-id="motional-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>导体棒向右运动，自由电荷（看作正电荷）受到的洛伦兹力沿棒指向 <i>C</i>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="motional-b1" style="left:76px;top:364px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><i>C</i> 端积累正电荷，<i>D</i> 端积累负电荷，<i>C</i> 端电势较高。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="motional-b2" style="left:76px;top:516px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>电场力与洛伦兹力平衡后，电荷不再沿棒定向移动。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="motional-b3" style="left:76px;top:666px;width:780px"><div class="txt"><div class="card key">非静电力与<span class="chip">洛伦兹力</span>有关；这种电动势也叫动生电动势。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ampere-oppose" data-title="安培力阻碍导体运动" data-acc="focus" data-anim='[{"id":"ampere-oppose-b0","fx":"fade","with":false},{"id":"ampere-oppose-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"ampere-oppose-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="oppose"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ampere-oppose-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 2 节　法拉第电磁感应定律</p></div></div>
+<div class="obj" data-kind="text" data-id="ampere-oppose-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">安培力阻碍导体运动</h2></div></div>
+<div class="obj" data-kind="text" data-id="ampere-oppose-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>回路中有感应电流，导体棒受到安培力。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ampere-oppose-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>安培力的方向与推动导体棒运动的力的方向相反。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ampere-oppose-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="card key">即使导体棒匀速运动，推力也要做功，<span class="chip">机械能</span>转化为电能。</div></div></div>
+</div>
+</section>
+
+<section class="slide wide" data-sid="ex-a6" data-title="例题：导体棒中的能量转化" data-acc="focus" data-anim='[{"id":"ex-a6-b1","fx":"fade","with":false},{"id":"ex-a6-b2","fx":"fade","with":false},{"id":"ex-a6-b3","fx":"fade","with":false},{"id":"ex-a6-b4","fx":"fade","with":false}]'>
+<div data-course-content></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-a6-k" style="left:76px;top:44px;width:1768px"><div class="txt"><p class="kicker">复习与提高 A 组 6</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-t" style="left:76px;top:108px;width:1768px"><div class="txt"><h2 class="title">例题：导体棒中的能量转化</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-b0" style="left:76px;top:212px;width:1768px"><div class="txt"><div class="qrow"><div class="qtext">导体棒 <i>ab</i> 的电阻 <i>R</i><sub><i>ab</i></sub> = 0.1 Ω，沿光滑导线框向右匀速运动，<br><i>R</i> = 0.4 Ω，<i>B</i> = 0.1 T，<i>l</i> = 0.4 m，<i>v</i> = 5 m/s，线框电阻不计。<br>求电动势、安培力，以及安培力的功率与两个电阻的发热功率。</div><svg class="qfig" viewBox="0 0 520 320" style="width:470px;height:289px"><path class="xm" style="stroke-width:2.6" d="M102 82l16 16m-16 0l16 -16M158 82l16 16m-16 0l16 -16M214 82l16 16m-16 0l16 -16M270 82l16 16m-16 0l16 -16M382 82l16 16m-16 0l16 -16M438 82l16 16m-16 0l16 -16M102 135l16 16m-16 0l16 -16M158 135l16 16m-16 0l16 -16M214 135l16 16m-16 0l16 -16M270 135l16 16m-16 0l16 -16M382 135l16 16m-16 0l16 -16M438 135l16 16m-16 0l16 -16M102 188l16 16m-16 0l16 -16M158 188l16 16m-16 0l16 -16M214 188l16 16m-16 0l16 -16M270 188l16 16m-16 0l16 -16M382 188l16 16m-16 0l16 -16M438 188l16 16m-16 0l16 -16M102 241l16 16m-16 0l16 -16M158 241l16 16m-16 0l16 -16M214 241l16 16m-16 0l16 -16M270 241l16 16m-16 0l16 -16M382 241l16 16m-16 0l16 -16M438 241l16 16m-16 0l16 -16"/><path class="wr" d="M60 60H500M60 280H500M60 60V140M60 200V280"/><rect class="pf" x="46" y="140" width="28" height="60"/><rect class="wr" style="stroke-width:3.5" x="46" y="140" width="28" height="60" rx="3"/><path class="wr thick" style="stroke:var(--c3,#8d6748)" d="M330 46V294"/><path class="inks" style="stroke-width:4" d="M350 170H420"/><polygon class="ink" points="436,170 418,161 418,179"/><text class="tx" x="400" y="156" font-size="34" font-style="italic">v</text><text class="tx" x="24" y="182" font-size="34" font-style="italic">R</text><text class="tx" x="322" y="34" font-size="34" font-style="italic">a</text><text class="tx" x="322" y="320" font-size="34" font-style="italic">b</text><text class="tx" x="36" y="52" font-size="34" font-style="italic">d</text><text class="tx" x="36" y="306" font-size="34" font-style="italic">c</text></svg></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-b1" style="left:76px;top:521px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><i>ab</i> 相当于电源，<i>a</i> 端为正极　<span class="eqs"><i>E</i> = <i>Blv</i> = 0.1×0.4×5 V = <span class="chip">0.2 V</span></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-b2" style="left:76px;top:613px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="eqs"><i>I</i> = <span class="fr"><span><i>E</i></span><span><i>R</i> + <i>R</i><sub><i>ab</i></sub></span></span> = 0.4 A　　<i>F</i> = <i>BIl</i> = 0.1×0.4×0.4 N = <span class="chip">0.016 N</span></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-b3" style="left:76px;top:743px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div><span class="eqs"><i>Fv</i> = 0.08 W　　<i>I</i><sup>2</sup><i>R</i> = 0.064 W　　<i>I</i><sup>2</sup><i>R</i><sub><i>ab</i></sub> = 0.016 W</span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-a6-b4" style="left:76px;top:835px;width:1768px"><div class="txt"><div class="card key">克服安培力做功的功率，等于整个电路的<span class="chip">发热功率</span>：0.08 W = 0.064 W + 0.016 W。</div></div></div>
+</div>
+</section>
+
+<section class="slide wide" data-sid="ex-tether" data-title="例题：绳系卫星" data-acc="focus" data-anim='[{"id":"ex-tether-b1","fx":"fade","with":false},{"id":"ex-tether-b2","fx":"fade","with":false}]'>
+<div data-course-content></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-tether-k" style="left:76px;top:44px;width:1768px"><div class="txt"><p class="kicker">第 2 节　练习与应用 2</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-tether-t" style="left:76px;top:108px;width:1768px"><div class="txt"><h2 class="title">例题：绳系卫星</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-tether-b0" style="left:76px;top:212px;width:1768px"><div class="txt"><p class="lead">绳系卫星在赤道上空沿东西方向运行，位于航天飞机正上方，两者用导电缆绳相连，相距 20.5 km。<br>卫星所在处地磁场 <i>B</i> = 4.6×10<sup>−5</sup> T，沿水平方向由南向北，两者速度都是 7.6 km/s。求缆绳中的感应电动势。</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-tether-b1" style="left:76px;top:424px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>缆绳竖直，沿东西方向运动，缆绳、速度、磁场三者两两垂直。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-tether-b2" style="left:76px;top:514px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="eqs"><i>E</i> = <i>Blv</i> = 4.6×10<sup>−5</sup> × 2.05×10<sup>4</sup> × 7.6×10<sup>3</sup> V ≈ <span class="chip">7.2×10<sup>3</sup> V</span></span></div></div></div></div>
+</div>
+</section>
+
+<section class="slide wide" data-sid="ex-rotate" data-title="例题：转动的导体棒" data-acc="focus" data-anim='[{"id":"ex-rotate-b1","fx":"fade","with":false},{"id":"ex-rotate-b2","fx":"fade","with":false}]'>
+<div data-course-content></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-rotate-k" style="left:76px;top:44px;width:1768px"><div class="txt"><p class="kicker">第 2 节　练习与应用 6</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-rotate-t" style="left:76px;top:108px;width:1768px"><div class="txt"><h2 class="title">例题：转动的导体棒</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-rotate-b0" style="left:76px;top:212px;width:1768px"><div class="txt"><div class="qrow"><div class="qtext">长为 <i>l</i> 的导体棒在磁感应强度为 <i>B</i> 的匀强磁场中，<br>绕其一端以角速度 <i>ω</i> 在垂直于磁场的平面内匀速转动。<br>求 <i>ab</i> 两端产生的感应电动势。</div><svg class="qfig" viewBox="0 0 420 380" style="width:400px;height:362px"><path class="xm" style="stroke-width:2.6" d="M33 43l14 14m-14 0l14 -14M89 43l14 14m-14 0l14 -14M313 43l14 14m-14 0l14 -14M33 99l14 14m-14 0l14 -14M145 99l14 14m-14 0l14 -14M201 99l14 14m-14 0l14 -14M257 99l14 14m-14 0l14 -14M33 155l14 14m-14 0l14 -14M89 155l14 14m-14 0l14 -14M145 155l14 14m-14 0l14 -14M257 155l14 14m-14 0l14 -14M313 155l14 14m-14 0l14 -14M33 211l14 14m-14 0l14 -14M89 211l14 14m-14 0l14 -14M145 211l14 14m-14 0l14 -14M257 211l14 14m-14 0l14 -14M313 211l14 14m-14 0l14 -14M33 267l14 14m-14 0l14 -14M145 267l14 14m-14 0l14 -14M201 267l14 14m-14 0l14 -14M257 267l14 14m-14 0l14 -14M33 323l14 14m-14 0l14 -14M89 323l14 14m-14 0l14 -14M313 323l14 14m-14 0l14 -14"/><circle class="gy dash" cx="200" cy="190" r="140"/><path class="wr thick" d="M200 190L299 91"/><circle class="ink" cx="200" cy="190" r="9"/><path class="acs thin" d="M232 270A90 90 0 0 0 288 206"/><polygon class="acf" points="294,190 280,208 296,212"/><text class="tA" x="282" y="262" font-size="36" font-style="italic">ω</text><text class="tx" x="176" y="222" font-size="34" font-style="italic">a</text><text class="tx" x="306" y="86" font-size="34" font-style="italic">b</text><text class="tB" x="44" y="40" font-size="34" font-style="italic">B</text></svg></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-rotate-b1" style="left:76px;top:594px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>Δ<i>t</i> 内棒扫过的扇形面积　<span class="eqs">Δ<i>S</i> = <span class="fr"><span>1</span><span>2</span></span><i>l</i><sup>2</sup><i>ω</i>Δ<i>t</i></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-rotate-b2" style="left:76px;top:724px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="eqs"><i>E</i> = <span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span> = <span class="fr"><span><i>B</i>Δ<i>S</i></span><span>Δ<i>t</i></span></span> = <span class="chip"><span class="fr"><span>1</span><span>2</span></span><i>Bωl</i><sup>2</sup></span></span></div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="induced-field" data-title="感生电场" data-acc="self" data-anim='[{"id":"induced-field-b1","fx":"fade","with":false},{"id":"induced-field-b2","fx":"fade","with":false},{"id":"induced-field-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="efield"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="induced-field-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　涡流、电磁阻尼和电磁驱动</p></div></div>
+<div class="obj" data-kind="text" data-id="induced-field-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">感生电场</h2></div></div>
+<div class="obj" data-kind="text" data-id="induced-field-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">电磁炉的盘面不发热，放在上面的铁锅却会发热。为什么？</p></div></div>
+<div class="obj" data-kind="text" data-id="induced-field-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>麦克斯韦认为：磁场变化时会在空间激发一种电场——<span class="chip">感生电场</span>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="induced-field-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>它不是由电荷产生的，能使闭合导体中的自由电荷定向运动。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="induced-field-b3" style="left:76px;top:662px;width:780px"><div class="txt"><div class="card key">由感生电场产生的感应电动势，叫作感生电动势。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="betatron" data-title="电子感应加速器" data-acc="self" data-anim='[{"id":"betatron-b1","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"betatron-b2","fx":"fade","with":false},{"id":"betatron-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="betatron"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="betatron-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　涡流、电磁阻尼和电磁驱动</p></div></div>
+<div class="obj" data-kind="text" data-id="betatron-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">电子感应加速器</h2></div></div>
+<div class="obj" data-kind="text" data-id="betatron-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">磁场方向由下向上，俯视时电子沿逆时针方向运动。</p></div></div>
+<div class="obj" data-kind="text" data-id="betatron-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>电子带负电，要使它加速，感生电场应沿顺时针方向。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="betatron-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>由楞次定律，要产生顺时针的感生电场，磁场应由弱变强。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="betatron-b3" style="left:76px;top:662px;width:780px"><div class="txt"><div class="card key">电磁铁线圈中的电流应<span class="chip">由小变大</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="eddy" data-title="涡流" data-acc="self" data-anim='[{"id":"eddy-b0","fx":"fade","with":false},{"id":"eddy-b1","fx":"fade","with":false},{"id":"eddy-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="eddy"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="eddy-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　涡流、电磁阻尼和电磁驱动</p></div></div>
+<div class="obj" data-kind="text" data-id="eddy-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">涡流</h2></div></div>
+<div class="obj" data-kind="text" data-id="eddy-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>线圈中的电流变化时，附近导体内也会产生感应电流，像水中的漩涡——<span class="chip">涡流</span>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="eddy-b1" style="left:76px;top:422px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>金属中的涡流会产生热量：真空冶炼炉、电磁炉。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="eddy-b2" style="left:76px;top:572px;width:780px"><div class="txt"><div class="card key">电磁炉：变化的磁场使铁锅底部产生涡流，铁锅迅速发热。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="eddy-reduce" data-title="减小涡流" data-acc="self" data-anim='[{"id":"eddy-reduce-b0","fx":"fade","with":false},{"id":"eddy-reduce-b1","fx":"fade","with":false},{"id":"eddy-reduce-b2","fx":"fade","with":false},{"id":"eddy-reduce-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="eddy" data-tab="lam"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="eddy-reduce-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　涡流、电磁阻尼和电磁驱动</p></div></div>
+<div class="obj" data-kind="text" data-id="eddy-reduce-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">减小涡流</h2></div></div>
+<div class="obj" data-kind="text" data-id="eddy-reduce-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>电动机、变压器铁芯中的涡流使铁芯发热，浪费能量。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="eddy-reduce-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>用电阻率较大的硅钢做铁芯。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="eddy-reduce-b2" style="left:76px;top:452px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>用互相绝缘的<span class="chip">硅钢片</span>叠成铁芯。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="eddy-reduce-b3" style="left:76px;top:542px;width:780px"><div class="txt"><div class="card">探雷器、安检门：金属中感应出的涡流，反过来影响线圈中的电流。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="damping" data-title="电磁阻尼" data-acc="self" data-anim='[{"id":"damping-b1","fx":"fade","with":false},{"id":"damping-b2","fx":"fade","with":false},{"id":"@tags","fx":"fade","with":true},{"id":"damping-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="fall"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="damping-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　涡流、电磁阻尼和电磁驱动</p></div></div>
+<div class="obj" data-kind="text" data-id="damping-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">电磁阻尼</h2></div></div>
+<div class="obj" data-kind="text" data-id="damping-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">单匝线圈下落，进入匀强磁场。</p></div></div>
+<div class="obj" data-kind="text" data-id="damping-b1" style="left:76px;top:302px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>下边切割磁感线，线圈中产生感应电流。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="damping-b2" style="left:76px;top:452px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>下边受到的安培力向上，阻碍线圈下落。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="damping-b3" style="left:76px;top:602px;width:780px"><div class="txt"><div class="card key">导体在磁场中运动时，安培力总是阻碍导体的运动——<span class="chip">电磁阻尼</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide wide" data-sid="damping-apply" data-title="电磁阻尼的应用" data-acc="self" data-anim='[{"id":"damping-apply-b0","fx":"fade","with":false},{"id":"damping-apply-b1","fx":"fade","with":false},{"id":"damping-apply-b2","fx":"fade","with":false}]'>
+<div data-course-content></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="damping-apply-k" style="left:76px;top:44px;width:1768px"><div class="txt"><p class="kicker">第 3 节　做一做　思考与讨论</p></div></div>
+<div class="obj" data-kind="text" data-id="damping-apply-t" style="left:76px;top:108px;width:1768px"><div class="txt"><h2 class="title">电磁阻尼的应用</h2></div></div>
+<div class="obj" data-kind="text" data-id="damping-apply-b0" style="left:76px;top:212px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>晃动微安表，再用导线把两个接线柱连在一起晃动：表针的摆动明显变小。<br>灵敏电流表在运输时，要用导体把两个接线柱连在一起。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="damping-apply-b1" style="left:76px;top:362px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>磁电式仪表的线圈绕在铝框上：指针转动时铝框中产生感应电流，安培力阻碍转动，指针很快停下。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="damping-apply-b2" style="left:76px;top:512px;width:1768px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>转动的铜盘边缘放上蹄形磁体（不接触），铜盘很快停止转动。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="drive" data-title="电磁驱动" data-acc="self" data-anim='[{"id":"drive-b1","fx":"fade","with":false},{"id":"drive-b2","fx":"fade","with":false},{"id":"drive-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="drive"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="drive-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 3 节　演示</p></div></div>
+<div class="obj" data-kind="text" data-id="drive-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">电磁驱动</h2></div></div>
+<div class="obj" data-kind="text" data-id="drive-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">转动蹄形磁体，观察两极间铝框的运动。</p></div></div>
+<div class="obj" data-kind="text" data-id="drive-b1" style="left:76px;top:302px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>磁场相对铝框转动，铝框中产生感应电流。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="drive-b2" style="left:76px;top:452px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>安培力使铝框跟着磁体同向转动。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="drive-b3" style="left:76px;top:542px;width:780px"><div class="txt"><div class="card key"><span class="chip">电磁驱动</span>：交流感应电动机就是利用它工作的。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="mutual" data-title="互感" data-acc="focus" data-anim='[{"id":"mutual-b1","fx":"fade","with":false},{"id":"mutual-b2","fx":"fade","with":false},{"id":"mutual-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="mutual"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="mutual-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　互感和自感</p></div></div>
+<div class="obj" data-kind="text" data-id="mutual-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">互感</h2></div></div>
+<div class="obj" data-kind="text" data-id="mutual-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">线圈 A 接手机音频输出，线圈 B 接扩音器。把 A 插入 B 中，扩音器发出声音。</p></div></div>
+<div class="obj" data-kind="text" data-id="mutual-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>一个线圈中的电流变化，在另一个线圈中产生感应电动势——<span class="chip">互感</span>。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="mutual-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>互感可以把能量由一个线圈传递到另一个线圈：变压器。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="mutual-b3" style="left:76px;top:662px;width:780px"><div class="txt"><div class="card">互感有时会影响电路的正常工作，这时要设法减小电路间的互感。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="self-on" data-title="自感：开关闭合" data-acc="focus" data-anim='[{"id":"self-on-b1","fx":"fade","with":false},{"id":"self-on-b2","fx":"fade","with":false},{"id":"self-on-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="selfOn"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="self-on-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　演示</p></div></div>
+<div class="obj" data-kind="text" data-id="self-on-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">自感：开关闭合</h2></div></div>
+<div class="obj" data-kind="text" data-id="self-on-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead">灯泡 A<sub>1</sub>、A<sub>2</sub> 规格相同，先调节使两灯亮度相同，再断开开关。</p></div></div>
+<div class="obj" data-kind="text" data-id="self-on-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>闭合开关：A<sub>2</sub> 立即正常发光，A<sub>1</sub> 逐渐亮起来。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-on-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>电流增大，线圈 <i>L</i> 中产生感应电动势，阻碍电流的增加。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-on-b3" style="left:76px;top:664px;width:780px"><div class="txt"><div class="card key">线圈中电流变化时，在线圈本身激发出感应电动势——<span class="chip">自感</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="self-off" data-title="自感：开关断开" data-acc="focus" data-anim='[{"id":"self-off-b0","fx":"fade","with":false},{"id":"self-off-b1","fx":"fade","with":false},{"id":"self-off-b2","fx":"fade","with":false},{"id":"self-off-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="selfOff"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="self-off-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　演示</p></div></div>
+<div class="obj" data-kind="text" data-id="self-off-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">自感：开关断开</h2></div></div>
+<div class="obj" data-kind="text" data-id="self-off-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>断开开关，<i>L</i> 中电流减小，感应电动势使它减小得更慢。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-off-b1" style="left:76px;top:364px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>线圈相当于电源，电流经灯泡 A 形成回路，方向与原来相反。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-off-b2" style="left:76px;top:514px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>若原来 <i>I</i><sub><i>L</i></sub> 大于灯泡中的电流，灯泡会闪亮一下再熄灭。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-off-b3" style="left:76px;top:666px;width:780px"><div class="txt"><div class="card key">线圈的电阻比灯泡小、自感系数大，现象更<span class="chip">明显</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="self-L" data-title="自感系数" data-acc="focus" data-anim='[{"id":"self-L-b0","fx":"fade","with":false},{"id":"self-L-b1","fx":"fade","with":false},{"id":"self-L-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="selfL"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="self-L-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　互感和自感</p></div></div>
+<div class="obj" data-kind="text" data-id="self-L-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">自感系数</h2></div></div>
+<div class="obj" data-kind="text" data-id="self-L-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>自感电动势也遵从法拉第电磁感应定律；磁通量的变化正比于电流的变化。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-L-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>自感电动势正比于电流的变化率<span class="eq"><i>E</i> = <i>L</i><span class="fr"><span>Δ<i>I</i></span><span>Δ<i>t</i></span></span></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="self-L-b2" style="left:76px;top:562px;width:780px"><div class="txt"><div class="card key"><span class="chip">自感系数 <i>L</i></span> 与线圈的大小、形状、匝数以及有无铁芯有关。单位：亨利，符号 H。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="field-energy" data-title="磁场的能量" data-acc="focus" data-anim='[{"id":"field-energy-b0","fx":"fade","with":false},{"id":"field-energy-b1","fx":"fade","with":false},{"id":"fe-on","fx":"fade","with":true},{"id":"fe-off","fx":"fade","with":true},{"id":"field-energy-b2","fx":"fade","with":false},{"id":"field-energy-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="stat"><svg viewBox="0 0 960 700" style="height:700px;margin-top:150px">
+<text class="tx cj bd" x="40" y="60" font-size="40">接通</text>
+<g data-id="fe-on"><rect class="chainbox " x="40" y="100" width="250" height="120" rx="14"/><text class="tx cj bd" x="165" y="174" text-anchor="middle" font-size="44">电源</text><path class="gy" style="stroke-width:4" d="M300 160H640"/><polygon class="ink" points="662,160 640,148 640,172"/><rect class="chainbox acc" x="670" y="100" width="250" height="120" rx="14"/><text class="tx cj bd" x="795" y="174" text-anchor="middle" font-size="44">磁场</text><text class="tx cj" x="470" y="134" text-anchor="middle" font-size="36">输送能量</text></g>
+<text class="tx cj bd" x="40" y="420" font-size="40">断开</text>
+<g data-id="fe-off"><rect class="chainbox acc" x="40" y="460" width="250" height="120" rx="14"/><text class="tx cj bd" x="165" y="534" text-anchor="middle" font-size="44">磁场</text><path class="gy" style="stroke-width:4" d="M300 520H640"/><polygon class="ink" points="662,520 640,508 640,532"/><rect class="chainbox " x="670" y="460" width="250" height="120" rx="14"/><text class="tx cj bd" x="795" y="534" text-anchor="middle" font-size="44">灯泡</text><text class="tx cj" x="470" y="494" text-anchor="middle" font-size="36">释放能量</text></g>
+</svg></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="field-energy-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　互感和自感</p></div></div>
+<div class="obj" data-kind="text" data-id="field-energy-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">磁场的能量</h2></div></div>
+<div class="obj" data-kind="text" data-id="field-energy-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>开关断开后，灯泡还能发光一小段时间，能量从哪里来？</div></div></div></div>
+<div class="obj" data-kind="text" data-id="field-energy-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div>线圈中有电流就有磁场，能量储存在磁场中。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="field-energy-b2" style="left:76px;top:512px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>接通时自感电动势阻碍电流增加，断开时阻碍电流减小。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="field-energy-b3" style="left:76px;top:662px;width:780px"><div class="txt"><div class="card key">自感系数越大，现象越明显——线圈能够体现电的<span class="chip">“惯性”</span>。</div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="ex-lamps" data-title="练习：两只灯泡" data-acc="focus" data-anim='[{"id":"ex-lamps-b1","fx":"fade","with":false},{"id":"ex-lamps-b2","fx":"fade","with":false},{"id":"ex-lamps-b3","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="labhost" data-lab="lamps2"></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="ex-lamps-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">第 4 节　练习与应用 3</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-lamps-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">练习：两只灯泡</h2></div></div>
+<div class="obj" data-kind="text" data-id="ex-lamps-b0" style="left:76px;top:212px;width:780px"><div class="txt"><p class="lead"><i>L</i> 的自感系数很大，电阻几乎为 0；A、B 是两个相同的灯泡。</p></div></div>
+<div class="obj" data-kind="text" data-id="ex-lamps-b1" style="left:76px;top:364px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div>闭合：A、B 同时亮，随后 B 逐渐变暗直至熄灭，A 变得更亮。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-lamps-b2" style="left:76px;top:514px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><i>L</i> 中的电流逐渐增大，最终把 B 短路。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="ex-lamps-b3" style="left:76px;top:606px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div>断开：A 立即熄灭；<i>L</i> 中的电流流过 B，B 闪亮一下再熄灭。</div></div></div></div>
+</div>
+</section>
+
+<section class="slide split" data-sid="summary" data-title="本章小结" data-acc="self" data-anim='[{"id":"summary-b0","fx":"fade","with":false},{"id":"summary-b1","fx":"fade","with":false},{"id":"summary-b2","fx":"fade","with":false}]'>
+<div class="interaction" data-course-content><div class="sumcol"><div class="sec"><b>1</b><div><span>楞次定律</span><span class="s2">右手定则</span></div></div><div class="sec"><b>2</b><div><span>法拉第电磁感应定律</span><span class="s2"><i>E</i> = <i>n</i><span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span></span></div></div><div class="sec"><b>3</b><div><span>涡流、电磁阻尼和电磁驱动</span><span class="s2">感生电场</span></div></div><div class="sec"><b>4</b><div><span>互感和自感</span><span class="s2"><i>E</i> = <i>L</i><span class="fr"><span>Δ<i>I</i></span><span>Δ<i>t</i></span></span></span></div></div></div></div>
+<div class="layer">
+<div class="obj" data-kind="text" data-id="summary-k" style="left:76px;top:44px;width:780px"><div class="txt"><p class="kicker">本章小结</p></div></div>
+<div class="obj" data-kind="text" data-id="summary-t" style="left:76px;top:108px;width:780px"><div class="txt"><h2 class="title">磁生电的规律</h2></div></div>
+<div class="obj" data-kind="text" data-id="summary-b0" style="left:76px;top:212px;width:780px"><div class="txt"><div class="item"><span class="no"><b>1</b></span><div><span class="chip">方向</span>　楞次定律：感应电流的磁场总要阻碍引起感应电流的磁通量的变化。</div></div></div></div>
+<div class="obj" data-kind="text" data-id="summary-b1" style="left:76px;top:362px;width:780px"><div class="txt"><div class="item"><span class="no"><b>2</b></span><div><span class="chip">大小</span>　法拉第电磁感应定律<span class="eq"><i>E</i> = <i>n</i><span class="fr"><span>Δ<i>Φ</i></span><span>Δ<i>t</i></span></span>　　<i>E</i> = <i>Blv</i> sin <i>θ</i></span></div></div></div></div>
+<div class="obj" data-kind="text" data-id="summary-b2" style="left:76px;top:562px;width:780px"><div class="txt"><div class="item"><span class="no"><b>3</b></span><div><span class="chip">应用</span>　涡流、电磁阻尼、电磁驱动；互感、自感。</div></div></div></div>
+</div>
+</section>
+
+</div>
+<!-- courseware:shell -->
+</div><!-- courseware:scripts -->
+</body></html>

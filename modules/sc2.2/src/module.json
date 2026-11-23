@@ -1,4 +1,115 @@
 {
   "id": "sc2.2",
-  "standalone": "modules/sc2.2/sc2.2-electromagnetic-induction.html"
+  "original": "modules/sc2.2/sc2.2_v1.0.1.html",
+  "originalSha256": "f075966e92b1cda3ceba9d9a1db54bcded4369486a62e65a60b1af94ba93a8f8",
+  "template": "modules/sc2.2/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "shared/ui/lab-panel.css",
+    "shared/graphics/plot.css",
+    "modules/sc2.2/src/styles.css"
+  ],
+  "scripts": [
+    "shared/graphics/primitives.js",
+    "shared/graphics/plot.js",
+    "shared/ui/lab-panel.js",
+    "modules/sc2.2/src/draw.js",
+    "modules/sc2.2/src/labs-lenz.js",
+    "modules/sc2.2/src/labs-faraday.js",
+    "modules/sc2.2/src/labs-apply.js",
+    "modules/sc2.2/src/chapter.js"
+  ],
+  "config": {
+    "contentSelector": "[data-course-content]",
+    "legacyTextSelector": null,
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--paper)",
+        "白"
+      ],
+      [
+        "var(--hly)",
+        "黄"
+      ],
+      [
+        "var(--inc-bg)",
+        "浅红"
+      ],
+      [
+        "var(--dec-bg)",
+        "浅蓝"
+      ],
+      [
+        "var(--self-bg)",
+        "浅紫"
+      ],
+      [
+        "var(--focus-bg)",
+        "浅绿"
+      ],
+      [
+        "var(--c1b)",
+        "浅橙"
+      ],
+      [
+        "var(--ink)",
+        "黑"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ]
+    ],
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ]
+  }
 }

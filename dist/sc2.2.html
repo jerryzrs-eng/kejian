@@ -366,6 +366,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .num{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 .arw{display:inline-block;width:1.2em;text-align:center;font-weight:800;margin-left:.15em}
 .rel{display:inline-block;min-width:66px;padding:0 10px;border-radius:8px;font-size:24px;line-height:36px;font-weight:700}
+.ltable [hidden]{display:none}
 .rel.q{color:var(--ink2);background:var(--card)}
 .rel.term{background:var(--card);color:var(--ink)}
 .gtitle{height:46px;line-height:46px;font-size:26px;white-space:nowrap;overflow:hidden}
@@ -627,14 +628,7 @@ div.sec{height:150px}
   padding-block: .16em;
   text-align-last: auto;
 }
-.layer .obj[data-kind="video"]{pointer-events:auto;background:#181818}
-#videoDialog{width:min(32rem,90vw);border:1px solid var(--ink2);border-radius:12px;padding:1.25rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
-#videoDialog::backdrop{background:#0007}
-#videoDialog label,#videoDialog input,#videoDialog video{display:block;width:100%;margin:.4rem 0}
-#videoDialog video{height:10rem;background:#181818}
-#videoDialog video[hidden]{display:none}
-#videoDialog footer{display:flex;justify-content:flex-end;gap:.6rem}
-#videoDialog button,#videoDialog input{font:inherit}
+
 #readingResume{
   --resume-duration:10s;
   --resume-bottom:106px;
@@ -670,6 +664,15 @@ div.sec{height:150px}
   100%{opacity:0;visibility:hidden}
 }
 @keyframes reading-resume-countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+.layer .obj[data-kind="video"]{pointer-events:auto;background:#181818}
+#videoDialog{width:min(32rem,90vw);border:1px solid var(--ink2);border-radius:12px;padding:1.25rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
+#videoDialog::backdrop{background:#0007}
+#videoDialog label,#videoDialog input,#videoDialog video{display:block;width:100%;margin:.4rem 0}
+#videoDialog video{height:10rem;background:#181818}
+#videoDialog video[hidden]{display:none}
+#videoDialog footer{display:flex;justify-content:flex-end;gap:.6rem}
+#videoDialog button,#videoDialog input{font:inherit}
 
 </style>
 </head><body>
@@ -1212,8 +1215,7 @@ div.sec{height:150px}
 </div>
 
 
-</div>
-<script>
+</div><script>
 var Courseware={chapters:{},graphics:{}};
 Courseware.start=function(config){
 'use strict';
@@ -1227,7 +1229,66 @@ function store(k,v){try{localStorage.setItem('sjbz_'+k,String(v));}catch(e){}}
 function load(k){try{return localStorage.getItem('sjbz_'+k);}catch(e){return null;}}
 
 
-config.moduleId="sc2.2";
+/* ================= 舞台缩放 ================= */
+var stage=$('#stage'),S=1;
+function fit(){var w=window.innerWidth,h=window.innerHeight;S=Math.min(w/1920,h/1080);
+  stage.style.transform='translate('+((w-1920*S)/2)+'px,'+((h-1080*S)/2)+'px) scale('+S+')';resizeInk();}
+var theme=load('theme');
+function isDark(){return theme?theme==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}
+function applyTheme(){if(theme) root.setAttribute('data-theme',theme); else root.removeAttribute('data-theme');
+  $('#tTheme').textContent=isDark()?'浅色':'深色';drawInk();}
+/* ================= 翻页与动画（由每页的动画列表驱动） ================= */
+var slides=$$('.slide'),cur=0,st=0;
+// 放映显示、画笔和当前笔迹层统一由 presentationAction 管理。
+var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,color:'red',w:4},boardInk:[],returnTo:null};
+function courseControls(){return presentation.mode==='course';}
+function canNavigate(){return courseControls()&&!presentation.black;}
+var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
+function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
+function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
+function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
+function activities(i){return slides[i]._activities||[];}
+function stopActivity(a){if(a.stop) a.stop();}
+function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
+function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
+function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
+function applyStep(){
+  var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
+  list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
+    if(a.id==='@tags'){if(!E.on) activities(cur).forEach(function(L){if(L.reveal) L.reveal(on);});return;}
+    if(a.kind==='exit'){if(on&&!E.on) hide[a.id]=1;return;}
+    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
+  $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
+  Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
+    if(e.getAttribute('data-fx')!==fx[id]) e.setAttribute('data-fx',fx[id]);
+    e.classList.toggle('a-hide',!!hide[id]);});
+  activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
+  renderFooter();
+  positionReadingResume();
+}
+function go(i,s){
+  if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
+  if(E.on) edLeaveSlide();
+  hideMenu();if(spotOn) setSpot(false);
+  if(i!==cur) pauseSlideVideos();
+  activities(cur).forEach(stopActivity);
+  slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+  st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
+  rememberReadingPosition();
+  applyStep();drawInk();closeTray();closeToc();closeThumbs();
+  if(E.on) edEnterSlide();
+}
+function next(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
+function prev(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
+function renderFooter(){
+  if(!courseControls()){$('#pg').textContent='白板';$('#ptitle').textContent='';$('#dots').innerHTML='';['#bPrev','#miniPrev','#bNext','#miniNext'].forEach(function(id){$(id).disabled=true;});return;}
+  $('#pg').textContent=(cur+1)+' / '+slides.length;$('#ptitle').textContent=slides[cur].getAttribute('data-title')||'';
+  var m=maxStep(cur),h='';for(var k=1;k<=m;k++) h+='<span class="dot'+(k<=st?' on':'')+'"></span>';$('#dots').innerHTML=h;
+  ['#bPrev','#miniPrev'].forEach(function(id){$(id).disabled=(cur===0&&st===0);});
+  ['#bNext','#miniNext'].forEach(function(id){$(id).disabled=(cur===slides.length-1&&st===m);});
+}
+
+
 /* ================= 本地阅读位置 ================= */
 var readingPositionKey;
 function restoreReadingPosition(){
@@ -1293,65 +1354,6 @@ function showReadingResume(){
   stage.appendChild(notice);
   positionReadingResume();
 }
-
-/* ================= 舞台缩放 ================= */
-var stage=$('#stage'),S=1;
-function fit(){var w=window.innerWidth,h=window.innerHeight;S=Math.min(w/1920,h/1080);
-  stage.style.transform='translate('+((w-1920*S)/2)+'px,'+((h-1080*S)/2)+'px) scale('+S+')';resizeInk();}
-var theme=load('theme');
-function isDark(){return theme?theme==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}
-function applyTheme(){if(theme) root.setAttribute('data-theme',theme); else root.removeAttribute('data-theme');
-  $('#tTheme').textContent=isDark()?'浅色':'深色';drawInk();}
-/* ================= 翻页与动画（由每页的动画列表驱动） ================= */
-var slides=$$('.slide'),cur=0,st=0;
-// 放映显示、画笔和当前笔迹层统一由 presentationAction 管理。
-var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,color:'red',w:4},boardInk:[],returnTo:null};
-function courseControls(){return presentation.mode==='course';}
-function canNavigate(){return courseControls()&&!presentation.black;}
-var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
-function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
-function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
-function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
-function activities(i){return slides[i]._activities||[];}
-function stopActivity(a){if(a.stop) a.stop();}
-function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
-function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
-function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
-function applyStep(){
-  var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};
-  list.forEach(function(a,k){var on=E.on||(cs[k]<=st&&!(a.out!=null&&st>=a.out));
-    if(a.id==='@tags'){if(!E.on) activities(cur).forEach(function(L){if(L.reveal) L.reveal(on);});return;}
-    if(a.kind==='exit'){if(on&&!E.on) hide[a.id]=1;return;}
-    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;});
-  $$('[data-fx]',sl).forEach(function(e){if(!fx[e.getAttribute('data-id')]){e.removeAttribute('data-fx');e.classList.remove('a-hide');}});
-  Object.keys(fx).forEach(function(id){var e=byId(sl,id);if(!e) return;
-    if(e.getAttribute('data-fx')!==fx[id]) e.setAttribute('data-fx',fx[id]);
-    e.classList.toggle('a-hide',!!hide[id]);});
-  activities(cur).forEach(function(a){if(a.onStep) a.onStep({page:sl.dataset.sid,index:cur,step:st,editing:E.on});});
-  renderFooter();
-  positionReadingResume();
-}
-function go(i,s){
-  if(!canNavigate()||!Number.isInteger(i)||i<0||i>=slides.length) return;
-  if(E.on) edLeaveSlide();
-  hideMenu();if(spotOn) setSpot(false);
-  if(i!==cur) pauseSlideVideos();
-  activities(cur).forEach(stopActivity);
-  slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
-  st=s==='end'?maxStep(i):Math.max(0,Math.min(maxStep(i),Number.isFinite(s)?Math.floor(s):0));
-  rememberReadingPosition();applyStep();drawInk();closeTray();closeToc();closeThumbs();
-  if(E.on) edEnterSlide();
-}
-function next(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur+1,0);return;}if(st<maxStep(cur)){st++;applyStep();}else go(cur+1,0);}
-function prev(){if(!canNavigate()) return;closeThumbs();if(E.on){go(cur-1,0);return;}if(st>0){st--;applyStep();}else if(cur>0) go(cur-1,'end');}
-function renderFooter(){
-  if(!courseControls()){$('#pg').textContent='白板';$('#ptitle').textContent='';$('#dots').innerHTML='';['#bPrev','#miniPrev','#bNext','#miniNext'].forEach(function(id){$(id).disabled=true;});return;}
-  $('#pg').textContent=(cur+1)+' / '+slides.length;$('#ptitle').textContent=slides[cur].getAttribute('data-title')||'';
-  var m=maxStep(cur),h='';for(var k=1;k<=m;k++) h+='<span class="dot'+(k<=st?' on':'')+'"></span>';$('#dots').innerHTML=h;
-  ['#bPrev','#miniPrev'].forEach(function(id){$(id).disabled=(cur===0&&st===0);});
-  ['#bNext','#miniNext'].forEach(function(id){$(id).disabled=(cur===slides.length-1&&st===m);});
-}
-
 
 /* ================= 批注 ================= */
 var ink=$('#ink'),ctx=ink.getContext('2d'),strokes={},active={};
@@ -2782,8 +2784,8 @@ function makeLab(host,key){
     (c.btns||[]).map(function(b){return '<button class="tg2 bX" data-k="'+b.k+'"'+(b.title?' title="'+b.title+'" aria-label="'+b.title+'"':'')+'>'+b.label+'</button>';}).join('')+
     (c.tag?'<button class="tg2 bTags">'+c.tag+'</button>':'')+(x&&!c.noSweep?'<button class="tg2 bSweep">'+(x.time?'▶ 播放':'▶ 连续变化')+'</button>':'')+(c.defs?'<button class="tg2 bParam">参数</button>':'')+'</div></div>';
   if(c.rows){var rows='';
-    c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q">?</span>':'')+'</td>'+
-      '<td class="cell"><span class="num"></span><span class="arw"></span></td><td class="hd"><button class="hb" title="隐藏此行">✕</button></td></tr>';});
+    c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q"'+(r.compareWith?' hidden':'')+'>'+(r.compareWith?'':'?')+'</span>':'')+'</td>'+
+      '<td class="cell"><span class="num"></span>'+(r.unit?'<span class="val-unit" hidden>'+r.unit+'</span>':'')+'<span class="arw"></span></td><td class="hd"><button class="hb" title="隐藏此行">✕</button></td></tr>';});
     h+='<div class="view"><div class="vtable"><div class="vstat"><div class="vs-l"></div><div class="vs-r"></div></div>'+
       '<table class="ltable"><colgroup><col><col style="width:'+(c.cw?c.cw[0]:250)+'px"><col style="width:'+(c.cw?c.cw[1]:230)+'px"><col style="width:60px"></colgroup>'+rows+'</table></div>'+
       (c.graph?'<div class="vgraph" style="display:none"><div class="gtitle"></div><svg class="plot" viewBox="0 0 960 330" style="height:330px"></svg></div>':'')+'</div>';}
@@ -2792,7 +2794,7 @@ function makeLab(host,key){
   host.innerHTML=h+'</div>';
   L.root=host.firstChild;L.svg=$('svg.circ',L.root);L.range=$('input[type=range]',L.root);L.rv=$('.rv',L.root);
   L.gsvg=$('.vgraph svg',L.root);L.gtitle=$('.gtitle',L.root);
-  $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),td=$('td.cell',tr);L.cells[k]={td:td,num:$('.num',td),arw:$('.arw',td)};
+  $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),td=$('td.cell',tr);L.cells[k]={td:td,num:$('.num',td),unit:$('.val-unit',td),arw:$('.arw',td)};
     if(!c.graph||c.graph.indexOf(k)<0) td.classList.add('dis');});
   if(c.init) c.init(L);
   if(x){L.range.value=L.x;
@@ -2844,8 +2846,21 @@ function hideRow(L,key,hide){
   if(hide&&Object.prototype.hasOwnProperty.call(L.focus,key)){delete L.focus[key];paintFocus(L);}
   renderStat(L);
 }
+// A comparison spans two adjacent rows only while both are in view.
+function renderComparisons(L){
+  L.c.rows.forEach(function(row){
+    if(!row.compareWith) return;
+    var label=$('tr[data-row="'+row.k+'"] .rel',L.root);
+    var paired=$('tr[data-row="'+row.compareWith+'"] td:nth-child(2)',L.root);
+    var show=L.tags&&!L.hidden[row.k]&&!L.hidden[row.compareWith];
+    label.parentNode.rowSpan=show?2:1;
+    paired.hidden=show;
+    label.hidden=!show;
+  });
+}
 function renderStat(L){
   if(!L.c.rows) return;
+  renderComparisons(L);
   var ks=L.c.rows.map(function(r){return r.k;}).filter(function(k){return L.hidden[k];}),fk=Object.keys(L.focus);
   var l=$('.vs-l',L.root),r=$('.vs-r',L.root);
   l.innerHTML=ks.length?'已隐藏 '+ks.length+' 行<button class="all">全部显示</button>':'';
@@ -2862,6 +2877,7 @@ function updateLab(L,mode){
     function diff(k){var a=sol[k],b=L.prev?L.prev[k]:a;return typeof a==='number'&&typeof b==='number'?(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a))?0:a-b):0;}
     if(mode==='slide'&&L.prev) c.rows.forEach(function(r){if(diff(r.k)) ch=true;});
     c.rows.forEach(function(r){var cell=L.cells[r.k],v=sol[r.k],d;cell.num.innerHTML=typeof v==='string'?v:numTxt(r,v);
+      if(cell.unit) cell.unit.hidden=typeof v!=='number';
       if(r.sg) cell.num.className='num'+(typeof v==='number'&&Math.abs(v)>=5e-4?(v>0?' sP':' sM'):'');
       if(mode!=='slide'){if(mode!=='drag') {cell.arw.textContent='';cell.arw.className='arw';}return;}
       if(!ch||typeof v!=='number') return;
@@ -2879,11 +2895,13 @@ function drawGraph(L){
   L.gtitle.innerHTML=r.gt||r.name.replace(/ \/ .*$/,'');
 }
 function setTab(L,t){L.tab=t;$$('.tb',L.root).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
-  if(L.c.tabs){updateLab(L,'tab');return;}
+  if(L.c.tabs){if(L.c.resetTagsOnTab) setTags(L,false);updateLab(L,'tab');return;}
   $('.vtable',L.root).style.display=t==='table'?'':'none';var graph=$('.vgraph',L.root);if(graph) graph.style.display=t==='graph'?'':'none';if(t==='graph'&&L.c.graph) drawGraph(L);}
 function setTags(L,on){L.tags=on;L.root.classList.toggle('tags-on',on);var b=$('.bTags',L.root);if(b) b.classList.toggle('on',on);
   if(L.c.rows) $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),r=L.c.rows.filter(function(z){return z.k===k;})[0],s=$('.rel',tr);
-    if(!s) return;s.className='rel '+(on?r.cls:'q');s.innerHTML=on?(typeof r.rel==='function'?r.rel(L):r.rel):'?';});}
+    if(!s) return;s.className='rel '+(on?r.cls:'q');s.innerHTML=on?(typeof r.rel==='function'?r.rel(L):r.rel):(r.compareWith?'':'?');});
+  if(L.c.rows) renderComparisons(L);
+}
 function startSweep(L){var x=L.c.x;if(x.time&&L.x>=x.max-1e-9) setX(L,x.min);L.sweep=true;L.sweepT=(L.x-x.min)/(x.max-x.min)*4;$('.bSweep',L.root).classList.add('on');$('.bSweep',L.root).textContent=x.time?'■ 暂停':'■ 停止';}
 function stopSweep(L){if(!L.sweep) return;L.sweep=false;$('.bSweep',L.root).classList.remove('on');$('.bSweep',L.root).textContent=L.c.x.time?'▶ 播放':'▶ 连续变化';}
 
@@ -3773,7 +3791,7 @@ Courseware.sc22.labsApply = function (api, D, C) {
 
 /* 第二章 电磁感应：章节入口。实验定义分别在 labs-lenz / labs-faraday / labs-apply 中，
    共享实验面板只负责滑杆、按钮、数据表与函数图像，不规定物理变量语义。 */
-Courseware.chapters['sc2.2-electromagnetic-induction'] = function (api) {
+Courseware.chapters['sc2.2'] = function (api) {
   'use strict';
   var $ = api.$, $$ = api.$$;
   var D = Courseware.sc22.draw(api), panels = null;
@@ -3788,8 +3806,7 @@ Courseware.chapters['sc2.2-electromagnetic-induction'] = function (api) {
   var SECTIONS = [['l-question', '楞次定律'], ['f-question', '法拉第电磁感应定律'], ['induced-field', '涡流、电磁阻尼和电磁驱动'], ['mutual', '互感和自感']];
   function buildStatic(root) {
     $$('.secMap', root).forEach(function (m) {
-      if (m.childElementCount) return;
-      SECTIONS.forEach(function (a, i) { m.insertAdjacentHTML('beforeend', '<button class="sec" data-sid="' + a[0] + '"><b>' + (i + 1) + '</b>' + a[1] + '</button>'); });
+      if (!m.childElementCount) SECTIONS.forEach(function (a, i) { m.insertAdjacentHTML('beforeend', '<button class="sec" data-sid="' + a[0] + '"><b>' + (i + 1) + '</b>' + a[1] + '</button>'); });
       m.addEventListener('click', function (e) { var b = e.target.closest('.sec'); if (!b) return; var i = api.indexOf(b.getAttribute('data-sid')); if (i >= 0) api.go(i, 0); });
     });
   }
@@ -3807,6 +3824,6 @@ Courseware.chapters['sc2.2-electromagnetic-induction'] = function (api) {
   };
 };
 
-Courseware.start(Object.assign({"contentSelector":"[data-course-content]","legacyTextSelector":null,"textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {createChapter: Courseware.chapters["sc2.2-electromagnetic-induction"]}));
+Courseware.start(Object.assign({"contentSelector":"[data-course-content]","legacyTextSelector":null,"textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {moduleId: "sc2.2", createChapter: Courseware.chapters["sc2.2"]}));
 </script>
 </body></html>
