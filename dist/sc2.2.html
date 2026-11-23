@@ -598,6 +598,35 @@ div.sec{height:150px}
 .obj .qrow .qtext{flex:1;min-width:0}
 .obj .qrow .qfig{flex:none;margin:-10px 40px 0 48px}
 
+/* 中文讲解段落；保留标题、公式行和数值列自身的对齐方式。 */
+.slide :is(.txt, .left) :is(p, .lead, .card, .item > div:last-child) {
+  text-align: justify;
+  text-align-last: start;
+  line-break: strict;
+  text-wrap: balance;
+}
+
+.slide :is(p, .lead, .item > div:last-child) > span.eq {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  text-align: center;
+  text-align-last: auto;
+}
+
+.slide .eq { text-align-last: auto; }
+
+.slide :is(.fr, .sq, .fm) {
+  white-space: nowrap;
+  text-align-last: auto;
+}
+
+.slide :is(.chip, .chip-dec, .chip-inc, .chip-self):has(:is(.fr, .sq, sup, sub)) {
+  display: inline-block;
+  vertical-align: middle;
+  padding-block: .16em;
+  text-align-last: auto;
+}
 .layer .obj[data-kind="video"]{pointer-events:auto;background:#181818}
 #videoDialog{width:min(32rem,90vw);border:1px solid var(--ink2);border-radius:12px;padding:1.25rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
 #videoDialog::backdrop{background:#0007}

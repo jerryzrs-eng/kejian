@@ -100,7 +100,13 @@ LABS.multi={h:560,tabs:[['a','先向 M 运动'],['b','先背离 M 运动']],x:{m
     s+=grid(X,[3,5],Y(1),Y(-1)+12,Y(-1)+50)+axes(ox,oy,890,236,Y(-1)+12,it('t')+' / s',it('x'));
     s+='<path class="acl dash" d="M'+ox+' '+n1(Y(xm))+'H'+X(5)+'"/>'+tx(ox-18,Y(xm)+13,it('M'),'tA',38,'end');
     s+='<path class="wr" d="'+pth(f,0,t,X,Y,100)+'"/>'+dot(X(t),Y(f(t)),11,'acf');
-    return s+'<g class="tgo">'+tx(900,204,it('T')+' = '+(b?'16/3':'16')+' s','tA',38,'end')+'</g>';}};
+    var periodLabel = tx(900,204,it('T')+' = 16 s','tA',38,'end');
+    if (b) {
+      periodLabel = tx(820,204,it('T')+' =','tA',38,'end')
+        + tx(850,184,'16','tA',32) + '<path class="acl" d="M828 191h44"/>'
+        + tx(850,223,'3','tA',32) + tx(900,204,'s','tA',38,'end');
+    }
+    return s+'<g class="tgo">'+periodLabel+'</g>';}};
 
 /* ---- 2.3 回复力 ---- */
 LABS.force={h:420,x:{min:-10,max:10,step:0.1,def:6,dec:1,name:'<i>x</i>',unit:'cm',big:10},p:{k:20},defs:[['k','<i>k</i>','N/m',10,40,10]],tag:'揭晓规律',graph:['F'],

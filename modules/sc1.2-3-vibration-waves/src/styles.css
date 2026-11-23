@@ -379,3 +379,6 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 .rval .fr{font-size:.8em}
 .card.key .eq{margin-bottom:.25em}
 
+
+/* 波形图与振动图的两句定义各占一行。 */
+.slide[data-sid="w4"] .card.key { padding-inline: .25em; }

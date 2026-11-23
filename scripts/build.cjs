@@ -78,7 +78,7 @@ function outputPath(id) {
 function renderStandalone(manifest) {
   let html = read(manifest.standalone, item => item === manifest.standalone).replace(/\r\n/g, '\n');
   function insertBefore(anchor, text) { html = substitute(html, anchor, text + anchor); }
-  insertBefore('</style>', read('shared/ui/video.css') + read(READING_RESUME_STYLE) + '\n');
+  insertBefore('</style>', read('shared/ui/course-text.css') + read('shared/ui/video.css') + read(READING_RESUME_STYLE) + '\n');
   insertBefore('/* ================= 舞台缩放 ================= */',
     `config.moduleId=${JSON.stringify(manifest.id)};\n${expandIncludes('shared/core/reading-position.js')}\n`);
   html = substitute(html, '  renderFooter();\n}\nfunction go(i,s){', '  renderFooter();\n  positionReadingResume();\n}\nfunction go(i,s){');
@@ -105,7 +105,7 @@ function renderStandalone(manifest) {
 function renderModular(manifest) {
   const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
   let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
-  const styles = [...manifest.styles, READING_RESUME_STYLE, 'shared/ui/video.css'].map(item => read(item, allowed)).join('\n');
+  const styles = [...manifest.styles, 'shared/ui/course-text.css', READING_RESUME_STYLE, 'shared/ui/video.css'].map(item => read(item, allowed)).join('\n');
   if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
   const runtime = expandIncludes('shared/core/runtime.js');
   let script = [runtime, ...manifest.scripts.map(item => read(item, allowed)),
