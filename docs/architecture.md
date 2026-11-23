@@ -6,7 +6,7 @@
 
 构建读取每章 `modules/<章节目录>/src/module.json` 的显式依赖，用 Node 内置模块内联 CSS、操作界面和完整脚本，输出 `dist/<章节目录>.html`。构建不会读取历史课件；manifest 的 original / originalSha256 只用于校验原件。产物不含外部资源、运行时 import、CDN 或构建占位符。
 
-`sc2.2` 仍以现行独立 HTML 维护，其 manifest 指定兼容构建入口。构建器在原有导航和启动位置接入共享阅读记忆代码，输出 `dist/sc2.2.html`。独立源文件按 Git 原件校验。
+电磁感应（`sc2.2`）使用相同的模块构建流程。章节实验在 `modules/sc2.2/src/labs-*.js` 中定义，共用绘图、实验面板及放映编辑组件。
 
 `shared/core/runtime.js` 是私有运行闭包的装配入口。`/* @include shared/... */` 只在构建阶段展开，分文件按职责维护，在浏览器内不请求任何文件。内部片段有意共享编辑和放映上下文；它们不是供章节调用的独立脚本。章节通过下列 API 连接，不能访问私有全局状态。
 

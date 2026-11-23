@@ -1,0 +1,181 @@
+/* 第二章 电磁感应：版式与配色沿用 c3.13，正文为对象层、实验为 [data-course-content]。
+   语义色全章一致：电（电流、电场、电场力）为红，磁（磁感线、原磁场 B0）为蓝；N 红 S 蓝；
+   每页一个重点色 --acc（第 1、3 节紫，第 2、4 节绿），用于该页的关键物理量与正文强调。 */
+:root{
+  --bg:#d9ddd6; --paper:#f7f8f4; --card:#eceee7; --grid:rgba(24,32,43,.05);
+  --ink:#18202b; --ink2:#59616c; --line:#d3d8cf; --wire:#1e2531;
+  --dec:#1f5fbf; --dec-bg:rgba(31,95,191,.13);
+  --inc:#c0262d; --inc-bg:rgba(192,38,45,.12);
+  --self:#6b4fbb; --self-bg:rgba(107,79,187,.13);
+  --flow:#e0a100; --glow:#f2b705; --bar:rgba(247,248,244,.95); --btn:#e3e6de; --btnh:#d6dad0;
+  --shadow:0 10px 30px rgba(24,32,43,.16);
+  --pen-red:#e03131; --pen-blue:#1864ab;
+  --focus:#0e8f6e; --focus-bg:rgba(14,143,110,.15); --focus-strong:rgba(14,143,110,.40);
+  --c0:#0e8f6e; --c0b:rgba(14,143,110,.16); --c0s:rgba(14,143,110,.42);
+  --c1:#d97706; --c1b:rgba(217,119,6,.16); --c1s:rgba(217,119,6,.42);
+  --c2:#0891b2; --c2b:rgba(8,145,178,.16); --c2s:rgba(8,145,178,.42);
+  --c3:#8d6748; --c3b:rgba(141,103,72,.18); --c3s:rgba(141,103,72,.45);
+  --c4:#6d8a00; --c4b:rgba(109,138,0,.16); --c4s:rgba(109,138,0,.42);
+  --fs:40px; --fs-sub:30px; --fs-title:54px; --fs-small:38px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0e12; --paper:#161a20; --card:#1e232b; --grid:rgba(232,229,220,.045);
+    --ink:#e8e6df; --ink2:#a2a9b4; --line:#313844; --wire:#ccd2db;
+    --dec:#69a3ff; --dec-bg:rgba(105,163,255,.17);
+    --inc:#ff6b70; --inc-bg:rgba(255,107,112,.16);
+    --self:#b59bff; --self-bg:rgba(181,155,255,.16);
+    --flow:#f2bf3a; --glow:#ffd24a; --bar:rgba(22,26,32,.95); --btn:#262c35; --btnh:#303743;
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+    --pen-red:#ff6b6b; --pen-blue:#74c0fc;
+    --focus:#3fd0a5; --focus-bg:rgba(63,208,165,.16); --focus-strong:rgba(63,208,165,.42);
+    --c0:#3fd0a5; --c0b:rgba(63,208,165,.17); --c0s:rgba(63,208,165,.42);
+    --c1:#ffad42; --c1b:rgba(255,173,66,.17); --c1s:rgba(255,173,66,.42);
+    --c2:#4fd1f0; --c2b:rgba(79,209,240,.17); --c2s:rgba(79,209,240,.42);
+    --c3:#d0a47c; --c3b:rgba(208,164,124,.18); --c3s:rgba(208,164,124,.45);
+    --c4:#b8d94a; --c4b:rgba(184,217,74,.16); --c4s:rgba(184,217,74,.42);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0e12; --paper:#161a20; --card:#1e232b; --grid:rgba(232,229,220,.045);
+  --ink:#e8e6df; --ink2:#a2a9b4; --line:#313844; --wire:#ccd2db;
+  --dec:#69a3ff; --dec-bg:rgba(105,163,255,.17);
+  --inc:#ff6b70; --inc-bg:rgba(255,107,112,.16);
+  --self:#b59bff; --self-bg:rgba(181,155,255,.16);
+  --flow:#f2bf3a; --glow:#ffd24a; --bar:rgba(22,26,32,.95); --btn:#262c35; --btnh:#303743;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+  --pen-red:#ff6b6b; --pen-blue:#74c0fc;
+  --focus:#3fd0a5; --focus-bg:rgba(63,208,165,.16); --focus-strong:rgba(63,208,165,.42);
+  --c0:#3fd0a5; --c0b:rgba(63,208,165,.17); --c0s:rgba(63,208,165,.42);
+  --c1:#ffad42; --c1b:rgba(255,173,66,.17); --c1s:rgba(255,173,66,.42);
+  --c2:#4fd1f0; --c2b:rgba(79,209,240,.17); --c2s:rgba(79,209,240,.42);
+  --c3:#d0a47c; --c3b:rgba(208,164,124,.18); --c3s:rgba(208,164,124,.45);
+  --c4:#b8d94a; --c4b:rgba(184,217,74,.16); --c4s:rgba(184,217,74,.42);
+  color-scheme:dark;
+}
+
+/* ---------- 每页单一重点色 ---------- */
+.slide{--acc:var(--self);--acc-bg:var(--self-bg)}
+.slide[data-acc="focus"]{--acc:var(--focus);--acc-bg:var(--focus-bg)}
+.slide.split::after{content:"";position:absolute;left:896px;top:0;width:0;height:100%;border-left:1px solid var(--line);pointer-events:none;z-index:0}
+
+/* ---------- 正文对象 ---------- */
+.layer .obj{line-height:1.5}
+.obj p{margin:0}
+.obj .kicker{font-size:var(--fs-small);color:var(--ink2);letter-spacing:.04em;line-height:1.5}
+.obj .title{font-size:var(--fs-title);font-weight:700;line-height:1.25;letter-spacing:.01em;margin:0}
+.obj .cover-title{font-size:96px;font-weight:800;line-height:1.2;letter-spacing:.06em;margin:0}
+.obj .lead{margin:0}
+.obj .item{display:flex;align-items:flex-start}
+.obj .item>.no{flex:0 0 68px}
+.obj .item>div{flex:1;min-width:0}
+.obj .no b{display:inline-block;width:45px;height:45px;line-height:45px;text-align:center;border-radius:50%;
+  background:var(--ink);color:var(--paper);font-size:30px;font-weight:700;margin-top:7px}
+.obj .card{background:var(--card);border-radius:10px;padding:.5em .75em}
+.obj .card.key{border-left:8px solid var(--acc);border-radius:4px 10px 10px 4px}
+.obj .eq{display:block;text-align:center;margin:.25em 0 0;font-family:"Times New Roman",Georgia,serif;white-space:nowrap}
+.obj .eqs{font-family:"Times New Roman",Georgia,serif;white-space:nowrap}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;font-family:"Times New Roman",Georgia,serif}
+.fr>span{display:block;padding:0 .18em;line-height:1.22}
+.fr>span:first-child{border-bottom:2px solid currentColor}
+.chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl{color:var(--acc);font-weight:700}
+.obj sub,.obj sup{font-size:.72em;line-height:0}
+.obj sub{vertical-align:-.28em}
+
+/* ---------- 实验区 ---------- */
+.interaction{position:absolute;left:928px;top:26px;width:960px;bottom:14px;z-index:1;font-size:26px}
+.interaction sub,.interaction sup{font-size:.72em;line-height:0}
+.interaction sup{vertical-align:.5em}
+.interaction sub{vertical-align:-.25em}
+svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
+.lab{display:flex;flex-direction:column;--self:var(--acc)}
+.lab svg.circ{flex:none;height:auto;touch-action:none}
+.srow,.crow{flex:none}
+.view{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex:1;margin-top:8px}
+.rval{width:330px;font-size:38px}
+.rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
+input[type=range]::-webkit-slider-thumb{border-color:var(--acc)}
+input[type=range]::-moz-range-thumb{border-color:var(--acc)}
+.ltable{font-size:38px}
+.ltable td{height:64px}
+.ltable td.nm{padding-left:18px}
+.ltable td.cell{text-align:right;padding-right:26px;white-space:nowrap}
+.ltable td.cell.dis{color:var(--ink)}
+.arw{width:1.1em;color:var(--ink)}
+.arw.zero{color:var(--ink2)}
+.rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
+.rel.acc{background:var(--acc-bg);color:var(--acc)}
+.tags-on tr.t-acc td.nm{box-shadow:inset 7px 0 0 var(--acc)}
+.gtitle{height:56px;line-height:56px;font-size:38px}
+.plot .cv.acc{stroke:var(--acc)} .plot .pt.acc{fill:var(--acc)}
+.plot .pv{font-size:34px}
+.lab .el.focus{filter:drop-shadow(0 0 7px var(--fc))}
+.lab.nov{justify-content:flex-start}
+.lab .el{cursor:pointer}
+
+/* SVG 语义类 */
+.tx{fill:var(--ink)} .tg{fill:var(--ink2)}
+.tI,.tN,.tE{fill:var(--inc)} .tB,.tS{fill:var(--dec)} .tA{fill:var(--acc)}
+.bd{font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.cj{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.fl{fill:none;stroke:var(--dec);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fl.thin{stroke-width:2.2;opacity:.75}
+.fa{fill:var(--dec)}
+.xm{fill:none;stroke:var(--dec);stroke-width:3;stroke-linecap:round}
+.dm{fill:var(--dec)}
+.cf{fill:var(--inc)} .cs{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cs.thin{stroke-width:3}
+.ci{fill:var(--paper);stroke:var(--inc);stroke-width:3.5}
+.nN{fill:var(--inc)} .nS{fill:var(--dec)} .pv0{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.mN{fill:var(--inc-bg);stroke:var(--inc);stroke-width:3} .mS{fill:var(--dec-bg);stroke:var(--dec);stroke-width:3}
+.mbk{fill:var(--paper)}
+.wr{fill:none;stroke:var(--wire);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wr.thick{stroke-width:9}
+.wr.thin{stroke-width:2.5}
+.gy{fill:none;stroke:var(--ink2);stroke-width:2.5}
+.gy.dash{stroke-dasharray:9 8}
+.gf{fill:var(--card);stroke:var(--ink2);stroke-width:2.5}
+.gfn{fill:var(--card);stroke:none}
+.pf{fill:var(--paper);stroke:none}
+.ink{fill:var(--ink)} .inks{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.acs{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round} .acf{fill:var(--acc)}
+.acs.thin{stroke-width:3.5}
+.acs.dash{stroke-width:3;stroke-dasharray:9 8}
+.acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
+.acbn{fill:var(--acc-bg);stroke:none}
+.ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.coil{fill:none;stroke:var(--wire);stroke-width:4.5;stroke-linecap:round}
+.coilb{fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-dasharray:6 7;opacity:.7}
+.tube{fill:var(--card);stroke:var(--ink2);stroke-width:2.5}
+.metal{fill:var(--card);stroke:var(--ink2);stroke-width:3}
+.lampg{fill:var(--glow)}
+.lampb{fill:var(--paper);stroke:var(--wire);stroke-width:4}
+.lampx{fill:none;stroke:var(--wire);stroke-width:3.5}
+.tgo{opacity:0;transition:opacity .3s}
+.tags-on .tgo{opacity:1}
+.tgh{transition:opacity .3s}
+.tags-on .tgh{opacity:0}
+.stat svg{display:block;width:960px}
+
+/* 封面目录 */
+.secMap{margin-top:120px}
+.sec{display:flex;align-items:center;width:100%;height:150px;margin:0 0 26px;padding:0 34px;border:none;border-radius:14px;background:var(--card);font-size:40px;text-align:left;line-height:1.3}
+.sec b{flex:none;display:inline-block;width:58px;height:58px;line-height:58px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center;font-size:30px;margin-right:30px}
+.sec>div>span{display:block}
+.sec .s2{color:var(--ink2);font-size:36px;margin-top:4px}
+div.sec{height:150px}
+.sumcol{margin-top:40px}
+
+/* 能量转化链 */
+.chainbox{fill:var(--card);stroke:none}
+.chainbox.acc{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
+
+#bar .bl{min-width:0;overflow:visible}
+
+/* 例题：题干与示意图并排 */
+.obj .qrow{display:flex;align-items:flex-start}
+.obj .qrow .qtext{flex:1;min-width:0}
+.obj .qrow .qfig{flex:none;margin:-10px 40px 0 48px}

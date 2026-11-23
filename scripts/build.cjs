@@ -29,12 +29,6 @@ function manifests() {
       const filename = `modules/${entry.name}/src/module.json`;
       const manifest = JSON.parse(read(filename));
       if (!ID.test(manifest.id) || manifest.id !== entry.name) throw new Error(`Invalid module id in ${filename}`);
-      if (manifest.standalone !== undefined) {
-        if (typeof manifest.standalone !== 'string' || path.posix.dirname(manifest.standalone) !== `modules/${manifest.id}` || !manifest.standalone.endsWith('.html')) {
-          throw new Error(`Invalid standalone courseware source in ${filename}`);
-        }
-        return manifest;
-      }
       for (const key of ['template', 'styles', 'scripts']) {
         if (key === 'template' ? typeof manifest[key] !== 'string' : !Array.isArray(manifest[key]) || manifest[key].some(item => typeof item !== 'string')) {
           throw new Error(`Invalid ${key} in ${filename}`);
@@ -73,35 +67,6 @@ function outputPath(id) {
   if (fs.existsSync(filename) && fs.lstatSync(filename).isSymbolicLink()) throw new Error(`Output must not be a symlink: ${filename}`);
   return filename;
 }
-// The uploaded sc2.2 deck already embeds a working runtime. Insert only the
-// shared hooks and editor so its navigation and chapter code stay intact.
-function renderStandalone(manifest) {
-  let html = read(manifest.standalone, item => item === manifest.standalone).replace(/\r\n/g, '\n');
-  function insertBefore(anchor, text) { html = substitute(html, anchor, text + anchor); }
-  insertBefore('</style>', read('shared/ui/course-text.css') + read('shared/ui/video.css') + read(READING_RESUME_STYLE) + '\n');
-  insertBefore('/* ================= 舞台缩放 ================= */',
-    `config.moduleId=${JSON.stringify(manifest.id)};\n${expandIncludes('shared/core/reading-position.js')}\n`);
-  html = substitute(html, '  renderFooter();\n}\nfunction go(i,s){', '  renderFooter();\n  positionReadingResume();\n}\nfunction go(i,s){');
-  insertBefore('applyStep();drawInk();closeTray();closeToc();closeThumbs();', 'rememberReadingPosition();');
-  insertBefore('restoreInk();', 'var restoredReadingPage=restoreReadingPosition();\n');
-  html = substitute(html, "slides[0].classList.add('active');\n", "slides[cur].classList.add('active');\n");
-  html = substitute(html, 'checkDraft();',
-    'checkDraft();\nif(restoredReadingPage!==null&&slides[cur]===restoredReadingPage) showReadingResume();');
-  const start = html.indexOf('/* =====================================================================\n   v2 编辑器');
-  const end = html.indexOf('/* ================= 公式：对话框', start);
-  if (start < 0 || end < 0) throw new Error('Standalone editor boundaries missing');
-  const editor = ['objects', 'video', 'editor-history', 'editor', 'navigation-input', 'ribbon-overflow']
-    .map(name => expandIncludes(`shared/tools/${name}.js`)).join('\n');
-  html = html.slice(0, start) + editor + '\n' + html.slice(end);
-  html = substitute(html, '<span id="rPg">1 / 1</span>', '<button id="rPg" data-c="pageNav" title="页面导航" aria-controls="toc">1 / 1</button>');
-  html = substitute(html, '<button data-a="add">＋ 给选中对象加动画</button>', '<button data-a="add">+动画</button>');
-  html = substitute(html, "为选中对象添加“单击出现”动画", "为选中对象依次添加出现、消失动画");
-  insertBefore('<button data-c="formula">', '<button data-c="tableMenu">表格 ▾</button><button data-c="video">视频</button>');
-  insertBefore("    fx[a.id]=a.fx||'fade';if(!on) hide[a.id]=1;", "    if(a.kind==='exit'){if(on&&!E.on) hide[a.id]=1;return;}\n");
-  insertBefore('  activities(cur).forEach(stopActivity);', '  if(i!==cur) pauseSlideVideos();\n');
-  insertBefore("      presentation.mode='board'", '      pauseSlideVideos();\n');
-  return html;
-}
 function renderModular(manifest) {
   const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
   let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
@@ -120,7 +85,7 @@ function renderModular(manifest) {
   return html;
 }
 function render(manifest) {
-  const html = manifest.standalone ? renderStandalone(manifest) : renderModular(manifest);
+  const html = renderModular(manifest);
   const { inspectHTML } = require('./validate.cjs');
   inspectHTML(html, `${manifest.id}.html`);
   return html;

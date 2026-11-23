@@ -37,7 +37,7 @@ function staticContracts() {
     assert.equal(render(manifest), render(manifest), `构建不可复现：${manifest.id}`);
     assert(inspectHTML(html, manifest.id));
     snapshots.set(file, html);
-    const inputs = manifest.standalone ? [] : [manifest.template, ...manifest.styles, ...manifest.scripts];
+    const inputs = [manifest.template, ...manifest.styles, ...manifest.scripts];
     for (const input of inputs) {
       assert(input.startsWith('shared/') || input.startsWith('modules/' + manifest.id + '/src/'), `构建读取历史原件：${input}`);
       assert.notEqual(input, manifest.original);

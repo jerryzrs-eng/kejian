@@ -65,12 +65,12 @@ function validate(requested = 'all') {
     inspectHTML(html, file);
     if (html !== render(manifest)) throw new Error(`Stale build: dist/${manifest.id}.html`);
     // Modular build inputs stay inside shared/ or the module source directory.
-    const inputs = manifest.standalone ? [] : [manifest.template, ...manifest.styles, ...manifest.scripts];
+    const inputs = [manifest.template, ...manifest.styles, ...manifest.scripts];
     for (const input of inputs) {
       sourcePath(input, value => value.startsWith('shared/') || value.startsWith(`modules/${manifest.id}/src/`));
       if (input === manifest.original) throw new Error(`Build depends on historical original: ${input}`);
     }
-    const originalInput = manifest.standalone || manifest.original;
+    const originalInput = manifest.original;
     if (originalInput) {
       const original = sourcePath(originalInput);
       const originalBytes = fs.readFileSync(original);
