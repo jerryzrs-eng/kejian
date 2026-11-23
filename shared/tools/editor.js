@@ -204,7 +204,7 @@ function insertImageFile(file){if(!file||!/^image\//.test(file.type)) return;var
 $('#imgFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(f) insertImageFile(f);this.value='';});
 function removeObjs(list){if(!list.length) return;var ids={};
   list.forEach(function(o){ids[o.dataset.id]=1;$$('[data-id]',o).forEach(function(x){ids[x.dataset.id]=1;});if(o.parentNode) o.parentNode.removeChild(o);});
-  slides[cur]._anim=animOf(cur).filter(function(a){return !ids[a.id];});
+  slides[cur]._anim=removeAnimations(animOf(cur),function(a){return ids[a.id];});
   E.sel=E.sel.filter(function(o){return o.isConnected;});renderPane();}
 function delSel(){if(!E.sel.length) return;removeObjs(E.sel.slice());setSel([]);commit();}
 function copySel(){E.clip=E.sel.map(function(o){var c=o.cloneNode(true);c.classList.remove('editing','a-hide');c.removeAttribute('data-fx');return c.outerHTML;});E.clipMark='[课件对象 '+Date.now()+']';}
@@ -255,35 +255,72 @@ function delPage(){if(slides.length<=1){toast('至少要保留一页');return;}i
     cur=Math.min(cur,slides.length-1);slides[cur].classList.add('active');st=0;rememberReadingPosition();applyStep();drawInk();if(E.on) edEnterSlide();markDirty();});}
 
 /* ---------- 动画窗格 ---------- */
+function validSequence(list){
+  var steps=clicks(list),entered=new Map();
+  return list.every(function(a,i){
+    if(a.kind==='exit') return entered.has(a.id)&&entered.get(a.id)<steps[i];
+    entered.set(a.id,steps[i]);return true;
+  });
+}
+function movedSequence(list,i,j){
+  if(j<0||j>=list.length) return null;
+  var next=list.slice();next.splice(j,0,next.splice(i,1)[0]);
+  return validSequence(next)?next:null;
+}
+// If removing another object's click merged an entrance and exit, retain a click for the exit.
+function removeAnimations(list,predicate){
+  var next=list.filter(function(a){return !predicate(a);}),entered=new Map(),step=0;
+  next.forEach(function(a){
+    if(a.kind==='exit'&&a.with&&entered.get(a.id)===step) a.with=false;
+    if(!a.with) step++;
+    if(a.kind!=='exit') entered.set(a.id,step);
+  });
+  return next;
+}
 function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h='';
-  list.forEach(function(a,i){var nm=nameOf(a.id),num=cs[i]===0?'<span class="anum auto">自动</span>':(a.with&&i>0?'<span class="anum same" title="与上一项同时">'+cs[i]+'</span>':'<span class="anum">'+cs[i]+'</span>');
+  list.forEach(function(a,i){var nm=(a.kind==='exit'?'消失 · ':'出现 · ')+nameOf(a.id),num=cs[i]===0?'<span class="anum auto">自动</span>':(a.with&&i>0?'<span class="anum same" title="与上一项同时">'+cs[i]+'</span>':'<span class="anum">'+cs[i]+'</span>');
     h+='<div class="arow" data-i="'+i+'"><div class="a1">'+num+'<span class="aname" title="'+escA(nm)+'">'+fxEsc(nm)+'</span></div><div class="a2">'+
-      (a.id==='@tags'?'<span class="fl" style="color:var(--ink2);font-size:18px">—</span>':'<select class="fl" data-f="fx">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
+      (a.kind==='exit'||a.id==='@tags'?'<span class="fl" style="color:var(--ink2);font-size:18px">—</span>':'<select class="fl" data-f="fx">'+FX_NAME.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===(a.fx||'fade')?' selected':'')+'>'+f[1]+'</option>';}).join('')+'</select>')+
       '<select data-f="with"><option value="0"'+(a.with?'':' selected')+'>单击时</option><option value="1"'+(a.with?' selected':'')+'>与上一项同时</option></select>'+
-      '<button data-a="up" title="上移">▲</button><button data-a="down" title="下移">▼</button><button data-a="del" class="adel" title="删除这条动画（对象保留）">✕</button></div></div>';});
+      '<button data-a="up" '+(movedSequence(list,i,i-1)?'':'disabled')+' title="上移">▲</button><button data-a="down" '+(movedSequence(list,i,i+1)?'':'disabled')+' title="下移">▼</button><button data-a="del" class="adel" title="删除这条动画（对象保留）">✕</button></div></div>';});
   $('#alist').innerHTML=h||'<div class="aempty">本页还没有动画，所有内容一开始就显示。<br><br>选中一个或多个对象，再点上方“+动画”。</div>';
   markPane();drawOv();}
 function markPane(){if(!E.on) return;var ids=E.sel.map(function(o){return o.dataset.id;}),list=animOf(cur);
   $$('#alist .arow').forEach(function(r){var a=list[+r.getAttribute('data-i')];r.classList.toggle('sel',!!a&&ids.indexOf(a.id)>=0);});
   var b=$('.apbtns [data-a="add"]',apane);if(b) b.disabled=!E.sel.length;}
 function addAnim(){if(!E.sel.length){toast('请先选中要加动画的对象');return;}var list=animOf(cur),n=0;
-  objs().filter(function(o){return E.sel.indexOf(o)>=0;}).forEach(function(o){if(list.some(function(a){return a.id===o.dataset.id;})) return;list.push({id:o.dataset.id,fx:'fade',with:n>0});n++;});
-  if(!n){toast('选中的对象已经有动画了，可在动画窗格里修改');}else{commit();renderPane();if(!E.pane){E.pane=true;edLayout();}toast('已添加动画：放映时第 '+maxStep(cur)+' 次单击出现');}}
+  objs().filter(function(o){return E.sel.indexOf(o)>=0;}).forEach(function(o){var existing=list.filter(function(a){return a.id===o.dataset.id;});
+    if(existing.length>=2||existing.some(function(a){return a.out!=null;})) return;
+    list.push(existing.length?{id:o.dataset.id,kind:'exit',with:n>0}:{id:o.dataset.id,fx:'fade',with:n>0});n++;});
+  if(!n){toast('所选对象已有出现和消失动画');}else{commit();renderPane();if(!E.pane){E.pane=true;edLayout();}toast('已添加动画：放映时第 '+maxStep(cur)+' 次单击触发');}}
 apane.addEventListener('mousedown',function(e){if(!e.target.closest('select')) e.preventDefault();});
 apane.addEventListener('click',function(e){var b=e.target.closest('button');var row=e.target.closest('.arow'),list=animOf(cur);
   if(b&&b.dataset.a==='close'){E.pane=false;edLayout();return;}
   if(b&&b.dataset.a==='add'){addAnim();return;}
   if(b&&b.dataset.a==='play'){exitEdit();go(cur,0);return;}
   if(!row) return;var i=+row.getAttribute('data-i');
-  if(b){if(b.dataset.a==='del') list.splice(i,1);
-    else if(b.dataset.a==='up'&&i>0){var t=list[i];list[i]=list[i-1];list[i-1]=t;}
-    else if(b.dataset.a==='down'&&i<list.length-1){var u=list[i];list[i]=list[i+1];list[i+1]=u;}
-    else return;commit();applyStep();renderPane();return;}
+  if(b){
+    var item=list[i];
+    if(b.dataset.a==='del'){
+      function remove(){slides[cur]._anim=removeAnimations(list,function(a){return a===item||(item.kind!=='exit'&&a.id===item.id&&a.kind==='exit');});
+        commit();applyStep();renderPane();}
+      if(item.kind!=='exit'&&list.some(function(a){return a.id===item.id&&a.kind==='exit';}))
+        confirmBox('删除出现动画？','将同时删除该对象配对的消失动画。','删除两行动画',remove);
+      else remove();
+    }else if(b.dataset.a==='up'||b.dataset.a==='down'){
+      var next=movedSequence(list,i,i+(b.dataset.a==='up'?-1:1));
+      if(next){slides[cur]._anim=next;commit();applyStep();renderPane();}
+    }
+    return;
+  }
   if(e.target.closest('select')) return;
   var a=list[i];if(!a||a.id==='@tags') return;var el=byId(slides[cur],a.id);if(!el) return;
   if(el.classList.contains('obj')&&layerOf().contains(el)) setSel([el]);else{setSel([]);flash(el);}});
 apane.addEventListener('change',function(e){var s=e.target.closest('select'),row=e.target.closest('.arow');if(!s||!row) return;var a=animOf(cur)[+row.getAttribute('data-i')];if(!a) return;
-  if(s.dataset.f==='fx') a.fx=s.value;else a.with=s.value==='1';commit();applyStep();renderPane();});
+  if(s.dataset.f==='fx') a.fx=s.value;else{
+    var previous=a.with;a.with=s.value==='1';
+    if(!validSequence(animOf(cur))){a.with=previous;renderPane();toast('消失步骤必须晚于出现步骤');return;}
+  }commit();applyStep();renderPane();});
 
 /* ---------- 功能区 ---------- */
 var RIBBON_COLORS=[TXT_COLORS.find(function(c){return c[0]==='var(--ink)';})||['var(--ink)','黑（正文）'],

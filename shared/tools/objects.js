@@ -45,10 +45,26 @@ function prepareContent(){ // 在章节挂载之前登记嵌入内容的动画�
   });
 }
 function isEmptyEl(n){return !n.textContent.replace(/[\s​ ]/g,'')&&!n.querySelector('img,svg,.fm,.fr,canvas');}
+// Insert legacy exits into their existing click group, preserving every step number.
+function expandExits(list){
+  var steps=clicks(list),exits=new Map();
+  list.forEach(function(a,i){
+    if(a.id==='@tags'||!Number.isInteger(a.out)||a.out<=steps[i]||a.out>steps[steps.length-1]) return;
+    if(!exits.has(a.out)) exits.set(a.out,[]);
+    exits.get(a.out).push({id:a.id,kind:'exit',with:true});delete a.out;
+  });
+  if(!exits.size) return list;
+  var result=[];
+  list.forEach(function(a,i){
+    result.push(a);
+    if(steps[i]!==steps[i+1]&&exits.has(steps[i])) result.push.apply(result,exits.get(steps[i]));
+  });
+  return result;
+}
 function migrate(){
   slides.forEach(function(sl,i){
     if(sl.hasAttribute('data-anim')){try{sl._anim=JSON.parse(sl.getAttribute('data-anim'))||[];}catch(e){sl._anim=[];}
-      sl.removeAttribute('data-anim');objs(i).forEach(renderObj);return;}
+      sl._anim=expandExits(sl._anim);sl.removeAttribute('data-anim');objs(i).forEach(renderObj);return;}
     var steps=sl._legacy||[],L=config.legacyTextSelector?$(config.legacyTextSelector,sl):null,layer=layerOf(i);
     if(L){
       var oldD=sl.style.display,oldV=sl.style.visibility;sl.style.display='block';sl.style.visibility='hidden';L.scrollTop=0;
@@ -74,7 +90,7 @@ function migrate(){
     steps.forEach(function(s){if(s.step!==prevStep)click++;byStep[s.step]=click;prevStep=s.step;});
     prevStep=null;
     steps.forEach(function(s){var a={id:s.id,fx:'fade',with:s.step===prevStep};if(s.out!=null)a.out=byStep[s.out];anim.push(a);prevStep=s.step;});
-    sl._anim=anim;
+    sl._anim=expandExits(anim);
   });
 }
 

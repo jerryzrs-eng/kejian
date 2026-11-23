@@ -36,7 +36,7 @@
 - 每页有稳定 `data-sid`、标题 `data-title`。页面 class、style 和自定义 data/aria 属性在复制、草稿及导出中保留。
 - 每页可有一个独立内容根，由 config.contentSelector 指定，例如 `[data-course-content]`。该根内部的 DOM、布局和交互完全由章节决定，启动前捕获干净模板，用于复制和导出。
 - `.layer` 是可编辑对象层；也可只用于少量文字标注。`.obj` 通过 `data-kind` 与稳定 `data-id` 标识对象。无需全部教学内容都转换成对象。
-- `data-anim` 引用对象/内容的 `data-id`，包含 `{id,fx,with,out?}`；with 表示跟随前一动画，out 可设置退出步骤。编辑器可修改动画列表。
+- `data-anim` 引用对象/内容的 `data-id`，出现项保存 `{id,fx,with}`，消失项保存 `{id,kind:"exit",with}`。`with` 表示与前一项同一步。消失项的实际步数必须大于同一对象的出现步数。旧记录的有效 `out` 步号在加载时转换为该步骤内的消失项。
 - config.legacyTextSelector 仅用于旧正文测量迁移；新模块使用 null，无需 `.left` 或 `.right`。已有章节各自保留旧布局 CSS。
 - 配色和字号列表可在 config.textColors、fills、sizes 配置；默认只有中性正文/卡片，不指定物理变量的颜色。
 - 页面以 data-sid 区分；复制会生成新 sid，保留章节其他属性。布局建议用 class/data，挂载查询限定在传入 slide 内，避免全局 ID 查询影响复制页。
