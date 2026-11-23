@@ -1,0 +1,55 @@
+name: 全量重建课件
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'shared/**'
+      - '.github/workflows/rebuild-courseware.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: rebuild-courseware-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.ref_type == 'branch' && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+      - name: 构建、校验并提交课件
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # Rebuild from the latest branch tip, including after a concurrent push.
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "$GITHUB_REF"
+            source_commit=$(git rev-parse FETCH_HEAD)
+            git switch --detach "$source_commit"
+
+            npm run build
+            npm run validate
+            git add -- ':(top,glob)dist/*.html'
+            if git diff --cached --quiet; then
+              echo 'Courseware is already up to date.'
+              exit 0
+            fi
+
+            git commit -m 'chore: 重建课件'
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+
+            remote_commit=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+            if [[ "$remote_commit" == "$source_commit" || "$attempt" == 3 ]]; then
+              exit 1
+            fi
+          done
