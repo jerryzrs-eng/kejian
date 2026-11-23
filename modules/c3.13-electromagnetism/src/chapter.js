@@ -3,7 +3,7 @@ Courseware.chapters["c3.13-electromagnetism"]=function(api){
 var {$,$$,go,indexOf,fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx}=api;
 // Flow direction and speed are electromagnetic teaching behavior, owned here.
 var FLOW=false;
-var flowButton=api.addTool({id:'tFlow',label:'电流动画',text:'已关闭',onClick:function(){setFlow(!FLOW);}});
+var flowButton=api.addTool({id:'tFlow',label:'动画',text:'已关闭',onClick:function(){setFlow(!FLOW);}});
 function setFlow(on){
   FLOW=!!on;$('#stage').classList.toggle('flow-on',FLOW);
   flowButton.textContent=FLOW?'已开启':'已关闭';flowButton.classList.toggle('on',FLOW);

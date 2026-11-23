@@ -90,10 +90,11 @@ function renderStandalone(manifest) {
   const start = html.indexOf('/* =====================================================================\n   v2 编辑器');
   const end = html.indexOf('/* ================= 公式：对话框', start);
   if (start < 0 || end < 0) throw new Error('Standalone editor boundaries missing');
-  const editor = ['objects', 'video', 'editor-history', 'editor', 'ribbon-overflow']
+  const editor = ['objects', 'video', 'editor-history', 'editor', 'navigation-input', 'ribbon-overflow']
     .map(name => expandIncludes(`shared/tools/${name}.js`)).join('\n');
   html = html.slice(0, start) + editor + '\n' + html.slice(end);
-  insertBefore('<button data-c="formula">', '<button data-c="video">插入视频</button>');
+  html = substitute(html, '<span id="rPg">1 / 1</span>', '<button id="rPg" data-c="pageNav" title="页面导航" aria-controls="toc">1 / 1</button>');
+  insertBefore('<button data-c="formula">', '<button data-c="video">视频</button>');
   insertBefore('  activities(cur).forEach(stopActivity);', '  if(i!==cur) pauseSlideVideos();\n');
   insertBefore("      presentation.mode='board'", '      pauseSlideVideos();\n');
   return html;
