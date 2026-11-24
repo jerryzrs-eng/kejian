@@ -269,10 +269,11 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 /* 统一按钮状态：只改变绘制，不改变尺寸、字重、边框宽度或位置。 */
 #stage button{transition:background-color .12s ease,color .12s ease,box-shadow .12s ease;}
 #stage button:is(.on,.sel,.cur,[aria-pressed="true"],[aria-expanded="true"]){box-shadow:inset 0 0 0 2px currentColor;}
-@media (hover:hover) and (pointer:fine){
-  #stage button:not(:disabled):not([aria-disabled="true"]):hover{box-shadow:inset 0 0 0 100px rgba(127,127,127,.14),inset 0 0 0 2px currentColor;}
+#stage:where([data-mouse-input]) button:not(:disabled):not([aria-disabled="true"]):hover{
+  transition:none;
+  box-shadow:inset 0 0 0 4px var(--acc,var(--dec,currentColor)),inset 0 0 0 100px rgba(127,127,127,.30);
 }
-#stage button:not(:disabled):not([aria-disabled="true"]):active{box-shadow:inset 0 0 0 100px rgba(127,127,127,.25),inset 0 2px 4px rgba(0,0,0,.3),inset 0 0 0 2px currentColor;}
+#stage button:not(:disabled):not([aria-disabled="true"]):active{transition:none;box-shadow:inset 0 0 0 100px rgba(127,127,127,.38),inset 0 2px 4px rgba(0,0,0,.3),inset 0 0 0 2px currentColor;}
 #stage button:focus-visible{outline:3px solid var(--focus-outline,var(--dec,#1f5fbf));outline-offset:3px;}
 #stage button:disabled,#stage button[aria-disabled="true"]{opacity:.42;cursor:not-allowed;box-shadow:none;}
 #stage button:disabled{filter:grayscale(.6);}
@@ -1424,7 +1425,14 @@ $('#tTheme').addEventListener('click',function(){theme=isDark()?'light':'dark';s
 $('#tHide').addEventListener('click',function(){setBar(false);});
 $('#handle').addEventListener('click',function(){setBar(true);});
 $('#black').addEventListener('click',function(){black(false);});
-document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b) b.blur();
+// Hybrid whiteboards can report a coarse primary pointer even when a mouse is moving.
+function trackHoverInput(event){
+  stage.toggleAttribute('data-mouse-input',event.pointerType==='mouse');
+}
+stage.addEventListener('pointerover',trackHoverInput,true);
+stage.addEventListener('pointermove',trackHoverInput,true);
+stage.addEventListener('pointerdown',trackHoverInput,true);
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b&&e.detail>0) b.blur();
   if(!e.target.closest('#tray')&&!e.target.closest('#bMore')) closeTray();
   if(!e.target.closest('#toc')&&!e.target.closest('#tToc')) closeToc();
   if(!e.target.closest('#thumbs')&&!e.target.closest('#bThumbs')) closeThumbs();});
