@@ -20,7 +20,8 @@
     "test:tools": "node tests/presentation-tools.cjs",
     "release": "node scripts/release.cjs",
     "test:ribbon": "node tests/ribbon-overflow.cjs",
-    "test:formatting": "node tests/editor-formatting.cjs"
+    "test:formatting": "node tests/editor-formatting.cjs",
+    "test:focus": "node tests/control-focus.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
