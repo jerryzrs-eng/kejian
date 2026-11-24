@@ -4,6 +4,7 @@
 
 | 章节 | 构建产物 | 页数 |
 | --- | --- | ---: |
+| 分子动理论 | [打开课件](dist/sc3.1-molecular-kinetic-theory.html) | 26 |
 | 电磁振荡与电磁波 | [打开课件](dist/sc2.4-electromagnetic-oscillations.html) | 29 |
 | 交变电流 | `dist/sc2.3-alternating-current.html` | 36 |
 | 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |

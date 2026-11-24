@@ -1,0 +1,117 @@
+{
+  "id": "sc3.1-molecular-kinetic-theory",
+  "template": "modules/sc3.1-molecular-kinetic-theory/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "shared/ui/lab-panel.css",
+    "modules/sc3.1-molecular-kinetic-theory/src/styles.css"
+  ],
+  "scripts": [
+    "shared/graphics/primitives.js",
+    "shared/ui/lab-panel.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/textbook-images.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/film-outline.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/drawing.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/physics.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/matter.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/oil.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/statistics.js",
+    "modules/sc3.1-molecular-kinetic-theory/src/chapter.js"
+  ],
+  "config": {
+    "contentSelector": ".right",
+    "legacyTextSelector": ".left",
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--paper)",
+        "白"
+      ],
+      [
+        "var(--hly)",
+        "黄"
+      ],
+      [
+        "var(--inc-bg)",
+        "浅红"
+      ],
+      [
+        "var(--dec-bg)",
+        "浅蓝"
+      ],
+      [
+        "var(--self-bg)",
+        "浅紫"
+      ],
+      [
+        "var(--focus-bg)",
+        "浅绿"
+      ],
+      [
+        "var(--c1b)",
+        "浅橙"
+      ],
+      [
+        "var(--ink)",
+        "黑"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ]
+    ],
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ]
+  },
+  "checks": [
+    "modules/sc3.1-molecular-kinetic-theory/tests/physics.cjs"
+  ]
+}

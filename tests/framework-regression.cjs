@@ -257,6 +257,16 @@ async function checkModule(browser, module) {
     await page.keyboard.press('Home');
     check(`${protocol === 'file' ? 'file://' : 'HTTP mock (file:// unverified)'} offline launch, presenter keys, reveals, contents and thumbnails`);
 
+    const penButton = page.locator('#bPen');
+    await penButton.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await penButton.getAttribute('aria-pressed'), 'true');
+    assert(await penButton.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
+    await page.keyboard.press('Space');
+    assert.equal(await penButton.getAttribute('aria-pressed'), 'false');
+    assert(await penButton.evaluate(el => document.activeElement === el));
+    check('keyboard activation preserves visible focus and toggle state');
+
     await checkLocalKeyboard(page);
     check('classroom input, textarea, contenteditable and local widgets own their keyboard controls');
 
@@ -390,6 +400,13 @@ async function checkModule(browser, module) {
         const screen = await display.newPage();
         await screen.goto(coursewareURL(file));
         await checkFit(screen, scenario.viewport, scenario.deviceScaleFactor);
+        const menuButton = screen.locator('#bMore');
+        const idleShadow = await menuButton.evaluate(el => getComputedStyle(el).boxShadow);
+        await menuButton.hover();
+        assert.notEqual(await menuButton.evaluate(el => getComputedStyle(el).boxShadow), idleShadow,
+          'mouse hover is visible even when touch is the primary input');
+        await screen.mouse.move(0, 0);
+        await screen.waitForFunction(shadow => getComputedStyle(document.querySelector('#bMore')).boxShadow === shadow, idleShadow);
         if (scenario.hasTouch) {
           const before = await state(screen);
           await screen.locator('#bNext').tap();

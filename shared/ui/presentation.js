@@ -98,7 +98,14 @@ $('#tTheme').addEventListener('click',function(){theme=isDark()?'light':'dark';s
 $('#tHide').addEventListener('click',function(){setBar(false);});
 $('#handle').addEventListener('click',function(){setBar(true);});
 $('#black').addEventListener('click',function(){black(false);});
-document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b) b.blur();
+// Hybrid whiteboards can report a coarse primary pointer even when a mouse is moving.
+function trackHoverInput(event){
+  stage.toggleAttribute('data-mouse-input',event.pointerType==='mouse');
+}
+stage.addEventListener('pointerover',trackHoverInput,true);
+stage.addEventListener('pointermove',trackHoverInput,true);
+stage.addEventListener('pointerdown',trackHoverInput,true);
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button'):null;if(b&&e.detail>0) b.blur();
   if(!e.target.closest('#tray')&&!e.target.closest('#bMore')) closeTray();
   if(!e.target.closest('#toc')&&!e.target.closest('#tToc')) closeToc();
   if(!e.target.closest('#thumbs')&&!e.target.closest('#bThumbs')) closeThumbs();});
