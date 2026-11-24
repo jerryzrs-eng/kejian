@@ -70,7 +70,7 @@ function outputPath(id) {
 function renderModular(manifest) {
   const allowed = item => item.startsWith('shared/') || item.startsWith(`modules/${manifest.id}/src/`);
   let html = read(manifest.template, item => item.startsWith(`modules/${manifest.id}/src/`));
-  const styles = [...manifest.styles, 'shared/ui/course-text.css', READING_RESUME_STYLE, 'shared/ui/video.css'].map(item => read(item, allowed)).join('\n');
+  const styles = [...manifest.styles, 'shared/ui/course-text.css', READING_RESUME_STYLE, 'shared/ui/video.css', 'shared/ui/control-states.css'].map(item => read(item, allowed)).join('\n');
   if (/<\/style\b/i.test(styles)) throw new Error('CSS contains a closing style tag');
   const runtime = expandIncludes('shared/core/runtime.js');
   let script = [runtime, ...manifest.scripts.map(item => read(item, allowed)),

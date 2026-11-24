@@ -6,14 +6,14 @@
 | --- | --- | ---: |
 | 分子动理论 | [打开课件](dist/sc3.1-molecular-kinetic-theory.html) | 26 |
 | 电磁振荡与电磁波 | [打开课件](dist/sc2.4-electromagnetic-oscillations.html) | 29 |
-| 交变电流 | `dist/sc2.3-alternating-current.html` | 36 |
-| 安培力与洛伦兹力 | `dist/sc2.1-magnetic-forces.html` | 46 |
-| 电磁感应 | `dist/sc2.2.html` | 38 |
-| 闭合电路动态分析 | `dist/circuit.html` | 8 |
-| 动量守恒 | `dist/sc1.1-momentum-conservation.html` | 47 |
-| 机械振动与机械波 | `dist/sc1.2-3-vibration-waves.html` | 47 |
-| 光 | `dist/sc1.4-light.html` | 31 |
-| 电磁感应与电磁波初步 | `dist/c3.13-electromagnetism.html` | 34 |
+| 交变电流 | [打开课件](dist/sc2.3-alternating-current.html) | 36 |
+| 安培力与洛伦兹力 | [打开课件](dist/sc2.1-magnetic-forces.html) | 46 |
+| 电磁感应 | [打开课件](dist/sc2.2.html) | 38 |
+| 闭合电路动态分析 | [打开课件](dist/circuit.html) | 8 |
+| 动量守恒 | [打开课件](dist/sc1.1-momentum-conservation.html) | 47 |
+| 机械振动与机械波 | [打开课件](dist/sc1.2-3-vibration-waves.html) | 47 |
+| 光 | [打开课件](dist/sc1.4-light.html) | 31 |
+| 电磁感应与电磁波初步 | [打开课件](dist/c3.13-electromagnetism.html) | 34 |
 
 基础操作与编辑功能以光学 v1.0 为准。章节布局、教学配色、数值模型、图表和例题各自维护。
 
@@ -56,6 +56,8 @@ npm run new -- sc3.6-experiment --title "实验探究" --with lab-panel,plot
 初始化器拒绝覆盖已有目录。`module.json` 显式列出必要脚本与样式；组件可进一步由 Agent 按实际需要开发。独立模型和交互写在本章 `chapter.js`。`npm run check -- <章节>` 一键生成并基础校验单 HTML，数值正确性应再添加本章回归。
 
 接口、公共组件清单和保存约定见 [架构说明](docs/architecture.md)。测试证据与实机验证边界见 [验证报告](docs/validation.md)。
+
+新章节随构建自动获得鼠标悬停、按下和键盘焦点样式。运行 `npm run build` 和 `npm run test:focus` 可用 Chromium 实测全部模块。GitHub Actions 在拉取请求和 main 更新时执行相同检查。
 
 ## 回归测试
 
