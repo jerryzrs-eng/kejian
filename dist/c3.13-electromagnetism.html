@@ -1227,6 +1227,18 @@ div.sec{height:164px;margin-bottom:18px}
   </div>
 </section>
 
+<section class="slide" data-title="认识波：波峰在走，绳上的点怎样动？" data-sid="rope-wave">
+  <div class="left">
+    <div class="kicker">第 4 节　从绳波认识波</div>
+    <h2 class="title">波峰在走，绳上的点怎样动？</h2>
+    <p class="lead">在绳上系一颗小珠，连续上下抖动绳端。播放动画，看小珠和波峰各往哪里走。</p>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>暂停看整条绳：最高处叫<b>波峰</b>，最低处叫<b>波谷</b>。相邻两峰的水平距离是一个<span class="chip">波长 λ</span>。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>只盯住小珠：它上下往复一次所用的时间叫<b>周期 <i>T</i></b>。每秒完成的次数叫<span class="chip">频率 <i>f</i></span>。图中每秒振动一次，即 1 Hz。</div></div>
+    <div class="card key step" data-step="3"><b>波速 <i>v</i></b> 是波形传播的速度。一个周期内，波峰前进一个波长，所以 <span class="math-inline"><i>v</i> = <i>λf</i></span>。图中波峰每秒向右走 2 m。</div>
+  </div>
+  <div class="right" data-acc="dec"><div class="labhost" data-lab="ropeWave"></div></div>
+</section>
+
 <!-- ========== 17 电磁波 ========== -->
 <section class="slide" data-title="电磁波" data-sid="p17" data-tagstep="2">
   <div class="left">
@@ -4095,6 +4107,57 @@ LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',uni
 
 
 /* ---- 电磁波 ---- */
+// 两幅图取自同一列向右传播的绳波，位移以 cm 计。
+LABS.ropeWave={
+  h:695,
+  x:{min:0,max:2,step:0.01,big:25,def:0,dec:2,time:true,name:'时间 <i>t</i>',unit:'s'},
+  init:function(L){L.range.setAttribute('aria-label','绳波演示时间（秒）');},
+  svg:function(L){
+    const time=L.x, wavelength=2, period=1, speed=wavelength/period, bead=1;
+    const displacement=(x,t)=>Math.sin(2*Math.PI*(x/wavelength-t/period));
+    const left=76, width=812, spaceX=x=>left+width*x/7, timeX=t=>left+width*t/2;
+    const ropeY=205, traceY=530, amplitude=62;
+    function curve(axisY,fn){
+      const points=[];
+      for(let i=0;i<=240;i++){
+        const u=i/240;
+        points.push(n1(left+width*u)+','+n1(axisY-amplitude*fn(u)));
+      }
+      return '<polyline class="acs" points="'+points.join(' ')+'"/>';
+    }
+    function axes(y,end,unit,ticks,X){
+      let s='<path class="gy" d="M'+left+' '+(y-83)+'v163H915"/>'+
+        '<path class="gy dash" d="M'+left+' '+y+'H888"/>'+
+        ah(917,y+80,0,10,'tg')+tx(922,y+153,unit,'tx',28,'end');
+      for(let i=0;i<=end;i+=ticks){
+        s+='<path class="gy" d="M'+X(i)+' '+(y+80)+'v8"/>'+tx(X(i),y+120,i,'tx',28);
+      }
+      return s;
+    }
+    function bracket(a,b,y,label){
+      return '<path class="gy" d="M'+a+' '+(y+8)+'v-8H'+b+'v8"/>'+tx((a+b)/2,y-10,label,'tx',30);
+    }
+    function dot(x,y){
+      return '<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="10" fill="var(--paper)" stroke="var(--acc)" stroke-width="5"/>';
+    }
+    const crest=wavelength/4+speed*time, crestX=spaceX(crest);
+    const offset=amplitude*displacement(bead,time), cursor=timeX(time);
+    return tx(left,39,'整条绳此刻的形状','tx cj bd',36,'start')+
+      tx(903,39,'传播方向 →','tA cj',32,'end')+
+      axes(ropeY,7,'位置 x / m',1,spaceX)+
+      curve(ropeY,u=>displacement(7*u,time))+
+      bracket(crestX,spaceX(crest+wavelength),103,'λ = 2 m')+
+      tx(crestX,ropeY-amplitude-11,'波峰','tx cj',28)+
+      tx(spaceX(crest+wavelength/2),ropeY+amplitude+31,'波谷','tx cj',28)+
+      '<path class="gy dash" d="M'+spaceX(bead)+' 122V282"/>'+dot(spaceX(bead),ropeY-offset)+
+      tx(left,388,'小珠的上下位移（固定在 x = 1 m 处）','tx cj bd',35,'start')+
+      axes(traceY,2,'时间 t / s',0.5,timeX)+
+      curve(traceY,u=>displacement(bead,2*u))+
+      bracket(timeX(.25),timeX(1.25),445,'T = 1 s')+
+      '<path class="gy dash" d="M'+n1(cursor)+' 454V610"/>'+dot(cursor,traceY-offset);
+  }
+};
+
 var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通信；微波用于卫星通信'],['红外线',-3,-6.12,'波长 760 nm ~ 1 mm','加热理疗、遥控'],
   ['可见光',-6.12,-6.4,'波长 400 nm ~ 760 nm','让我们看见世界，也可用于通信'],['紫外线',-6.4,-8,'波长 10 nm ~ 400 nm','消毒'],
   ['X 射线',-8,-11,'波长 0.01 nm ~ 10 nm','X 射线片，诊断病情'],['γ 射线',-11,-13,'波长小于 0.01 nm','摧毁病变的细胞']];

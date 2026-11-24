@@ -332,6 +332,57 @@ LABS.frame={h:420,x:{min:0,max:frameTravel/10,step:0.5,def:0,name:'<i>x</i>',uni
 
 
 /* ---- 电磁波 ---- */
+// 两幅图取自同一列向右传播的绳波，位移以 cm 计。
+LABS.ropeWave={
+  h:695,
+  x:{min:0,max:2,step:0.01,big:25,def:0,dec:2,time:true,name:'时间 <i>t</i>',unit:'s'},
+  init:function(L){L.range.setAttribute('aria-label','绳波演示时间（秒）');},
+  svg:function(L){
+    const time=L.x, wavelength=2, period=1, speed=wavelength/period, bead=1;
+    const displacement=(x,t)=>Math.sin(2*Math.PI*(x/wavelength-t/period));
+    const left=76, width=812, spaceX=x=>left+width*x/7, timeX=t=>left+width*t/2;
+    const ropeY=205, traceY=530, amplitude=62;
+    function curve(axisY,fn){
+      const points=[];
+      for(let i=0;i<=240;i++){
+        const u=i/240;
+        points.push(n1(left+width*u)+','+n1(axisY-amplitude*fn(u)));
+      }
+      return '<polyline class="acs" points="'+points.join(' ')+'"/>';
+    }
+    function axes(y,end,unit,ticks,X){
+      let s='<path class="gy" d="M'+left+' '+(y-83)+'v163H915"/>'+
+        '<path class="gy dash" d="M'+left+' '+y+'H888"/>'+
+        ah(917,y+80,0,10,'tg')+tx(922,y+153,unit,'tx',28,'end');
+      for(let i=0;i<=end;i+=ticks){
+        s+='<path class="gy" d="M'+X(i)+' '+(y+80)+'v8"/>'+tx(X(i),y+120,i,'tx',28);
+      }
+      return s;
+    }
+    function bracket(a,b,y,label){
+      return '<path class="gy" d="M'+a+' '+(y+8)+'v-8H'+b+'v8"/>'+tx((a+b)/2,y-10,label,'tx',30);
+    }
+    function dot(x,y){
+      return '<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="10" fill="var(--paper)" stroke="var(--acc)" stroke-width="5"/>';
+    }
+    const crest=wavelength/4+speed*time, crestX=spaceX(crest);
+    const offset=amplitude*displacement(bead,time), cursor=timeX(time);
+    return tx(left,39,'整条绳此刻的形状','tx cj bd',36,'start')+
+      tx(903,39,'传播方向 →','tA cj',32,'end')+
+      axes(ropeY,7,'位置 x / m',1,spaceX)+
+      curve(ropeY,u=>displacement(7*u,time))+
+      bracket(crestX,spaceX(crest+wavelength),103,'λ = 2 m')+
+      tx(crestX,ropeY-amplitude-11,'波峰','tx cj',28)+
+      tx(spaceX(crest+wavelength/2),ropeY+amplitude+31,'波谷','tx cj',28)+
+      '<path class="gy dash" d="M'+spaceX(bead)+' 122V282"/>'+dot(spaceX(bead),ropeY-offset)+
+      tx(left,388,'小珠的上下位移（固定在 x = 1 m 处）','tx cj bd',35,'start')+
+      axes(traceY,2,'时间 t / s',0.5,timeX)+
+      curve(traceY,u=>displacement(bead,2*u))+
+      bracket(timeX(.25),timeX(1.25),445,'T = 1 s')+
+      '<path class="gy dash" d="M'+n1(cursor)+' 454V610"/>'+dot(cursor,traceY-offset);
+  }
+};
+
 var BANDS=[['无线电波',3,-3,'波长大于 1 mm','广播、电视、移动通信；微波用于卫星通信'],['红外线',-3,-6.12,'波长 760 nm ~ 1 mm','加热理疗、遥控'],
   ['可见光',-6.12,-6.4,'波长 400 nm ~ 760 nm','让我们看见世界，也可用于通信'],['紫外线',-6.4,-8,'波长 10 nm ~ 400 nm','消毒'],
   ['X 射线',-8,-11,'波长 0.01 nm ~ 10 nm','X 射线片，诊断病情'],['γ 射线',-11,-13,'波长小于 0.01 nm','摧毁病变的细胞']];
