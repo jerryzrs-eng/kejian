@@ -1,0 +1,114 @@
+{
+  "id": "sc1.2-3-vibration-waves-basic",
+  "template": "modules/sc1.2-3-vibration-waves-basic/src/content.html",
+  "styles": [
+    "shared/ui/base.css",
+    "shared/ui/formula.css",
+    "shared/ui/presentation.css",
+    "shared/ui/editor.css",
+    "modules/sc1.2-3-vibration-waves-basic/src/styles.css",
+    "shared/ui/formula-modern.css"
+  ],
+  "scripts": [
+    "modules/sc1.2-3-vibration-waves-basic/src/chapter.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/figures.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/force.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/spring.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/pendulum.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/waves.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/water.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/sound.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/driven.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/rope.js"
+  ],
+  "config": {
+    "contentSelector": ".right",
+    "legacyTextSelector": ".left",
+    "textColors": [
+      [
+        "var(--ink)",
+        "黑（正文）"
+      ],
+      [
+        "var(--ink2)",
+        "灰"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ],
+      [
+        "var(--self)",
+        "紫"
+      ],
+      [
+        "var(--focus)",
+        "绿"
+      ],
+      [
+        "var(--c1)",
+        "橙"
+      ]
+    ],
+    "fills": [
+      [
+        "var(--card)",
+        "浅灰"
+      ],
+      [
+        "var(--paper)",
+        "白"
+      ],
+      [
+        "var(--hly)",
+        "黄"
+      ],
+      [
+        "var(--inc-bg)",
+        "浅红"
+      ],
+      [
+        "var(--dec-bg)",
+        "浅蓝"
+      ],
+      [
+        "var(--self-bg)",
+        "浅紫"
+      ],
+      [
+        "var(--focus-bg)",
+        "浅绿"
+      ],
+      [
+        "var(--c1b)",
+        "浅橙"
+      ],
+      [
+        "var(--ink)",
+        "黑"
+      ],
+      [
+        "var(--inc)",
+        "红"
+      ],
+      [
+        "var(--dec)",
+        "蓝"
+      ]
+    ],
+    "sizes": [
+      38,
+      40,
+      44,
+      48,
+      54,
+      60,
+      72,
+      96
+    ]
+  }
+}
