@@ -61,10 +61,6 @@
       if(overlay==='point')g+=line(X(3),Y(3),115,Y(3),orange,3,true);
     }
     if(overlay==='amplitude')g+=arrow(X(1),y-4,X(1),Y(1)+4,orange,5,true)+text(X(1)+31,y-h*.44,'A',orange,39,700,'start')+dot(X(1),Y(1),9,orange);
-    if(overlay==='period'){
-      g+=[0,2,4].map(i=>arrow(X(i),y,X(i)+29,y+(i===2?64:-64),orange,6)+dot(X(i),y,8,orange)).join('');
-      g+=line(X(0),y-h-57,X(0),y-h-90,orange)+line(X(4),y-h-22,X(4),y-h-90,orange)+arrow(X(0)+4,y-h-81,X(4)-4,y-h-81,orange,4,true)+text(X(2),y-h-100,'一次全振动',orange,33,600);
-    }
     if(['peaks','wavelength'].includes(overlay)){
       g+=[1,5].map(i=>line(X(i),y-h-55,X(i),y+h+15,orange,3,true)+dot(X(i),Y(i),9,orange)).join('');
       g+=arrow(X(1),y-h-45,X(5),y-h-45,orange,4,true)+text(X(3),y-h-68,space?'一个波长  λ':'一个周期  T',orange,35,600);
@@ -77,7 +73,7 @@
     if(overlay==='meter')g+=arrow(X(1),y-h-39,X(5),y-h-39,orange,4,true)+text(X(3),y-h-67,'80 cm',orange,36,600);
     return g;
   }
-  const charts={read:{overlay:'point',n:4},amplitude:{overlay:'amplitude'},period:{overlay:'period',y:355},frequency:{overlay:'freq',n:20,h:118,y:345},equation:{unit:1,A:3,overlay:'peaks'},snapshot:{variable:'y',space:true,unit:1,overlay:'snap'},wavelength:{variable:'y',space:true,unit:1,overlay:'wavelength'},meter:{variable:'y',space:true,unit:.2,overlay:'meter'}};
+  const charts={read:{overlay:'point',n:4},amplitude:{overlay:'amplitude'},frequency:{overlay:'freq',n:20,h:118,y:345},equation:{unit:1,A:3,overlay:'peaks'},snapshot:{variable:'y',space:true,unit:1,overlay:'snap'},wavelength:{variable:'y',space:true,unit:1,overlay:'wavelength'},meter:{variable:'y',space:true,unit:.2,overlay:'meter'}};
   for(const [key,options] of Object.entries(charts))S[key]=host=>figure(host,key,()=>graph(options));
   function pair(host,key,A,dt,dx){
     const opts={variable:'y',h:82,A};
@@ -89,18 +85,6 @@
   function support(x,y,w){
     return '<rect x="'+(x-w/2)+'" y="'+(y-24)+'" rx="5" width="'+w+'" height="24" fill="#587588"/>'+line(x-w/2+3,y-19,x+w/2-3,y-19,'#acbec5',5)+dot(x,y,9,ink);
   }
-  S.model=h=>figure(h,'swing',ball=>{
-    const x=436,y=83,L=414,a=.55,bx=x+L*Math.sin(a),by=y+L*Math.cos(a);
-    return support(x,y,360)+line(x,y,x,y+L+50,muted,3,true)+
-      path('M'+(2*x-bx)+' '+by+' A414 414 0 0 0 '+bx+' '+by,teal,4,'stroke-dasharray="9 9"')+
-      line(x,y,bx,by,ink,5)+path('M436 197 A114 114 0 0 0 495.59 180.19',orange,4)+
-      text(481,239,'θ',orange,40,600)+text(682,215,'摆线',ink,34)+line(630,206,535,258,muted,2)+
-      text(274,187,'竖直方向',muted,32)+line(367,176,422,176,muted,2)+
-      dot(x,y+L,27,'#e7eff2')+dot(x,y+L,6,teal)+text(x,590,'O　平衡位置',teal,33,600)+
-      arrow(bx,by,bx-131*Math.cos(a),by+131*Math.sin(a),orange,6)+
-      text(788,536,'回复力',orange,34,600)+line(721,520,592,477,orange,2)+ball(bx,by,34,'steel')+text(776,429,'摆球',ink,34)+
-      text(945,610,'摆角放大示意',muted,26,500,'end');
-  });
   S.pendulums=h=>figure(h,'twins',ball=>each(2,i=>{
     let x=285+460*i,y=102,L=i?362:90.5,r=27;
     return support(x,y,272)+line(x,y,x,y+L,ink,4)+ball(x,y+L,r,'steel')+
@@ -111,11 +95,11 @@
     host.innerHTML='<div class="readout"><h3>'+title+'</h3><table>'+rows.map((row,i)=>'<tr>'+row.map((v,j)=>!i||!j?'<th>'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><div class="note">'+note+'</div></div>';
   }
   S.table=h=>table(h,'小角度单摆　·　示例数据',[
-    ['组别','甲','乙','丙'],['摆长 L / m','0.25','0.36','1.00'],['周期 T / s','1.00','1.20','2.00'],['T² / s²','1.00','1.44','4.00']
-  ],'算一算。把最后一行的数除以对应的摆长，三组结果有什么共同点？');
+    ['组别','甲','乙','丙'],['摆长 <i>l</i> / m','0.25','0.36','1.00'],['周期 <i>T</i> / s','1.00','1.20','2.00'],['<i>T</i>² / s²','1.00','1.44','4.00']
+  ],'比较各组周期的平方与摆长的比值。你发现了什么？');
   S.timing=h=>table(h,'同一个摆　·　示例记录',[
     ['记录','第一次','第二次'],['全振动次数','20','20'],['总时间 / s','39.8','40.2']
-  ],'摆长 L = 1.000 m，取 π² ≈ 9.87。<br>先求一次全振动的时间，再代入公式。');
+  ],'摆长 <i>l</i> = 1.000 m，取 π² ≈ 9.87。<br>先求一次全振动的时间，再代入公式。');
   function prompts(host,rows){
     host.innerHTML='<div class="exam">'+rows.map(([number,t])=>'<div><strong>'+number+'</strong><span>'+t+'</span></div>').join('')+'</div>';
   }
@@ -125,7 +109,7 @@
     ['05 ②','水平弹簧振子在右端点时，回复力指向哪边？']
   ]);
   S.quizList=h=>prompts(h,[
-    ['06','固有频率为 4 Hz，驱动频率为 6 Hz。稳定后按什么频率振动？驱动频率接近多少时容易共振？'],
+    ['06','固有频率为 4 Hz，驱动力的频率为 6 Hz。稳定后按什么频率振动？驱动力的频率等于多少时振幅最大？'],
     ['07','山谷回声、水波穿过小孔后明显展开，分别是什么现象？'],
     ['08','干涉加强处的质点能经过平衡位置吗？恒音声源以低于声速的速度匀速驶近时，静止听者接收的频率比发声频率高还是低？']
   ]);

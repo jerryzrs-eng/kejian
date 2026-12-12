@@ -93,9 +93,9 @@
       ${stroke('M299 96L356 48H387',ink,2)}
       ${text(433,58,'悬点')}
       ${dimension(190,100,520,orange,32)}
-      ${text(190,323,'摆长 '+symbol('L'),30,orange,600)}
+      ${text(190,323,'摆长 '+symbol('l'),30,orange,600)}
       ${dimension(401,100,502,blue,32)}
-      ${text(401,314,'线长 '+symbol('l'),30,blue,600)}
+      ${text(401,314,'线长',30,blue,600)}
       <circle cx="290" cy="520" r="34" fill="none" stroke="#8eaabc" stroke-width="2.5"/>
       ${stroke('M319 502L390 477 M416 468L612 399 M302 552L696 520','#9eb6c5',2.3,'stroke-dasharray="9 8"')}
       ${stroke('M753 65V376','#273e4d',8)}
@@ -114,7 +114,7 @@
       ${text(925,200,'直径',30,blue)}
       ${text(753,601,'摆球局部放大',29,'#48697f')}
     `;
-    mount(host,content,'摆长 L 从悬点量到球心。线长 l 从悬点量到球顶。放大图示出直径 d 和球心。');
+    mount(host,content,'摆长 l 从悬点量到球心。线长从悬点量到球顶。放大图示出直径 d 和球心。');
   };
 
   scenes.count = function(host) {
@@ -153,7 +153,7 @@
     const cable=elem('cord'), bob=elem('bob'), arrow=elem('velocity'), focus=elem('focus');
     const progress=elem('progress'), current=elem('current'), rowsEl=host.querySelectorAll('[data-pen="entry"]');
     // 归一化时间内的每个半周期由 0.08 的教学定格与 0.15 的真实相位推进组成。
-    // 小角度近似下角位移为正弦量，图中仅放大摆角。球心保持在半径 L 的圆弧上。
+    // 小角度近似下角位移为正弦量，图中仅放大摆角。球心保持在半径为摆长的圆弧上。
     function frame(u) {
       const s=Math.min(1,Math.max(0,Number(u)||0))*100;
       const i=Math.min(4,Math.floor((s+1e-8)/23));

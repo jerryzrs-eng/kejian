@@ -12,6 +12,9 @@
   "scripts": [
     "modules/sc1.2-3-vibration-waves-basic/src/chapter.js",
     "modules/sc1.2-3-vibration-waves-basic/src/figures.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/period.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/pendulum-force.js",
+    "modules/sc1.2-3-vibration-waves-basic/src/small-angle.js",
     "modules/sc1.2-3-vibration-waves-basic/src/force.js",
     "modules/sc1.2-3-vibration-waves-basic/src/spring.js",
     "modules/sc1.2-3-vibration-waves-basic/src/pendulum.js",

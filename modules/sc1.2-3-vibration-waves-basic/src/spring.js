@@ -11,7 +11,13 @@ window.BasicScenes.sample = function(host) {
   const dots=Array.from({length:count+1},(_,i)=>i);
   const grid=dots.map(i=>line('M'+tx(i)+' 291V599',i%2?'#dbe6eb':'#cadce3',2,'stroke-dasharray="5 7"')).join('')
     +[-2,-1,1,2].map(m=>line('M104 '+(ty-70*m)+'H932','#d4e1e8',2,'stroke-dasharray="5 7"')).join('');
-  const curve=Array.from({length:321},(_,i)=>(i?'L':'M')+tx(i/40).toFixed(2)+' '+(ty-dx(i/40)).toFixed(2)).join('');
+  // The trace advances at constant horizontal speed, not constant arc speed.
+  // Cache equally spaced points, then append the exact point for this frame.
+  const subdivisions=40;
+  const trace=Array.from({length:count*subdivisions},(_,k)=>{
+    const j=k/subdivisions;
+    return (k?'L':'M')+tx(j).toFixed(3)+' '+(ty-dx(j)).toFixed(3);
+  });
   const timeLabel=i=>String(i*.25);
   host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 650" width="100%" height="100%" role="img" aria-label="水平弹簧振子每隔0.25秒记录一次位移。将向右的位移转为向上、向左的位移转为向下，移到对应时刻，最后连成平滑曲线。" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="display:block;font-variant-numeric:tabular-nums">
     <defs>
@@ -74,13 +80,14 @@ window.BasicScenes.sample = function(host) {
     <path id="spr-guide" stroke="${blue}" stroke-dasharray="6 7" stroke-width="2.5"/>
     <path id="spr-level" stroke="${orange}" stroke-dasharray="6 6" stroke-width="2.5"/>
     ${dots.map(i=>line('M'+tx(i)+' 447v9',ink,2.5)+'<text x="'+tx(i)+'" y="637" font-size="27" text-anchor="middle" fill="'+blue+'" data-spr-tick="'+i+'">'+timeLabel(i)+'</text>').join('')}
-    <path id="spr-curve" d="${curve}" stroke="${teal}" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path id="spr-curve" stroke="${teal}" stroke-width="5" stroke-linecap="round" fill="none"/>
     ${dots.map(i=>`<circle data-spr-record="${i}" cx="${tx(i)}" cy="${ty-dx(i)}" r="8" fill="${teal}" stroke="white" stroke-width="2"/>`).join('')}
     <g id="spr-probe">
       <path id="spr-vector" stroke="${orange}" stroke-width="6" stroke-linecap="round"/>
       <circle r="5" fill="${ink}"/>
       <circle id="spr-target" r="11" fill="${orange}" stroke="white" stroke-width="3"/>
     </g>
+    <circle id="spr-tip" r="11" fill="${orange}" stroke="white" stroke-width="3"/>
   </svg>`;
   const get=id=>host.querySelector('#spr-'+id);
   const ticks=Array.from(host.querySelectorAll('[data-spr-tick]'));
@@ -89,7 +96,6 @@ window.BasicScenes.sample = function(host) {
   const word=(id,text)=>{const e=get(id);if(e.textContent!==text)e.textContent=text;};
   const clamp=x=>Math.max(0,Math.min(x,1));
   const ease=x=>{const q=clamp(x);return q*q*(3-2*q);};
-  const curveLength=get('curve').getTotalLength();
   // A pitched helix wraps around the guide rod. Its rear half is occluded by the rod.
   function spring(cx) {
     const pitch=(cx-40-93)/17;
@@ -108,21 +114,23 @@ window.BasicScenes.sample = function(host) {
     const i=Math.min(8,Math.max(0,Math.floor((clock+.23)/2)));
     const local=clock-(2*i-.23);
     const stage=clamp(local/.65);
-    const t=i===0?0:i-1+stage;
-    const px=dx(t),end=clock>=18;
+    const end=clock>=18;
+    const t=end?count*(clock-18)/4:(i===0?0:i-1+stage);
+    const px=dx(t);
     const turn=ease((local-.82)/.82);
     const landed=local>=1.64;
     spring(X+px);
     const value=Math.abs(px/70);
     const signed=Math.abs(px)<.35?'0':(px>0?'+':'−')+(Math.round(value*100)/100);
-    word('time','t = '+(t/4).toFixed(2)+' s');
+    word('time','t = '+(period*t/count).toFixed(2)+' s');
     word('value','x '+(Math.abs(value-Math.round(value))<1e-6?'= ':'≈ ')+signed+' cm');
-    word('instruction',end?'将各点平滑连接':landed?'标出这个点':local<.82?'读出小球的位移':i%4===0?'位移为零，画在时间轴上':px>0?'右侧取正，画在轴上方':'左侧取负，画在轴下方');
+    word('instruction',end?'跟着小球，平滑连线':landed?'标出这个点':local<.82?'读出小球的位移':i%4===0?'位移为零，画在时间轴上':px>0?'右侧取正，画在轴上方':'左侧取负，画在轴下方');
     set('column','x',tx(i)-14);
-    set('guide','d','M'+tx(i)+' 295V601');
+    set('guide','d',end?'M'+tx(t)+' '+(ty-px)+'V599':'M'+tx(i)+' 295V601');
     set('level','d','M104 '+(ty-dx(i))+'H'+tx(i));
     set('level','opacity',!end&&landed&&i%4!==0 ? .65 : 0);
-    set('column','opacity',end?0:(i===0?1:ease((local-.51)/.2))*.72);set('guide','opacity',end?0:(i===0?1:ease((local-.51)/.2))*.7);
+    set('column','opacity',end?0:(i===0?1:ease((local-.51)/.2))*.72);
+    set('guide','opacity',end ? .65 : (i===0?1:ease((local-.51)/.2))*.7);
     ticks.forEach((s,k)=>{
       const current=i===k&&!end&&local>.51;
       s.setAttribute('fill',current?blue:ink);
@@ -136,8 +144,15 @@ window.BasicScenes.sample = function(host) {
     set('vector','d','M0 0H'+px);
     set('target','cx',px);
     samples.forEach((s,k)=>s.setAttribute('opacity',k<i||k===i&&landed?1:0));
-    const drawn=clamp((clock-18)/3.4);
-    set('curve','opacity',drawn>0?1:0);
-    set('curve','stroke-dasharray',drawn*curveLength+' '+(curveLength+1));
+    set('tip','opacity',end?1:0);
+    if (end) {
+      const x=tx(t), y=ty-px;
+      const prefix=trace.slice(0,Math.ceil(t*subdivisions)).join('');
+      set('curve','d',prefix+(prefix?'L':'M')+x+' '+y);
+      set('tip','cx',x);
+      set('tip','cy',y);
+    } else {
+      set('curve','d','M104 447');
+    }
   };
 };

@@ -73,6 +73,17 @@ Courseware.chapters['sc1.2-3-vibration-waves-basic'] = function(api) {
     const id=container.dataset.scene;
     const host=container.querySelector('.figure');
     const draw=window.BasicScenes[id](host);
+    // In axis labels, only the quantity symbol is italic. The unit stays upright.
+    for(const label of host.querySelectorAll('svg text')){
+      if(label.childElementCount) continue;
+      const m=label.textContent.match(/^(?:([xyt])( \/ (?:cm|s|m))|(一个周期  |一个波长  )?([ATλ]))$/);
+      if(!m) continue;
+      const name=document.createElementNS('http://www.w3.org/2000/svg','tspan');
+      name.setAttribute('font-family','Times New Roman, Georgia, serif');
+      name.setAttribute('font-style','italic');
+      name.textContent=m[1]||m[4];
+      label.replaceChildren(m[3]||'',name,m[2]||'');
+    }
     if(id==='cover'){
       container.querySelectorAll('button[data-target]').forEach(b=>{
         b.onclick=()=>api.go(api.indexOf(b.dataset.target),0);
