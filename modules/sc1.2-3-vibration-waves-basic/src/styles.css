@@ -66,7 +66,6 @@
 .left{position:absolute;left:0;top:38px;width:50%;padding:0 32px 0 56px;font-size:var(--fs);line-height:1.52}
 .left sup,.left sub{line-height:0;font-size:.8em}
 .kicker{font-size:30px;letter-spacing:.02em;color:var(--ink2);font-weight:500;line-height:53px;margin-bottom:76px;white-space:nowrap}
-.kicker span{display:inline-block;color:var(--lesson);font-weight:700;letter-spacing:.03em;border-left:7px solid currentColor;line-height:1.15;padding-left:18px}
 .title{font-size:57px;font-weight:720;line-height:1.34;letter-spacing:.008em;margin:0 0 38px}
 .ask,.point,.result,.formula{font-size:41px;line-height:1.53;line-break:strict;word-break:normal;text-wrap:pretty}
 .ask{margin:0 0 34px;font-weight:500}.point{margin:0 0 34px}.point b,.result b{color:var(--lesson);font-weight:700}
@@ -76,7 +75,6 @@
 .formula .fr{font-size:.84em}
 /* Both outer columns measure 960 px. Mirrored padding gives each 872 px of usable space. */
 .right{position:absolute;left:50%;top:0;width:50%;height:100%;color:#17364c}
-.ref{position:absolute;right:56px;top:39px;font-size:30px;line-height:52px;color:var(--ink2);letter-spacing:.04em}
 .figure,.caption,.movie,.period-controls,.angle-controls,.jumps{position:absolute;left:32px;right:56px}
 .figure{top:184px;height:560px;border-radius:19px;background:white;box-shadow:0 2px 0 #113b4a0e,0 0 0 2px #133e5210;padding:5px;overflow:hidden;color-scheme:light}
 .figure>svg,.figure>img,.figure>canvas{display:block;width:100%;height:100%;object-fit:contain}
