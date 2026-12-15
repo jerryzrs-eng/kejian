@@ -22,7 +22,7 @@ function restoreSnap(s){var i=idxOf(s.sid);if(i<0) return false;if(i!==cur) go(i
   var ids=E.sel.map(function(o){return o.dataset.id;});
   layerOf(i).innerHTML=s.html;slides[i]._anim=JSON.parse(s.anim);slides[i].setAttribute('data-title',s.title);
   replaceContent(slides[i],s.content);objs(i).forEach(renderObj);E.base=s;
-  setSel(ids.map(function(id){return byId(layerOf(i),id);}).filter(Boolean));
+  setSel(ids.map(function(id){return byId(layerOf(i),id);}).filter(Boolean),E.part&&E.part.isConnected?E.part:null);
   applyStep();renderPane();syncRibbon();markDirty();return true;}
 function edUndo(){var reEdit=E.ed&&E.ed.dataset.id;if(E.ed) stopText(true);commit();
   while(E.hist.length){var s=E.hist.pop(),i=idxOf(s.sid);if(i<0) continue;if(i!==cur) go(i,0);E.fut.push(snap());restoreSnap(s);afterHistory(reEdit);return;}

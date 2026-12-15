@@ -35,6 +35,16 @@ function selectPart(part){
   if(inField(document.activeElement)) document.activeElement.blur();
   setSel([],part);
 }
+function ensurePartId(part){
+  if(part.dataset.id) return part.dataset.id;
+  // Only unnamed template children need IDs. Keep earlier snapshots immutable
+  // and leave the running experiment mounted while assigning its animation.
+  var sl=slides[cur],tpl=sl._contentTpl.cloneNode(true),id=newId();
+  contentParts(tpl)[part._partIndex].dataset.id=id;
+  sl._contentTpl=tpl;
+  part.dataset.id=id;
+  return id;
+}
 function deletePart(){
   var sl=slides[cur],tpl=sl._contentTpl.cloneNode(true);
   var part=E.part,ids=new Set([part].concat($$('[data-id]',part)).map(function(el){return el.dataset.id;}));
