@@ -108,8 +108,16 @@ const server = http.createServer((req, res) => {
     assert.equal(await p.locator('meta[name="courseware-version"]').getAttribute('content'), 'em13-' + family[1] + '-codex');
     assert.equal(await p.locator('meta[name="sjbz-doc"]').getAttribute('content'), 'em13-courseware-v1.1-codex');
     const sids = await p.locator('#slides > .slide').evaluateAll(nodes => nodes.map(n => n.dataset.sid));
-    const pageCount=Number(family[1].split('.')[1])>=3?34:32;
-    if(pageCount===34) assert.deepEqual(sids.slice(1,5),['p2','p2-rod','p2-wires','p3']);
+    // The current build includes three lessons added after the 34-page edition.
+    const current = path.resolve(source) === path.resolve(__dirname, '../dist/c3.13-electromagnetism.html');
+    const atLeast = version => release.localeCompare(version,'en',{numeric:true}) >= 0;
+    const pageCount = current || atLeast('v1.3.14') ? 37 : atLeast('v1.3.12') ? 36 : atLeast('v1.3') ? 34 : 32;
+    if(pageCount>=34) assert.deepEqual(sids.slice(1,5),['p2','p2-rod','p2-wires','p3']);
+    if(pageCount>=36){
+      assert.equal(sids[sids.indexOf('p16')-1],'hydro-generator');
+      assert.equal(sids[sids.indexOf('p19')-1],'mobile-signal');
+    }
+    if(pageCount===37) assert.equal(sids[sids.indexOf('p17')-1],'rope-wave');
     assert.equal(sids.length, pageCount);
     assert.equal(new Set(sids).size, pageCount);
     for (let i = 1; i <= 22; i++) assert(sids.includes('p' + i));

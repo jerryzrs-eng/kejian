@@ -34,6 +34,37 @@ async function check(browser, id, directory) {
   await click('[data-c=undo]');
   assert.equal(await table.count(), 0);
   await click('[data-c=redo]');
+  assert.equal(await cells.count(),12);
+  await click('[data-c=undo]');
+  await click('[data-c=tableMenu]');
+  const custom = page.locator('#pop form[data-table=insert]');
+  await custom.locator('[name=rows]').fill('0');
+  await custom.locator('button').click();
+  assert.equal(await table.count(),0);
+  await custom.locator('[name=rows]').fill('6');
+  await custom.locator('[name=columns]').fill('3');
+  await custom.locator('button').click();
+  assert.equal(await cells.count(),18);
+  const dimensions = el => [el.offsetWidth,el.offsetHeight];
+  assert.deepEqual(await table.evaluate(dimensions),[600,384]);
+  const handle = await page.locator('#ov [data-h=se]').boundingBox();
+  await page.mouse.move(handle.x+10,handle.y+10);
+  await page.mouse.down();
+  await page.mouse.move(handle.x+90,handle.y+40,{steps:4});
+  await page.mouse.up();
+  const [w,h] = await table.evaluate(dimensions);
+  assert(w>680 && h>410);
+  await click('[data-c=tableMenu]');
+  const resize = page.locator('#pop form[data-table=resize]');
+  assert.equal(await resize.locator('[name=width]').inputValue(),String(w));
+  assert.equal(await resize.locator('[name=height]').inputValue(),String(h));
+  await resize.locator('[name=width]').fill('765');
+  await resize.locator('[name=height]').fill('360');
+  await resize.locator('[name=height]').press('Enter');
+  assert.deepEqual(await table.locator('table').evaluate(dimensions),[765,360]);
+  await click('[data-c=undo]');
+  assert.deepEqual(await table.evaluate(dimensions),[w,h]);
+  await click('[data-c=redo]');
   await cells.first().dblclick();
   await page.keyboard.insertText('测量值');
   await page.keyboard.press('Escape');
@@ -52,6 +83,8 @@ async function check(browser, id, directory) {
     await reopened.keyboard.press('PageDown');
   }
   const restored = slide.locator('.obj[data-name="表格"]');
+  assert.deepEqual(await restored.locator('table').evaluate(dimensions),[765,360]);
+  assert.equal(await restored.locator('td').count(),18);
   assert.equal(await restored.locator('td').first().textContent(), '测量值');
   for (const [key, hidden] of [[null,true], ['PageDown',false], ['PageDown',true], ['PageUp',false]]) {
     if (key) await reopened.keyboard.press(key);

@@ -12,7 +12,21 @@ const { chromium } = require('playwright');
 const { ROOT, manifests } = require('../scripts/build.cjs');
 
 const requested = process.argv.slice(2);
-const candidates = manifests().filter(item => item.original);
+// Pin the published lessons that match the pre-editor-update teaching content.
+// Older originals still run independently in the legacy regression suite.
+const releases = {
+  'c3.13-electromagnetism': '电磁感应与电磁波初步课件_v1.3.14.html',
+  circuit: '闭合电路动态分析课件_v2.0.8.html',
+  'sc1.1-momentum-conservation': '动量守恒定律课件_v1.1.4.html',
+  'sc1.2-3-vibration-waves': 'sc1.2-3-vibration-waves_v1.0.1.html',
+  'sc1.4-light': 'sc1.4-light_v1.0.1.html',
+  'sc2.1-magnetic-forces': 'sc2.1-magnetic-forces_v1.1.3.html',
+  'sc2.2': 'sc2.2_v1.0.3.html',
+  'sc2.3-alternating-current': '交变电流课件_v1.1.3.html',
+  'sc2.4-electromagnetic-oscillations': '电磁振荡与电磁波课件_v1.1.3.html',
+  'sc3.1-molecular-kinetic-theory': 'sc3.1-molecular-kinetic-theory_v1.0.html'
+};
+const candidates = manifests().filter(item => releases[item.id] || item.original);
 for (const id of requested) assert(candidates.some(item => item.id === id), 'No preserved original for ' + id);
 const modules = requested.length ? candidates.filter(item => requested.includes(item.id)) : candidates;
 assert(modules.length, 'No migrated modules with preserved originals found');
@@ -158,12 +172,9 @@ async function snapshot(page) {
 
 async function compareModule(browser, manifest) {
   const issues = { errors: [], external: [] };
-  // The inquiry edition has a new teaching sequence. Compare it with its
-  // frozen v1.1.2 release while the legacy regression still runs against v1.0.
-  const baseline = manifest.id === 'sc1.1-momentum-conservation'
-    ? 'modules/sc1.1-momentum-conservation/动量守恒定律课件_v1.1.2.html'
-    : manifest.original;
-  const source = path.join(ROOT, baseline);
+  const source = releases[manifest.id]
+    ? path.join(ROOT, 'modules', manifest.id, releases[manifest.id])
+    : path.join(ROOT, manifest.original);
   const built = path.join(ROOT, 'dist', manifest.id + '.html');
   assert(fs.existsSync(built), 'Build the module first: ' + built);
   const original = await contextFor(browser, source, issues);

@@ -12,14 +12,13 @@ var slides=$$('.slide'),cur=0,st=0;
 var presentation={mode:'course',black:false,bar:true,pen:{on:false,eraser:false,color:'red',w:4},boardInk:[],returnTo:null};
 function courseControls(){return presentation.mode==='course';}
 function canNavigate(){return courseControls()&&!presentation.black;}
-var E={on:false,sel:[],ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
+var E={on:false,sel:[],part:null,ed:null,hist:[],fut:[],base:null,clip:null,clipMark:'',handle:null,pane:true,timer:0,k:1,guides:[],mq:null,dirty:false,cascade:0};
 function animOf(i){var sl=slides[i];return sl._anim||(sl._anim=[]);}
 function clicks(list){var c=0;return list.map(function(a){if(!a.with)c++;return c;});}
 function maxStep(i){var c=clicks(animOf(i));return c.length?c[c.length-1]:0;}
 function activities(i){return slides[i]._activities||[];}
 function stopActivity(a){if(a.stop) a.stop();}
 function disposeActivity(a){stopActivity(a);if(a.dispose) a.dispose();}
-function mountContent(sl){sl._activities=(chapter.mount&&chapter.mount(sl))||[];}
 function byId(sl,id){return sl.querySelector('[data-id="'+id+'"]');}
 function applyStep(){
   var sl=slides[cur],list=animOf(cur),cs=clicks(list),hide={},fx={};

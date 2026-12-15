@@ -28,12 +28,12 @@ function edKey(e){var k=e.key,mod=e.ctrlKey||e.metaKey;
   if(mod&&(k==='d'||k==='D')){e.preventDefault();dupSel();return;}
   if(mod&&(k==='a'||k==='A')){e.preventDefault();setSel(objs());return;}
   if(mod) return;
-  if(k==='Delete'||k==='Backspace'){if(E.sel.length){e.preventDefault();delSel();}return;}
+  if(k==='Delete'||k==='Backspace'){if(E.part||E.sel.length){e.preventDefault();delSel();}return;}
   if(/^Arrow/.test(k)&&E.sel.length){e.preventDefault();var d=e.shiftKey?10:1;nudge(k==='ArrowLeft'?-d:k==='ArrowRight'?d:0,k==='ArrowUp'?-d:k==='ArrowDown'?d:0);return;}
   if((k==='Enter'||k==='F2')&&E.sel.length===1&&isText(E.sel[0])){e.preventDefault();startText(E.sel[0],null,'end');return;}
   if(k==='PageDown'){e.preventDefault();go(cur+1,0);return;}
   if(k==='PageUp'){e.preventDefault();go(cur-1,0);return;}
-  if(k==='Escape'){e.preventDefault();if(E.sel.length) setSel([]);return;}
+  if(k==='Escape'){e.preventDefault();if(E.part||E.sel.length) setSel([]);return;}
 }
 window.addEventListener('keydown',function(e){
   var k=e.key;
