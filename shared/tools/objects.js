@@ -3,7 +3,7 @@
    数据模型：每页 = 对象层 .layer（文本框/形状/图片，均为 .obj）
                   + 动画列表 data-anim（[{id,fx,with}]，只引用对象 id）
    删除动画不会删除对象；删除对象会同时删掉它的动画。
-   章节嵌入内容不参与对象编辑，通过生命周期接口保持交互。
+   章节嵌入内容仅支持删除，通过生命周期接口保持交互。
    ===================================================================== */
 var REVM=document.querySelector('meta[name="sjbz-rev"]'),REV=REVM?(+REVM.content||0):0;
 var DKEY='sjbz_draft_'+DOC;
@@ -41,7 +41,7 @@ function prepareContent(){ // 在章节挂载之前登记嵌入内容的动画�
         if(!e.dataset.name) e.dataset.name='右侧 · '+snippet(e);
         steps.push({id:e.dataset.id,step:+e.getAttribute('data-step'),ord:1,out:e.hasAttribute('data-out')?+e.getAttribute('data-out'):null});e.removeAttribute('data-step');e.removeAttribute('data-out');e.classList.remove('step');});
     }
-    sl._legacy=steps;sl._contentTpl=R?R.cloneNode(true):null;
+    sl._legacy=steps;sl._initialTpl=sl._contentTpl=R?R.cloneNode(true):null;
   });
 }
 function isEmptyEl(n){return !n.textContent.replace(/[\s​ ]/g,'')&&!n.querySelector('img,svg,.fm,.fr,canvas');}

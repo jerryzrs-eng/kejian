@@ -20,7 +20,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   page.on('dialog',d=>d.accept());
   await page.goto(lessonURL(path.resolve('dist',manifest.id+'.html')));
   await page.locator('#bEdit').click();
-  assert.deepEqual(await page.locator('#rColors [data-c="color"]').evaluateAll(buttons=>buttons.map(b=>b.title)),['黑（正文）','紫']);
+  assert.deepEqual(await page.locator('#rColors [data-c="color"]').evaluateAll(buttons=>buttons.map(b=>b.title)),['黑（正文）','红']);
   for(const viewport of [{width:1920,height:1080},{width:1366,height:768},{width:1280,height:720},{width:960,height:540},{width:800,height:1280}]){
    await page.setViewportSize(viewport);
    for(const fontSize of [21,26,32]){
@@ -57,6 +57,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   await page.locator('#ribbon [data-c="text"]').click();await page.keyboard.insertText('颜色验证');await page.keyboard.press('Escape');
   await page.locator('#rColors [data-c="colorMenu"]').click();
   assert.equal(await page.locator('#pop [data-p="color"]').count(),6);
+  assert.equal(await page.locator('#pop [data-p=color][title=紫]').count(),1);
   await page.locator('#pop [data-p="color"][title="蓝"]').click();
   assert(await page.locator('.slide.active .obj').filter({hasText:'颜色验证'}).locator('[style*="color: var(--dec)"]').count()>0,'Collapsed colors apply to selected text');
   await page.locator('#rColors [data-c="colorMenu"]').click();

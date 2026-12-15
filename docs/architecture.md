@@ -19,7 +19,7 @@
 | ui/shell、presentation | 底栏、目录/缩略图、主题、全屏/黑屏/白板；统一基础操作 |
 | tools/ink、ink-storage、spotlight | Pointer 批注、橡皮、撤销、清空、文档/页隔离保存、聚光灯 |
 | tools/formula、formula-dialog | 无在线依赖的公式解析和编辑插入，以光学实现为准 |
-| tools/objects、editor、editor-history、ribbon-overflow | 对象、文字/图片/形状、动画、撤销、复制页、草稿、HTML 保存 |
+| tools/objects、editor、embedded、table、editor-history、ribbon-overflow | 对象、文字/图片/形状、动画、撤销、复制页、草稿、HTML 保存 |
 | ui/base、presentation、editor、formula.css | 操作样式与编辑生成公式；不提供左右栏或章节配色 |
 | ui/formula-modern.css | 可选旧正文公式的现代排版；仅光和波选用，其他旧正文保留原版式 |
 | graphics/primitives.js | 可选数字格式、SVG 文字/箭头和刻度辅助；标签及 class 由调用者给出 |
@@ -89,6 +89,10 @@ const panels = Courseware.createLabPanel({
 ## 保存与生命周期
 
 顺序固定为：捕获完整内联原始文档 → 章节工厂 → 捕获干净内容模板 → 挂载 → 原正文测量迁移（若配置）→ 恢复笔迹/显示。复制页和草稿恢复同样重新调用 mount，不能把运行时生成 DOM 当作源模板。
+
+交互区以内容根的直接子元素和带 `data-id` 的子对象为删除单位。挂载前记录模板索引，挂载时动态生成的具名对象按稳定 ID 记录删除。删除时克隆干净模板并清理关联动画，释放旧活动后重新挂载。快照共享未修改的模板，草稿仅为改过交互区的页面和复制页写入模板。章节挂载函数应允许对象缺失，避免将需要协同工作的模拟控件声明为独立对象。
+
+编辑器插入的表格沿用文本对象，按单元格进入文字编辑。宽高保存在对象样式中，单元格等分可用空间，复制、草稿和导出沿用对象层快照。
 
 正文草稿沿用修订号控制、手动恢复/丢弃；文档 ID 隔离章节，电路新产物使用 `circuit-v2-shared` 避免碰撞 v1.3。笔迹按文档和稳定页 sid 保存，白板单独保存；导出把版本化 JSON 放在 head，确保运行脚本能在首次解析时恢复。更新修订的副本优先于更旧的本地笔迹。
 

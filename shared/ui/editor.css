@@ -31,7 +31,9 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #stage.edit-mode{background:var(--bg)}
 .edit-mode #slides{background:var(--paper);box-shadow:0 6px 30px rgba(0,0,0,.18)}
 .edit-mode #bar,.edit-mode #miniNav,.edit-mode #ink,.edit-mode #spotlight{display:none!important}
-.edit-mode [data-course-embedded]{pointer-events:none}
+.edit-mode :is([data-course-embedded] > *, [data-course-embedded] [data-id]):hover:not(:has([data-id]:hover)){outline:2px dashed #2f7de1;outline-offset:2px}
+.edit-mode [data-course-embedded] :is(button,input,select,textarea,a){cursor:default}
+#ov .frm.part::after{content:"交互对象 · 仅可删除";position:absolute;top:0;right:0;padding:5px 12px;background:#2f7de1;color:white;font-size:22px;border-bottom-left-radius:8px}
 .edit-mode .layer .obj{pointer-events:auto;cursor:move}
 .edit-mode .layer .obj[data-kind="line"],.edit-mode .layer .obj[data-kind="arrow"]{pointer-events:none}
 .edit-mode .layer .obj .hitl{pointer-events:stroke;cursor:move}
@@ -169,3 +171,30 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 #ribbon .r-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #rTip{position:absolute;z-index:55;pointer-events:none;padding:8px 12px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:20px;line-height:1.4;white-space:nowrap;box-shadow:var(--shadow)}
 #rTip[hidden]{display:none}
+
+/* Override chapter paragraph spacing only on boxes the teacher adjusted. */
+.layer .obj>.txt[style*="--editor-spacing"],
+.layer .obj>.txt[style*="--editor-spacing"] :is(p,div,h1,h2,h3,h4,h5,h6,li):not(.fm *, .fr *, .no, .no *){
+  line-height:var(--editor-spacing)!important
+}
+#pop [aria-pressed="true"]{background:#2f7de1;color:#fff}
+.arow .a1{cursor:grab;touch-action:none}
+.arow .grip{color:var(--ink2);font-size:24px;line-height:1}
+.arow.dragging{opacity:.55;cursor:grabbing}
+.arow.drop-before{box-shadow:0 -4px #2f7de1}
+.arow.drop-after{box-shadow:0 4px #2f7de1}
+.arow.invalid{box-shadow:0 0 0 2px #c0262d;cursor:not-allowed}
+
+#pop form[data-table]{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+#pop form[data-table] input{width:94px;height:42px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 6px;user-select:text}
+#pop form[data-table] button{background:#2f7de1;color:#fff}
+/* Fixed tracks let the teacher shrink a table below its intrinsic text size. */
+#stage .layer .editor-table>.txt{height:100%;min-height:0;line-height:1.2}
+.editor-table>.txt>table,.editor-table>.txt>table>tbody,.editor-table>.txt>table>tbody>tr{
+  display:grid;grid-auto-rows:minmax(0,1fr);width:100%;height:100%;font:inherit;color:inherit
+}
+.editor-table>.txt>table>tbody>tr{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.editor-table>.txt>table>tbody>tr>td{
+  display:block;overflow:auto;align-content:safe center;overflow-wrap:anywhere;
+  padding:2px 6px;border:1px solid currentColor;height:auto!important;scrollbar-width:thin
+}

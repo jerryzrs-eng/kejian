@@ -92,10 +92,17 @@ async function command(page,name){
    assert.equal(await object.locator('.txt').evaluate(el=>el.style.textAlign),'');
    await command(page,'sizeMenu');await page.locator('#pop [data-p="size"][data-v="32"]').click();
    assert.match(await page.locator('#rSize').textContent(),/^32/);
+   assert.equal(await page.locator('button[aria-label="行距"] svg').count(),1);
+   await command(page,'spacingMenu');await page.locator('#pop [data-p=spacing][data-v="1.75"]').click();
+   const lineRatio=el=>parseFloat(getComputedStyle(el).lineHeight)/parseFloat(getComputedStyle(el).fontSize);
+   assert.equal(await object.locator('.txt').evaluate(lineRatio),1.75);
+   await command(page,'undo');assert.notEqual(await object.locator('.txt').evaluate(lineRatio),1.75);
+   await command(page,'redo');
    const download=page.waitForEvent('download');await command(page,'save');const saved=path.join(output,manifest.id+'.html');await(await download).saveAs(saved);
    const fresh=await contextFor(browser),copy=await fresh.newPage();await copy.goto(url(saved));await copy.locator('#bEdit').click();
    for(let i=1;i<count;i++)await command(copy,'pgNext');
    const restored=copy.locator('.slide.active .obj').filter({hasText:'字号回归'});await restored.click();assert.match(await copy.locator('#rSize').textContent(),/^32/);
+   assert.equal(await restored.locator('.txt').evaluate(lineRatio),1.75);
    await command(copy,'sizeMenu');await copy.locator('#pop [data-p="size"][data-v="34"]').click();
    const secondDownload=copy.waitForEvent('download');await command(copy,'save');const savedAgain=path.join(output,manifest.id+'-again.html');await(await secondDownload).saveAs(savedAgain);
    const second=await contextFor(browser),reopened=await second.newPage();await reopened.goto(url(savedAgain));await reopened.locator('#bEdit').click();

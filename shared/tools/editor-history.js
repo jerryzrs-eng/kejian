@@ -11,8 +11,8 @@ function applyPageAttributes(sl,attrs){if(!attrs) return;
   Array.prototype.slice.call(sl.attributes).forEach(function(a){sl.removeAttribute(a.name);});
   Object.keys(attrs).forEach(function(k){sl.setAttribute(k,attrs[k]);});sl.classList.add('slide');
 }
-function snap(i){i=i==null?cur:i;var sl=slides[i];return {sid:sl.dataset.sid,html:cleanHTML(layerOf(i)),anim:JSON.stringify(animOf(i)),title:sl.getAttribute('data-title')||''};}
-function same(a,b){return !!a&&!!b&&a.sid===b.sid&&a.html===b.html&&a.anim===b.anim&&a.title===b.title;}
+function snap(i){i=i==null?cur:i;var sl=slides[i];return {content:sl._contentTpl,sid:sl.dataset.sid,html:cleanHTML(layerOf(i)),anim:JSON.stringify(animOf(i)),title:sl.getAttribute('data-title')||''};}
+function same(a,b){return !!a&&!!b&&a.content===b.content&&a.sid===b.sid&&a.html===b.html&&a.anim===b.anim&&a.title===b.title;}
 function idxOf(sid){for(var i=0;i<slides.length;i++) if(slides[i].dataset.sid===sid) return i;return -1;}
 function commit(){if(!E.on) return;clearTimeout(E.timer);var s=snap();if(same(s,E.base)) return;
   if(E.base&&E.base.sid===s.sid){E.hist.push(E.base);if(E.hist.length>80) E.hist.shift();}
@@ -21,7 +21,7 @@ function commitSoon(){clearTimeout(E.timer);E.timer=setTimeout(commit,700);}
 function restoreSnap(s){var i=idxOf(s.sid);if(i<0) return false;if(i!==cur) go(i,0);
   var ids=E.sel.map(function(o){return o.dataset.id;});
   layerOf(i).innerHTML=s.html;slides[i]._anim=JSON.parse(s.anim);slides[i].setAttribute('data-title',s.title);
-  objs(i).forEach(renderObj);E.base=s;
+  replaceContent(slides[i],s.content);objs(i).forEach(renderObj);E.base=s;
   setSel(ids.map(function(id){return byId(layerOf(i),id);}).filter(Boolean));
   applyStep();renderPane();syncRibbon();markDirty();return true;}
 function edUndo(){var reEdit=E.ed&&E.ed.dataset.id;if(E.ed) stopText(true);commit();
@@ -33,7 +33,7 @@ function edRedo(){if(E.ed) stopText(true);commit();
 function afterHistory(id){if(!id) return;var o=byId(layerOf(),id);if(o&&isText(o)) startText(o,null,'end');}
 function markDirty(){E.dirty=true;saveDraft();var d=$('#rDirty');if(d) d.textContent='有未保存的修改';}
 function saveDraft(){try{localStorage.setItem(DKEY,JSON.stringify({rev:REV,t:Date.now(),slides:slides.map(function(sl,i){
-    return {attrs:pageAttributes(sl),sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i)),right:sl._dup&&sl._contentTpl?sl._contentTpl.outerHTML:''};})}));}
+    return {attrs:pageAttributes(sl),sid:sl.dataset.sid,title:sl.getAttribute('data-title')||'',blank:sl.classList.contains('blank')?1:0,anim:JSON.stringify(animOf(i)),html:cleanHTML(layerOf(i)),right:sl._contentTpl&&sl._contentTpl!==sl._initialTpl?sl._contentTpl.outerHTML:''};})}));}
   catch(e){if(!E.draftWarned){E.draftWarned=true;toast('浏览器暂存空间不足（可能是图片太大），请尽快点“保存”');}}}
 function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}catch(e){}
   if(!d||!d.slides) return;if(d.rev!==REV){unstore(DKEY);return;}
@@ -42,7 +42,9 @@ function checkDraft(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY));}c
   $('#nYes').onclick=function(){$('#notice').classList.remove('show');applyDraft(d);toast('已恢复上次的编辑，记得点“保存”');};
   $('#nNo').onclick=function(){$('#notice').classList.remove('show');unstore(DKEY);};}
 function applyDraft(d){var map={},order=[];slides.forEach(function(sl){map[sl.dataset.sid]=sl;});
-  d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(x.right) sl=makeDup(x);else if(x.blank) sl=makeBlank(x.sid);else return;}delete map[x.sid];
+  d.slides.forEach(function(x){var sl=map[x.sid];if(!sl){if(x.right) sl=makeDup(x);else if(x.blank) sl=makeBlank(x.sid);else return;}
+    else if(x.right){var temp=document.createElement('div');temp.innerHTML=x.right;replaceContent(sl,temp.firstElementChild);}
+    delete map[x.sid];
     applyPageAttributes(sl,x.attrs);sl.setAttribute('data-title',x.title);order.push({sl:sl,x:x});});
   Object.keys(map).forEach(function(k){activities(slides.indexOf(map[k])).forEach(disposeActivity);map[k].parentNode.removeChild(map[k]);});
   order.forEach(function(p){slidesBox.insertBefore(p.sl,ov);});
