@@ -19,6 +19,31 @@ async function command(page,name){
  if(!await button.isVisible())await page.locator('#rMore1').click();
  await button.click();
 }
+// Exercise the browser's editing path and measure unscaled layout pixels.
+async function checkLeadingEnter(page){
+ await command(page,'text');
+ const root=page.locator('.slide.active .obj.editing > .txt');
+ for(const html of ['首行测试','<p>首行测试</p>','<h2 class="title">首行测试</h2>','<div class="card key"><b>首行测试</b></div>']){
+  const original=await root.evaluate((t,html)=>{
+   t.innerHTML=html;
+   const text=document.createTreeWalker(t,NodeFilter.SHOW_TEXT).nextNode();
+   getSelection().collapse(text,0);
+   return {height:t.offsetHeight,line:parseFloat(getComputedStyle(text.parentElement).lineHeight)};
+  },html);
+  for(let i=1;i<=2;i++){
+   await page.keyboard.press('Enter');
+   const height=await root.evaluate(t=>t.offsetHeight);
+   assert(Math.abs(height-original.height-i*original.line)<=1,html+' must grow by one line per Enter');
+  }
+  await page.keyboard.press('Backspace');
+  assert.equal(await root.locator('br').count(),1);
+  await page.keyboard.insertText('新');
+  assert.equal(await root.textContent(),'新首行测试');
+  assert.equal(await root.evaluate(t=>t.innerText),'\n新首行测试');
+ }
+ await page.keyboard.press('Escape');
+ await page.keyboard.press('Delete');
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'kejian-formatting-'));
@@ -59,6 +84,7 @@ async function command(page,name){
    }
    // Alternating-current lessons have no numbered body objects in the editor layer.
    if(manifest.id!=='sc2.3-alternating-current')assert(checked>0);
+   await checkLeadingEnter(page);
    await command(page,'text');await page.keyboard.insertText('字号回归');await page.keyboard.press('Escape');
    const object=page.locator('.slide.active .obj').filter({hasText:'字号回归'});
    // Leading whitespace and element-boundary selections must read styled content.
@@ -98,18 +124,33 @@ async function command(page,name){
    assert.equal(await object.locator('.txt').evaluate(lineRatio),1.75);
    await command(page,'undo');assert.notEqual(await object.locator('.txt').evaluate(lineRatio),1.75);
    await command(page,'redo');
+   await object.dblclick();
+   await page.keyboard.press('Control+Home');
+   const beforeBreak=await object.evaluate(o=>o.offsetHeight);
+   await page.keyboard.press('Enter');
+   // The 32px span may be larger than its editing host. A normal line uses
+   // the taller of the inline text and the parent's line box.
+   const lineHeight=await object.locator('.txt').evaluate(t=>Math.max(parseFloat(getComputedStyle(t).lineHeight),parseFloat(getComputedStyle(t.querySelector('span')).lineHeight)));
+   assert(Math.abs(await object.evaluate(o=>o.offsetHeight)-beforeBreak-lineHeight)<=1);
+   await page.keyboard.press('Escape');
+   await command(page,'undo');
+   assert.equal(await object.evaluate(o=>o.offsetHeight),beforeBreak);
+   await command(page,'redo');
+   assert.equal(await object.locator('br').count(),1);
    const download=page.waitForEvent('download');await command(page,'save');const saved=path.join(output,manifest.id+'.html');await(await download).saveAs(saved);
    const fresh=await contextFor(browser),copy=await fresh.newPage();await copy.goto(url(saved));await copy.locator('#bEdit').click();
    for(let i=1;i<count;i++)await command(copy,'pgNext');
    const restored=copy.locator('.slide.active .obj').filter({hasText:'字号回归'});await restored.click();assert.match(await copy.locator('#rSize').textContent(),/^32/);
    assert.equal(await restored.locator('.txt').evaluate(lineRatio),1.75);
+   assert.equal(await restored.locator('br').count(),1);
+   assert(Math.abs(await restored.evaluate(o=>o.offsetHeight)-beforeBreak-lineHeight)<=1);
    await command(copy,'sizeMenu');await copy.locator('#pop [data-p="size"][data-v="34"]').click();
    const secondDownload=copy.waitForEvent('download');await command(copy,'save');const savedAgain=path.join(output,manifest.id+'-again.html');await(await secondDownload).saveAs(savedAgain);
    const second=await contextFor(browser),reopened=await second.newPage();await reopened.goto(url(savedAgain));await reopened.locator('#bEdit').click();
    for(let i=1;i<count;i++)await command(reopened,'pgNext');
    await reopened.locator('.slide.active .obj').filter({hasText:'字号回归'}).click();assert.match(await reopened.locator('#rSize').textContent(),/^34/);
    await second.close();await fresh.close();assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-   console.log('PASS '+manifest.id+': '+count+' pages, '+checked+' numbered objects; font sizes, SVG/hover/focus actions, save/reopen/edit/save');
+   console.log('PASS '+manifest.id+': '+count+' pages, '+checked+' numbered objects; font sizes, leading Enter, SVG/hover/focus actions, save/reopen/edit/save');
   }finally{await context.close();}
  }}finally{await browser.close();}
  console.log('Formatting artifacts: '+output);
