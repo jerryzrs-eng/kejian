@@ -320,12 +320,22 @@ function renderPane(){if(!E.on) return;var list=animOf(cur),cs=clicks(list),h=''
   markPane();drawOv();}
 function markPane(){if(!E.on) return;var ids=E.part?[E.part.dataset.id]:E.sel.map(function(o){return o.dataset.id;}),list=animOf(cur);
   $$('#alist .arow').forEach(function(r){var a=list[+r.getAttribute('data-i')];r.classList.toggle('sel',!!a&&ids.indexOf(a.id)>=0);});
-  var b=$('.apbtns [data-a="add"]',apane);if(b) b.disabled=!E.sel.length;}
-function addAnim(){if(!E.sel.length){toast('请先选中要加动画的对象');return;}var list=animOf(cur),n=0;
-  objs().filter(function(o){return E.sel.indexOf(o)>=0;}).forEach(function(o){var existing=list.filter(function(a){return a.id===o.dataset.id;});
+  var b=$('.apbtns [data-a="add"]',apane);if(b) b.disabled=!E.part&&!E.sel.length;}
+function addAnim(){
+  var ids=E.part?[ensurePartId(E.part)]:objs().filter(function(o){return E.sel.includes(o);}).map(function(o){return o.dataset.id;});
+  if(!ids.length){toast('请先选中要加动画的对象');return;}
+  var list=animOf(cur),n=0;
+  ids.forEach(function(id){
+    var existing=list.filter(function(a){return a.id===id;});
     if(existing.length>=2||existing.some(function(a){return a.out!=null;})) return;
-    list.push(existing.length?{id:o.dataset.id,kind:'exit',with:n>0}:{id:o.dataset.id,fx:'fade',with:n>0});n++;});
-  if(!n){toast('所选对象已有出现和消失动画');}else{commit();renderPane();if(!E.pane){E.pane=true;edLayout();}toast('已添加动画：放映时第 '+maxStep(cur)+' 次单击触发');}}
+    list.push(existing.length?{id:id,kind:'exit',with:n>0}:{id:id,fx:'fade',with:n>0});n++;
+  });
+  if(!n){toast('所选对象已有出现和消失动画');return;}
+  commit();applyStep();renderPane();
+  if(!E.pane){E.pane=true;edLayout();}
+  $('#alist').lastElementChild.scrollIntoView({block:'nearest'});
+  toast('已添加动画：放映时第 '+maxStep(cur)+' 次单击触发');
+}
 function moveAnimation(i,j){
   if(i===j) return;
   var next=movedSequence(animOf(cur),i,j);
@@ -426,7 +436,7 @@ document.addEventListener('pointerdown',function(event){if(!event.target.closest
 window.addEventListener('resize',hideRibbonTip);
 window.addEventListener('keydown',function(event){if(event.key==='Escape') hideRibbonTip();});
 function syncRibbon(){if(!E.on) return;var hasSel=E.sel.length>0,txt=!!E.ed||E.sel.some(isText),shp=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video'&&!isLine(o);}),ln=E.sel.some(function(o){return o.dataset.kind!=='img'&&o.dataset.kind!=='video';});
-  $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!(hasSel||E.part&&b.dataset.c==='del'):n==='text'?!txt:n==='shape'?!shp:!ln;});
+  $$('[data-need]',ribbon).forEach(function(b){var n=b.getAttribute('data-need');b.disabled=n==='sel'?!(hasSel||E.part&&(b.dataset.c==='del'||b.dataset.c==='anim')):n==='text'?!txt:n==='shape'?!shp:!ln;});
   $('[data-c="undo"]',ribbon).disabled=!E.hist.length&&same(E.base,snap());$('[data-c="redo"]',ribbon).disabled=!E.fut.length;
   $('#rPg').textContent=(cur+1)+' / '+slides.length;$('[data-c="pgPrev"]',ribbon).disabled=cur===0;$('[data-c="pgNext"]',ribbon).disabled=cur===slides.length-1;
   if(document.activeElement!==$('#rTitle')) $('#rTitle').value=slides[cur].getAttribute('data-title')||'';
@@ -483,7 +493,7 @@ document.addEventListener('pointerdown',function(e){if(!e.target.closest) return
 
 /* ---------- 右键菜单 ---------- */
 function hideMenu(){cm.classList.remove('open');}
-function showMenu(e,o){var items=E.part?[['del','删除交互对象']]:o?(isText(o)?[['edit','编辑文字']]:[]).concat([['copy','复制'],['cut','剪切'],['paste','粘贴'],['del','删除'],['-'],['front','置于顶层'],['back','置于底层'],['-'],['anim','添加动画']])
+function showMenu(e,o){var items=E.part?[['anim','添加动画'],['-'],['del','删除交互对象']]:o?(isText(o)?[['edit','编辑文字']]:[]).concat([['copy','复制'],['cut','剪切'],['paste','粘贴'],['del','删除'],['-'],['front','置于顶层'],['back','置于底层'],['-'],['anim','添加动画']])
     :[['paste','粘贴'],['text','插入文本框'],['all','全选']];
   cm.innerHTML=items.map(function(it){return it[0]==='-'?'<div class="sep"></div>':'<button data-a="'+it[0]+'">'+it[1]+'</button>';}).join('');
   var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/S,y=(e.clientY-r.top)/S;cm.classList.add('open');

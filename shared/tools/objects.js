@@ -3,7 +3,7 @@
    数据模型：每页 = 对象层 .layer（文本框/形状/图片，均为 .obj）
                   + 动画列表 data-anim（[{id,fx,with}]，只引用对象 id）
    删除动画不会删除对象；删除对象会同时删掉它的动画。
-   章节嵌入内容仅支持删除，通过生命周期接口保持交互。
+   章节嵌入内容支持动画和删除，通过生命周期接口保持交互。
    ===================================================================== */
 var REVM=document.querySelector('meta[name="sjbz-rev"]'),REV=REVM?(+REVM.content||0):0;
 var DKEY='sjbz_draft_'+DOC;
@@ -117,5 +117,7 @@ function box(o){if(isLine(o)){var x1=+o.dataset.x1,y1=+o.dataset.y1,x2=+o.datase
   return {x:o.offsetLeft,y:o.offsetTop,w:o.offsetWidth,h:o.offsetHeight};}
 function snippet(el){var t=(el.textContent||'').replace(/[\s​ ]+/g,' ').trim();return t.length>18?t.slice(0,18)+'…':t;}
 function nameOf(id){if(id==='@tags') return '右侧：揭晓结论';var el=byId(slides[cur],id);if(!el) return '（找不到对象）';
-  if(el.dataset.name) return el.dataset.name;if(el.classList.contains('obj')){var s=isText(el)?snippet(el):'';return s||KIND_NAME[el.dataset.kind]||'对象';}return snippet(el)||'对象';}
+  if(el.dataset.name) return el.dataset.name;
+  if(partOf(el)) return '交互对象 '+(el._partIndex+1)+' · '+(el.getAttribute('aria-label')||slides[cur].dataset.title||snippet(el)||id);
+  if(el.classList.contains('obj')){var s=isText(el)?snippet(el):'';return s||KIND_NAME[el.dataset.kind]||'对象';}return snippet(el)||'对象';}
 

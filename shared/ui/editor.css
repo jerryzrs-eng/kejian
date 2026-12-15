@@ -33,7 +33,7 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .edit-mode #bar,.edit-mode #miniNav,.edit-mode #ink,.edit-mode #spotlight{display:none!important}
 .edit-mode :is([data-course-embedded] > *, [data-course-embedded] [data-id]):hover:not(:has([data-id]:hover)){outline:2px dashed #2f7de1;outline-offset:2px}
 .edit-mode [data-course-embedded] :is(button,input,select,textarea,a){cursor:default}
-#ov .frm.part::after{content:"交互对象 · 仅可删除";position:absolute;top:0;right:0;padding:5px 12px;background:#2f7de1;color:white;font-size:22px;border-bottom-left-radius:8px}
+#ov .frm.part::after{content:"交互对象 · 动画 / 删除";position:absolute;top:0;right:0;padding:5px 12px;background:#2f7de1;color:white;font-size:22px;border-bottom-left-radius:8px}
 .edit-mode .layer .obj{pointer-events:auto;cursor:move}
 .edit-mode .layer .obj[data-kind="line"],.edit-mode .layer .obj[data-kind="arrow"]{pointer-events:none}
 .edit-mode .layer .obj .hitl{pointer-events:stroke;cursor:move}
