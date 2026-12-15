@@ -2648,6 +2648,18 @@ function stopText(keepSel){var o=E.ed;if(!o) return;E.ed=null;var t=txtOf(o);
   var s=window.getSelection();if(s) s.removeAllRanges();
   if(o.dataset.kind==='text'&&isBlankTxt(t)){removeObjs([o]);}
   commit();if(!keepSel) setSel([]);else setSel(E.sel);}
+// At the start of a paragraph, native Enter clones the whole block, including
+// heading margins and card padding. Use a line break inside the styled block.
+slidesBox.addEventListener('beforeinput',function(e){
+  if(e.inputType!=='insertParagraph'||!e.cancelable||e.defaultPrevented||e.isComposing||!E.ed||isTable(E.ed)) return;
+  var r=curRange();if(!r||!r.collapsed) return;
+  var node=r.startContainer,el=node.nodeType===3?node.parentElement:node;
+  var block=el.closest('p,div,h1,h2,h3,h4,h5,h6,li,blockquote');
+  if(!block||!txtOf(E.ed).contains(block)||isBlankTxt(block)) return;
+  var prefix=r.cloneRange();prefix.setStart(block,0);
+  if(!isBlankTxt(prefix.cloneContents())) return;
+  if(document.execCommand('insertLineBreak')) e.preventDefault();
+});
 slidesBox.addEventListener('input',function(){if(!E.ed) return;commitSoon();drawOv();});
 document.addEventListener('selectionchange',function(){if(E.ed) syncSize();});
 
