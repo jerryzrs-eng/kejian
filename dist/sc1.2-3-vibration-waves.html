@@ -2299,7 +2299,14 @@ function renderVideo(o){
   player.src=o.dataset.path;
 }
 function pauseSlideVideos(){
-  $$('.obj[data-kind="video"]',slides[cur]).forEach(function(o){if(o.shadowRoot) o.shadowRoot.querySelector('video').pause();});
+  $$('.obj[data-kind="video"]',slides[cur]).forEach(function(o){
+    if(!o.shadowRoot) return;
+    var player=o.shadowRoot.querySelector('video');
+    player.pause();
+    // The document sees the shadow host. Exit only the video's fullscreen layer.
+    var full=fullElement();
+    if(full===o||full===player) toggleFull();
+  });
 }
 window.addEventListener('pagehide',pauseSlideVideos);
 function syncVideoControls(){
