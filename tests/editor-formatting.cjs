@@ -3,15 +3,12 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
-const {pathToFileURL}=require('node:url');
+const {lessonURL,routeDocuments}=require('./offline-editor.cjs');
 const {chromium}=require('playwright');
 const {manifests}=require('../scripts/build.cjs');
-const documents=new Map(),protocol=process.env.COURSEWARE_PROTOCOL||'file';
-function url(file){if(protocol==='file')return pathToFileURL(file).href;const value='http://courseware.invalid/'+encodeURIComponent(file);documents.set(value,file);return value;}
-async function contextFor(browser){
+async function contextFor(browser,requests){
  const context=await browser.newContext({viewport:{width:1920,height:1080},acceptDownloads:true});
- await context.setOffline(true);await context.addInitScript(()=>{window.showSaveFilePicker=undefined;});
- if(protocol==='http')await context.route('http://courseware.invalid/**',route=>route.fulfill({contentType:'text/html;charset=utf-8',body:fs.readFileSync(documents.get(route.request().url()))}));
+ await routeDocuments(context,requests);await context.addInitScript(()=>{window.showSaveFilePicker=undefined;});
  context.on('page',page=>page.on('dialog',dialog=>dialog.accept()));return context;
 }
 async function command(page,name){
@@ -48,10 +45,10 @@ async function checkLeadingEnter(page){
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'kejian-formatting-'));
  try{for(const manifest of manifests()){
-  const context=await contextFor(browser),page=await context.newPage(),errors=[],requests=[];
-  page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{if(/^https?:/.test(request.url())&&!documents.has(request.url()))requests.push(request.url());});
+  const requests=[],context=await contextFor(browser,requests),page=await context.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
   try{
-   await page.goto(url(path.resolve('dist',manifest.id+'.html')));await page.locator('#bEdit').click();
+   await page.goto(lessonURL(path.resolve('dist',manifest.id+'.html')));await page.locator('#bEdit').click();
    if(manifest.id==='c3.13-electromagnetism'){
     await command(page,'pgNext');
     for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
@@ -82,8 +79,9 @@ async function checkLeadingEnter(page){
     assert.deepEqual(failures.failures,[],manifest.id+' page '+(i+1));checked+=failures.checked;
     if(i<count-1)await command(page,'pgNext');
    }
-   // Alternating-current lessons have no numbered body objects in the editor layer.
-   if(manifest.id!=='sc2.3-alternating-current')assert(checked>0);
+   // These lessons use unnumbered paragraphs throughout.
+   if(['sc2.3-alternating-current','sc1.2-3-vibration-waves-foundation'].includes(manifest.id))assert.equal(checked,0);
+   else assert(checked>0);
    await checkLeadingEnter(page);
    await command(page,'text');await page.keyboard.insertText('字号回归');await page.keyboard.press('Escape');
    const object=page.locator('.slide.active .obj').filter({hasText:'字号回归'});
@@ -138,7 +136,7 @@ async function checkLeadingEnter(page){
    await command(page,'redo');
    assert.equal(await object.locator('br').count(),1);
    const download=page.waitForEvent('download');await command(page,'save');const saved=path.join(output,manifest.id+'.html');await(await download).saveAs(saved);
-   const fresh=await contextFor(browser),copy=await fresh.newPage();await copy.goto(url(saved));await copy.locator('#bEdit').click();
+   const fresh=await contextFor(browser,requests),copy=await fresh.newPage();await copy.goto(lessonURL(saved));await copy.locator('#bEdit').click();
    for(let i=1;i<count;i++)await command(copy,'pgNext');
    const restored=copy.locator('.slide.active .obj').filter({hasText:'字号回归'});await restored.click();assert.match(await copy.locator('#rSize').textContent(),/^32/);
    assert.equal(await restored.locator('.txt').evaluate(lineRatio),1.75);
@@ -146,7 +144,7 @@ async function checkLeadingEnter(page){
    assert(Math.abs(await restored.evaluate(o=>o.offsetHeight)-beforeBreak-lineHeight)<=1);
    await command(copy,'sizeMenu');await copy.locator('#pop [data-p="size"][data-v="34"]').click();
    const secondDownload=copy.waitForEvent('download');await command(copy,'save');const savedAgain=path.join(output,manifest.id+'-again.html');await(await secondDownload).saveAs(savedAgain);
-   const second=await contextFor(browser),reopened=await second.newPage();await reopened.goto(url(savedAgain));await reopened.locator('#bEdit').click();
+   const second=await contextFor(browser,requests),reopened=await second.newPage();await reopened.goto(lessonURL(savedAgain));await reopened.locator('#bEdit').click();
    for(let i=1;i<count;i++)await command(reopened,'pgNext');
    await reopened.locator('.slide.active .obj').filter({hasText:'字号回归'}).click();assert.match(await reopened.locator('#rSize').textContent(),/^34/);
    await second.close();await fresh.close();assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
