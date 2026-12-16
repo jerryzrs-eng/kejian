@@ -31,6 +31,21 @@ async function insert(page, name) {
   if (name === 'hevc.mp4') await dialog.getByText(/此浏览器未报告 H.265/).waitFor();
   await dialog.locator('[type=submit]').click();
 }
+async function turnFromFullscreenVideo(page, player, key, destination) {
+  const deckFullscreen = await page.evaluate(() => document.fullscreenElement === document.documentElement);
+  const leaving = await player.elementHandle();
+  await leaving.evaluate(async v => { await v.play(); await v.requestFullscreen(); });
+  assert(await leaving.evaluate(v => v.getRootNode().fullscreenElement === v));
+  await page.keyboard.press(key);
+  assert.equal(parseInt(await page.locator('#pg').textContent(), 10), destination);
+  assert(await leaving.evaluate(v => v.paused));
+  await page.waitForFunction(full => document.fullscreenElement === (full ? document.documentElement : null),
+    deckFullscreen, { timeout: 4000 });
+  // A hidden fullscreen player can block real clicks even on visible, enabled buttons.
+  await page.locator('#bMore').click();
+  assert(await page.locator('#tray').isVisible());
+  await page.locator('#bMore').click();
+}
 async function run(browser, id) {
   const deck = path.join(folder, id + '.html');
   fs.copyFileSync(path.join(__dirname, '../dist', id + '.html'), deck);
@@ -91,6 +106,14 @@ async function run(browser, id) {
   await page.keyboard.press('Home');
   assert(await leaving.evaluate(v => v.paused));
   assert(await player.evaluate(v => v.paused));
+  const steps = await page.locator('#dots .dot').count();
+  for (let i = 0; i < steps; i++) await page.keyboard.press('PageDown');
+  await turnFromFullscreenVideo(page, player, 'PageDown', 2);
+  await page.keyboard.press('F11');
+  await page.waitForFunction(() => document.fullscreenElement === document.documentElement);
+  await turnFromFullscreenVideo(page, player, 'PageUp', 1);
+  await page.keyboard.press('F11');
+  await page.waitForFunction(() => !document.fullscreenElement);
   await page.locator('#bEdit').click();
   await insert(page, 'hevc.mp4');
   const hevc = page.locator(objectSelector + '[data-codec=hvc1]');
