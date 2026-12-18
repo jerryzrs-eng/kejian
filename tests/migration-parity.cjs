@@ -19,7 +19,7 @@ const releases = {
   circuit: '闭合电路动态分析课件_v2.0.8.html',
   'sc1.1-momentum-conservation': '动量守恒定律课件_v1.1.4.html',
   'sc1.2-3-vibration-waves': 'sc1.2-3-vibration-waves_v1.0.1.html',
-  'sc1.4-light': 'sc1.4-light_v1.0.1.html',
+  'sc1.4-light': 'sc1.4-light_v1.1.html',
   'sc2.1-magnetic-forces': 'sc2.1-magnetic-forces_v1.1.3.html',
   'sc2.2': 'sc2.2_v1.0.3.html',
   'sc2.3-alternating-current': '交变电流课件_v1.1.3.html',

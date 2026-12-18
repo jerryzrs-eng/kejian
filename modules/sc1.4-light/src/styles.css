@@ -90,147 +90,16 @@
 .step{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .step.on{opacity:1;visibility:visible}
 
-/* ---------- 右侧电路与调节区 ---------- */
+/* ---------- 右侧光学图示 ---------- */
 .right{position:absolute;left:928px;top:26px;width:960px;bottom:14px;z-index:1;font-size:26px}
 .right sub,.right sup{font-size:24px;line-height:0}
 .right sub{vertical-align:-.25em}
 svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
-.wire{fill:none;stroke:var(--wire);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
-.flow{fill:none;stroke:var(--flow);stroke-width:8;stroke-linecap:round;stroke-dasharray:1 27}
-.el .base{fill:var(--paper);stroke:none}
-.el .tint{fill:transparent;stroke:var(--wire);stroke-width:3.5;transition:fill .3s,stroke .3s}
-.el .tg{font-family:"Microsoft YaHei",sans-serif;font-weight:700;opacity:0;transition:opacity .3s}
-.tags-on .el.t-dec .tint{fill:var(--dec-bg);stroke:var(--dec)}
-.tags-on .el.t-inc .tint{fill:var(--inc-bg);stroke:var(--inc)}
-.tags-on .el.t-self .tint{fill:var(--self-bg);stroke:var(--self)}
-.tags-on .el.t-dec .tg{opacity:1;fill:var(--dec)}
-.tags-on .el.t-inc .tg{opacity:1;fill:var(--inc)}
-.plate{stroke:var(--wire)}
-.node{fill:var(--wire)}
-.srcbox{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:8 7}
-.varr line{stroke:var(--ink);stroke-width:3}
-.varr polygon{fill:var(--ink)}
-.lbl{fill:var(--ink)}
-.nreg rect{fill:none;stroke:var(--self);stroke-width:3;stroke-dasharray:12 8}
-.nreg text{fill:var(--self);font-weight:700}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.arw.same{color:var(--inc)} .arw.opp{color:var(--dec)} .arw.zero{color:var(--ink2)}
-
-
-.rel.dec{background:var(--dec-bg);color:var(--dec)}
-.rel.inc{background:var(--inc-bg);color:var(--inc)}
-.rel.self{background:var(--self-bg);color:var(--self)}
-
-.tags-on tr.t-dec td.nm{box-shadow:inset 7px 0 0 var(--dec)}
-.tags-on tr.t-inc td.nm{box-shadow:inset 7px 0 0 var(--inc)}
-.tags-on tr.t-self td.nm{box-shadow:inset 7px 0 0 var(--self)}
-
-
-
-
-
-
-
-
-.plot .cv.inc{stroke:var(--inc)} .plot .cv.dec{stroke:var(--dec)} .plot .cv.self{stroke:var(--self)} .plot .cv.zero{stroke:var(--ink2)}
-.plot .pt.inc{fill:var(--inc)} .plot .pt.dec{fill:var(--dec)} .plot .pt.self{fill:var(--self)} .plot .pt.zero{fill:var(--ink2)}
-
-
-
-.plot .nt.inc{fill:var(--inc)} .plot .nt.dec{fill:var(--dec)} .plot .nt.self{fill:var(--self)}
-
-
-
-
-
-
-
-
-
-
-.thumbs .trow{display:flex;align-items:center;height:300px;margin-bottom:20px}
-.thumbs .tcap{width:230px;font-size:30px;font-weight:700;padding-left:8px}
-.thumbs .tcap span{display:block;font-size:24px;font-weight:400;color:var(--ink2);margin-top:6px}
-.thumbs svg{width:686px;height:300px}
-.pcard{margin-bottom:26px}
-.pcap{font-size:28px;height:50px;line-height:50px}
-.chain{margin-top:18px;font-size:30px;line-height:1.5;background:var(--card);border-radius:10px;padding:14px 22px}
-.chain .c1{margin-top:8px}
-.chain .fr>span:first-child{border-bottom-width:2px}
-.gcap{font-size:26px;color:var(--ink2);margin-top:6px}
-.sumgrid{display:flex;margin-bottom:26px}
-.sum{flex:1;border-radius:10px;padding:18px 22px;font-size:26px;line-height:1.55}
-.sum+.sum{margin-left:22px}
-.sum.dec{background:var(--dec-bg);color:var(--ink)}
-.sum.inc{background:var(--inc-bg);color:var(--ink)}
-.sum .big{font-size:52px;font-weight:800;line-height:1.2;margin-bottom:6px}
-.sum.dec .big{color:var(--dec)} .sum.inc .big{color:var(--inc)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.el .halo{fill:none;stroke:none}
-.el .hit{fill:transparent;stroke:none}
-.thumbs .el .hit,#genSvg .el .hit{display:none}
-.lab .el{cursor:pointer}
-.lbl,.varr,.flow{pointer-events:none}
-.lab .el.focus .halo{fill:var(--fcb);stroke:var(--fc);stroke-width:4;animation:halo 1.4s ease-in-out infinite}
-.lab .el.focus .tint{stroke-width:5}
-.lab .el.focus .plate{stroke:var(--fc)}
-@keyframes halo{50%{stroke-opacity:.3}}
-
-/* 电流动画默认关闭 */
-#stage:not(.flow-on) .flow{display:none}
-
 /* ================= 每页单一重点色 + 物理语义色 ================= */
 .slide{--acc:var(--self);--acc-bg:var(--self-bg)}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="dec"]{--acc:var(--dec);--acc-bg:var(--dec-bg)}
-.chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{white-space:nowrap;padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
@@ -244,29 +113,6 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .card{padding:.5em .75em;margin:.3em 0 .6em}
 .right sup{font-size:.68em;vertical-align:.5em}
 .right sub{font-size:.72em}
-
-.lab{display:flex;flex-direction:column}
-.lab svg.circ{flex:none;height:auto;touch-action:none}
-.srow,.crow{flex:none}
-.view{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex:1;margin-top:8px}
-.rval{width:330px;font-size:38px}
-.rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
-input[type=range]::-webkit-slider-thumb{border-color:var(--acc)}
-input[type=range]::-moz-range-thumb{border-color:var(--acc)}
-.ltable{font-size:38px}
-.ltable td{height:64px}
-.ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:right;padding-right:26px;white-space:nowrap}
-.ltable td.cell.dis{color:var(--ink)}
-.arw{width:1.1em;color:var(--ink)}
-.arw.zero{color:var(--ink2)}
-.rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
-.rel.acc{background:var(--acc-bg);color:var(--acc)}
-.tags-on tr.t-acc td.nm{box-shadow:inset 7px 0 0 var(--acc)}
-.gtitle{height:56px;line-height:56px;font-size:38px}
-.plot .cv.acc{stroke:var(--acc)} .plot .pt.acc{fill:var(--acc)}
-.plot .pv{font-size:34px}
-.lab .el.focus{filter:drop-shadow(0 0 7px var(--fc))}
 
 .tx{fill:var(--ink)} .tg{fill:var(--ink2)}
 .tI,.tN{fill:var(--inc)} .tB,.tS{fill:var(--dec)} .tA{fill:var(--acc)}
@@ -292,8 +138,6 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acs{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round} .acf{fill:var(--acc)}
 .acs.thin{stroke-width:3;stroke-dasharray:9 8}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
-.tgo{opacity:0;transition:opacity .3s}
-.tags-on .tgo{opacity:1}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -304,60 +148,48 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .sec>div>span{display:block}
 .sec .s2{color:var(--ink2);font-size:38px;margin-top:4px}
 div.sec{height:164px;margin-bottom:18px}
-.sum.neu{background:var(--card)} .sum.acc{background:var(--acc-bg)}
-.sum{font-size:38px;line-height:1.45;padding:26px 28px}
-.sum .big{font-size:54px;margin-bottom:14px}
-.sum.acc .big{color:var(--acc)}
-.sgrid2{display:flex;margin-top:150px}
-.sgrid2 .sum+.sum{margin-left:26px}
-.binfo{margin-top:26px;background:var(--card);border-radius:12px;border-left:8px solid var(--acc);padding:22px 30px;font-size:38px;line-height:1.5;min-height:200px}
-.binfo b{font-size:46px;color:var(--acc)}
-.band{cursor:pointer}
-.band rect{fill:var(--card);stroke:var(--ink2);stroke-width:2}
-.band.on rect{fill:var(--acc-bg);stroke:var(--acc);stroke-width:4}
-.band.on text{fill:var(--acc)}
-.lvb{display:flex;justify-content:center;margin-top:14px}
-.lvb .tg2{height:60px;border-radius:30px;font-size:34px;padding:0 30px;margin:0 12px}
-.stat svg{display:block;width:960px}
-
-.lab.nov{justify-content:center}
 .secMap{margin-top:54px}
 
-/* ================= 动量章：方向语义（沿坐标轴正方向为红、负方向为蓝） ================= */
+/* ================= 光线与方向 ================= */
 .aP,.aM,.aZ{fill:none;stroke-width:6}
 .aP{stroke:var(--inc)} .aM{stroke:var(--dec)} .aZ{stroke:var(--ink2)}
 .fP,.tP{fill:var(--inc)} .fM,.tM{fill:var(--dec)} .fZ,.tZ{fill:var(--ink2)}
-.num.sP{color:var(--inc)} .num.sM{color:var(--dec)}
-.bdy{fill:var(--card);stroke:var(--ink);stroke-width:3}
-.bdy.dk{fill:var(--ink)}
-.whl{fill:var(--paper);stroke:var(--ink);stroke-width:3}
-.tpp{fill:var(--paper)}
 #bar .bl{margin-left:-16px;padding:8px 0 8px 10px}
 #bThumbs{margin-left:0!important}
 .trk{fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round}
 .secMap .sec{height:124px;margin-bottom:18px}
 div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padding-bottom:10px}
 .labhost{height:100%}
-.rval{width:auto;min-width:330px;padding-right:14px}
-.pl{width:auto;min-width:70px;padding-right:12px;white-space:nowrap}
-.pu{width:auto;min-width:44px;white-space:nowrap}
-.ltable td.nm{line-height:1.2}
-.ltable .fr{font-size:.82em}
-.rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
-
-/* ================= 振动与波 ================= */
+/* ================= 图示重点色 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .acl.dash{stroke-dasharray:10 8}
 .acl.thick{stroke-width:6}
 .sh{fill:var(--card)}
-.sP{color:var(--inc)} .sM{color:var(--dec)}
-.secMap[data-map="top"]{margin-top:250px}
-.secMap[data-map="top"] .sec{height:180px;margin-bottom:34px;font-size:54px;font-weight:700}
-.secMap[data-map="c3"]{margin-top:130px}
-.sgrid3{margin-top:210px}
-.tg2 .fr{font-size:.8em} .tg2 .fr>span{line-height:1.05;border-bottom-width:1.5px}
-.rval .fr{font-size:.8em}
 .card.key .eq{margin-bottom:.25em}
 .sumtight div.sec.s6{min-height:126px;margin-bottom:8px;padding-top:6px;padding-bottom:6px}
 .sumtight .fr{font-size:.86em}
 
+
+/* 右侧保持一幅主图。读数和控件不覆盖光路，随 16:9 舞台等比缩放。 */
+.lab{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:20px;font-size:36px;font-variant-numeric:tabular-nums}
+.optic{display:block;width:960px;height:680px;flex:none}
+.opt-note{line-height:1.45;text-align:center;max-width:100%;min-height:58px}
+.opt-note:has(.fr), [data-lab="refr"] .opt-note{min-height:90px}
+.opt-note b,.opt-control output{font-weight:700;color:var(--acc)}
+.opt-options,.opt-control{display:flex;align-items:center;justify-content:center;gap:16px}
+.opt-options button{height:76px;font-size:34px;padding:0 34px;border:0;border-radius:12px;
+  background:var(--card);white-space:nowrap}
+.opt-options [aria-pressed=true]{color:var(--acc);background:var(--acc-bg);font-weight:700}
+.opt-control{width:94%;gap:26px;white-space:nowrap}
+.opt-control output{width:4.3em;text-align:right}
+[data-lab="meas"] output{width:5.7em}
+.opt-control input{appearance:none;flex:auto;height:72px;min-width:0;cursor:pointer;touch-action:none;
+  background:linear-gradient(to right,var(--acc) var(--position),var(--line) var(--position)) center / 100% 10px no-repeat}
+.opt-control input::-webkit-slider-thumb{appearance:none;width:46px;height:46px;background:var(--paper);
+  border-radius:50%;border:7px solid var(--acc);box-shadow:0 3px 8px #0002}
+.opt-control input::-moz-range-thumb{width:32px;height:32px;border:7px solid var(--acc);background:var(--paper);border-radius:50%}
+
+/* 保持短公式完整，不让均衡换行拉开数学符号。 */
+#slides .slide :is(.txt,.left) :is(p,.lead,.card,.item > div:last-child){text-wrap:pretty}
+#slides .slide :is(.txt,.left) .item .eq{white-space:nowrap}

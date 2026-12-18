@@ -8,16 +8,17 @@
     "shared/ui/formula.css",
     "shared/ui/presentation.css",
     "shared/ui/editor.css",
-    "shared/ui/lab-panel.css",
-    "shared/graphics/plot.css",
     "modules/sc1.4-light/src/styles.css",
     "shared/ui/formula-modern.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",
-    "shared/graphics/plot.js",
-    "shared/ui/lab-panel.js",
-    "modules/sc1.4-light/src/chapter.js"
+    "modules/sc1.4-light/src/chapter.js",
+    "modules/sc1.4-light/src/refraction.js",
+    "modules/sc1.4-light/src/reflection.js",
+    "modules/sc1.4-light/src/interference.js",
+    "modules/sc1.4-light/src/experiments.js",
+    "modules/sc1.4-light/src/polarization.js"
   ],
   "config": {
     "contentSelector": ".right",

@@ -4,9 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="sjbz-doc" content="sc34-light-v1.0">
 <meta name="sjbz-rev" content="0">
-<title>第四章　光 · v1.0</title>
-<!-- v1.0 · 2026-11-14
-     人教版（2019）选择性必修第一册 第四章 光；框架沿用第一章《动量守恒定律》课件。 -->
+<title>第四章　光 · v1.1</title>
+<!-- 人教版（2019）选择性必修第一册 第四章 光 -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -353,85 +352,6 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
   padding:2px 6px;border:1px solid currentColor;height:auto!important;scrollbar-width:thin
 }
 
-.lab{position:relative;width:960px;height:100%}
-.lab svg.circ{display:block;width:960px;height:420px}
-.srow{display:flex;align-items:center;height:88px}
-.rval{width:250px;font-size:30px;white-space:nowrap}
-.rval .rv{display:inline-block;min-width:2.2em;text-align:right;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
-.rarw{display:inline-block;width:1em;color:var(--ink2);font-weight:700}
-.sbtn{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:32px;line-height:1;flex:none}
-:where(.lab) input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:64px;background:transparent;margin:0 16px;touch-action:none}
-:where(.lab) input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--line)}
-:where(.lab) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:var(--paper);
-  border:5px solid var(--self,var(--ink2));margin-top:-18px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-:where(.lab) input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
-:where(.lab) input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--paper);border:5px solid var(--self,var(--ink2))}
-.crow{display:flex;align-items:center;justify-content:space-between;height:56px}
-.tb,.tg2{height:46px;padding:0 18px;border-radius:23px;border:none;background:var(--btn);font-size:24px;margin-right:10px}
-.tg2{margin-right:0;margin-left:10px;background:transparent;border:2px solid var(--line)}
-.tb.on,.tg2.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.view{position:absolute;left:0;right:0;top:564px;bottom:0}
-.ltable{width:100%;border-collapse:collapse;font-size:26px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-.ltable th{font-size:24px;font-weight:600;color:var(--ink2);height:46px;text-align:center;border-bottom:1.5px solid var(--ink)}
-.ltable td{height:44px;text-align:center}
-.ltable td.nm{text-align:left;padding-left:14px;white-space:nowrap;transition:box-shadow .3s}
-.ltable td.cell{cursor:pointer}
-.ltable td.cell:active{background:var(--btn)}
-.ltable td.cell.dis{cursor:default;color:var(--ink2)}
-.num{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-.arw{display:inline-block;width:1.2em;text-align:center;font-weight:800;margin-left:.15em}
-.rel{display:inline-block;min-width:66px;padding:0 10px;border-radius:8px;font-size:24px;line-height:36px;font-weight:700}
-.ltable [hidden]{display:none}
-.rel.q{color:var(--ink2);background:var(--card)}
-.rel.term{background:var(--card);color:var(--ink)}
-.gtitle{height:46px;line-height:46px;font-size:26px;white-space:nowrap;overflow:hidden}
-.pdrawer{position:absolute;right:0;top:0;background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);
-  border-radius:14px;padding:12px 18px 14px;display:none;z-index:6;font-size:26px}
-.pdrawer.open{display:block}
-.prow{display:flex;align-items:center;height:60px}
-.pl{width:70px;font-size:30px}
-.pb{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-size:28px;flex:none}
-.pv{width:110px;text-align:center;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:28px}
-.pu{width:44px;margin-left:10px;color:var(--ink2);font-size:26px}
-.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.pfoot button{height:46px;padding:0 18px;border-radius:23px;border:none;background:var(--btn);font-size:24px}
-
-/* 隐藏行、联动高亮 */
-.ltable td.hd{width:60px}
-.hb{width:44px;height:36px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:24px;opacity:.5;padding:0}
-.ltable tr.hid{display:none}
-.ltable td.nm{cursor:pointer}
-.fc0{--fc:var(--c0,var(--ink));--fcb:var(--c0b,var(--card));--fcs:var(--c0s,var(--line))}
-.fc1{--fc:var(--c1,var(--ink));--fcb:var(--c1b,var(--card));--fcs:var(--c1s,var(--line))}
-.fc2{--fc:var(--c2,var(--ink));--fcb:var(--c2b,var(--card));--fcs:var(--c2s,var(--line))}
-.fc3{--fc:var(--c3,var(--ink));--fcb:var(--c3b,var(--card));--fcs:var(--c3s,var(--line))}
-.fc4{--fc:var(--c4,var(--ink));--fcb:var(--c4b,var(--card));--fcs:var(--c4s,var(--line))}
-.ltable tr.focus td{background:var(--fcb)}
-.lab .ltable tr.focus td.nm{box-shadow:inset 9px 0 0 var(--fc);font-weight:700}
-.ltable tr.flash td{animation:rowflash 1s ease}
-@keyframes rowflash{0%,40%{background:var(--fcs)}100%{background:var(--fcb)}}
-.vstat{display:flex;justify-content:space-between;align-items:center;height:42px;margin-bottom:4px;font-size:24px;color:var(--ink2);white-space:nowrap;overflow:hidden}
-.vstat button{height:36px;border-radius:18px;border:2px dashed var(--line);background:transparent;font-size:24px;padding:0 14px;margin-left:8px;line-height:1}
-.vstat button.all,.vstat button.clr{border-style:solid;background:var(--btn)}
-.vstat .dotc{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--fc);margin-left:6px;vertical-align:-1px}
-.hidbar{display:none;margin-top:8px;font-size:24px;color:var(--ink2);white-space:nowrap;overflow:hidden;height:44px;line-height:44px}
-.hidbar.show{display:block}
-.hidbar button{height:40px;border-radius:20px;border:2px dashed var(--line);background:transparent;font-size:24px;padding:0 14px;margin-left:8px}
-.hidbar button.all{border-style:solid;background:var(--btn)}
-
-.plot{display:block;width:960px}
-.plot .ax{stroke:var(--ink);stroke-width:2.5;fill:none}
-.plot .axh{fill:var(--ink)}
-.plot .gr{stroke:var(--line);stroke-width:1.5}
-.plot .tk{fill:var(--ink2);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
-.plot .al{fill:var(--ink)}
-.plot .cv{stroke:var(--plot-color,var(--ink));fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.plot .gd{stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 6}
-.plot .pv{fill:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:700}
-.plot .nt{font-family:"Microsoft YaHei",sans-serif;font-weight:700}
-
-.plot .pt{fill:var(--plot-color,var(--ink))}
-
 
 :root{
   --bg:#d9ddd6; --paper:#f7f8f4; --card:#eceee7; --grid:rgba(24,32,43,.05);
@@ -524,147 +444,16 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .step{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .step.on{opacity:1;visibility:visible}
 
-/* ---------- 右侧电路与调节区 ---------- */
+/* ---------- 右侧光学图示 ---------- */
 .right{position:absolute;left:928px;top:26px;width:960px;bottom:14px;z-index:1;font-size:26px}
 .right sub,.right sup{font-size:24px;line-height:0}
 .right sub{vertical-align:-.25em}
 svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
-.wire{fill:none;stroke:var(--wire);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
-.flow{fill:none;stroke:var(--flow);stroke-width:8;stroke-linecap:round;stroke-dasharray:1 27}
-.el .base{fill:var(--paper);stroke:none}
-.el .tint{fill:transparent;stroke:var(--wire);stroke-width:3.5;transition:fill .3s,stroke .3s}
-.el .tg{font-family:"Microsoft YaHei",sans-serif;font-weight:700;opacity:0;transition:opacity .3s}
-.tags-on .el.t-dec .tint{fill:var(--dec-bg);stroke:var(--dec)}
-.tags-on .el.t-inc .tint{fill:var(--inc-bg);stroke:var(--inc)}
-.tags-on .el.t-self .tint{fill:var(--self-bg);stroke:var(--self)}
-.tags-on .el.t-dec .tg{opacity:1;fill:var(--dec)}
-.tags-on .el.t-inc .tg{opacity:1;fill:var(--inc)}
-.plate{stroke:var(--wire)}
-.node{fill:var(--wire)}
-.srcbox{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:8 7}
-.varr line{stroke:var(--ink);stroke-width:3}
-.varr polygon{fill:var(--ink)}
-.lbl{fill:var(--ink)}
-.nreg rect{fill:none;stroke:var(--self);stroke-width:3;stroke-dasharray:12 8}
-.nreg text{fill:var(--self);font-weight:700}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.arw.same{color:var(--inc)} .arw.opp{color:var(--dec)} .arw.zero{color:var(--ink2)}
-
-
-.rel.dec{background:var(--dec-bg);color:var(--dec)}
-.rel.inc{background:var(--inc-bg);color:var(--inc)}
-.rel.self{background:var(--self-bg);color:var(--self)}
-
-.tags-on tr.t-dec td.nm{box-shadow:inset 7px 0 0 var(--dec)}
-.tags-on tr.t-inc td.nm{box-shadow:inset 7px 0 0 var(--inc)}
-.tags-on tr.t-self td.nm{box-shadow:inset 7px 0 0 var(--self)}
-
-
-
-
-
-
-
-
-.plot .cv.inc{stroke:var(--inc)} .plot .cv.dec{stroke:var(--dec)} .plot .cv.self{stroke:var(--self)} .plot .cv.zero{stroke:var(--ink2)}
-.plot .pt.inc{fill:var(--inc)} .plot .pt.dec{fill:var(--dec)} .plot .pt.self{fill:var(--self)} .plot .pt.zero{fill:var(--ink2)}
-
-
-
-.plot .nt.inc{fill:var(--inc)} .plot .nt.dec{fill:var(--dec)} .plot .nt.self{fill:var(--self)}
-
-
-
-
-
-
-
-
-
-
-.thumbs .trow{display:flex;align-items:center;height:300px;margin-bottom:20px}
-.thumbs .tcap{width:230px;font-size:30px;font-weight:700;padding-left:8px}
-.thumbs .tcap span{display:block;font-size:24px;font-weight:400;color:var(--ink2);margin-top:6px}
-.thumbs svg{width:686px;height:300px}
-.pcard{margin-bottom:26px}
-.pcap{font-size:28px;height:50px;line-height:50px}
-.chain{margin-top:18px;font-size:30px;line-height:1.5;background:var(--card);border-radius:10px;padding:14px 22px}
-.chain .c1{margin-top:8px}
-.chain .fr>span:first-child{border-bottom-width:2px}
-.gcap{font-size:26px;color:var(--ink2);margin-top:6px}
-.sumgrid{display:flex;margin-bottom:26px}
-.sum{flex:1;border-radius:10px;padding:18px 22px;font-size:26px;line-height:1.55}
-.sum+.sum{margin-left:22px}
-.sum.dec{background:var(--dec-bg);color:var(--ink)}
-.sum.inc{background:var(--inc-bg);color:var(--ink)}
-.sum .big{font-size:52px;font-weight:800;line-height:1.2;margin-bottom:6px}
-.sum.dec .big{color:var(--dec)} .sum.inc .big{color:var(--inc)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.el .halo{fill:none;stroke:none}
-.el .hit{fill:transparent;stroke:none}
-.thumbs .el .hit,#genSvg .el .hit{display:none}
-.lab .el{cursor:pointer}
-.lbl,.varr,.flow{pointer-events:none}
-.lab .el.focus .halo{fill:var(--fcb);stroke:var(--fc);stroke-width:4;animation:halo 1.4s ease-in-out infinite}
-.lab .el.focus .tint{stroke-width:5}
-.lab .el.focus .plate{stroke:var(--fc)}
-@keyframes halo{50%{stroke-opacity:.3}}
-
-/* 电流动画默认关闭 */
-#stage:not(.flow-on) .flow{display:none}
-
 /* ================= 每页单一重点色 + 物理语义色 ================= */
 .slide{--acc:var(--self);--acc-bg:var(--self-bg)}
 .slide[data-acc="inc"]{--acc:var(--inc);--acc-bg:var(--inc-bg)}
 .slide[data-acc="dec"]{--acc:var(--dec);--acc-bg:var(--dec-bg)}
-.chip{padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{white-space:nowrap;padding:.02em .3em;border-radius:.3em;font-weight:700;background:var(--acc-bg);color:var(--acc);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl{color:var(--acc);font-weight:700}
 .card.key{border-left:8px solid var(--acc)}
 .left,.layer .obj{line-height:1.5}
@@ -678,29 +467,6 @@ svg text{font-family:"Times New Roman",Georgia,"Microsoft YaHei",serif}
 .card{padding:.5em .75em;margin:.3em 0 .6em}
 .right sup{font-size:.68em;vertical-align:.5em}
 .right sub{font-size:.72em}
-
-.lab{display:flex;flex-direction:column}
-.lab svg.circ{flex:none;height:auto;touch-action:none}
-.srow,.crow{flex:none}
-.view{position:relative;top:auto;left:auto;right:auto;bottom:auto;flex:1;margin-top:8px}
-.rval{width:330px;font-size:38px}
-.rval .rv{min-width:0;text-align:left;font-variant-numeric:tabular-nums}
-input[type=range]::-webkit-slider-thumb{border-color:var(--acc)}
-input[type=range]::-moz-range-thumb{border-color:var(--acc)}
-.ltable{font-size:38px}
-.ltable td{height:64px}
-.ltable td.nm{padding-left:18px}
-.ltable td.cell{text-align:right;padding-right:26px;white-space:nowrap}
-.ltable td.cell.dis{color:var(--ink)}
-.arw{width:1.1em;color:var(--ink)}
-.arw.zero{color:var(--ink2)}
-.rel{font-size:30px;line-height:46px;min-width:76px;white-space:nowrap}
-.rel.acc{background:var(--acc-bg);color:var(--acc)}
-.tags-on tr.t-acc td.nm{box-shadow:inset 7px 0 0 var(--acc)}
-.gtitle{height:56px;line-height:56px;font-size:38px}
-.plot .cv.acc{stroke:var(--acc)} .plot .pt.acc{fill:var(--acc)}
-.plot .pv{font-size:34px}
-.lab .el.focus{filter:drop-shadow(0 0 7px var(--fc))}
 
 .tx{fill:var(--ink)} .tg{fill:var(--ink2)}
 .tI,.tN{fill:var(--inc)} .tB,.tS{fill:var(--dec)} .tA{fill:var(--acc)}
@@ -726,8 +492,6 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .acs{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round} .acf{fill:var(--acc)}
 .acs.thin{stroke-width:3;stroke-dasharray:9 8}
 .acb{fill:var(--acc-bg);stroke:var(--acc);stroke-width:3}
-.tgo{opacity:0;transition:opacity .3s}
-.tags-on .tgo{opacity:1}
 .ndl line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .rw{fill:none;stroke:var(--inc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .bw{fill:none;stroke:var(--dec);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -738,63 +502,51 @@ input[type=range]::-moz-range-thumb{border-color:var(--acc)}
 .sec>div>span{display:block}
 .sec .s2{color:var(--ink2);font-size:38px;margin-top:4px}
 div.sec{height:164px;margin-bottom:18px}
-.sum.neu{background:var(--card)} .sum.acc{background:var(--acc-bg)}
-.sum{font-size:38px;line-height:1.45;padding:26px 28px}
-.sum .big{font-size:54px;margin-bottom:14px}
-.sum.acc .big{color:var(--acc)}
-.sgrid2{display:flex;margin-top:150px}
-.sgrid2 .sum+.sum{margin-left:26px}
-.binfo{margin-top:26px;background:var(--card);border-radius:12px;border-left:8px solid var(--acc);padding:22px 30px;font-size:38px;line-height:1.5;min-height:200px}
-.binfo b{font-size:46px;color:var(--acc)}
-.band{cursor:pointer}
-.band rect{fill:var(--card);stroke:var(--ink2);stroke-width:2}
-.band.on rect{fill:var(--acc-bg);stroke:var(--acc);stroke-width:4}
-.band.on text{fill:var(--acc)}
-.lvb{display:flex;justify-content:center;margin-top:14px}
-.lvb .tg2{height:60px;border-radius:30px;font-size:34px;padding:0 30px;margin:0 12px}
-.stat svg{display:block;width:960px}
-
-.lab.nov{justify-content:center}
 .secMap{margin-top:54px}
 
-/* ================= 动量章：方向语义（沿坐标轴正方向为红、负方向为蓝） ================= */
+/* ================= 光线与方向 ================= */
 .aP,.aM,.aZ{fill:none;stroke-width:6}
 .aP{stroke:var(--inc)} .aM{stroke:var(--dec)} .aZ{stroke:var(--ink2)}
 .fP,.tP{fill:var(--inc)} .fM,.tM{fill:var(--dec)} .fZ,.tZ{fill:var(--ink2)}
-.num.sP{color:var(--inc)} .num.sM{color:var(--dec)}
-.bdy{fill:var(--card);stroke:var(--ink);stroke-width:3}
-.bdy.dk{fill:var(--ink)}
-.whl{fill:var(--paper);stroke:var(--ink);stroke-width:3}
-.tpp{fill:var(--paper)}
 #bar .bl{margin-left:-16px;padding:8px 0 8px 10px}
 #bThumbs{margin-left:0!important}
 .trk{fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round}
 .secMap .sec{height:124px;margin-bottom:18px}
 div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padding-bottom:10px}
 .labhost{height:100%}
-.rval{width:auto;min-width:330px;padding-right:14px}
-.pl{width:auto;min-width:70px;padding-right:12px;white-space:nowrap}
-.pu{width:auto;min-width:44px;white-space:nowrap}
-.ltable td.nm{line-height:1.2}
-.ltable .fr{font-size:.82em}
-.rsi{font-size:32px;line-height:0;vertical-align:-3px;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
-
-/* ================= 振动与波 ================= */
+/* ================= 图示重点色 ================= */
 .acl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .acl.dash{stroke-dasharray:10 8}
 .acl.thick{stroke-width:6}
 .sh{fill:var(--card)}
-.sP{color:var(--inc)} .sM{color:var(--dec)}
-.secMap[data-map="top"]{margin-top:250px}
-.secMap[data-map="top"] .sec{height:180px;margin-bottom:34px;font-size:54px;font-weight:700}
-.secMap[data-map="c3"]{margin-top:130px}
-.sgrid3{margin-top:210px}
-.tg2 .fr{font-size:.8em} .tg2 .fr>span{line-height:1.05;border-bottom-width:1.5px}
-.rval .fr{font-size:.8em}
 .card.key .eq{margin-bottom:.25em}
 .sumtight div.sec.s6{min-height:126px;margin-bottom:8px;padding-top:6px;padding-bottom:6px}
 .sumtight .fr{font-size:.86em}
 
+
+/* 右侧保持一幅主图。读数和控件不覆盖光路，随 16:9 舞台等比缩放。 */
+.lab{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:20px;font-size:36px;font-variant-numeric:tabular-nums}
+.optic{display:block;width:960px;height:680px;flex:none}
+.opt-note{line-height:1.45;text-align:center;max-width:100%;min-height:58px}
+.opt-note:has(.fr), [data-lab="refr"] .opt-note{min-height:90px}
+.opt-note b,.opt-control output{font-weight:700;color:var(--acc)}
+.opt-options,.opt-control{display:flex;align-items:center;justify-content:center;gap:16px}
+.opt-options button{height:76px;font-size:34px;padding:0 34px;border:0;border-radius:12px;
+  background:var(--card);white-space:nowrap}
+.opt-options [aria-pressed=true]{color:var(--acc);background:var(--acc-bg);font-weight:700}
+.opt-control{width:94%;gap:26px;white-space:nowrap}
+.opt-control output{width:4.3em;text-align:right}
+[data-lab="meas"] output{width:5.7em}
+.opt-control input{appearance:none;flex:auto;height:72px;min-width:0;cursor:pointer;touch-action:none;
+  background:linear-gradient(to right,var(--acc) var(--position),var(--line) var(--position)) center / 100% 10px no-repeat}
+.opt-control input::-webkit-slider-thumb{appearance:none;width:46px;height:46px;background:var(--paper);
+  border-radius:50%;border:7px solid var(--acc);box-shadow:0 3px 8px #0002}
+.opt-control input::-moz-range-thumb{width:32px;height:32px;border:7px solid var(--acc);background:var(--paper);border-radius:50%}
+
+/* 保持短公式完整，不让均衡换行拉开数学符号。 */
+#slides .slide :is(.txt,.left) :is(p,.lead,.card,.item > div:last-child){text-wrap:pretty}
+#slides .slide :is(.txt,.left) .item .eq{white-space:nowrap}
 
 /* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
 .sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
@@ -901,7 +653,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 @media (prefers-reduced-motion:reduce){#stage button{transition:none}}
 
 </style>
-<meta name="courseware-version" content="sc34-light-1.0">
+<meta name="courseware-version" content="sc1.4-light-1.1">
 </head>
 <body>
 <div id="stage">
@@ -920,7 +672,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 </section>
 
 <!-- ========== 4.1 光的折射 ========== -->
-<section class="slide" data-title="折射定律" data-sid="r1" data-tagstep="3">
+<section class="slide" data-title="折射定律" data-sid="r1">
   <div class="left">
     <div class="kicker">第 1 节　光的折射</div>
     <h2 class="title">折射定律</h2>
@@ -929,10 +681,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="card key step" data-step="3">入射角的正弦与折射角的正弦成正比
       <span class="eq"><span class="chip"><span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <i>n</i><sub>12</sub></span></span>在折射现象中，光路是可逆的。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="refr"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="refr" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="折射率" data-sid="r2" data-tagstep="3">
+<section class="slide" data-title="折射率" data-sid="r2">
   <div class="left">
     <div class="kicker">第 1 节　光的折射</div>
     <h2 class="title">折射率</h2>
@@ -940,10 +692,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>水 1.33　玻璃 1.5 ~ 1.8　金刚石 2.42<br>空气的折射率近似为 1。</div></div>
     <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>n</i> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></span>任何介质的折射率都大于 1。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="nidx"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="nidx" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="测量玻璃的折射率" data-sid="r3" data-tagstep="3">
+<section class="slide" data-title="测量玻璃的折射率" data-sid="r3">
   <div class="left">
     <div class="kicker">第 1 节　光的折射</div>
     <h2 class="title">测量玻璃的折射率</h2>
@@ -952,7 +704,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="card key step" data-step="3">连接 <i>OO</i>′，测出入射角和折射角
       <span class="eq"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span></span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="slab"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="slab" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="例题：储油桶" data-sid="ex-oil-a">
@@ -963,7 +715,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>来自 <i>C</i> 点的光沿 <i>CO</i> 到达油面，沿 <i>OA</i> 射入空气。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光路可逆：把 ∠<i>AON</i> 当作入射角，∠<i>CON</i>′ 当作折射角。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="oil"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="oil" data-steps="2"></div></div>
 </section>
 
 <section class="slide" data-title="例题：油的折射率" data-sid="ex-oil-b">
@@ -975,19 +727,19 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>n</i> = <span class="fr"><span>sin ∠<i>AON</i></span><span>sin ∠<i>CON</i>′</span></span> = <span class="fr"><span><span class="sq"><span class="sqs">√</span><span class="sqb">10</span></span></span><span>2</span></span> = <span class="chip">1.58</span></div></div>
     <div class="card key step" data-step="4"><i>v</i> = <span class="fr"><span><i>c</i></span><span><i>n</i></span></span> = <span class="fr"><span>3.0×10<sup>8</sup></span><span>1.58</span></span> m/s<br>　= <span class="chip">1.9×10<sup>8</sup> m/s</span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="oil" data-x="0.5"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="oilCalc" data-steps="4"></div></div>
 </section>
 
-<section class="slide" data-title="练习：坦克的观察孔" data-sid="ex-tank" data-tagstep="3">
+<section class="slide" data-title="练习：坦克的观察孔" data-sid="ex-tank">
   <div class="left">
     <div class="kicker">第 1 节　练习与应用 4 · 第 89 页</div>
     <h2 class="title">练习：坦克的观察孔</h2>
-    <p class="lead">坦克壁厚 20 cm，壁上的孔左右两边距离 12 cm，孔内安装一块折射率为 1.52、厚度与壁厚相同的玻璃。坦克内的人通过这块玻璃能看到的外界角度范围为多大？</p>
+    <p class="lead">坦克壁厚 20&nbsp;cm，观察孔宽 12&nbsp;cm。孔内装有与壁等厚、折射率为 1.52 的玻璃。坦克内的人通过这块玻璃能看到的外界角度范围为多大？</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>最边缘的光线从外侧一边射入，恰好到达内侧的另一边<br>sin <i>θ</i><sub>2</sub> = <span class="fr"><span>12</span><span><span class="sq"><span class="sqs">√</span><span class="sqb">12<sup>2</sup> + 20<sup>2</sup></span></span></span></span> = 0.514</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>sin <i>θ</i><sub>1</sub> = 1.52×0.514　<i>θ</i><sub>1</sub> ≈ 51.4°</div></div>
     <div class="card key step" data-step="3">两侧对称，角度范围　2<i>θ</i><sub>1</sub> ≈ <span class="chip">103°</span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tank"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="tank" data-steps="3"></div></div>
 </section>
 
 <!-- ========== 4.2 全反射 ========== -->
@@ -999,10 +751,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光从光密介质射入光疏介质，入射角增大，折射光越来越弱，反射光越来越强。</div></div>
     <div class="card key step" data-step="3">折射角达到 90° 时，折射光完全消失，只剩下反射光，这种现象叫作<span class="chip">全反射</span>。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tir" data-hide="C"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="tir" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="临界角" data-sid="t2" data-tagstep="2">
+<section class="slide" data-title="临界角" data-sid="t2">
   <div class="left">
     <div class="kicker">第 2 节　全反射</div>
     <h2 class="title">临界角</h2>
@@ -1011,19 +763,19 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
       <span class="eq"><span class="chip">sin <i>C</i> = <span class="fr"><span>1</span><span><i>n</i></span></span></span></span></div>
     <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>光从光密介质射入光疏介质，入射角等于或大于临界角，就发生全反射。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="tir"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="critical" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="例题：潜水员看岸上" data-sid="ex-diver" data-tagstep="2">
+<section class="slide" data-title="例题：潜水员看岸上" data-sid="ex-diver">
   <div class="left">
     <div class="kicker">第 2 节　例题 · 第 92 页</div>
     <h2 class="title">例题：潜水员看岸上</h2>
     <p class="lead">在潜水员看来，岸上的所有景物都出现在一个倒立的圆锥里，为什么？这个圆锥的顶角是多大？</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>岸上景物发出的光，入射角在 0° 到 90° 之间，射入水中后折射角都在 0° 至临界角 <i>C</i> 之间。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>C</i> = arcsin <span class="fr"><span>1</span><span>1.33</span></span> = 48.8°</div></div>
-    <div class="card key step" data-step="3">圆锥的顶角　<i>α</i> = 2<i>C</i> = <span class="chip">97.6°</span></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>C</i> = arcsin <span class="fr"><span>1</span><span>1.33</span></span> ≈ 48.8°</div></div>
+    <div class="card key step" data-step="3">圆锥的顶角　<i>α</i> = 2<i>C</i> ≈ <span class="chip">97.6°</span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="diver"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="diver" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="全反射棱镜" data-sid="t3">
@@ -1034,24 +786,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在玻璃内部，光射向界面的入射角为 45°，大于临界角，发生全反射。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>与平面镜相比，它的反射率高，几乎可达 <span class="chip">100%</span>。</div></div>
   </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 700" style="height:700px;margin-top:130px">
-      <path class="acb" d="M120 120V480H480Z"/>
-      <path class="wr" d="M20 240H120"/><path class="ink" d="M82 240l-20 -10v20z"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M120 240H240V480M240 480V620"/><path class="ink" d="M240 560l-10 -20h20z"/>
-        <path class="gy dash" d="M170 170L310 310"/>
-        <path class="gy" d="M205 240A35 35 0 0 1 215 215"/><text class="tx" x="176" y="222" font-size="30" text-anchor="middle">45°</text>
-      </g>
-      <path class="acb" d="M600 100V500L800 300Z"/>
-      <path class="wr" d="M460 200H600"/><path class="ink" d="M546 200l-20 -10v20z"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M600 200H700V400H460"/><path class="ink" d="M700 310l-10 -20h20z"/><path class="ink" d="M520 400l20 -10v20z"/>
-      </g>
-      <text class="tg cj" x="240" y="680" font-size="36" text-anchor="middle">方向改变 90°</text>
-      <text class="tg cj" x="660" y="680" font-size="36" text-anchor="middle">方向改变 180°</text>
-    </svg>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="prism" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="光导纤维" data-sid="t4">
@@ -1062,26 +797,19 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>光在内芯与外套的界面上发生全反射，沿着锯齿形路线传播。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>内窥镜用光纤束传送图像；光纤通信传输容量大、衰减小、抗干扰性强。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fiber"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="fiber" data-steps="3"></div></div>
 </section>
 
-<section class="slide blank" data-title="练习：玻璃丝导光" data-sid="ex-fiber">
-  <div class="left" style="width:1768px">
+<section class="slide" data-title="练习：玻璃丝导光" data-sid="ex-fiber">
+  <div class="left">
     <div class="kicker">第 2 节　练习与应用 4 · 第 94 页</div>
     <h2 class="title">练习：玻璃丝导光</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1">光导纤维可简化为长玻璃丝，玻璃丝长为 <i>l</i>，折射率为 <i>n</i>（<i>n</i> &lt; <span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span>），<i>AB</i> 代表端面。为使光能从玻璃丝的 <i>AB</i> 端面传播到另一端面，求光在端面 <i>AB</i> 上的入射角应满足的条件。</div><svg viewBox="0 0 640 270" style="width:640px;height:270px;flex:none;margin:-10px 0 0 60px" aria-label="光在玻璃丝中的传播">
-<rect class="acb" x="120" y="80" width="490" height="100"/>
-<path class="gy dash" d="M20 130H240M208 30V130"/>
-<path class="wr" d="M40 197L120 130L208 80L384 180L560 80L610 108"/><path class="ink" d="M88 157l-19 4l9 -17z"/><path class="ink" d="M300 132l-19 -3l11 -14z"/>
-<path class="gy" d="M70 130A50 50 0 0 0 82 162"/><text class="tx" x="46" y="160" font-size="34" font-style="italic" text-anchor="middle">i</text>
-<path class="gy" d="M176 130A56 56 0 0 0 169 102"/><text class="tx" x="196" y="122" font-size="32" font-style="italic" text-anchor="middle">r</text>
-<path class="gy" d="M208 40A40 40 0 0 0 173 60"/><text class="tx" x="180" y="40" font-size="32" font-style="italic" text-anchor="middle">θ</text>
-<text class="tx" x="104" y="74" font-size="34" font-style="italic" text-anchor="middle">A</text><text class="tx" x="104" y="212" font-size="34" font-style="italic" text-anchor="middle">B</text>
-</svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>在端面折射　sin <i>i</i> = <i>n</i> sin <i>r</i>　　光射到侧面的入射角　<i>θ</i> = 90° − <i>r</i></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在侧面发生全反射　sin <i>θ</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span>　　即　cos <i>r</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span></div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>sin <i>i</i> = <i>n</i> <span class="sq"><span class="sqs">√</span><span class="sqb">1 − cos<sup>2</sup> <i>r</i></span></span>　　<span class="chip">sin <i>i</i> ≤ <span class="sq"><span class="sqs">√</span><span class="sqb"><i>n</i><sup>2</sup> − 1</span></span></span></div></div>
+    <div class="lead">空气中玻璃丝的长度为 <i>l</i>，折射率 <i>n</i> &lt; <span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span>。要使光在侧面全反射并传到另一端，端面 <i>AB</i> 上的入射角应满足什么条件？</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>在端面折射　sin <i>i</i> = <i>n</i> sin <i>r</i><br>侧面入射角　<i>θ</i> = 90° − <i>r</i></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>侧面全反射要求<br>sin <i>θ</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span>，即 cos <i>r</i> ≥ <span class="fr"><span>1</span><span><i>n</i></span></span></div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>sin <i>i</i> = <i>n</i> <span class="sq"><span class="sqs">√</span><span class="sqb">1 − cos<sup>2</sup> <i>r</i></span></span><br><span class="chip">sin <i>i</i> ≤ <span class="sq"><span class="sqs">√</span><span class="sqb"><i>n</i><sup>2</sup> − 1</span></span></span></div></div>
   </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="fiberCalc" data-steps="3"></div></div>
 </section>
 
 <!-- ========== 4.3 光的干涉 ========== -->
@@ -1089,14 +817,14 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   <div class="left">
     <div class="kicker">第 3 节　光的干涉</div>
     <h2 class="title">光的双缝干涉</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>单色光照射两条相距很近的狭缝。两条狭缝成了两个波源，频率、相位和振动方向总是相同的。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>单色光照射两条相距很近的狭缝。两缝受同一波面照射，成为频率、相位和振动方向相同的两个波源。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两列光波在屏上叠加，在一些位置相互加强，在另一些位置相互削弱。</div></div>
     <div class="card key step" data-step="3">屏上出现<span class="chip">明暗相间</span>的条纹。杨氏双缝干涉实验证明了光是一种波。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="young"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="young" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="亮条纹和暗条纹" data-sid="i2" data-tagstep="2">
+<section class="slide" data-title="亮条纹和暗条纹" data-sid="i2">
   <div class="left">
     <div class="kicker">第 3 节　光的干涉</div>
     <h2 class="title">亮条纹和暗条纹</h2>
@@ -1104,59 +832,36 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>路程差等于半波长的奇数倍，两列光波相互削弱，出现<span class="chip">暗条纹</span>。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><i>P</i><sub>0</sub> 点到两条狭缝的距离相等，路程差为 0，是亮条纹。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="young"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="paths" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="条纹间距与波长" data-sid="i3">
   <div class="left">
     <div class="kicker">第 3 节　光的干涉</div>
     <h2 class="title">条纹间距与波长</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>d</i> 远小于 <i>l</i>
-      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> = <i>d</i> sin <i>θ</i></span></div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div><i>x</i> = <i>l</i> tan <i>θ</i> ≈ <i>l</i> sin <i>θ</i>
-      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> = <i>d</i> <span class="fr"><span><i>x</i></span><span><i>l</i></span></span></span></div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div><i>d</i> 远小于 <i>l</i>，两条光线近似平行<br>
+      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> ≈ <i>d</i> sin <i>θ</i></span></div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>小角度下　<i>x</i> = <i>l</i> tan <i>θ</i> ≈ <i>l</i> sin <i>θ</i><br>
+      <span class="eq"><i>r</i><sub>2</sub> − <i>r</i><sub>1</sub> ≈ <i>d</i> <span class="fr"><span><i>x</i></span><span><i>l</i></span></span></span></div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>亮条纹　<i>d</i> <span class="fr"><span><i>x</i></span><span><i>l</i></span></span> = <i>nλ</i>　　<i>x</i> = <i>n</i> <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></div></div>
     <div class="card key step" data-step="4"><span class="eq"><span class="chip">Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></span></span></div>
   </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 620" style="height:620px;margin-top:160px">
-      <path class="wr thick" d="M160 80V236M160 264V376M160 404V560"/>
-      <path class="wr thick" d="M820 60V580"/>
-      <path class="gy dash" d="M160 320H820M160 320L820 120"/>
-      <path class="rw" d="M160 250L820 120"/><path class="bw" d="M160 390L820 120"/>
-      <text class="tP" x="470" y="160" font-size="38" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tM" x="500" y="302" font-size="38" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan font-size="26" dy="9">2</tspan></text>
-      <text class="tx" x="120" y="262" font-size="38" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tx" x="120" y="402" font-size="38" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="26" dy="9">2</tspan></text>
-      <text class="tx" x="862" y="132" font-size="38" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan font-size="26" dy="9">1</tspan></text>
-      <text class="tx" x="862" y="332" font-size="38" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan font-size="26" dy="9">0</tspan></text>
-      <text class="tx" x="136" y="334" font-size="36" font-style="italic" text-anchor="middle">O</text>
-      <path class="gy" d="M60 250V390M48 250H72M48 390H72"/><text class="tx" x="34" y="332" font-size="38" font-style="italic" text-anchor="middle">d</text>
-      <path class="gy" d="M160 600H820M160 588V612M820 588V612"/><text class="tx" x="490" y="590" font-size="38" font-style="italic" text-anchor="middle">l</text>
-      <path class="gy" d="M910 120V320M898 120H922M898 320H922"/><text class="tx" x="936" y="232" font-size="38" font-style="italic" text-anchor="middle">x</text>
-      <g class="step" data-step="1">
-        <path class="gy dash" d="M160 250L197 375"/>
-        <path class="acl thick" d="M160 390L197 375"/>
-        <text class="tA" x="214" y="418" font-size="34" font-style="italic" text-anchor="middle">M</text>
-        <path class="gy" d="M250 320A90 90 0 0 0 246 293"/><text class="tx" x="282" y="314" font-size="34" font-style="italic" text-anchor="middle">θ</text>
-      </g>
-    </svg>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="spacing" data-steps="4"></div></div>
 </section>
 
-<section class="slide" data-title="不同色光的干涉条纹" data-sid="i4" data-tagstep="2">
+<section class="slide" data-title="不同色光的干涉条纹" data-sid="i4">
   <div class="left">
     <div class="kicker">第 3 节　光的干涉</div>
     <h2 class="title">不同色光的干涉条纹</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>条纹之间的距离与光的波长成<span class="chip">正比</span>。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>双缝间距和屏距一定时，条纹间距与波长成<span class="chip">正比</span>。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>用黄光时，条纹之间的距离比用红光时小；用蓝光时更小。</div></div>
     <div class="card key step" data-step="3">根据 Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i> 可以测出光的波长。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fringe"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="fringe" data-steps="3"></div></div>
 </section>
 
-<section class="slide blank" data-title="练习：亮条纹还是暗条纹" data-sid="ex-bright">
-  <div class="left" style="width:1768px">
+<section class="slide" data-title="练习：亮条纹还是暗条纹" data-sid="ex-bright">
+  <div class="left">
     <div class="kicker">第 3 节　练习与应用 3 · 第 100 页</div>
     <h2 class="title">练习：亮条纹还是暗条纹</h2>
     <div class="lead">在双缝干涉实验中，光屏上某点 <i>P</i> 到双缝 <i>S</i><sub>1</sub> 和 <i>S</i><sub>2</sub> 的路程差为 7.5×10<sup>−7</sup> m，如果用频率为 6.0×10<sup>14</sup> Hz 的光照射双缝，试通过计算分析 <i>P</i> 点出现的是亮条纹还是暗条纹。</div>
@@ -1164,6 +869,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>路程差与半波长之比　<span class="fr"><span>7.5×10<sup>−7</sup></span><span>2.5×10<sup>−7</sup></span></span> = 3</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>路程差是半波长的奇数倍，<i>P</i> 点出现<span class="chip">暗条纹</span>。</div></div>
   </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="bright" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="薄膜干涉" data-sid="i5">
@@ -1174,7 +880,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>不同位置的液膜厚度不同，两列反射光的路程差不同，出现亮条纹和暗条纹。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>不同颜色的光，亮条纹的位置不同，相互交错，看上去是<span class="chip">彩色</span>条纹。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="film"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="film" data-steps="3"></div></div>
 </section>
 
 <!-- ========== 4.4 实验：用双缝干涉测量光的波长 ========== -->
@@ -1186,31 +892,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>用刻度尺测出双缝到屏的距离 <i>l</i>，用测量头测出相邻两条亮条纹间的距离 Δ<i>x</i>。</div></div>
     <div class="card key step" data-step="3"><span class="eq"><span class="chip"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i></span></span></div>
   </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 520" style="height:520px;margin-top:210px">
-      <path class="gy dash" d="M40 260H930"/>
-      <circle class="bdy" cx="80" cy="260" r="34"/><path class="gy" d="M62 260h36M80 242v36"/>
-      <ellipse class="bdy" cx="210" cy="260" rx="16" ry="74"/>
-      <rect class="acb" x="300" y="190" width="14" height="140"/>
-      <path class="wr thick" d="M390 180V252M390 268V340"/>
-      <path class="wr thick" d="M470 180V240M470 250V270M470 280V340"/>
-      <path class="wr" d="M470 180H800M470 340H800"/>
-      <rect class="gf" x="800" y="170" width="12" height="180"/>
-      <path class="bdy" d="M850 220H910V300H850Z"/>
-      <text class="tx cj" x="80" y="130" font-size="34" text-anchor="middle">光源</text>
-      <text class="tx cj" x="210" y="420" font-size="34" text-anchor="middle">透镜</text>
-      <text class="tx cj" x="307" y="130" font-size="34" text-anchor="middle">滤光片</text>
-      <text class="tx cj" x="390" y="420" font-size="34" text-anchor="middle">单缝</text>
-      <text class="tx cj" x="470" y="130" font-size="34" text-anchor="middle">双缝</text>
-      <text class="tx cj" x="635" y="270" font-size="34" text-anchor="middle">遮光筒</text>
-      <text class="tx cj" x="790" y="130" font-size="34" text-anchor="middle">毛玻璃屏</text>
-      <text class="tx cj" x="880" y="420" font-size="34" text-anchor="middle">目镜</text>
-      <g class="step" data-step="2">
-        <path class="acl" d="M470 470H806M470 456V484M806 456V484"/>
-        <text class="tA" x="638" y="456" font-size="42" font-style="italic" text-anchor="middle">l</text>
-      </g>
-    </svg>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="apparatus" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="条纹间距的测量" data-sid="m2">
@@ -1218,10 +900,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="kicker">第 4 节　实验：用双缝干涉测量光的波长</div>
     <h2 class="title">条纹间距的测量</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>转动手轮，使分划板的中心刻线与亮条纹的中心对齐，记下手轮上的读数。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>测出 <i>n</i> 条亮条纹间的距离 <i>a</i>，可以减小测量误差。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>测量从第 1 条到第 <i>n</i> 条亮纹的距离 <i>a</i>，再取平均，可以减小测量误差。</div></div>
     <div class="card key step" data-step="3"><span class="eq"><span class="chip">Δ<i>x</i> = <span class="fr"><span><i>a</i></span><span><i>n</i> − 1</span></span></span></span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="meas"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="meas" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="数据分析" data-sid="m3">
@@ -1233,31 +915,31 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>Δ<i>x</i> = <span class="fr"><span><i>a</i></span><span>6 − 1</span></span> = 2.31 mm</div></div>
     <div class="card key step" data-step="3"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i> = <span class="fr"><span>0.3×2.31</span><span>1.2×10<sup>3</sup></span></span> mm<br>　= <span class="chip">5.8×10<sup>−7</sup> m</span></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="meas"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="analysis" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="练习：条纹间距怎样变化" data-sid="ex-dx" data-tagstep="3">
+<section class="slide" data-title="练习：条纹间距怎样变化" data-sid="ex-dx">
   <div class="left">
     <div class="kicker">第 4 节　练习与应用 1 · 第 103 页</div>
     <h2 class="title">练习：条纹间距怎样变化</h2>
-    <p class="lead">双缝之间的距离是 0.2 mm，用绿色滤光片，从目镜中可以看到绿色干涉条纹。</p>
+    <p class="lead">双缝间距为 0.2 mm，用绿色滤光片。每次只改变一个条件，条纹间距怎样变化？</p>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>把毛玻璃屏向远离双缝的方向移动，<i>l</i> 增大，相邻亮条纹中心的距离<span class="chip">增大</span>。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>换成红色滤光片，距离增大了：红光的波长<span class="chip">较长</span>。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>改用间距为 0.3 mm 的双缝，<i>d</i> 增大，距离<span class="chip">减小</span>。</div></div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="fringe2"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="compare" data-steps="3"></div></div>
 </section>
 
 <!-- ========== 4.5 光的衍射 ========== -->
-<section class="slide" data-title="光的衍射" data-sid="d1" data-tagstep="3">
+<section class="slide" data-title="光的衍射" data-sid="d1">
   <div class="left">
     <div class="kicker">第 5 节　光的衍射</div>
     <h2 class="title">光的衍射</h2>
     <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>缝比较宽时，光沿着直线通过狭缝，在屏上产生一条与缝宽相当的亮条纹。</div></div>
-    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>缝调到很窄时，亮条纹的宽度反而<span class="chip">增大</span>，还出现了明暗相间的条纹。</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>缝调到很窄时，亮条纹的宽度反而<span class="chip">增大</span>，亮度降低，两侧还出现了明暗相间的条纹。</div></div>
     <div class="card key step" data-step="3">光绕过缝的边缘，传播到相当宽的地方，这就是光的衍射现象。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="slit"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="slit" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="衍射光栅" data-sid="d2">
@@ -1268,7 +950,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>单缝衍射的条纹比较宽，远离中央的条纹亮度很低。</div></div>
     <div class="card key step" data-step="3">增加狭缝的个数，衍射条纹的宽度变窄，亮度增加。许多等宽的狭缝等距离排列，就是<span class="chip">衍射光栅</span>。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="pat"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="grating" data-steps="3"></div></div>
 </section>
 
 <!-- ========== 4.6 光的偏振　激光 ========== -->
@@ -1280,19 +962,10 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>狭缝与振动方向平行，绳上的横波能穿过；狭缝与振动方向垂直，则不能。</div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>纵波无论狭缝的取向如何，都能穿过。</div></div>
   </div>
-  <div class="right stat" data-acc="self">
-    <svg viewBox="0 0 960 680" style="height:680px;margin-top:140px">
-      <path class="wr" d="M40.0 170.0L44.0 161.2L48.0 152.6L52.0 144.2L56.0 136.3L60.0 128.9L64.0 122.1L68.0 116.1L72.0 110.9L76.0 106.7L80.0 103.4L84.0 101.2L88.0 100.1L92.0 100.1L96.0 101.2L100.0 103.4L104.0 106.7L108.0 110.9L112.0 116.1L116.0 122.1L120.0 128.9L124.0 136.3L128.0 144.2L132.0 152.6L136.0 161.2L140.0 170.0L144.0 178.8L148.0 187.4L152.0 195.8L156.0 203.7L160.0 211.1L164.0 217.9L168.0 223.9L172.0 229.1L176.0 233.3L180.0 236.6L184.0 238.8L188.0 239.9L192.0 239.9L196.0 238.8L200.0 236.6L204.0 233.3L208.0 229.1L212.0 223.9L216.0 217.9L220.0 211.1L224.0 203.7L228.0 195.8L232.0 187.4L236.0 178.8L240.0 170.0L244.0 161.2L248.0 152.6L252.0 144.2L256.0 136.3L260.0 128.9L264.0 122.1L268.0 116.1L272.0 110.9L276.0 106.7L280.0 103.4L284.0 101.2L288.0 100.1L292.0 100.1L296.0 101.2L300.0 103.4L304.0 106.7L308.0 110.9L312.0 116.1L316.0 122.1L320.0 128.9L324.0 136.3L328.0 144.2L332.0 152.6L336.0 161.2L340.0 170.0L344.0 178.8L348.0 187.4L352.0 195.8L356.0 203.7L360.0 211.1L364.0 217.9L368.0 223.9L372.0 229.1L376.0 233.3L380.0 236.6L384.0 238.8L388.0 239.9L392.0 239.9L396.0 238.8L400.0 236.6L404.0 233.3L408.0 229.1L412.0 223.9L416.0 217.9L420.0 211.1L424.0 203.7L428.0 195.8L432.0 187.4L436.0 178.8L440.0 170.0M520.0 170.0L524.0 161.2L528.0 152.6L532.0 144.2L536.0 136.3L540.0 128.9L544.0 122.1L548.0 116.1L552.0 110.9L556.0 106.7L560.0 103.4L564.0 101.2L568.0 100.1L572.0 100.1L576.0 101.2L580.0 103.4L584.0 106.7L588.0 110.9L592.0 116.1L596.0 122.1L600.0 128.9L604.0 136.3L608.0 144.2L612.0 152.6L616.0 161.2L620.0 170.0L624.0 178.8L628.0 187.4L632.0 195.8L636.0 203.7L640.0 211.1L644.0 217.9L648.0 223.9L652.0 229.1L656.0 233.3L660.0 236.6L664.0 238.8L668.0 239.9L672.0 239.9L676.0 238.8L680.0 236.6L684.0 233.3L688.0 229.1L692.0 223.9L696.0 217.9L700.0 211.1L704.0 203.7L708.0 195.8L712.0 187.4L716.0 178.8L720.0 170.0L724.0 161.2L728.0 152.6L732.0 144.2L736.0 136.3L740.0 128.9L744.0 122.1L748.0 116.1L752.0 110.9L756.0 106.7L760.0 103.4L764.0 101.2L768.0 100.1L772.0 100.1L776.0 101.2L780.0 103.4L784.0 106.7L788.0 110.9L792.0 116.1L796.0 122.1L800.0 128.9L804.0 136.3L808.0 144.2L812.0 152.6L816.0 161.2L820.0 170.0L824.0 178.8L828.0 187.4L832.0 195.8L836.0 203.7L840.0 211.1L844.0 217.9L848.0 223.9L852.0 229.1L856.0 233.3L860.0 236.6L864.0 238.8L868.0 239.9L872.0 239.9L876.0 238.8L880.0 236.6L884.0 233.3L888.0 229.1L892.0 223.9L896.0 217.9L900.0 211.1L904.0 203.7L908.0 195.8L912.0 187.4L916.0 178.8L920.0 170.0"/>
-      <path class="bdy" d="M440 40H520V300H440Z"/><path class="acl thick" d="M480 70V270"/>
-      <g class="step" data-step="2">
-        <path class="wr" d="M40.0 510.0L44.0 501.2L48.0 492.6L52.0 484.2L56.0 476.3L60.0 468.9L64.0 462.1L68.0 456.1L72.0 450.9L76.0 446.7L80.0 443.4L84.0 441.2L88.0 440.1L92.0 440.1L96.0 441.2L100.0 443.4L104.0 446.7L108.0 450.9L112.0 456.1L116.0 462.1L120.0 468.9L124.0 476.3L128.0 484.2L132.0 492.6L136.0 501.2L140.0 510.0L144.0 518.8L148.0 527.4L152.0 535.8L156.0 543.7L160.0 551.1L164.0 557.9L168.0 563.9L172.0 569.1L176.0 573.3L180.0 576.6L184.0 578.8L188.0 579.9L192.0 579.9L196.0 578.8L200.0 576.6L204.0 573.3L208.0 569.1L212.0 563.9L216.0 557.9L220.0 551.1L224.0 543.7L228.0 535.8L232.0 527.4L236.0 518.8L240.0 510.0L244.0 501.2L248.0 492.6L252.0 484.2L256.0 476.3L260.0 468.9L264.0 462.1L268.0 456.1L272.0 450.9L276.0 446.7L280.0 443.4L284.0 441.2L288.0 440.1L292.0 440.1L296.0 441.2L300.0 443.4L304.0 446.7L308.0 450.9L312.0 456.1L316.0 462.1L320.0 468.9L324.0 476.3L328.0 484.2L332.0 492.6L336.0 501.2L340.0 510.0L344.0 518.8L348.0 527.4L352.0 535.8L356.0 543.7L360.0 551.1L364.0 557.9L368.0 563.9L372.0 569.1L376.0 573.3L380.0 576.6L384.0 578.8L388.0 579.9L392.0 579.9L396.0 578.8L400.0 576.6L404.0 573.3L408.0 569.1L412.0 563.9L416.0 557.9L420.0 551.1L424.0 543.7L428.0 535.8L432.0 527.4L436.0 518.8L440.0 510.0M520 510H920"/>
-        <path class="bdy" d="M440 380H520V640H440Z"/><path class="acl thick" d="M452 510H508"/>
-      </g>
-    </svg>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="waves" data-steps="3"></div></div>
 </section>
 
-<section class="slide" data-title="光的偏振" data-sid="z2" data-tagstep="3">
+<section class="slide" data-title="光的偏振" data-sid="z2">
   <div class="left">
     <div class="kicker">第 6 节　光的偏振　激光</div>
     <h2 class="title">光的偏振</h2>
@@ -1300,61 +973,42 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>通过偏振片 <i>P</i> 的光只沿透振方向振动，是<span class="chip">偏振光</span>。</div></div>
     <div class="card key step" data-step="3">两个偏振片的透振方向平行，光能透过 <i>Q</i>；垂直，光不能透过 <i>Q</i>。光是一种<span class="chip">横波</span>。</div>
   </div>
-  <div class="right" data-acc="self"><div class="labhost" data-lab="polar"></div></div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="polar" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="偏振现象的应用" data-sid="z3">
   <div class="left">
     <div class="kicker">第 6 节　光的偏振　激光</div>
     <h2 class="title">偏振现象的应用</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>自然光在玻璃、水面等表面反射时，反射光和折射光都是偏振光。</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>自然光斜射到玻璃、水面等表面时，反射光和折射光一般都有一定程度的偏振。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>在照相机镜头前装一片偏振滤光片，让它的透振方向与反射光的偏振方向垂直，可以减弱反射光。</div></div>
-    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>观看立体电影的眼镜，是一对透振方向互相垂直的偏振片。</div></div>
+    <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>用线偏振技术放映立体电影时，左右镜片的透振方向互相垂直，两眼各看到一幅图像。</div></div>
   </div>
-  <div class="right" data-acc="self">
-    <div class="sgrid3">
-      <div class="sec s6 step" data-step="1"><b>1</b><div><span>反射光</span><span class="s2">玻璃、水面的反射光是偏振光</span></div></div>
-      <div class="sec s6 step" data-step="2"><b>2</b><div><span>偏振滤光片</span><span class="s2">减弱水面、玻璃表面的反射光</span></div></div>
-      <div class="sec s6 step" data-step="3"><b>3</b><div><span>立体电影</span><span class="s2">左右眼各看到一幅偏振光图像</span></div></div>
-    </div>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="filter" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="激光" data-sid="l1">
   <div class="left">
     <div class="kicker">第 6 节　光的偏振　激光</div>
     <h2 class="title">激光</h2>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>普通光源发出的光，频率、相位、偏振以及传播方向各不相同。两个独立的普通光源发出的光不会发生干涉。</div></div>
-    <div class="card key step" data-step="2">激光是频率相同、相位差恒定、振动方向一致的光波，具有高度的<span class="chip">相干性</span>。</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>普通光源发出的光，频率、相位、偏振以及传播方向各不相同。两个独立的普通光源不能形成稳定的干涉条纹。</div></div>
+    <div class="card key step" data-step="2">激光的频率相同、相位差恒定、振动方向一致，具有高度的<span class="chip">相干性</span>。调制后的激光可用于光纤通信。</div>
+    <div class="item step" data-step="3"><span class="no"><b>2</b></span><div>激光的平行度好，传播很远后仍能保持一定强度，可用于精确测距。</div></div>
+    <div class="item step" data-step="4"><span class="no"><b>3</b></span><div>激光亮度高，聚焦后可用于切割、焊接和医疗手术。</div></div>
   </div>
-  <div class="right" data-acc="self">
-    <div class="sgrid3" style="margin-top:250px">
-      <div class="sec s6 step" data-step="2"><b>1</b><div><span>相干性高</span><span class="s2">光纤通信</span></div></div>
-      <div class="sec s6 step" data-step="3"><b>2</b><div><span>平行度好</span><span class="s2">精确测距</span></div></div>
-      <div class="sec s6 step" data-step="4"><b>3</b><div><span>亮度高</span><span class="s2">切割、焊接、医用“光刀”</span></div></div>
-    </div>
-  </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="laser" data-steps="4"></div></div>
 </section>
 
-<section class="slide blank" data-title="练习：洛埃镜实验" data-sid="ex-lloyd">
-  <div class="left" style="width:1768px">
+<section class="slide" data-title="练习：洛埃镜实验" data-sid="ex-lloyd">
+  <div class="left">
     <div class="kicker">复习与提高 B 组 4 · 第 115 页</div>
     <h2 class="title">练习：洛埃镜实验</h2>
-    <div class="lead"><div style="display:flex;align-items:flex-start"><div style="flex:1"><i>S</i> 为单色光源。<i>S</i> 发出的光直接照在光屏上，同时还通过平面镜反射在光屏上。光源 <i>S</i> 到平面镜的距离和到光屏的距离分别为 <i>a</i> 和 <i>l</i>，光的波长为 <i>λ</i>。写出相邻两条亮纹（或暗纹）间距离 Δ<i>x</i> 的表达式。</div><svg viewBox="0 0 660 400" style="width:660px;height:400px;flex:none;margin:-30px 0 0 60px" aria-label="洛埃镜实验装置">
-<path class="wr thick" d="M130 250H520"/><path class="gy" d="M150 256l-14 16M210 256l-14 16M270 256l-14 16M330 256l-14 16M390 256l-14 16M450 256l-14 16M510 256l-14 16"/>
-<path class="wr thick" d="M600 50V340"/>
-<path class="gy dash" d="M60 250H130M60 310L300 250"/>
-<path class="wr" d="M60 190L600 110M60 190L300 250L600 175"/><path class="ink" d="M360 146l-21 -7l3 20z"/><path class="ink" d="M196 224l-21 -15l-5 19z"/><path class="ink" d="M462 210l-22 -4l5 19z"/>
-<circle class="ink" cx="60" cy="190" r="8"/><circle class="pring" cx="60" cy="310" r="8"/>
-<text class="tx" x="60" y="164" font-size="36" font-style="italic" text-anchor="middle">S</text>
-<text class="tx" x="60" y="358" font-size="36" text-anchor="middle"><tspan font-style="italic">S</tspan>′</text>
-<path class="gy" d="M24 190V250M14 190H34M14 250H34"/><text class="tx" x="-2" y="232" font-size="34" font-style="italic">a</text>
-<path class="gy" d="M60 386H600M60 374V398M600 374V398"/><text class="tx" x="330" y="378" font-size="36" font-style="italic" text-anchor="middle">l</text>
-</svg></div></div>
-    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>从平面镜反射的光，相当于 <i>S</i> 在平面镜中的虚像 <i>S</i>′ 发出的。<i>S</i> 和 <i>S</i>′ 是两个相干光源。</div></div>
+    <div class="lead">单色光源 <i>S</i> 距平面镜 <i>a</i>，距光屏 <i>l</i>。波长为 <i>λ</i> 的光直接到达光屏，也经平面镜反射到达光屏。小角度近似下，相邻亮纹或相邻暗纹的间距 Δ<i>x</i> 是多少？</div>
+    <div class="item step" data-step="1"><span class="no"><b>1</b></span><div>反射光相当于从虚像 <i>S</i>′ 发出。<i>S</i> 和 <i>S</i>′ 是两个相干光源。</div></div>
     <div class="item step" data-step="2"><span class="no"><b>2</b></span><div>两个光源之间的距离　<i>d</i> = 2<i>a</i></div></div>
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div>Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i> = <span class="chip"><span class="fr"><span><i>l</i></span><span>2<i>a</i></span></span><i>λ</i></span></div></div>
   </div>
+  <div class="right" data-acc="self"><div class="labhost" data-lab="lloyd" data-steps="3"></div></div>
 </section>
 
 <section class="slide" data-title="本章小结" data-sid="sum4">
@@ -1366,12 +1020,12 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="item step" data-step="3"><span class="no"><b>3</b></span><div><span class="chip">横波</span>　偏振现象说明光是横波。</div></div>
   </div>
   <div class="right sumtight" data-acc="self">
-    <div class="sec s6"><b>1</b><div><span>光的折射</span><span class="s2"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></div></div>
-    <div class="sec s6"><b>2</b><div><span>全反射</span><span class="s2">sin <i>C</i> = <span class="fr"><span>1</span><span><i>n</i></span></span></span></div></div>
+    <div class="sec s6"><b>1</b><div><span>光的折射（真空射入介质）</span><span class="s2"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></div></div>
+    <div class="sec s6"><b>2</b><div><span>全反射（介质射向空气）</span><span class="s2">sin <i>C</i> = <span class="fr"><span>1</span><span><i>n</i></span></span></span></div></div>
     <div class="sec s6"><b>3</b><div><span>光的干涉</span><span class="s2">Δ<i>x</i> = <span class="fr"><span><i>l</i></span><span><i>d</i></span></span><i>λ</i></span></div></div>
     <div class="sec s6"><b>4</b><div><span>用双缝干涉测量光的波长</span><span class="s2"><i>λ</i> = <span class="fr"><span><i>d</i></span><span><i>l</i></span></span>Δ<i>x</i></span></div></div>
     <div class="sec s6"><b>5</b><div><span>光的衍射</span><span class="s2">缝越窄，衍射越明显</span></div></div>
-    <div class="sec s6"><b>6</b><div><span>光的偏振　激光</span><span class="s2">光是横波</span></div></div>
+    <div class="sec s6"><b>6</b><div><span>光的偏振　激光</span><span class="s2">光是横波，激光具有高度的相干性</span></div></div>
   </div>
 </section>
 
@@ -3216,195 +2870,11 @@ function f0(v){return v.toFixed(0);}
 Courseware.graphics = Object.assign(Courseware.graphics || {}, {fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx,numTxt,f0});
 })();
 
-(function(){
+// 光学图示按节注册，课件启动时统一挂载。保留共享舞台与图形基元。
+Courseware.light = {};
+Courseware.chapters["sc1.4-light"] = function(api) {
 'use strict';
-var {niceStep,tickTxt,numTxt}=Courseware.graphics;
-function plot(svg,o){
-  var W=960,H=o.h,ml=124,mr=44,mt=40,mb=84,x0=o.x0,x1=o.x1,N=240,pts=[],lo=0,hi=0,i;
-  for(i=0;i<=N;i++){var x=x0+(x1-x0)*i/N,y=o.fn(x);pts.push([x,y]);if(isFinite(y)){hi=Math.max(hi,y);lo=Math.min(lo,y);}}
-  if(hi-lo<1e-9) hi=1;
-  var step=niceStep((hi-lo)/4);hi=hi>1e-9?Math.ceil(hi*1.12/step-1e-9)*step:0;lo=lo<-1e-9?Math.floor(lo*1.12/step+1e-9)*step:0;
-  function X(x){return ml+(x-x0)/(x1-x0)*(W-ml-mr);} function Y(y){return H-mb-(y-lo)/(hi-lo)*(H-mt-mb);}
-  var s='',xs=niceStep((x1-x0)/4),t,v;
-  for(t=Math.ceil(x0/xs-1e-9)*xs;t<=x1+1e-9;t+=xs) s+='<line class="gr" x1="'+X(t)+'" y1="'+mt+'" x2="'+X(t)+'" y2="'+(H-mb)+'"/><text class="tk" x="'+X(t)+'" y="'+(H-mb+36)+'" text-anchor="middle" font-size="28">'+tickTxt(t).replace('-','−')+'</text>';
-  for(v=lo;v<=hi+1e-9;v+=step){if(Math.abs(v)<1e-9&&!lo) continue;s+='<line class="gr" x1="'+ml+'" y1="'+Y(v)+'" x2="'+(W-mr)+'" y2="'+Y(v)+'"/><text class="tk" x="'+(ml-12)+'" y="'+(Y(v)+9)+'" text-anchor="end" font-size="28">'+tickTxt(v).replace('-','−')+'</text>';}
-  s+='<path class="ax" d="M'+ml+' '+Y(0)+' H'+(W-14)+' M'+ml+' '+(H-mb)+' V'+(mt-24)+'"/>';
-  s+='<polygon class="axh" points="'+(W-4)+','+Y(0)+' '+(W-20)+','+(Y(0)-8)+' '+(W-20)+','+(Y(0)+8)+'"/>';
-  s+='<polygon class="axh" points="'+ml+','+(mt-34)+' '+(ml-8)+','+(mt-18)+' '+(ml+8)+','+(mt-18)+'"/>';
-  s+='<text class="al" x="'+(W-mr)+'" y="'+(H-10)+'" text-anchor="end" font-size="32">'+o.xl+'</text>';
-  s+='<text class="al" x="'+(ml+18)+'" y="'+(mt+2)+'" font-size="34">'+o.yl+'</text>';
-  var d='';pts.forEach(function(p){if(isFinite(p[1])) d+=(d?' L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);});
-  s+='<path class="cv acc" d="'+d+'"/>';
-  if(o.cur!==undefined){var yv=o.fn(o.cur),px=X(o.cur),py=Y(yv),right=px>W-300,up=py>mt+60;
-    s+='<line class="gd" x1="'+px+'" y1="'+py+'" x2="'+px+'" y2="'+Y(0)+'"/><line class="gd" x1="'+ml+'" y1="'+py+'" x2="'+px+'" y2="'+py+'"/>';
-    s+='<circle class="pt acc" cx="'+px+'" cy="'+py+'" r="11"/>';
-    s+='<text class="pv" x="'+(right?px-18:px+18)+'" y="'+(up?py-18:py+44)+'" text-anchor="'+(right?'end':'start')+'">'+numTxt(o,yv)+'</text>';}
-  svg.innerHTML=s;
-}
-
-Courseware.graphics.plot=plot;
-})();
-
-Courseware.createLabPanel=function(options){
-'use strict';
-var {$,$$,numTxt,plot}=options.helpers;
-function makeLab(host,key){
-  var c=options.definitions[key];if(!c) throw new Error("Unknown lab: "+key);var x=c.x;
-  var L={key:key,c:c,p:Object.assign({},c.p||{}),x:x?x.def:0,prev:null,tags:false,
-    tab:host.getAttribute('data-tab')||(c.tabs?c.tabs[0][0]:'table'),hidden:{},focus:{},sel:c.graph?{row:c.graph[0]}:null,
-    sweep:false,sweepT:0,st:{},cells:{}};
-  var tabs=c.tabs||(c.rows&&c.graph?[['table','数据表'],['graph','函数图像']]:[]);
-  var h='<div class="lab'+(c.rows?'':' nov')+'"><svg class="circ" viewBox="0 0 960 '+c.h+'"></svg>';
-  if(x) h+='<div class="srow"><div class="rval">'+x.name+(x.sep===undefined?' = ':x.sep)+'<span class="rv"></span>'+(x.unit?' '+x.unit:'')+'</div>'+
-    '<button class="sbtn" data-d="-1">−</button><input type="range" min="'+x.min+'" max="'+x.max+'" step="'+x.step+'"><button class="sbtn" data-d="1">+</button></div>';
-  h+='<div class="crow"><div>'+tabs.map(function(t){return '<button class="tb'+(t[0]===L.tab?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div>'+
-    (c.btns||[]).map(function(b){return '<button class="tg2 bX" data-k="'+b.k+'"'+(b.title?' title="'+b.title+'" aria-label="'+b.title+'"':'')+'>'+b.label+'</button>';}).join('')+
-    (c.tag?'<button class="tg2 bTags">'+c.tag+'</button>':'')+(x&&!c.noSweep?'<button class="tg2 bSweep">'+(x.time?'▶ 播放':'▶ 连续变化')+'</button>':'')+(c.defs?'<button class="tg2 bParam">参数</button>':'')+'</div></div>';
-  if(c.rows){var rows='';
-    c.rows.forEach(function(r){rows+='<tr data-row="'+r.k+'" class="t-'+r.cls+'"><td class="nm">'+r.name+'</td><td>'+(r.rel?'<span class="rel q"'+(r.compareWith?' hidden':'')+'>'+(r.compareWith?'':'?')+'</span>':'')+'</td>'+
-      '<td class="cell"><span class="num"></span>'+(r.unit?'<span class="val-unit" hidden>'+r.unit+'</span>':'')+'<span class="arw"></span></td><td class="hd"><button class="hb" title="隐藏此行">✕</button></td></tr>';});
-    h+='<div class="view"><div class="vtable"><div class="vstat"><div class="vs-l"></div><div class="vs-r"></div></div>'+
-      '<table class="ltable"><colgroup><col><col style="width:'+(c.cw?c.cw[0]:250)+'px"><col style="width:'+(c.cw?c.cw[1]:230)+'px"><col style="width:60px"></colgroup>'+rows+'</table></div>'+
-      (c.graph?'<div class="vgraph" style="display:none"><div class="gtitle"></div><svg class="plot" viewBox="0 0 960 330" style="height:330px"></svg></div>':'')+'</div>';}
-  if(c.defs) h+='<div class="pdrawer">'+c.defs.map(function(d){return '<div class="prow" data-k="'+d[0]+'"><span class="pl">'+d[1]+'</span><button class="pb" data-d="-1">−</button><span class="pv"></span><button class="pb" data-d="1">+</button><span class="pu">'+d[2]+'</span></div>';}).join('')+
-    '<div class="pfoot"><button class="pReset">恢复默认</button><button class="pClose">收起</button></div></div>';
-  host.innerHTML=h+'</div>';
-  L.root=host.firstChild;L.svg=$('svg.circ',L.root);L.range=$('input[type=range]',L.root);L.rv=$('.rv',L.root);
-  L.gsvg=$('.vgraph svg',L.root);L.gtitle=$('.gtitle',L.root);
-  $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),td=$('td.cell',tr);L.cells[k]={td:td,num:$('.num',td),unit:$('.val-unit',td),arw:$('.arw',td)};
-    if(!c.graph||c.graph.indexOf(k)<0) td.classList.add('dis');});
-  if(c.init) c.init(L);
-  if(x){L.range.value=L.x;
-    L.range.addEventListener('input',function(){stopSweep(L);setX(L,parseFloat(L.range.value));});
-    $$('.sbtn',L.root).forEach(function(b){b.addEventListener('click',function(){stopSweep(L);var st=x.step*(x.big||5);setX(L,Math.round((L.x+st*b.getAttribute('data-d'))/x.step)*x.step);});});}
-  $$('.tb',L.root).forEach(function(b){b.addEventListener('click',function(){setTab(L,b.getAttribute('data-tab'));});});
-  $$('.bX',L.root).forEach(function(b){var k=b.getAttribute('data-k'),d=c.btns.filter(function(q){return q.k===k;})[0];
-    b.addEventListener('click',function(){if(d.act){c.act(L,k);return;}L.st[k]=!L.st[k];b.classList.toggle('on',L.st[k]);if(d.on) b.textContent=L.st[k]?d.on:d.label;updateLab(L,'btn');});});
-  var q=$('.bTags',L.root);if(q) q.addEventListener('click',function(){setTags(L,!L.tags);});
-  q=$('.bSweep',L.root);if(q) q.addEventListener('click',function(){if(L.sweep) stopSweep(L); else startSweep(L);});
-  if(c.defs){
-    $('.bParam',L.root).addEventListener('click',function(){var d=$('.pdrawer',L.root);d.classList.toggle('open');$('.bParam',L.root).classList.toggle('on',d.classList.contains('open'));});
-    $('.pClose',L.root).addEventListener('click',function(){$('.pdrawer',L.root).classList.remove('open');$('.bParam',L.root).classList.remove('on');});
-    $('.pReset',L.root).addEventListener('click',function(){L.p=Object.assign({},c.p);L.st.t=0;L.st.run=0;showParams(L);updateLab(L,'param');});
-    $$('.prow',L.root).forEach(function(row){var k=row.getAttribute('data-k'),d=c.defs.filter(function(z){return z[0]===k;})[0];
-      $$('.pb',row).forEach(function(b){b.addEventListener('click',function(){
-        var v=Math.round((L.p[k]+d[5]*b.getAttribute('data-d'))*100)/100;L.p[k]=Math.max(d[3],Math.min(d[4],v));L.st.t=0;L.st.run=0;showParams(L);updateLab(L,'param');});});});
-    showParams(L);}
-  $$('td.cell',L.root).forEach(function(td){td.addEventListener('click',function(){
-    if(td.classList.contains('dis')) return;var k=td.parentNode.getAttribute('data-row');L.sel={row:k};setFocus(L,k,'on');setTab(L,'graph');});});
-  $$('td.nm',L.root).forEach(function(td){td.addEventListener('click',function(){setFocus(L,td.parentNode.getAttribute('data-row'));});});
-  $$('.hb',L.root).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();hideRow(L,b.parentNode.parentNode.getAttribute('data-row'),true);});});
-  L.svg.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.el');if(g&&L.cells[g.getAttribute('data-el')]) focusFromGraphic(L,g.getAttribute('data-el'));});
-  updateLab(L,'init');
-  return L;
-}
-var FCN=5;
-function setFocus(L,key,mode){
-  if(!key) return;
-  var has=Object.prototype.hasOwnProperty.call(L.focus,key);
-  if(mode==='off'||(mode!=='on'&&has)){ if(has) delete L.focus[key]; }
-  else if(!has){var used={},k,c=0;for(k in L.focus) used[L.focus[k]]=1;while(c<FCN&&used[c]) c++;if(c>=FCN) c=Object.keys(L.focus).length%FCN;L.focus[key]=c;}
-  paintFocus(L);
-  if(Object.prototype.hasOwnProperty.call(L.focus,key)){var tr=$('tr[data-row="'+key+'"]',L.root);tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');}
-  renderStat(L);
-}
-function paintFocus(L){
-  function apply(el,k){for(var n=0;n<FCN;n++) el.classList.remove('fc'+n);
-    var on=Object.prototype.hasOwnProperty.call(L.focus,k);el.classList.toggle('focus',on);if(on) el.classList.add('fc'+L.focus[k]);}
-  $$('tr[data-row]',L.root).forEach(function(tr){apply(tr,tr.getAttribute('data-row'));});
-  $$('.el',L.root).forEach(function(g){apply(g,g.getAttribute('data-el'));});
-}
-function focusFromGraphic(L,key){
-  if(options.onGraphicSelect) options.onGraphicSelect(L,key,{hideRow:hideRow,setTab:setTab,setFocus:setFocus});
-  else setFocus(L,key);
-}
-function hideRow(L,key,hide){
-  L.hidden[key]=hide;$('tr[data-row="'+key+'"]',L.root).classList.toggle('hid',hide);
-  if(hide&&Object.prototype.hasOwnProperty.call(L.focus,key)){delete L.focus[key];paintFocus(L);}
-  renderStat(L);
-}
-// A comparison spans two adjacent rows only while both are in view.
-function renderComparisons(L){
-  L.c.rows.forEach(function(row){
-    if(!row.compareWith) return;
-    var label=$('tr[data-row="'+row.k+'"] .rel',L.root);
-    var paired=$('tr[data-row="'+row.compareWith+'"] td:nth-child(2)',L.root);
-    var show=L.tags&&!L.hidden[row.k]&&!L.hidden[row.compareWith];
-    label.parentNode.rowSpan=show?2:1;
-    paired.hidden=show;
-    label.hidden=!show;
-  });
-}
-function renderStat(L){
-  if(!L.c.rows) return;
-  renderComparisons(L);
-  var ks=L.c.rows.map(function(r){return r.k;}).filter(function(k){return L.hidden[k];}),fk=Object.keys(L.focus);
-  var l=$('.vs-l',L.root),r=$('.vs-r',L.root);
-  l.innerHTML=ks.length?'已隐藏 '+ks.length+' 行<button class="all">全部显示</button>':'';
-  r.innerHTML=fk.length?'高亮'+fk.map(function(k){return '<span class="dotc fc'+L.focus[k]+'"></span>';}).join('')+'<button class="clr">清除高亮</button>':'';
-  var all=$('.all',l);if(all) all.addEventListener('click',function(){ks.forEach(function(k){L.hidden[k]=false;$('tr[data-row="'+k+'"]',L.root).classList.remove('hid');});renderStat(L);});
-  var clr=$('.clr',r);if(clr) clr.addEventListener('click',function(){L.focus={};paintFocus(L);renderStat(L);});
-}
-function showParams(L){$$('.prow',L.root).forEach(function(row){var k=row.getAttribute('data-k');$('.pv',row).textContent=String(L.p[k]).replace('-','−');});}
-function setX(L,v){var x=L.c.x;L.x=Math.max(x.min,Math.min(x.max,v));L.range.value=L.x;updateLab(L,'slide');}
-function updateLab(L,mode){
-  var c=L.c,sol=c.calc?c.calc(L):{},ch=false;
-  if(L.rv) L.rv.innerHTML=c.x.fmt?c.x.fmt(L.x):L.x.toFixed(c.x.dec===undefined?1:c.x.dec).replace('-','−');
-  if(c.rows){
-    function diff(k){var a=sol[k],b=L.prev?L.prev[k]:a;return typeof a==='number'&&typeof b==='number'?(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a))?0:a-b):0;}
-    if(mode==='slide'&&L.prev) c.rows.forEach(function(r){if(diff(r.k)) ch=true;});
-    c.rows.forEach(function(r){var cell=L.cells[r.k],v=sol[r.k],d;cell.num.innerHTML=typeof v==='string'?v:numTxt(r,v);
-      if(cell.unit) cell.unit.hidden=typeof v!=='number';
-      if(r.sg) cell.num.className='num'+(typeof v==='number'&&Math.abs(v)>=5e-4?(v>0?' sP':' sM'):'');
-      if(mode!=='slide'){if(mode!=='drag') {cell.arw.textContent='';cell.arw.className='arw';}return;}
-      if(!ch||typeof v!=='number') return;
-      d=diff(r.k);cell.arw.textContent=d?(d>0?'↑':'↓'):'—';cell.arw.className='arw'+(d?'':' zero');});
-    if(L.tags) c.rows.forEach(function(r){if(typeof r.rel==='function'){var q=$('tr[data-row="'+r.k+'"] .rel',L.root);if(q) q.innerHTML=r.rel(L);}});
-  }
-  L.prev=sol;
-  if(c.svg) L.svg.innerHTML=c.svg(L,sol);
-  paintFocus(L);
-  if(L.tab==='graph'&&c.graph) drawGraph(L);
-}
-function drawGraph(L){
-  var c=L.c,row=L.sel.row,x=c.x,r=c.rows.filter(function(z){return z.k===row;})[0];
-  plot(L.gsvg,{h:330,x0:x.min,x1:x.max,cur:L.x,xl:c.xl,yl:c.yl[row],f:r.f,fn:function(X){var o=L.x,v;L.x=X;v=c.calc(L)[row];L.x=o;return v;}});
-  L.gtitle.innerHTML=r.gt||r.name.replace(/ \/ .*$/,'');
-}
-function setTab(L,t){L.tab=t;$$('.tb',L.root).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t);});
-  if(L.c.tabs){if(L.c.resetTagsOnTab) setTags(L,false);updateLab(L,'tab');return;}
-  $('.vtable',L.root).style.display=t==='table'?'':'none';var graph=$('.vgraph',L.root);if(graph) graph.style.display=t==='graph'?'':'none';if(t==='graph'&&L.c.graph) drawGraph(L);}
-function setTags(L,on){L.tags=on;L.root.classList.toggle('tags-on',on);var b=$('.bTags',L.root);if(b) b.classList.toggle('on',on);
-  if(L.c.rows) $$('tr[data-row]',L.root).forEach(function(tr){var k=tr.getAttribute('data-row'),r=L.c.rows.filter(function(z){return z.k===k;})[0],s=$('.rel',tr);
-    if(!s) return;s.className='rel '+(on?r.cls:'q');s.innerHTML=on?(typeof r.rel==='function'?r.rel(L):r.rel):(r.compareWith?'':'?');});
-  if(L.c.rows) renderComparisons(L);
-}
-function startSweep(L){var x=L.c.x;if(x.time&&L.x>=x.max-1e-9) setX(L,x.min);L.sweep=true;L.sweepT=(L.x-x.min)/(x.max-x.min)*4;$('.bSweep',L.root).classList.add('on');$('.bSweep',L.root).textContent=x.time?'■ 暂停':'■ 停止';}
-function stopSweep(L){if(!L.sweep) return;L.sweep=false;$('.bSweep',L.root).classList.remove('on');$('.bSweep',L.root).textContent=L.c.x.time?'▶ 播放':'▶ 连续变化';}
-
-
-
-function activity(L){return {
-  reveal:function(on){setTags(L,on);},
-  stop:function(){stopSweep(L);},
-  tick:function(dt){var x=L.c.x;
-    if(L.sweep){if(x.time){var q=dt*(x.rate||1);if(L.x+q>=x.max){setX(L,x.max);stopSweep(L);}else setX(L,L.x+q);}
-      else{L.sweepT+=dt;var ph=(L.sweepT%8)/8,tri=ph<0.5?ph*2:2-ph*2;setX(L,x.min+(x.max-x.min)*tri);}}
-    if(L.c.tick) L.c.tick(L,dt);
-  }
-};}
-return {mount:makeLab,activity:activity,update:updateLab,setX:setX,setTab:setTab,setTags:setTags,hideRow:hideRow,stop:stopSweep,start:startSweep};
-};
-
-Courseware.chapters["sc1.4-light"]=function(api){
-'use strict';
-var {$,$$,go,indexOf,fmt,f1,f2,sci,niceStep,tickTxt,it,n1,ah,tx,numTxt,f0,plot}=api;
-/* ================= 通用工具 ================= */
-/* ================= 函数图像 ================= */
-
-/* ================= 通用绘图 ================= */
-var PI2=2*Math.PI,RS='<span class="rsi">↺</span> 复位';
-function f3(v){return v.toFixed(3);}
+const {$,$$,go,indexOf,it,n1,ah,tx} = api;
 function su(s,cj){return '<tspan font-size="68%" dy="10"'+(cj?' class="cj"':'')+'>'+s+'</tspan><tspan dy="-10">​</tspan>';}
 function sb(b,s,cj){return it(b)+su(s,cj);}
 function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
@@ -3413,201 +2883,26 @@ function arr(x1,y1,x2,y2,c,lab,o){o=o||{};var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*d
   var hs=Math.min(o.hs||15,l*.5),ux=dx/l,uy=dy/l,A=c==='A';
   return '<path class="'+(A?'acs':'a'+c)+'" style="stroke-width:'+(o.w||6)+'" d="M'+n1(x1)+' '+n1(y1)+'L'+n1(x2-ux*hs*1.3)+' '+n1(y2-uy*hs*1.3)+'"/>'+
     ah(x2-ux*hs,y2-uy*hs,Math.atan2(dy,dx)*180/Math.PI,hs,A?'acf':'f'+c)+(lab?tx((x1+x2)/2+(o.lx||0),(y1+y2)/2+(o.ly||0),lab,A?'tA':'t'+c,o.fs||38):'');}
-function pth(fn,a,b,X,Y,n){var d='',i,u;n=n||120;for(i=0;i<=n;i++){u=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(u))+' '+n1(Y(fn(u)));}return d;}
 function dash(d){return '<path class="gy dash" d="'+d+'"/>';}
 function dot(x,y,r,c){return '<circle class="'+(c||'ink')+'" cx="'+n1(x)+'" cy="'+n1(y)+'" r="'+(r||8)+'"/>';}
 function dim(x1,x2,y,lab,lc,tc){return '<path class="'+(lc||'gy')+'" d="M'+n1(x1)+' '+(y-11)+'v22M'+n1(x2)+' '+(y-11)+'v22M'+n1(x1)+' '+y+'H'+n1(x2)+'"/>'+tx((x1+x2)/2,y-16,lab,tc||'tx',38);}
 /* ================= 光：通用绘图 ================= */
-var D2R=Math.PI/180;
-function th(s){return '<i>θ</i><sub>'+s+'</sub>';}
+const D2R=Math.PI/180, PI2=2*Math.PI;
 /* 光线：c 取 I（墨色）/ A（本页重点色）/ G（灰） */
 function ray(x0,y0,x1,y1,c,o){o=o||{};var k=o.at||.55,cl=c==='A'?'acl':c==='G'?'gy':'wr',hc=c==='A'?'acf':c==='G'?'fZ':'ink';
   return '<g'+(o.op!==undefined?' style="opacity:'+o.op.toFixed(2)+'"':'')+'><path class="'+cl+'" d="M'+n1(x0)+' '+n1(y0)+'L'+n1(x1)+' '+n1(y1)+'"/>'+(o.noh?'':ah(x0+(x1-x0)*k,y0+(y1-y0)*k,Math.atan2(y1-y0,x1-x0)*180/Math.PI,o.hs||14,hc))+'</g>';}
 /* 圆弧：d0、d1 为屏幕方向角（弧度），画劣弧 */
 function arcA(cx,cy,r,d0,d1,cls){var dd=((d1-d0)%PI2+PI2)%PI2;return '<path class="'+(cls||'gy')+'" d="M'+n1(cx+r*Math.cos(d0))+' '+n1(cy+r*Math.sin(d0))+'A'+r+' '+r+' 0 0 '+(dd<Math.PI?1:0)+' '+n1(cx+r*Math.cos(d1))+' '+n1(cy+r*Math.sin(d1))+'"/>';}
-function wedge(cx,cy,r,d0,d1){return '<path class="hit" d="M'+cx+' '+cy+'L'+n1(cx+r*Math.cos(d0))+' '+n1(cy+r*Math.sin(d0))+'L'+n1(cx+r*Math.cos(d1))+' '+n1(cy+r*Math.sin(d1))+'Z"/>';}
 var UP=-Math.PI/2,DN=Math.PI/2;
 /* 波长（nm）对应的颜色 */
 function wl(l){var r=0,g=0,b=0,f;
   if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;
   f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;
   return 'rgb('+[r,g,b].map(function(v){return Math.round(255*Math.pow(Math.max(0,v*f),.8));}).join(',')+')';}
-/* 屏上的光强分布：暗底 + 竖条 */
-function strip(x0,x1,y,h,fn,col,w){var s='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="'+h+'" fill="#0b0d10"/>',x,v;w=w||3;
-  for(x=x0;x<x1;x+=w){v=fn(x+w/2);if(v>.012) s+='<rect x="'+x+'" y="'+y+'" width="'+(w+.6)+'" height="'+h+'" fill="'+(typeof col==='function'?col(x+w/2):col)+'"'+(typeof col==='function'?'':' opacity="'+Math.min(1,v).toFixed(3)+'"')+'/>';}
-  return s;}
 function ruler(x0,pxmm,n,y,step){var s='<path class="gy" d="M'+x0+' '+y+'H'+(x0+n*pxmm)+'"/>',i,d='';
   for(i=0;i<=n;i++) d+='M'+n1(x0+i*pxmm)+' '+y+'v'+(i%step?8:16);
   s+='<path class="gy" d="'+d+'"/>';for(i=0;i<=n;i+=step) s+=tx(x0+i*pxmm,y+48,i,'tg',30);
   return s+tx(x0+n*pxmm+52,y+48,'mm','tg',30);}
-
-var LABS={};
-
-/* ---- 4.1 折射定律 / 折射率 ---- */
-function refrLab(byN){var c={h:500,tag:'揭晓规律',
-  calc:function(L){var n=byN?L.x:L.p.n,a=byN?L.p.t1:L.x,b=Math.asin(Math.sin(a*D2R)/n)/D2R;return {n:n,t1:a,t2:b,k:Math.sin(a*D2R)/Math.sin(b*D2R),v:3/n};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,cx=480,cy=250,R=225,s;
-    s='<rect class="sh" x="20" y="'+cy+'" width="920" height="240"/><path class="gy" d="M20 '+cy+'H940"/>'+dash('M'+cx+' 16V486')+tx(40,60,byN?'真空':'空气','tg cj',34,'start')+tx(40,466,'介质','tg cj',34,'start');
-    s+=ray(cx-R*Math.sin(a),cy-R*Math.cos(a),cx,cy,'I')+ray(cx,cy,cx+R*Math.sin(a),cy-R*Math.cos(a),'G',{op:.55})+ray(cx,cy,cx+R*Math.sin(b),cy+R*Math.cos(b),'A');
-    s+='<g class="el" data-el="t1">'+arcA(cx,cy,74,UP,UP-a)+wedge(cx,cy,100,UP,UP-a)+'</g>'+tx(cx-118*Math.sin(a<.75?a+.3:a/2)-8,cy-118*Math.cos(a<.75?a+.3:a/2)+10,sb('θ','1'),'tx',36);
-    return s+'<g class="el" data-el="t2">'+arcA(cx,cy,74,DN,DN-b,'acl')+wedge(cx,cy,100,DN,DN-b)+'</g>'+tx(cx+124*Math.sin(b<.75?b+.3:b/2)+10,cy+124*Math.cos(b<.75?b+.3:b/2)+14,sb('θ','2'),'tA',36);}};
-  if(byN){c.x={min:1,max:2.5,step:0.01,def:1.33,dec:2,name:'<i>n</i>',unit:'',big:10};c.p={t1:60};c.defs=[['t1',th(1),'°',20,80,10]];c.graph=['t2','v'];c.xl=it('n');
-    c.yl={t2:sb('θ','2')+' / °',v:it('v')+' / (10<tspan font-size="68%" dy="-14">8</tspan><tspan dy="14"> m/s)</tspan>'};
-    c.rows=[{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',rel:'<i>n</i> 越大越小',f:f1},{k:'v',name:'光速 <i>v</i> / (10<sup>8</sup> m/s)',gt:'介质中的光速',cls:'acc',rel:FR('<i>c</i>','<i>n</i>'),f:f2}];}
-  else{c.x={min:5,max:85,step:1,def:45,dec:0,name:th(1),unit:'°',big:5};c.p={n:1.33};c.defs=[['n','<i>n</i>','',1.2,2.4,0.1]];c.graph=['t2'];c.xl=sb('θ','1')+' / °';c.yl={t2:sb('θ','2')+' / °'};
-    c.rows=[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',f:f1},{k:'k',name:'sin '+th(1)+' / sin '+th(2),cls:'acc',rel:'不变',f:f2}];}
-  return c;}
-LABS.refr=refrLab(0);LABS.nidx=refrLab(1);
-
-/* ---- 4.1 测量玻璃的折射率 ---- */
-LABS.slab={h:500,x:{min:10,max:70,step:1,def:45,dec:0,name:th(1),unit:'°',big:5},tag:'揭晓规律',
-  rows:[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'term',f:f1},{k:'k',name:'sin '+th(1)+' / sin '+th(2),cls:'acc',rel:'<i>n</i>',f:f2}],
-  calc:function(L){var b=Math.asin(Math.sin(L.x*D2R)/1.5)/D2R;return {t1:L.x,t2:b,k:1.5};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,ox=400,y1=170,y2=350,px=ox+180*Math.tan(b),sa=Math.sin(a),ca=Math.cos(a),s;
-    function pin(x,y,n,k){return dot(x,y,8)+tx(x+k*34*ca,y-k*34*sa+12,it(n),'tx',36);}
-    s='<rect class="acb" x="150" y="'+y1+'" width="700" height="180"/>'+tx(170,y1-14,it('a'),'tg',34,'start')+tx(170,y2+40,it('a')+'′','tg',34,'start')+dash('M'+ox+' 20V'+(y2+60));
-    s+=ray(ox-175*sa,y1-175*ca,ox,y1,'I',{at:.3})+ray(ox,y1,px,y2,'A')+ray(px,y2,px+150*sa,y2+150*ca,'I',{at:.75})+dash('M'+ox+' '+y1+'L'+n1(ox+310*sa)+' '+n1(y1+310*ca));
-    s+=pin(ox-150*sa,y1-150*ca,'A',-1)+pin(ox-70*sa,y1-70*ca,'B',-1)+pin(px+50*sa,y2+50*ca,'C',1)+pin(px+125*sa,y2+125*ca,'D',1);
-    s+=tx(ox+26,y1-14,it('O'),'tx',36)+tx(px-30,y2+42,it('O')+'′','tx',36);
-    s+='<g class="el" data-el="t1">'+arcA(ox,y1,56,UP,UP-a)+wedge(ox,y1,80,UP,UP-a)+'</g><g class="el" data-el="t2">'+arcA(ox,y1,70,DN,DN-b,'acl')+wedge(ox,y1,90,DN,DN-b)+'</g>';
-    return s;}};
-
-/* ---- 例题：储油桶 ---- */
-LABS.oil={h:500,x:{min:0,max:0.5,step:0.01,def:0,dec:2,name:'油的深度',unit:'<i>d</i>',big:5},cw:[40,200],
-  rows:[{k:'s',name:'看到的点到 <i>B</i> 的距离 / <i>d</i>',cls:'acc',f:f3}],
-  calc:function(L){return {s:L.x/2};},
-  svg:function(L){var H=360*L.x,xl=300,yb=430,ox=xl+H,oy=yb-H,sx=xl+H/2,s;
-    s=(H>0?'<rect class="sh" x="'+xl+'" y="'+n1(oy)+'" width="360" height="'+n1(H)+'"/><path class="gy" d="M'+xl+' '+n1(oy)+'h360"/>':'')+'<path class="wr thick" d="M'+xl+' 70V'+yb+'H660V70"/>';
-    if(H>0) s+=dash('M'+n1(ox)+' '+n1(oy-110)+'V'+yb+'M'+n1(ox)+' '+n1(oy)+'L'+xl+' '+yb)+tx(ox+26,oy-84,it('N'),'tg',34)+(Math.abs(ox-390)>44?tx(ox,yb+44,it('N')+'′','tg',34):'')+tx(ox+30,oy+8,it('O'),'tx',36);
-    s+=(H>0?ray(sx,yb,ox,oy,'A'):'')+ray(ox,oy,740,-10,'I',{at:.6});
-    s+=dot(sx,yb,9,'acf')+tx(xl-4,yb+44,it('B'),'tx',38)+tx(390,yb+44,it('C'),'tx',38)+'<path class="gy" d="M390 '+(yb-10)+'v20"/>'+tx(724,72,it('A'),'tx',38);
-    return s+'<path class="gy" d="M'+xl+' 50H660M'+xl+' 38v24M660 38v24M240 70V'+yb+'M228 70h24M228 '+yb+'h24"/>'+tx(480,40,it('d'),'tx',36)+tx(210,262,it('d'),'tx',36);}};
-
-/* ---- 练习：坦克的观察孔（俯视图） ---- */
-LABS.tank={h:500,tabs:[['g','装玻璃'],['e','不装玻璃']],x:{min:0,max:80,step:0.1,def:20,dec:1,name:th(1),unit:'°',big:50},tag:'画出视野',cw:[40,230],
-  rows:[{k:'t2',name:'孔内光线与法线的夹角 / °',cls:'term',f:f1},{k:'x',name:'到达内侧时偏过的距离 / cm',cls:'term',f:f1},{k:'st',name:'这条光线',cls:'acc'}],
-  calc:function(L){var n=L.tab==='e'?1:1.52,b=Math.asin(Math.sin(L.x*D2R)/n),x=20*Math.tan(b);return {n:n,t2:b/D2R,x:x,st:x<=12.005?'能进入坦克':'被孔壁挡住',m:Math.asin(Math.min(1,n*Math.sin(Math.atan(.6))))};},
-  svg:function(L,q){var k=14,xl=396,xr=564,yt=130,yb=410,a=L.x*D2R,b=q.t2*D2R,ok=q.x<=12.005,ex=xl+q.x*k,m=q.m,s;
-    s='<rect class="gf" x="60" y="'+yt+'" width="'+(xl-60)+'" height="280"/><rect class="gf" x="'+xr+'" y="'+yt+'" width="'+(860-xr)+'" height="280"/>'+(q.n>1?'<rect class="acb" x="'+xl+'" y="'+yt+'" width="168" height="280"/>':'');
-    s+=tx(80,yt-20,'坦克外部','tg cj',32,'start')+tx(80,yb+44,'坦克内部','tg cj',32,'start')+dash('M'+xl+' 10V'+(yb+60));
-    s+='<g class="tgo"><path class="acl dash" d="M'+n1(xl-150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xl+' '+yt+'M'+n1(xr+150*Math.sin(m))+' '+n1(yt-150*Math.cos(m))+'L'+xr+' '+yt+'"/>'+tx(480,70,(2*m/D2R).toFixed(0)+'°','tA',40)+'</g>';
-    s+=ray(xl-115*Math.sin(a),yt-115*Math.cos(a),xl,yt,'I');
-    if(ok) s+=ray(xl,yt,ex,yb,'A')+ray(ex,yb,ex+70*Math.sin(a),yb+70*Math.cos(a),'A',{at:.7});
-    else s+=ray(xl,yt,xr,yt+168/Math.tan(b),'G')+dot(xr,yt+168/Math.tan(b),8,'fZ');
-    s+='<g class="el" data-el="t2">'+arcA(xl,yt,80,DN,DN-b,'acl')+wedge(xl,yt,100,DN,DN-b)+'</g>'+arcA(xl,yt,56,UP,UP-a);
-    return s+'<path class="gy" d="M'+xl+' '+(yb+30)+'H'+xr+'M'+xl+' '+(yb+18)+'v24M'+xr+' '+(yb+18)+'v24M900 '+yt+'V'+yb+'M888 '+yt+'h24M888 '+yb+'h24"/>'+tx(480,yb+72,'12 cm','tg',30)+tx(880,280,'20 cm','tg',30,'end');}};
-
-/* ---- 4.2 全反射与临界角 ---- */
-function fD(v){return isFinite(v)?v.toFixed(1):'—';}
-LABS.tir={h:500,x:{min:0,max:85,step:0.5,def:20,dec:1,name:'入射角',unit:'°',big:10},p:{n:1.5},defs:[['n','<i>n</i>','',1.3,2.4,0.1]],tag:'揭晓规律',cw:[250,200],
-  rows:[{k:'i',name:'入射角 / °',cls:'term',f:f1},{k:'r',name:'折射角 / °',cls:'term',rel:function(L){return L.p.n*Math.sin(L.x*D2R)>=1?'全反射':'大于入射角';},f:fD},{k:'C',name:'临界角 <i>C</i> / °',cls:'acc',rel:'sin <i>C</i> = '+FR('1','<i>n</i>'),f:f1}],
-  calc:function(L){var n=L.p.n,s=n*Math.sin(L.x*D2R);return {i:L.x,r:s<1?Math.asin(s)/D2R:NaN,C:Math.asin(1/n)/D2R};},
-  svg:function(L,q){var n=L.p.n,a=q.i*D2R,cx=480,cy=230,R=210,ca=Math.cos(a),sa=Math.sin(a),T=0,b,cb,rs,rp,s;
-    if(isFinite(q.r)){b=q.r*D2R;cb=Math.cos(b);rs=(n*ca-cb)/(n*ca+cb);rp=(ca-n*cb)/(ca+n*cb);T=1-(rs*rs+rp*rp)/2;}
-    s='<path class="sh" d="M'+(cx-R)+' '+cy+'A'+R+' '+R+' 0 0 0 '+(cx+R)+' '+cy+'Z"/><path class="gy" d="M'+(cx-R)+' '+cy+'A'+R+' '+R+' 0 0 0 '+(cx+R)+' '+cy+'M40 '+cy+'H920"/>'+dash('M'+cx+' 20V'+(cy+R+30));
-    s+=tx(60,cy-24,'空气','tg cj',34,'start')+tx(cx-R+30,cy+50,'玻璃','tg cj',34,'start');
-    s+=ray(cx-270*sa,cy+270*ca,cx,cy,'I',{at:.45})+ray(cx,cy,cx+270*sa,cy+270*ca,'I',{at:.6,op:.12+.88*(1-T)});
-    if(T>0) s+=ray(cx,cy,cx+200*Math.sin(b),cy-200*cb,'A',{op:.12+.88*T})+'<g class="el" data-el="r">'+arcA(cx,cy,64,UP,UP+b,'acl')+wedge(cx,cy,90,UP,UP+b)+'</g>';
-    return s+'<g class="el" data-el="i">'+arcA(cx,cy,64,DN,DN+a)+wedge(cx,cy,90,DN,DN+a)+'</g>';}};
-
-/* ---- 例题：潜水员看岸上 ---- */
-LABS.diver={h:500,x:{min:0,max:89,step:1,def:30,dec:0,name:th(1),unit:'°',big:5},tag:'画出圆锥',cw:[260,200],
-  rows:[{k:'t1',name:'入射角 '+th(1)+' / °',cls:'term',f:f0},{k:'t2',name:'折射角 '+th(2)+' / °',cls:'acc',rel:'不超过 48.8°',f:f1}],
-  calc:function(L){return {t1:L.x,t2:Math.asin(Math.sin(L.x*D2R)/1.33)/D2R};},
-  svg:function(L,q){var a=q.t1*D2R,b=q.t2*D2R,ys=140,ex=480,ey=420,D=ey-ys,px=ex-D*Math.tan(b),w=D*Math.tan(Math.asin(1/1.33)),s;
-    s='<rect class="sh" x="20" y="'+ys+'" width="920" height="'+(490-ys)+'"/><path class="gy" d="M20 '+ys+'H940"/>'+tx(920,ys-24,'空气','tg cj',34,'end')+tx(920,ys+50,'水','tg cj',34,'end');
-    s+='<g class="tgo"><path class="acl dash" d="M'+n1(ex-w)+' '+ys+'L'+ex+' '+ey+'L'+n1(ex+w)+' '+ys+'"/>'+arcA(ex,ey,70,UP-.851,UP+.851,'acl')+tx(ex,ey-86,'2'+it('C'),'tA',36)+'</g>';
-    s+=dash('M'+n1(px)+' '+(ys-110)+'V'+(ys+90))+ray(px-120*Math.sin(a),ys-120*Math.cos(a),px,ys,'I')+ray(px,ys,ex,ey,'A');
-    s+='<g class="el" data-el="t1">'+arcA(px,ys,50,UP,UP-a)+wedge(px,ys,76,UP,UP-a)+'</g><g class="el" data-el="t2">'+arcA(px,ys,56,DN,DN-b,'acl')+wedge(px,ys,80,DN,DN-b)+'</g>';
-    return s+dot(ex,ey,12)+tx(ex,ey+52,'潜水员','tx cj',36);}};
-
-/* ---- 4.2 光导纤维 ---- */
-LABS.fiber={h:420,x:{min:0,max:89,step:1,def:40,dec:0,name:'端面入射角',unit:'°',big:5},p:{n:1.5},defs:[['n','<i>n</i>','',1.1,1.8,0.1]],tag:'揭晓规律',cw:[220,220],
-  rows:[{k:'s',name:'侧面入射角 / °',cls:'term',f:f1},{k:'C',name:'临界角 / °',cls:'term',f:f1},{k:'st',name:'光在侧面',cls:'acc',rel:'不小于临界角'}],
-  calc:function(L){var r=Math.asin(Math.sin(L.x*D2R)/L.p.n)/D2R,C=Math.asin(1/L.p.n)/D2R;return {r:r,s:90-r,C:C,st:90-r>=C-1e-9?'全反射':'有光漏出'};},
-  svg:function(L,q){var a=L.x*D2R,r=q.r*D2R,x0=190,x1=900,yt=150,yb=270,ym=210,ok=q.st==='全反射',s,x=x0,y=ym,dir=-1,t=Math.tan(r),d='M'+x0+' '+ym,nx,k=0;
-    s='<rect class="gf" x="'+x0+'" y="'+(yt-22)+'" width="'+(x1-x0)+'" height="22"/><rect class="gf" x="'+x0+'" y="'+yb+'" width="'+(x1-x0)+'" height="22"/><rect class="acb" x="'+x0+'" y="'+yt+'" width="'+(x1-x0)+'" height="'+(yb-yt)+'"/>'+dash('M40 '+ym+'H'+(x0+150));
-    s+=ray(x0-150*Math.cos(a),ym+150*Math.sin(a),x0,ym,'I')+arcA(x0,ym,70,Math.PI,Math.PI-a);
-    if(t<.02) d+='H'+x1;
-    else while(x<x1&&k++<60){nx=x+(dir<0?y-yt:yb-y)/t;if(nx>=x1){d+='L'+x1+' '+n1(y+dir*(x1-x)*t);break;}
-      x=nx;y=dir<0?yt:yb;d+='L'+n1(x)+' '+y;
-      if(!ok){var sp=L.p.n*Math.cos(r);s+=ray(x,y,x+100*sp,y+dir*100*Math.sqrt(1-sp*sp),'G',{at:.7});break;}
-      dir=-dir;}
-    return s+'<path class="acl" d="'+d+'"/>'+tx(x0+40,yt-36,'外套','tg cj',30,'start')+tx(x1-20,ym+12,'内芯','tg cj',30,'end');}};
-
-/* ---- 4.3 双缝干涉：路程差与亮暗 ---- */
-LABS.young={h:480,x:{min:-3,max:3,step:0.05,def:0,dec:2,name:'路程差',unit:'<i>λ</i>',big:10},tag:'揭晓规律',graph:['I'],cw:[330,190],
-  rows:[{k:'I',name:'光的强弱（最亮为 1）',gt:'光的强弱',cls:'acc',rel:'波长整数倍时最亮',f:f2}],
-  yl:{I:'<tspan class="cj">强弱</tspan>'},xl:'<tspan class="cj">路程差</tspan> / '+it('λ'),
-  calc:function(L){var c=Math.cos(Math.PI*L.x);return {I:c*c};},
-  svg:function(L){var sx=170,xs=760,y0=240,py=y0-L.x*52,s,y,v;
-    s='<path class="wr thick" d="M'+sx+' 60V178M'+sx+' 192V288M'+sx+' 302V420"/><path class="wr thick" d="M'+xs+' 30V450"/>';
-    s+=arr(24,200,104,200,'Z',0,{w:4})+arr(24,280,104,280,'Z',0,{w:4})+tx(64,250,'单色光','tg cj',32);
-    for(y=34;y<446;y+=4){v=Math.cos(Math.PI*(y0-y-2)/52);v*=v;if(v>.02) s+='<rect class="acf" x="'+(xs+14)+'" y="'+y+'" width="70" height="4.6" opacity="'+v.toFixed(3)+'"/>';}
-    s+=dash('M'+sx+' '+y0+'H'+xs)+'<path class="rw" d="M'+sx+' 185L'+xs+' '+n1(py)+'"/><path class="bw" d="M'+sx+' 295L'+xs+' '+n1(py)+'"/>';
-    s+=tx(sx-40,150,sb('S','1'),'tP',38)+tx(sx-40,356,sb('S','2'),'tM',38)+tx(xs+130,y0+13,sb('P','0'),'tx',38);
-    return s+'<g class="el" data-el="I">'+dot(xs,py,11,'acf')+'</g>'+(Math.abs(L.x)>.95?tx(xs+130,py+13,it('P'),'tA',38):'');}};
-
-/* ---- 4.3 / 4.4 条纹间距 ---- */
-function fringeLab(d0,ds,lam0){return {h:420,x:{min:400,max:700,step:5,def:lam0,dec:0,name:'<i>λ</i>',unit:'nm',big:4},p:{d:d0,l:1},defs:[['d','<i>d</i>','mm',ds[0],ds[1],ds[2]],['l','<i>l</i>','m',0.6,1.4,0.2]],tag:'揭晓规律',graph:['dx'],
-  rows:[{k:'dx',name:'条纹间距 Δ<i>x</i> / mm',cls:'acc',rel:FR('<i>l</i>','<i>d</i>')+'<i>λ</i>',f:f2}],
-  yl:{dx:'Δ'+it('x')+' / mm'},xl:it('λ')+' / nm',
-  calc:function(L){return {dx:L.p.l*L.x/(1000*L.p.d)};},
-  svg:function(L,q){var k=40,cx=480,w=q.dx*k;
-    return strip(80,880,50,190,function(x){var c=Math.cos(Math.PI*(x-cx)/w);return c*c;},wl(L.x))+ruler(80,k,20,270,5)+'<g class="el" data-el="dx">'+dim(cx,cx+w,370,'Δ'+it('x'),'acl','tA')+'</g>';}};}
-LABS.fringe=fringeLab(0.36,[0.18,0.36,0.18],630);LABS.fringe2=fringeLab(0.2,[0.2,0.3,0.1],540);
-
-/* ---- 4.3 薄膜干涉 ---- */
-LABS.film={h:480,tabs:[['m','单色光'],['w','白光']],x:{min:400,max:700,step:5,def:590,dec:0,name:'<i>λ</i>',unit:'nm',big:4},
-  svg:function(L){var wt=L.tab==='w',y0=50,y1=430,s,y,t,c;
-    function I(y,l){var v=Math.sin(Math.PI*(y-y0)*9/l);return v*v;}
-    s='<path class="acb" d="M150 '+y0+'L132 '+y1+'H168Z"/>'+tx(150,y1+40,'液膜','tg cj',32)+'<rect x="330" y="'+y0+'" width="520" height="'+(y1-y0)+'" fill="#0b0d10"/>';
-    for(y=y0;y<y1;y+=3){if(wt) s+='<rect x="330" y="'+y+'" width="520" height="3.6" fill="rgb('+[630,540,460].map(function(l){return Math.round(255*I(y+1.5,l));}).join(',')+')"/>';
-      else{t=I(y+1.5,L.x);if(t>.02) s+='<rect x="330" y="'+y+'" width="520" height="3.6" fill="'+wl(L.x)+'" opacity="'+t.toFixed(3)+'"/>';}}
-    return s+arr(240,150,176,150,'Z',0,{w:4})+arr(176,200,240,200,'Z',0,{w:4})+arr(176,230,240,230,'Z',0,{w:4});}};
-
-/* ---- 4.4 测量头读数 ---- */
-LABS.meas={h:420,x:{min:0,max:15,step:0.01,def:0,dec:2,name:'手轮读数',unit:'mm',big:10},noSweep:1,
-  btns:[{k:'1.13',label:'对齐第 1 条',act:1},{k:'12.68',label:'对齐第 6 条',act:1}],
-  act:function(L,k){setX(L,+k);},
-  svg:function(L){var k=52,x0=90,cx=x0+L.x*k,s,i;
-    s=strip(x0,x0+15*k,60,210,function(x){var c=Math.cos(Math.PI*((x-x0)/k-1.13)/2.31);return c*c;},wl(578));
-    for(i=0;i<6;i++) s+=tx(x0+(1.13+2.31*i)*k,46,i+1,'tg',30);
-    return s+'<path d="M'+n1(cx)+' 60V270M'+n1(cx-60)+' 165H'+n1(cx+60)+'" stroke="#fff" stroke-width="2.5" fill="none"/>'+ruler(x0,k,15,300,5);}};
-
-/* ---- 4.5 单缝衍射 ---- */
-function sinc2(u){if(Math.abs(u)<1e-6) return 1;var v=Math.sin(u)/u;return v*v;}
-LABS.slit={h:420,x:{min:0.1,max:1,step:0.01,def:0.8,dec:2,name:'缝宽',unit:'mm',big:5},tag:'揭晓规律',graph:['w'],cw:[240,200],
-  rows:[{k:'w',name:'中央亮条纹宽度 / mm',cls:'acc',rel:'缝越窄越宽',f:f2}],
-  yl:{w:'<tspan class="cj">宽度</tspan> / mm'},xl:'<tspan class="cj">缝宽</tspan> / mm',
-  calc:function(L){return {w:1.3/L.x};},
-  svg:function(L,q){var k=40,cx=480,h=q.w*k/2,I=function(x){return sinc2(Math.PI*(x-cx)/h);};
-    return '<path class="gy" d="M80 200H880"/><path class="acl" d="'+pth(I,80,880,function(x){return x;},function(v){return 200-v*160;},400)+'"/>'+strip(80,880,220,90,function(x){return Math.pow(I(x),.45);},wl(650))+ruler(80,k,20,330,5);}};
-
-/* ---- 4.5 双缝、单缝与光栅的图样 ---- */
-LABS.pat={h:480,tabs:[['d','双缝干涉'],['s','单缝衍射'],['g','光栅']],
-  svg:function(L){var cx=480,t=L.tab,I=function(x){var u=Math.PI*(x-cx),v;
-      if(t==='s') return sinc2(u/90);
-      if(t==='g'){v=Math.sin(u/70);return Math.abs(v)<1e-6?1:Math.pow(Math.sin(8*u/70)/(8*v),2);}
-      v=Math.cos(u/70);return v*v*sinc2(u/520);};
-    return '<path class="gy" d="M80 250H880"/><path class="acl" d="'+pth(I,80,880,function(x){return x;},function(v){return 250-v*200;},800)+'"/>'+strip(80,880,290,130,function(x){return Math.pow(I(x),.5);},wl(650),2);}};
-
-/* ---- 4.6 光通过两个偏振片 ---- */
-LABS.polar={h:460,x:{min:0,max:180,step:5,def:0,dec:0,name:'<i>Q</i> 转过',unit:'°',big:3},tag:'揭晓规律',graph:['I'],cw:[300,190],
-  rows:[{k:'I',name:'透过 <i>Q</i> 的光强',gt:'透过 Q 的光强（最强为 1）',cls:'acc',rel:'平行最强，垂直为 0',f:f2}],
-  yl:{I:'<tspan class="cj">光强</tspan>'},xl:'<tspan class="cj">转过的角度</tspan> / °',
-  calc:function(L){var c=Math.cos(L.x*D2R);return {I:c*c};},
-  svg:function(L,q){var a=L.x*D2R,cy=200,s='',c=Math.cos(a);
-    function vib(cx,dirs,len,op){var o='<circle class="gy dash" cx="'+cx+'" cy="'+cy+'" r="62"/>';dirs.forEach(function(d){var ux=Math.sin(d)*len,uy=-Math.cos(d)*len;if(len>4) o+='<g style="opacity:'+op+'">'+arr(cx,cy,cx+ux,cy+uy,'A',0,{w:5,hs:12})+arr(cx,cy,cx-ux,cy-uy,'A',0,{w:5,hs:12})+'</g>';});return o;}
-    function disc(cx,d,n){var o='<circle class="gf" cx="'+cx+'" cy="'+cy+'" r="84"/>',k,hl,ux=Math.sin(d),uy=-Math.cos(d);
-      for(k=-3;k<=3;k++){hl=Math.sqrt(84*84-k*k*400)-8;o+='<path class="gy" d="M'+n1(cx+k*20*uy-ux*hl)+' '+n1(cy-k*20*ux-uy*hl)+'L'+n1(cx+k*20*uy+ux*hl)+' '+n1(cy-k*20*ux+uy*hl)+'"/>';}
-      return o+tx(cx,cy+138,it(n),'tx',38);}
-    s+=vib(90,[0,Math.PI/4,Math.PI/2,3*Math.PI/4],50,1)+tx(90,cy+138,'自然光','tg cj',32)+arr(162,cy,196,cy,'Z',0,{w:4})+disc(290,0,'P')+arr(384,cy,418,cy,'Z',0,{w:4});
-    s+=vib(490,[0],50,1)+arr(562,cy,596,cy,'Z',0,{w:4})+disc(690,a,'Q')+arr(784,cy,818,cy,'Z',0,{w:4});
-    return s+'<g class="el" data-el="I">'+vib(880,[a],50*Math.abs(c),1)+'</g><rect class="gy" x="820" y="'+(cy+158)+'" width="120" height="40" rx="6"/><rect class="acf" x="820" y="'+(cy+158)+'" width="120" height="40" rx="6" opacity="'+q.I.toFixed(3)+'"/>';}};
-
-/* ================= 实验区（右侧）通用框架 ================= */
-/* ================= 静态小部件 ================= */
 var MAPS={c4:[['r1','光的折射'],['t1','全反射'],['i1','光的干涉'],['m1','实验：用双缝干涉测量光的波长'],['d1','光的衍射'],['z1','光的偏振　激光']]};
 function buildStatic(root){
   $$('.secMap',root).forEach(function(m){(MAPS[m.getAttribute('data-map')]||[]).forEach(function(a,i){
@@ -3615,31 +2910,1355 @@ function buildStatic(root){
     m.addEventListener('click',function(e){var b=e.target.closest('.sec');if(!b) return;var i=indexOf(b.getAttribute('data-sid'));if(i>=0) go(i,0);});});
 }
 
+function gradient(id, stops, vertical = false) {
+  return `<defs><linearGradient id="${id}" x2="${vertical ? 0 : 1}" y2="${vertical ? 1 : 0}">` +
+    stops.map(([offset,color,opacity=1]) =>
+      `<stop offset="${offset}" stop-color="${color}" stop-opacity="${opacity}"/>`
+    ).join('') + '</linearGradient></defs>';
+}
 
-var panels=Courseware.createLabPanel({definitions:LABS,helpers:Object.assign({},api,{plot:plot}),
-  // Existing chapter behavior: clicking a drawing exposes its data row in the table.
-  onGraphicSelect:function(L,key,tools){var force=false;
-    if(L.hidden[key]){tools.hideRow(L,key,false);force=true;}
-    if(L.tab!=='table'){tools.setTab(L,'table');force=true;}
-    tools.setFocus(L,key,force?'on':undefined);
+let serial = 0;
+const helpers = {tx,it,sb,n1,ah,arr,dot,dash,dim,ray,arcA,wl,ruler,D2R,UP,DN,FR,gradient,
+  uid:()=> 'optics-' + (++serial)};
+const scenes = Object.assign({}, ...Object.values(Courseware.light).map(build => build(helpers)));
+
+// 每页至多一个调整量。切换讲解步骤时才采用该步的示范值，手动探索随时生效。
+function mountScene(host) {
+  // 编辑器恢复旧草稿时，复制页可能仍使用旧实验名。
+  let key = host.dataset.lab;
+  if (!host.dataset.steps) {
+    if (key === 'oil' && host.hasAttribute('data-x')) key = 'oilCalc';
+    if (key === 'tir' && !host.hasAttribute('data-hide')) key = 'critical';
+    if (key === 'fringe2') key = 'compare';
+    if (key === 'pat') key = 'grating';
   }
-});
-function updateLab(L,mode){return panels.update(L,mode);}
-function setX(L,v){return panels.setX(L,v);}
-function setTab(L,t){return panels.setTab(L,t);}
-function setTags(L,on){return panels.setTags(L,on);}
-function stopSweep(L){return panels.stop(L);}
-function startSweep(L){return panels.start(L);}
-return {mount:function(sl){var region=$('.right',sl);if(!region) return [];
-  if(region.getAttribute('data-acc')) sl.setAttribute('data-acc',region.getAttribute('data-acc'));
-  buildStatic(region);
-  return $$('.labhost',region).map(function(host){var L=panels.mount(host,host.getAttribute('data-lab'));
-    (host.getAttribute('data-hide')||'').split(',').forEach(function(k){if(k) panels.hideRow(L,k,true);});
-    if(host.hasAttribute('data-x')){L.x=+host.getAttribute('data-x');L.range.value=L.x;panels.update(L,'init');}
-    return panels.activity(L);
+  const scene = scenes[key];
+  const {range, choices, label} = scene;
+  const state = {step:0, x:range?.value, choice:choices?.[0][0]};
+  let control = '';
+  if (range) {
+    control = `<label class="opt-control">
+      <span>${range.label}</span>
+      <input type="range" min="${range.min}" max="${range.max}" step="${range.step}">
+      <output></output></label>`;
+  } else if (choices) {
+    control = '<div class="opt-options" role="group">' + choices.map(([value, text]) =>
+      `<button type="button" data-choice="${value}">${text}</button>`).join('') + '</div>';
+  }
+  host.innerHTML = `<div class="lab">
+    <svg class="optic" viewBox="0 0 960 680" role="img"></svg>
+    <div class="opt-note"></div>${control}</div>`;
+  const svg = $('svg',host), note = $('.opt-note',host);
+  const slider = $('input',host), output = $('output',host);
+  const buttons = $$('button',host);
+  svg.setAttribute('aria-label', label);
+  if (choices) $('.opt-options',host).setAttribute('aria-label',label);
+  if (slider) slider.setAttribute('aria-label',$('.opt-control span',host).textContent);
+  function render() {
+    if (slider) {
+      slider.value = state.x;
+      output.innerHTML = range.format(state.x);
+      slider.setAttribute('aria-valuetext',output.textContent);
+      slider.style.setProperty('--position',100*(state.x-range.min)/(range.max-range.min)+'%');
+    }
+    for (const button of buttons)
+      button.setAttribute('aria-pressed',button.dataset.choice === state.choice);
+    const frame = scene.draw(state);
+    svg.innerHTML = frame.svg;
+    note.innerHTML = frame.note || '';
+  }
+  if (slider) {
+    slider.addEventListener('input',() => {state.x = slider.valueAsNumber; render();});
+    // 拖动结束后将方向键交还翻页笔，Tab 聚焦时仍可用键盘微调。
+    slider.addEventListener('pointerup',() => slider.blur());
+  }
+  for (const button of buttons) button.addEventListener('click',() => {
+    state.choice = button.dataset.choice;
+    render();
   });
+  function show(step) {
+    state.step = step;
+    if (scene.preset) Object.assign(state,scene.preset(step));
+    render();
+  }
+  show(0);
+  return {onStep({step,editing}) {
+    const last = Number(host.dataset.steps || 3);
+    const next = editing ? last : Math.min(step,last);
+    if (state.step !== next) show(next);
+  }};
+}
+return {mount(slide) {
+  const region = $('.right',slide);
+  if (!region) return [];
+  buildStatic(region);
+  return $$('.labhost',region).map(mountScene);
 }};
+};
 
+// 4.1 折射。所有角均从法线量起，画面坐标的 y 轴向下。
+Courseware.light.refraction = function(h) {
+  'use strict';
+  const {tx,it,sb,n1,dot,dash,dim,ray,arcA,D2R,UP,DN,FR,gradient} = h;
+  const {sin,cos,asin,tan} = Math;
+  const materials = {
+    water:   {name:'水',     n:1.33, color:'#239bcb'},
+    glass:   {name:'玻璃',   n:1.50, color:'#1ba7a7'},
+    diamond: {name:'金刚石', n:2.42, color:'#8c84dc'}
+  };
+  const incidence = {label:'入射角', min:5, max:85, step:1, value:45, format:x=>x+'°'};
+
+  function angles(x,y,r,a,b) {
+    return arcA(x,y,r,UP,UP-a,'wr') + arcA(x,y,r,DN,DN-b,'acl');
+  }
+
+  // 用同一半圆刻度比较不同入射角，或固定入射角比较介质。
+  function interfaceView({step,x,choice}, compare) {
+    const {name,n,color} = materials[compare ? choice : 'water'];
+    const theta = compare ? 60 : x;
+    const a = theta*D2R, b = asin(sin(a)/n);
+    const ix = 480-277*sin(a), iy = 340-277*cos(a);
+    const rx = 480+277*sin(b), ry = 340+277*cos(b);
+    const measure = compare || step >= 2;
+    const medium = h.uid();
+    let svg = gradient(medium, [[0,color,.23],[.23,color,.13],[1,color,.04]],true) +
+      `<path fill="url(#${medium})" d="M24 340H936V650H24Z"/>
+       <path d="M24 340H936" stroke="${color}" stroke-width="3"/>` +
+      tx(50,72,compare?'真空':'空气','tg cj',36,'start') +
+      tx(50,403,name,'tx cj',36,'start');
+    if (compare && step >= 1) svg += tx(50,458,it('n')+' = '+n.toFixed(2),'tA',38,'start');
+    if (measure) {
+      let ticks = '';
+      for (let d = -85; d<=85; d+=5) {
+        if (!d) continue;
+        const u = d*D2R, r = d%15===0 ? 241 : 250;
+        for (const side of [-1,1]) {
+          ticks += 'M'+n1(480+r*sin(u))+' '+n1(340+side*r*cos(u))
+                 + 'L'+n1(480+258*sin(u))+' '+n1(340+side*258*cos(u));
+        }
+      }
+      svg += `<path class="gy" opacity=".45" d="${ticks}"/>` +
+        dash('M480 62V628') + tx(480,50,'法线','tg cj',31) + angles(480,340,98,a,b);
+    }
+    svg += ray(ix,iy,480,340,'I',{at:.34}) +
+      tx(ix-26,iy+8,measure?sb('θ','1')+' = '+theta+'°':'入射光线',
+         'tx'+(measure?'':' cj'),36,'end');
+    if (!compare && step >= 1) {
+      svg += ray(480,340,960-ix,iy,'G',{at:.66}) +
+        tx(986-ix,iy+8,'反射光线','tg cj',34,'start');
+    }
+    if (step >= 1 || compare) {
+      svg += ray(480,340,rx,ry,'A',{at:.66}) +
+        tx(rx+26,ry+10,measure?sb('θ','2')+' = '+(b/D2R).toFixed(1)+'°':'折射光线',
+           'tA'+(measure?'':' cj'),36,'start');
+    }
+    svg += dot(480,340,6);
+    let note = '';
+    if (step >= 3) {
+      note = compare ? '<i>v</i> = '+(3/n).toFixed(2)+' × 10<sup>8</sup> m/s' :
+        FR('sin <i>θ</i><sub>1</sub>','sin <i>θ</i><sub>2</sub>')+' = '+(sin(a)/sin(b)).toFixed(2);
+    }
+    return {svg,note};
+  }
+
+  // 平行玻璃砖俯视图。先由两组大头针确定两个交点，再连接玻璃内的光路。
+  function slab({step,x}) {
+    const a = x*D2R, b = asin(sin(a)/materials.glass.n);
+    const ox = 380, top = 224, base = 454, px = ox+(base-top)*tan(b);
+    function pin(cx,cy,t,label,side) {
+      const x = cx+t*sin(a), y = cy+t*cos(a);
+      return `<g transform="translate(${n1(x)} ${n1(y)})">
+        <ellipse cx="6" cy="6" rx="14" ry="12" fill="#1c283e" opacity=".22"/>
+        <circle r="13" fill="var(--inc)" stroke="var(--paper)" stroke-width="3"/>
+        <circle cx="-3" cy="-4" r="4" fill="white" opacity=".78"/></g>` +
+        tx(x+side*(41+15*sin(a)),y-side*7*sin(a)+12,it(label),'tx',36);
+    }
+    const pane = h.uid();
+    let svg = gradient(pane,[[0,'#29b2bd',.24],[.26,'#29b2bd',.08],[.75,'#29b2bd',.14],[1,'#29b2bd',.3]]) +
+      `<rect x="110" y="224" width="740" height="230" fill="url(#${pane})" stroke="#3899aa" stroke-width="3"/>
+       <path d="M110 224l14 14h712l14-14M110 454l14-14h712l14 14M124 238v202M836 238v202"
+         stroke="#3899aa" stroke-opacity=".55" stroke-width="2" fill="none"/>
+       <path d="M678 238l-92 202h40l92-202ZM732 238l-92 202h14l92-202Z" fill="#fff" opacity=".19"/>` +
+      tx(78,236,it('a'),'tg',38) + tx(78,465,it('a')+'′','tg',38) +
+      tx(757,354,'玻璃砖','tg cj',34);
+    if (step >= 1) {
+      svg += ray(ox-190*sin(a),top-190*cos(a),ox,top,'I',{at:.21,hs:11}) +
+        tx(ox+30,top-20,it('O'),'tx',36);
+    }
+    if (step >= 2) {
+      svg += ray(px,base,px+190*sin(a),base+190*cos(a),'I',{at:.79,hs:11}) +
+        tx(px-35,base+44,it('O')+'′','tx',36) + pin(px,base,108,'C',1) + pin(px,base,190,'D',1);
+    }
+    svg += pin(ox,top,-190,'A',-1)+pin(ox,top,-108,'B',-1);
+    if (step >= 3) {
+      svg += dash('M380 28V430') + ray(ox,top,px,base,'A',{at:.72}) + angles(ox,top,67,a,b) +
+        `<path class="gy" opacity=".7" d="M${n1(ox-49*tan(a/2))} 175H474l45-45h42"/>
+         <path class="acl" opacity=".75" d="M${n1(ox+90*tan(b/2))} 314H339l-22 28h-22"/>` +
+        tx(576,141,sb('θ','1')+' = '+x+'°','tx',36,'start') +
+        tx(280,354,sb('θ','2')+' = '+(b/D2R).toFixed(1)+'°','tA',36,'end');
+    }
+    return {svg,note:step>=3?'<i>n</i> = '+(sin(a)/sin(b)).toFixed(2):''};
+  }
+
+  // 圆桶纵剖面的直径、高都取 440，C、N′ 分别在直径的四分之一和二分之一处。
+  function fraction(x,y,den) {
+    return tx(x,y-6,it('d'),'tx',33) + `<path class="gy" d="M${x-19} ${y}h38"/>` +
+      tx(x,y+32,den,'tx',33);
+  }
+
+  function barrel({step,choice}, calc) {
+    const full = calc || choice==='half';
+    const reverse = calc || step>=2;
+    const normal = full && reverse;
+    const metal = h.uid(), oil = h.uid();
+    let svg = gradient(metal,[[0,'#55708b'],[.14,'#becad6'],[.4,'#e2eaf0'],[.85,'#9aafc3'],[1,'#476178']]) +
+      `<path d="M201 138A231 32 0 0 1 663 138V584Q663 590 657 590H207Q201 590 201 584Z"
+             fill="url(#${metal})" stroke="#557086" stroke-width="2"/>
+       <path d="M212 138A220 25 0 0 1 652 138V578H212Z" fill="var(--paper)" opacity=".86"/>
+       <path d="M212 138A220 25 0 0 1 652 138M212 138V578H652V138" stroke="#557086" stroke-width="3" fill="none"/>` +
+      dim(212,652,76,it('d')) +
+      '<path class="gy" d="M148 138V578M136 138h24M136 578h24"/>' +
+      tx(112,371,it('d'),'tx',38) + tx(186,629,it('B'),'tx',38) +
+      dot(737,53,7) + tx(697,58,it('A'),'tx',38) +
+      `<g transform="translate(781 48) rotate(-25)">
+         <path fill="#fff" stroke="var(--ink)" stroke-width="3" d="M-37 0Q0-39 37 0Q0 39-37 0Z"/>
+         <circle r="15" fill="#5488ab"/><circle r="9" fill="#162736"/><circle cx="-4" cy="-4" r="3" fill="white"/>
+       </g>`;
+    if (!full) return {svg:svg+ray(212,578,737,53,'I')+dot(212,578,8)};
+    svg += gradient(oil,[[0,'#e5a624',.22],[1,'#e5a624',.44]],true) +
+      `<path d="M212 358V578H652V358Z" fill="url(#${oil})"/>
+       <path d="M212 358A220 24 0 0 1 652 358Z" fill="#efbd49" opacity=".5"/>
+       <path d="M212 358H652" stroke="#be8823" stroke-width="3"/>
+       <path class="gy" d="M703 358V578M691 358h24M691 578h24M212 615v20M322 615v20M212 625H243M291 625H322"/>` +
+      fraction(750,468,2) + fraction(267,625,4) + dash('M212 578L432 358') +
+      tx(347,629,it('C'),'tA',38) + tx(399,335,it('O'),'tx',38);
+    if (normal) {
+      svg += dash('M432 192V578') + tx(432,175,it('N'),'tx',38) +
+        tx(432,629,it('N')+'′','tx',38) +
+        arcA(432,358,78,UP,UP+Math.PI/4,'wr') +
+        arcA(432,358,96,DN,DN+Math.atan(.5),'acl');
+      if (calc && step>=1) svg += tx(490,244,'45°','tx',36);
+      if (calc && step>=2) {
+        svg += `<path d="M432 358V578H322Z" fill="var(--acc-bg)"/>
+          <path class="acl" d="M432 358V578H322M432 555H409V578M420 413H444M420 523H444M377 566V590"/>`;
+      }
+    }
+    svg += reverse ? ray(737,53,432,358,'I') + ray(432,358,322,578,'A',{at:.71})
+                   : ray(322,578,432,358,'A') + ray(432,358,737,53,'I');
+    return {svg:svg + dot(212,578,6) + dot(322,578,8,'acf') + dot(432,358,6)};
+  }
+
+  // 俯视。孔内极限光路是矩形对角线，外侧方向由折射定律确定。
+  function tank({step}) {
+    const b = Math.atan(12/20), a = asin(1.52*sin(b));
+    const wall = h.uid(), glass = h.uid();
+    let svg = gradient(wall,[[0,'#6b8499',.35],[.5,'#8c9fb0',.14],[1,'#6b8499',.38]],true) +
+      gradient(glass,[[0,'#1ba7a7',.30],[.65,'#1ba7a7',.07],[1,'#1ba7a7',.28]]) +
+      `<path d="M64 236H390V536H64M840 236H570V536H840" fill="url(#${wall})"
+              stroke="var(--ink2)" stroke-width="3"/>
+       <path d="M64 250H376V522H64M840 250H584V522H840" class="gy" opacity=".46"/>
+       <path d="M390 236H570V536H390Z" fill="url(#${glass})" stroke="#359aa7" stroke-width="3"/>
+       <path d="M890 236V536M878 236h24M878 536h24" class="gy"/>` +
+      tx(770,396,'20 cm','tx',36) +
+      tx(153,168,'坦克外部','tg cj',34) + tx(153,615,'坦克内部','tg cj',34) +
+      dim(390,570,639,'12 cm');
+    if (step===0) svg += tx(480,369,'玻璃','tx cj',36)+tx(480,427,it('n')+' = 1.52','tx',36);
+    if (step>=1) {
+      svg += dash('M390 36V236') + ray(390,236,570,536,'A',{at:.62}) +
+        arcA(390,236,98,DN,DN-b,'acl') +
+        '<path class="acl" d="M422 359H332l-22 22h-32"/>' + tx(261,392,sb('θ','2')+' ≈ '+(b/D2R).toFixed(1)+'°','tA',36,'end');
+    }
+    if (step>=2) {
+      svg += ray(390-304*sin(a),236-304*cos(a),390,236,'I') +
+        ray(570,536,570+164*sin(a),536+164*cos(a),'I') +
+        arcA(390,236,74,UP,UP-a,'wr') + tx(301,73,(a/D2R).toFixed(1)+'°','tx',36) +
+        tx(339,146,sb('θ','1'),'tx',36);
+    }
+    if (step>=3) {
+      svg += dash('M570 36V236') + ray(570+304*sin(a),236-304*cos(a),570,236,'G') +
+        ray(570,236,390,536,'A',{at:.62}) + ray(390,536,390-164*sin(a),536+164*cos(a),'G') +
+        arcA(570,236,74,UP,UP+a,'gy') + tx(659,73,(a/D2R).toFixed(1)+'°','tg',36);
+    }
+    return {svg,note:step>=3?'2<i>θ</i><sub>1</sub> ≈ '+Math.round(2*a/D2R)+'°':''};
+  }
+
+  return {
+    refr: {label:'空气与水交界处的反射和折射', range:incidence, draw:s=>interfaceView(s,false)},
+    nidx: {label:'光从真空射入不同介质', choices:Object.entries(materials).map(([k,m])=>[k,m.name]),
+      draw:s=>interfaceView(s,true)},
+    slab: {label:'插针法测量玻璃的折射率', range:{...incidence,min:10,max:70}, draw:slab},
+    oil: {label:'沿同一方向观察空桶与半桶油', choices:[['empty','空桶'],['half','半桶油']],
+      preset:step=>({choice:step?'half':'empty'}), draw:s=>barrel(s,false)},
+    oilCalc: {label:'由储油桶剖面确定入射角和折射角', draw:s=>barrel(s,true)},
+    tank: {label:'从俯视图确定观察孔的极限光路', draw:tank}
+  };
+};
+
+Courseware.light.reflection = function(h) {
+  'use strict';
+  const {tx, it, sb, n1, dash, dim, ray, arcA, D2R, UP, DN} = h;
+  const {sin, cos, tan, asin, sqrt} = Math;
+  const degrees = (a, precision = 1) => Number((a / D2R).toFixed(precision)) + '°';
+  const angleRange = (label, value) => ({
+    label, min: 0, max: 85, step: 0.1, value, format: x => x.toFixed(1) + '°'
+  });
+
+  const glassGradient = (id,stops,horizontal) => h.gradient(id,stops,!horizontal);
+  function glass(id) {
+    return glassGradient(id, [[0,'#4db8d3',.28],[.14,'#89dcef',.16],[.55,'#66cfe3',.10],[1,'#279abd',.32]]);
+  }
+
+  // 非偏振光从介质射向空气，返回垂直、平行两个分量的平均反射率。
+  function reflectance(n, incident, refracted) {
+    const ci = cos(incident), cr = cos(refracted);
+    const rs = (n*ci - cr) / (n*ci + cr);
+    const rp = (ci - n*cr) / (ci + n*cr);
+    return (rs*rs + rp*rp)/2;
+  }
+
+  // 半圆玻璃砖，滑杆的临界刻度对应精确的反正弦值。
+  const index = 1.5, C = asin(1 / index);
+  const criticalTick = Number((C / D2R).toFixed(1));
+  function semicircle(critical) {
+    return {
+      label: critical ? '玻璃射向空气时的临界角' : '沿半圆形玻璃砖的半径入射，观察反射光与折射光',
+      range: angleRange('入射角', 24),
+      preset: step => ({x: (critical ? [36, criticalTick, criticalTick, 55] : [24, 24, 40, criticalTick])[step]}),
+      draw({step, x}) {
+        const a = x === criticalTick ? C : x * D2R;
+        const sx = sin(a), cy = cos(a);
+        const id = h.uid();
+        const media = !critical && step >= 1;
+        let svg = glass(id) + `
+          <path d="M197 276a283 283 0 0 0 566 0v12a283 283 0 0 1-566 0Z" fill="#378da7" opacity=".38"/>
+          <path d="M197 276a283 283 0 0 0 566 0Z" fill="url(#${id})" stroke="#4796ad" stroke-width="3"/>
+          <path d="M206 284a274 274 0 0 0 548 0" stroke="#fff" opacity=".5" fill="none" stroke-width="4"/>
+          <path class="gy" d="M44 276H916"/>`;
+        for (let k = -85; k <= 85; k += 5) {
+          svg += `<path transform="rotate(${k} 480 276)" class="gy" opacity=".48" d="M480 555v-${k % 15 ? 9 : 18}"/>`;
+        }
+        svg += dash('M480 34V584') + tx(458, 56, '法线', 'tg cj', 30, 'end') +
+          tx(44, 84, '空气', 'tx cj', 36, 'start') + tx(44, 550, '玻璃', 'tx cj', 36, 'start') +
+          tx(44, media ? 642 : 598, it('n') + ' = 1.50', 'tg', 34, 'start');
+        if (media) svg += tx(44, 134, '光疏介质', 'tg cj', 34, 'start') + tx(44, 598, '光密介质', 'tg cj', 34, 'start');
+        // 调节线条亮度时保留可辨认的最小对比度。
+        let R = 1;
+        if (a < C) {
+          const b = asin(index * sx), cb = cos(b);
+          R = reflectance(index,a,b);
+          svg += ray(480,276,480 + 244*sin(b),276 - 244*cb,'A',{op:1 - R, at:.87});
+          svg += angle(b, false);
+        } else if (a === C) {
+          // 切线虚线只表示折射方向的极限，临界时没有透射能流。
+          svg += '<path class="acl dash thick" d="M480 276H808"/>' + angle(DN, false);
+        } else {
+          svg += tx(722,158,'没有折射光','tg cj',34);
+        }
+        svg += ray(480 - 315*sx,276 + 315*cy,480,276,'I',{at:.32}) +
+          ray(480,276,480 + 328*sx,276 + 328*cy,'A',{at:.78, op:.16 + .84*sqrt(R)}) +
+          `<g transform="rotate(${a/D2R} 480 276)">
+            <rect x="462" y="589" rx="6" width="36" height="61" fill="#405469"/>
+            <rect x="470" y="590" width="6" height="58" fill="#bad3e3" opacity=".47"/>
+            <path d="M462 601h36M462 639h36" stroke="#142f45" stroke-width="5"/>
+          </g>` + angle(a, true);
+        function angle(v, incident) {
+          const dir = incident ? 1 : -1;
+          const from = incident ? DN : UP;
+          const inside = v > 42 * D2R;
+          const dx = (inside ? 173*sin(v/2) : 137*sin(v)+26) * dir;
+          const dy = (inside ? 173*cos(v/2) : 137*cos(v)) * dir;
+          return arcA(480,276,81,from,from+v,incident ? 'gy' : 'acl') +
+            tx(480-dx,288+dy,degrees(v),incident ? 'tx' : 'tA',36,inside ? 'middle' : incident ? 'end' : 'start');
+        }
+        const note = critical && step >= 1 ? '临界角 <i>C</i> ≈ ' + degrees(C) :
+          a === C ? '紫色虚线表示折射光的极限方向' : '';
+        return {svg, note};
+      }
+    };
+  }
+
+  // 水面圆形视窗作透视投影，入射、折射和顶角在过眼睛的竖直截面中量取。
+  function underwater() {
+    const sea = h.uid(), sky = h.uid();
+    return glassGradient(sky, [[0,'#71bce2',.4],[1,'#f8e9bf',.45]]) +
+      glassGradient(sea, [[0,'#71dacd',.34],[.35,'#49b5ca',.41],[1,'#116799',.77]]) + `
+      <rect x="20" y="20" width="920" height="235" rx="18" fill="url(#${sky})"/>
+      <circle cx="786" cy="102" r="56" fill="#ffefb5"/>
+      <path fill="#81b3be" opacity=".55" d="M565 220L673 187L719 192L816 131L877 156L940 122V220Z"/>
+      <path fill="#397e8b" opacity=".7" d="M675 220L779 184L816 194L879 163L940 186V220Z"/>
+      <path fill="#2d686b" d="M20 114L52 149L85 138L118 161L184 152L209 179L224 181L248 220H20Z"/>
+      <path fill="#436076" d="M20 164L65 182L92 179L135 201L204 177L224 181L248 220H20Z"/>
+      <path d="M415 90q13-9 27 2q9-15 25-11M510 122q12-6 20 1q7-10 17-8"
+        stroke="#41697d" stroke-width="4" fill="none"/>
+      <path d="M20 220H940V642Q940 660 922 660H38Q20 660 20 642Z" fill="url(#${sea})"/>
+      <path d="M20 220H940" stroke="#287c99" stroke-width="4"/>
+      <path stroke="#fff" opacity=".5" stroke-width="3" fill="none" d="M35 240h68m5 14h30m687-12h77m-16 18h42M65 280h44"/>
+      <g fill="none" stroke="#c6f4f5" stroke-width="3" opacity=".8">
+        <circle cx="426" cy="535" r="6"/><circle cx="399" cy="508" r="10"/>
+        <circle cx="364" cy="477" r="7"/><circle cx="370" cy="437" r="13"/>
+        <circle cx="746" cy="454" r="11"/><circle cx="769" cy="424" r="6"/>
+      </g>`;
+  }
+  function diver({step}) {
+    const limit = asin(1/1.33), radius = 299*tan(limit);
+    const a = 44*D2R, b = asin(sin(a)/1.33);
+    const p = 480-299*tan(b), lamp = p-137*tan(a);
+    let svg = underwater() + `
+      <g transform="translate(${lamp} 83)">
+        <path fill="#edf4e7" d="M-12 12L-20 79H20L12 12Z"/>
+        <path fill="#cd5945" d="M-14 30H14L16 48H-16Z"/>
+        <path fill="#263e52" d="M-18-10L0-27L18-10ZM-19 11H19V17H-19Z"/>
+        <rect x="-11" y="-9" width="22" height="20" fill="#ffe594" stroke="#263e52" stroke-width="3"/>
+        <path d="M0-6V6" stroke="#fff" stroke-width="6"/>
+      </g>`;
+    if (step >= 1) {
+      const cone = h.uid();
+      svg += glassGradient(cone, [[0,'#8058c6',.28],[.45,'#f5eeff',.38],[.71,'#ad94e5',.12],[1,'#8058c6',.43]], true) + `
+        <path d="M${480-radius} 220L480 519L${480+radius} 220Z" fill="url(#${cone})"/>
+        <ellipse cx="480" cy="220" rx="${radius}" ry="46" stroke="var(--acc)" stroke-width="3" fill="var(--acc-bg)"/>
+        <path class="acl" d="M${480-radius} 220L480 519L${480+radius} 220"/>
+        <path class="acl dash" d="M40 220H${480-radius}M${480+radius} 220H920"/>`;
+      if (step === 1) {
+        svg += dash('M'+p+' 67V353') + arcA(p,220,62,UP,UP-a) + arcA(p,220,64,DN,DN-b,'acl') +
+          tx(p-40,127,sb('θ',1),'tx',32) + tx(p+33,342,sb('θ',2),'tA',32);
+      } else if (step === 2) {
+        svg += dash('M480 220V519') + arcA(480,519,109,UP,UP+limit,'acl') + tx(546,381,it('C'),'tA',42);
+      } else {
+        svg += arcA(480,519,116,UP-limit,UP+limit,'acl') + tx(480,375,it('α'),'tA',48);
+      }
+    }
+    if (step < 2) {
+      svg += ray(lamp,83,p,220,'I',{at:.33}) + ray(p,220,480,519,'A',{at:.62});
+    }
+    svg += `
+      <g stroke-linejoin="round" fill="none" stroke-width="24">
+        <path d="M588 553L658 581L726 549" stroke="#2b5165"/>
+        <path d="M578 567L639 613L721 608" stroke="#18384b"/>
+      </g>
+      <path d="M701 547L730 535L795 484L814 516L744 556L710 567Z M701 597L742 596L816 612L813 641L734 621H701Z" fill="#edaa2f"/>
+      <path d="M724 551L791 507M721 608L803 624" stroke="#c5811e" stroke-width="6"/>
+      <g transform="translate(480 519) rotate(-56)">
+        <path fill="#18384b" d="M7 16Q45 21 62 73L64 122H-3L-10 55Z"/>
+        <rect x="47" y="29" width="34" height="103" rx="14" fill="#8daec2" stroke="#18384b" stroke-width="5"/>
+        <path d="M56 43V110" stroke="#d2e9f3" stroke-width="5"/>
+        <path d="M44 82H83" stroke="#18384b" stroke-width="12"/>
+        <path d="M-51 15L-41-6" stroke="#e3aa84" stroke-width="16" stroke-linecap="round"/>
+        <path d="M-7 53Q-61 102-49 18" fill="none" stroke="#2b5165" stroke-width="21" stroke-linecap="round"/>
+        <ellipse cx="11" cy="8" rx="29" ry="31" fill="#18384b"/>
+        <path d="M-4 1Q-28 7-12 21Q2 32 12 10" fill="#f7bc85"/>
+        <path d="M4 2L38 8" stroke="#ffbc39" stroke-width="7"/>
+        <rect x="-19" y="-11" width="33" height="19" rx="6" fill="#c2f4f8" stroke="#f8ae27" stroke-width="5"/>
+        <circle r="4" fill="#142b44"/>
+        <path d="M-7 25Q-16 58 27 49Q72 40 59 25" fill="none" stroke="#132c3f" stroke-width="6"/>
+        <circle cx="-9" cy="22" r="10" fill="#647c86" stroke="#153340" stroke-width="5"/>
+      </g>`;
+    const note = ['', '', '<i>C</i> ≈ 48.8°', '顶角 <i>α</i> = 2<i>C</i> ≈ 97.6°'][step];
+    return {svg, note};
+  }
+
+  function prism({step}) {
+    const id = h.uid();
+    let svg = glass(id) + `
+      <g stroke="#4e96b4" stroke-width="3" stroke-linejoin="round">
+        <path d="M138 135l45-30L536 458l-45 30Z M632 80l45-30L927 300l-45 30Z" fill="#72c7e6" fill-opacity=".38"/>
+        <path d="M632 580l45-30L927 300l-45 30Z" fill="#3696bd" fill-opacity=".47"/>
+        <path d="M138 135V488H491Z M632 80V580L882 330Z" fill="url(#${id})"/>
+        <path d="M183 105V458H536M677 50V222M677 264V550" fill="none" stroke-dasharray="8 7" opacity=".45"/>
+      </g>
+      <path d="M172 135l323 323M666 80l220 220" stroke="white" stroke-width="4" opacity=".56"/>
+      <path class="gy" d="M138 459h29v29 M862 310l-20 20 20 20"/>`;
+    svg += ray(28,302,138,302,'I') + ray(522,201,632,201,'I');
+    if (step >= 1) {
+      svg += ray(138,302,305,302,'I',{noh:true}) + ray(632,201,753,201,'I',{noh:true}) +
+        '<path class="gy" d="M138 281h21v21 M632 180h21v21"/>';
+    }
+    if (step >= 2) {
+      svg += dash('M194 413L373 234M650 304L821 133M650 356L821 527') +
+        ray(305,302,305,598,'A',{at:.78}) + ray(753,201,753,459,'A') + ray(753,459,557,459,'A',{at:.77}) +
+        arcA(305,302,53,Math.PI,3*Math.PI/4,'acl') + tx(216,351,'45°','tA',34) +
+        arcA(753,201,50,Math.PI,3*Math.PI/4,'acl') + tx(668,249,'45°','tA',34) +
+        arcA(753,459,53,UP,5*Math.PI/4,'acl') + tx(715,379,'45°','tA',34) +
+        tx(269,651,'方向改变 90°','tx cj',36) + tx(722,651,'方向改变 180°','tx cj',36);
+    }
+    const note = step >= 2 ? '入射角 45° &gt; 临界角 41.8°（<i>n</i> = 1.50）' : '';
+    return {svg, note};
+  }
+
+  // 传像束的两端保持光纤相对位置不变。
+  function bundle() {
+    let svg = '<path d="M186 524C390 392 523 611 774 485" fill="none" stroke="#38687f" stroke-width="118"/>';
+    for (let y = -48; y <= 48; y += 8) {
+      svg += `<path d="M186 524C390 392 523 611 774 485" transform="translate(0 ${y})"
+        stroke="#b8edf6" stroke-width="5" fill="none" opacity="${.2+.65*(1-Math.abs(y+23)/75)}"/>`;
+    }
+    for (const [x,y] of [[186,524],[774,485]]) {
+      svg += `<g transform="translate(${x} ${y})">
+        <circle r="87" fill="#16384b" stroke="#88c2d3" stroke-width="8"/>`;
+      for (let i = -5; i <= 5; ++i) {
+        for (let j = -5; j <= 5; ++j) {
+          if (i*i+j*j > 29) continue;
+          const lit = (j >= -4 && j <= -1 && Math.abs(i) <= 4+j) || (Math.abs(i) <= 1 && j >= 0 && j <= 4);
+          svg += `<circle cx="${14*i}" cy="${14*j}" r="6.3" fill="${lit ? '#ffcf5c' : '#46798f'}"/>`;
+        }
+      }
+      svg += '</g>';
+    }
+    return svg + tx(480,641,'传像束','tx cj',36);
+  }
+  function fiber({step}) {
+    const outer = h.uid(), core = h.uid();
+    let svg = glassGradient(outer, [[0,'#2b829f',.53],[.18,'#86d4e0',.23],[.5,'#73baca',.1],[1,'#165e87',.56]]) +
+      glassGradient(core, [[0,'#9f89df',.42],[.3,'#beb2e6',.12],[.67,'#6743ad',.1],[1,'#816cbc',.4]]) + `
+      <g transform="translate(0 ${step < 3 ? 118 : 0})">
+        <ellipse cx="828" cy="226" rx="33" ry="98" fill="#7abedc" fill-opacity=".16" stroke="#4e98ad" stroke-width="3"/>
+        <path d="M132 128H828A33 98 0 0 1 828 324H132Z" fill="url(#${outer})" stroke="#4e98ad" stroke-width="3"/>
+        <path d="M132 174H828A18 52 0 0 1 828 278H132Z" fill="url(#${core})" stroke="var(--acc)" stroke-width="3"/>
+        <ellipse cx="132" cy="226" rx="33" ry="98" fill="#85c2d5" fill-opacity=".53" stroke="#4e98ad" stroke-width="3"/>
+        <ellipse cx="132" cy="226" rx="18" ry="52" fill="#a199df" stroke="var(--acc)" stroke-width="3"/>
+        <path d="M160 150H822" opacity=".65" stroke="white" stroke-width="6" stroke-linecap="round"/>`;
+    if (step >= 1) {
+      svg += tx(332,76,'外套','tx cj',36) + tx(604,76,'内芯','tx cj',36) +
+        '<path class="gy" d="M332 91V154M604 91V200"/>' +
+        '<g fill="var(--ink2)"><circle cx="332" cy="154" r="5"/><circle cx="604" cy="200" r="5"/></g>';
+    }
+    if (step >= 2) {
+      // 三次全反射。内芯 n = 1.50、外套 n = 1.35，端面方向由折射定律确定。
+      const i = asin(1.5*sin(Math.atan(52/116)));
+      svg += ray(38,226+94*tan(i),132,226,'I') + ray(132,226,248,174,'A') +
+        ray(248,174,480,278,'A') + ray(480,278,712,174,'A',{at:.31}) +
+        ray(712,174,828,226,'A') + ray(828,226,922,226-94*tan(i),'A');
+    }
+    svg += '</g>';
+    if (step >= 3) svg += bundle();
+    return {svg};
+  }
+
+  // 本题的侧面外部是空气，不能沿用上一页的外套。示例取 n < √2。
+  const silkIndex = 1.30, sideC = asin(1/silkIndex);
+  const endLimit = asin(sqrt(silkIndex*silkIndex-1));
+  const endTick = Number((endLimit / D2R).toFixed(1));
+  function fiberCalc({step,x}) {
+    const i = x === endTick ? endLimit : x*D2R, r = asin(sin(i)/silkIndex);
+    const theta = DN-r, slope = tan(r), first = 224+120/slope;
+    const id = h.uid();
+    let svg = glass(id) + `
+      <rect x="224" y="224" width="600" height="240" fill="url(#${id})" stroke="#4e96b4" stroke-width="3"/>
+      <path d="M234 234H814M234 454H814" stroke="white" stroke-width="5" opacity=".5"/>` +
+      dim(224,824,83,it('l')) + tx(81,177,'空气','tg cj',34) +
+      tx(206,204,it('A'),'tx',38) + tx(248,509,it('B'),'tx',38) +
+      tx(512,615,'玻璃丝（以 '+it('n')+' = 1.30 为例）','tx cj',35) +
+      dash('M31 344H367') + ray(224-180*cos(i),344+180*sin(i),224,344,'I',{at:.22}) +
+      arcA(224,344,71,Math.PI,Math.PI-i) +
+      tx(224-107*cos(i/2),354+107*sin(i/2),it('i'),'tx',37);
+    let note = '';
+    if (step >= 1) {
+      svg += dash('M'+first+' 118V396') +
+        ray(224,344,first,224,'A',{noh:true}) + arcA(224,344,50,0,-r,'acl') +
+        `<path class="acl" d="M${224+63*cos(r/2)} ${344-63*sin(r/2)}L306 365"/>` +
+        tx(316,394,it('r'),'tA',35) + arcA(first,224,50,DN,DN+theta,'acl') +
+        tx(first-86*sin(theta/2),235+86*cos(theta/2),it('θ'),'tA',35);
+      note = '<i>r</i> = '+degrees(r)+'　　 <i>θ</i> = '+degrees(theta);
+    }
+    if (step >= 2) {
+      const guided = i <= endLimit;
+      // 未达全反射条件时仍有一部分光反射回玻璃丝。
+      const b = guided ? DN : asin(silkIndex*sin(theta));
+      const R = guided ? 1 : reflectance(silkIndex,theta,b);
+      let px = first, py = 224, dir = 1, power = 1;
+      while (px < 824) {
+        if (!guided) {
+          const length = Math.min(150,(924-px)/sin(b));
+          svg += ray(px,py,px+length*sin(b),py-dir*length*cos(b),'A',{op:sqrt(power*(1-R))});
+        }
+        power *= R;
+        const nx = Math.min(824,px+240/slope);
+        const ny = py+dir*(nx-px)*slope;
+        svg += ray(px,py,nx,ny,'A',{noh:nx-px<65,op:sqrt(power)});
+        px = nx; py = ny; dir *= -1;
+      }
+      svg += ray(px,py,px+108*cos(i),py+dir*108*sin(i),'A',{op:sqrt(power)});
+      // 相邻刻度的 θ 与 C 在一位小数下可能相同，避免显示相同数值却标出不等号。
+      const precision = degrees(theta) === degrees(sideC) ? 2 : 1;
+      note = (x === endTick ? '<i>θ</i> = <i>C</i> ≈ '+degrees(sideC) :
+        '<i>θ</i> ≈ '+degrees(theta,precision)+(guided?' &gt; ':' &lt; ')+'<i>C</i> ≈ '+degrees(sideC,precision))
+        + (guided?'　全反射':'　有光射出侧面');
+    }
+    return {svg, note};
+  }
+
+  return {
+    tir: semicircle(false),
+    critical: semicircle(true),
+    diver: {label:'潜水员眼中的倒立圆锥及其顶角', draw:diver},
+    prism: {label:'等腰直角棱镜改变光的传播方向', draw:prism},
+    fiber: {label:'光纤内芯、外套与传像束的结构', draw:fiber},
+    fiberCalc: {
+      label:'玻璃丝端面折射和侧面全反射',
+      range:{...angleRange('端面入射角 <i>i</i>',40), min:20, max:80},
+      preset:step=>({x: step === 3 ? endTick : 40}),
+      draw:fiberCalc
+    }
+  };
+};
+
+// 人教版 §4.3，第 95–100 页。双缝的俯视图中，屏的纵向为观察位置。
+Courseware.light.interference = function(h) {
+  'use strict';
+  const {tx,it,sb,ah,dot,dash,dim,ray,arcA,wl} = h;
+
+  // 渐变按各图实例生成，同一课件可以同时显示多页缩略图或复制页。
+  function gradient(id, colors, vertical = false) {
+    return h.gradient(id,colors.map((color,i)=>[i/(colors.length-1),color]),vertical);
+  }
+
+  function slits(x, center, d, top, bottom) {
+    const id = h.uid(), a = center-d/2, b = center+d/2;
+    let svg = gradient(id,['#384454','#83919e','#b7c4cf','#526073','#374050']);
+    for (const [y,end] of [[top,a-10],[a+10,b-10],[b+10,bottom]]) {
+      svg += `<rect x="${x-10}" y="${y}" width="20" height="${end-y}" rx="2" fill="url(#${id})"/>`;
+    }
+    return svg + tx(x-45,a+11,sb('S',1),'tx',37) + tx(x-45,b+11,sb('S',2),'tx',37);
+  }
+
+  // 两个同相点源。由 |r₂−r₁| = mλ 反求屏上位置，使滑杆、光路和条纹亮暗一致。
+  function twoSources(l,d,lambda) {
+    return {
+      offset(m) {
+        const delta = m*lambda;
+        return delta/2*Math.sqrt(1+4*l*l/(d*d-delta*delta));
+      },
+      intensity(y) {
+        const delta = Math.hypot(l,y+d/2)-Math.hypot(l,y-d/2);
+        return Math.cos(Math.PI*delta/lambda)**2;
+      }
+    };
+  }
+
+  // 用平滑的光带直接显示屏上强度，避免叠加函数图像。
+  function screen(x,y,w,height,intensity,color,vertical = true) {
+    const id = h.uid(), samples = 160;
+    const stops = Array.from({length:samples+1},(_,i) => {
+      const pos = i/samples;
+      const I = intensity((pos-.5)*(vertical ? height : w));
+      return `<stop offset="${pos}" stop-color="${color}" stop-opacity="${I.toFixed(3)}"/>`;
+    });
+    return `<defs><linearGradient id="${id}" x2="${vertical ? 0 : 1}" y2="${vertical ? 1 : 0}">${stops.join('')}</linearGradient></defs>
+      <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${height+6}" rx="6" fill="#10151c" stroke="#687580" stroke-width="2"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${height}" rx="4" fill="url(#${id})"/>`;
+  }
+
+  function young({step}) {
+    const sx = 194, px = 734, cy = 340, d = 216, lambda = 30;
+    const waves = twoSources(px-sx,d,lambda);
+    const clip = h.uid();
+    let svg = `<defs><clipPath id="${clip}"><rect x="${sx}" y="74" width="${px-sx}" height="532"/></clipPath></defs>
+      <path fill="var(--inc-bg)" d="M24 160H${sx}V520H24Z"/>
+      <path fill="var(--inc-bg)" opacity=".55" d="M${sx} 232L${px} 74V606Z M${sx} 448L${px} 74V606Z"/>`;
+    for (let i=1; i<=5; i++) {
+      const x = sx-i*lambda;
+      const wave = i <= 2 ? `M${x} 160V207 M${x} 257V423 M${x} 473V520` : `M${x} 160v360`;
+      svg += `<path d="${wave}" stroke="var(--inc)" opacity=".42" stroke-width="3"/>`;
+    }
+    svg += tx(101,129,'单色光','tx cj',34) + tx(sx,653,'双缝','tx cj',34)
+      + tx(px+45,653,'光屏','tx cj',34) + slits(sx,cy,d,74,606);
+    for (const y of [cy-d/2,cy+d/2]) {
+      svg += `<path d="M26 ${y}H116" stroke="var(--inc)" stroke-width="4"/>` + ah(108,y,0,13,'fP');
+      if (step >= 1) {
+        let fronts = '';
+        for (let r=lambda; r<690; r+=lambda) fronts += `M${sx} ${y-r}a${r} ${r} 0 0 1 0 ${2*r}`;
+        svg += `<path d="${fronts}" stroke="var(--inc)" opacity=".55" stroke-width="2.8" fill="none" clip-path="url(#${clip})"/>`;
+      }
+      svg += dot(sx,y,8,'fP');
+    }
+    svg += screen(px,74,90,532,step >= 2 ? waves.intensity : () => 0,'#ff3928');
+    if (step >= 2) {
+      for (const [m,label] of [[0,'加强'],[1.5,'减弱']]) {
+        const y = cy-waves.offset(m);
+        svg += `<path class="gy" d="M834 ${y}h25"/>` + tx(869,y+11,label,'tx cj',32,'start');
+      }
+    }
+    return {svg};
+  }
+
+  function observation({step,x}, exercise = false) {
+    const sx = 142, px = 722, cy = exercise ? 271 : 340;
+    const d = 196, waves = twoSources(px-sx,d,25.5);
+    const m = exercise ? 1.5 : x;
+    const y = cy-waves.offset(m), top = 56, height = 2*(cy-top);
+    const visible = !exercise || step >= 3;
+    const color = exercise ? wl(500) : '#ff3928';
+    let svg = slits(sx,cy,d,top,cy+height/2) + screen(px,top,102,height,visible ? waves.intensity : () => 0,color);
+    svg += dash(`M${sx} ${cy}H${px}`);
+    svg += ray(sx,cy-d/2,px,y,'I',{noh:true}) + ray(sx,cy+d/2,px,y,'A',{noh:true});
+    const t = .29, labelX = sx+t*(px-sx);
+    svg += tx(labelX,(1-t)*(cy-d/2)+t*y-23,sb('r',1),'tx',38)
+      + tx(labelX,(1-t)*(cy+d/2)+t*y+52,sb('r',2),'tA',38);
+    // 标记设在屏边，避免覆盖待观察的亮纹或暗纹。
+    // 半波长处两点只相距约 39 个绘图单位，标签分别放到标记的外侧。
+    const gap = m===.5 ? 13 : 0;
+    if (m !== 0) svg += tx(887,cy+11+gap,sb('P',0),'tg',37);
+    svg += dot(px,y,9,'acf') + ah(845,y,180,13,'acf') + tx(887,y+11-gap,m===0 ? sb('P',0) : it('P'),'tA',40);
+    if (exercise) {
+      svg += dim(191,701,576,sb('r',2)+' − '+sb('r',1)+' = 750 nm','acl','tA');
+      if (step >= 2) {
+        for (let i=0; i<3; i++) {
+          const start = 191+170*i;
+          if (i) svg += `<path class="acl" d="M${start} 576v11"/>`;
+          svg += tx(start+85,628,'250 nm','tx',34);
+        }
+      }
+      return {svg,note:step >= 1 ? '<i>λ</i> = 500 nm' : ''};
+    }
+    const result = Number.isInteger(m) ? '相互加强，出现亮条纹' : '相互削弱，出现暗条纹';
+    return {svg,note:step ? result : ''};
+  }
+
+  function spacing({step}) {
+    const sx = 166, px = 754, cy = 342, d = 148, y = 142;
+    const a = cy-d/2, b = cy+d/2, l = px-sx;
+    const theta = Math.atan2(cy-y,l);
+    const r1 = Math.hypot(l,a-y), r2 = Math.hypot(l,b-y);
+    const mx = px-l*r1/r2, my = y+(b-y)*r1/r2; // 以 P₁ 为圆心、r₁ 为半径截取 M。
+    const intensity = dist => Math.cos(Math.PI*dist/100)**2;
+    let svg = slits(sx,cy,d,68,550) + screen(px,68,54,548,step >= 3 ? intensity : () => 0,'#ff3928');
+    svg += dash(`M${sx} ${cy}H${px}M${sx} ${cy}L${px} ${y}`)
+      + ray(sx,a,px,y,'I',{noh:true}) + ray(sx,b,px,y,'I',{noh:true});
+    svg += tx(448,184,sb('r',1),'tx',38) + tx(540,291,sb('r',2),'tx',38)
+      + tx(843,y+11,sb('P',1),'tx',36) + tx(843,cy+11,sb('P',0),'tx',36)
+      + tx(sx-42,cy+11,it('O'),'tx',36);
+    svg += `<path class="gy" d="M64 ${a}V${b}M53 ${a}h22M53 ${b}h22"/>`
+      + tx(36,cy+12,it('d'),'tx',38) + dim(sx,px,641,it('l'));
+    if (step >= 1) {
+      svg += `<path class="gy dash" d="M${sx} ${a}L${mx} ${my}"/><path class="acs" d="M${sx} ${b}L${mx} ${my}"/>`
+        + dot(mx,my,7,'acf') + tx(mx+20,my+47,it('M'),'tA',37)
+        + arcA(sx,cy,107,0,-theta,'acl') + tx(301,331,it('θ'),'tA',34);
+    }
+    if (step >= 2) {
+      svg += `<path class="gy" d="M889 ${cy}V${y}M878 ${cy}h22M878 ${y}h22"/>`
+        + tx(918,(cy+y)/2+11,it('x'),'tx',38);
+    }
+    if (step >= 4) {
+      svg += `<path class="acl" d="M839 442V542M828 442h22M828 542h22"/>`
+        + tx(884,504,'Δ'+it('x'),'tA',36);
+    }
+    return {svg,note:step ? '<i>P</i><sub>1</sub><i>M</i> = <i>r</i><sub>1</sub>　　<i>S</i><sub>2</sub><i>M</i> = <i>r</i><sub>2</sub> − <i>r</i><sub>1</sub>' : ''};
+  }
+
+  function fringe({step}) {
+    const rows = [['红光',630,'#ff3928'],['黄光',576,'#ffe329'],['蓝光',450,'#2f66ff']];
+    const d = .36, l = 1, scale = 72, center = 544;
+    let svg = '';
+    rows.forEach(([name,lambda,color],i) => {
+      const y = 91+217*i, dx = lambda*l/(1000*d), pitch = dx*scale;
+      const intensity = pos => Math.cos(Math.PI*pos/pitch)**2;
+      svg += screen(center-378,y,756,118,intensity,color,false);
+      svg += tx(88,y+51,name,'tx cj',36) + tx(88,y+97,lambda+' nm','tg',32);
+      if (step >= 1) {
+        svg += `<path class="acl" d="M${center} ${y-3}v-29h${pitch}v29"/>`
+          + tx(center+pitch/2,y-45,dx.toFixed(2)+' mm','tA',34);
+      }
+    });
+    return {svg,note:'<i>d</i> = 0.36 mm　　<i>l</i> = 1.00 m'};
+  }
+
+  // 单次反射近似。空气—液膜的前表面反射多半波损失，故极薄处为暗纹。
+  function film({choice}) {
+    const white = choice === 'white';
+    const n = 1.33, slope = 178/264, angle = Math.asin(Math.sin(Math.atan(slope))/n);
+    const y1 = 258, y2 = y1+112*Math.tan(angle), y3 = 2*y2-y1;
+    const glass = h.uid(), bands = h.uid(), metal = h.uid();
+    let svg = gradient(glass,['#74b8c9','#dcf8ff','#b4e4ee','#7aaab8'])
+      + gradient(metal,['#73858c','#e5edf1','#8199a5','#667886','#c6d5dd','#536671']);
+    svg += `<rect x="304" y="111" width="112" height="460" fill="url(#${glass})" opacity=".62"/>
+      <path d="M304 111V571M416 111V571" stroke="#418299" stroke-width="4"/>
+      <path class="gy" d="M256 60h24l24 45M464 60h-24l-24 45"/>`;
+    svg += tx(242,70,'前表面','tx cj',33,'end') + tx(478,70,'后表面','tx cj',33,'start');
+    svg += ray(40,80,304,y1,'I') + ray(304,y1,40,436,'A')
+      + ray(304,y1,416,y2,'A',{hs:10}) + ray(416,y2,304,y3,'A',{hs:10})
+      + ray(304,y3,40,y3+178,'A') + dot(304,y1,7,'acf') + dot(416,y2,7,'acf');
+    svg += tx(226,645,'液膜局部剖面','tx cj',34);
+    const colors = Array.from({length:181},(_,i) => {
+      const thickness = 8+1120*i/180;
+      const I = lambda => Math.sin(2*Math.PI*n*thickness*Math.cos(angle)/lambda)**2;
+      const rgb = white ? [625,540,455].map(l => (I(l-24)+2*I(l)+I(l+24))/4) : [I(589),.80*I(589),.03*I(589)];
+      return 'rgb('+rgb.map(v => Math.round(9+244*v)).join(',')+')';
+    });
+    svg += gradient(bands,colors,true);
+    svg += `<rect x="607" y="111" width="262" height="460" rx="38" fill="url(#${bands})" stroke="#52606b" stroke-width="17"/>
+      <rect x="607" y="111" width="262" height="460" rx="38" fill="none" stroke="url(#${metal})" stroke-width="10"/>
+      <rect x="619" y="123" width="238" height="436" rx="29" fill="none" stroke="white" opacity=".22" stroke-width="3"/>`;
+    svg += tx(912,151,'薄','tg cj',32) + tx(912,555,'厚','tg cj',32)
+      + tx(738,645,'正面观察','tx cj',34);
+    return {svg};
+  }
+
+  return {
+    young:{label:'同相双缝发出的两列光波在屏上叠加',draw:young},
+    paths:{
+      label:'改变路程差，观察光屏上 P 点的明暗',
+      range:{label:'路程差',min:0,max:3,step:.5,value:1,format:x => x ? (x===1 ? '' : x+' ')+'<i>λ</i>' : '0'},
+      preset:step => ({x:step>=3 ? 0 : step===2 ? 1.5 : 1}),
+      draw:observation
+    },
+    spacing:{label:'双缝干涉的光路与相邻亮条纹间距',draw:spacing},
+    fringe:{label:'同一双缝和屏距下红、黄、蓝光的条纹间距',draw:fringe},
+    bright:{label:'比较 P 点的路程差与半波长',draw:state => observation(state,true)},
+    film:{
+      label:'液膜两个表面的反射光和干涉条纹',
+      choices:[['yellow','单色黄光'],['white','白光']],
+      preset:step => ({choice:step>=3 ? 'white' : 'yellow'}),
+      draw:film
+    }
+  };
+};
+
+// 第 4、5 节及洛埃镜练习
+Courseware.light.experiments = function(h) {
+  'use strict';
+  const {tx, it, n1, dot, ray, dash, dim, wl, ruler, uid} = h;
+
+  // 将光屏强度采样成渐变。以实际条纹中心为坐标原点，量距标记使用相同的比例。
+  function screen(x, y, width, height, color, intensity, samples = 320) {
+    const id = uid();
+    let stops = '';
+    for (let i=0; i<=samples; i++) {
+      const f=i/samples, alpha=Math.min(1,Math.max(0,intensity(width*f)));
+      stops += `<stop offset="${f}" stop-color="${color}" stop-opacity="${alpha.toFixed(3)}"/>`;
+    }
+    const rect = `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="8"`;
+    return `<defs><linearGradient id="${id}">${stops}</linearGradient></defs>
+      ${rect} fill="#080d16"/>${rect} fill="url(#${id})"/>`;
+  }
+  const fringe = (x, spacing) => Math.cos(Math.PI*x/spacing)**2;
+  function apparatus({step}) {
+    const steel = uid(), lamp = uid();
+    let svg = `<defs>
+      <linearGradient id="${steel}" x2="0" y2="1">
+        <stop stop-color="#394557"/><stop offset=".22" stop-color="#75869a"/>
+        <stop offset=".52" stop-color="#435166"/><stop offset="1" stop-color="#202839"/>
+      </linearGradient>
+      <radialGradient id="${lamp}"><stop stop-color="#fff"/>
+        <stop offset=".6" stop-color="#fdeb9a"/><stop offset="1" stop-color="#eda73b"/></radialGradient>
+      </defs>
+      <path d="M40 358H926L902 378H19Z" fill="#91a3b4"/>
+      <rect x="19" y="378" width="883" height="17" rx="3" fill="url(#${steel})"/>
+      <path d="M19 385H900" stroke="#97aabd" stroke-width="3"/>`;
+    for (const x of [78,185,278,367,472,781,877]) {
+      svg += `<path d="M${x} 260V359" stroke="#526172" stroke-width="14"/>
+        <path d="M${x-3} 267V359" stroke="#9baac0" stroke-width="4"/>
+        <rect x="${x-29}" y="348" width="58" height="23" rx="5" fill="url(#${steel})"/>`;
+    }
+    svg += `<rect x="472" y="136" width="309" height="173" rx="5" fill="url(#${steel})"/>
+      <path d="M474 154H780V291H474Z" fill="#101826"/>
+      <path d="M33 223H926" stroke="var(--ink2)" stroke-dasharray="8 8" stroke-width="2"/>
+      <rect x="30" y="164" width="47" height="118" rx="9" fill="url(#${steel})"/>
+      <circle cx="78" cy="223" r="33" fill="url(#${lamp})" stroke="#c5882e" stroke-width="3"/>
+      <ellipse cx="185" cy="223" rx="18" ry="72" fill="var(--c2b)" stroke="var(--c2)" stroke-width="3"/>
+      <path d="M182 169Q164 218 180 272" fill="none" stroke="#fff" opacity=".7" stroke-width="4"/>
+      <rect x="268" y="153" width="20" height="140" rx="4" fill="#d89f18" stroke="#916015" stroke-width="3"/>
+      <path d="M367 146V218M367 228V300M472 136V200M472 210V236M472 246V309" stroke="#475367" stroke-width="17"/>
+      <rect x="772" y="138" width="18" height="172" rx="4" fill="#cfdbdf" stroke="#5d6d7e" stroke-width="3"/>
+      <path d="M790 190H862V256H790Z" fill="url(#${steel})"/>
+      <rect x="852" y="176" width="58" height="94" rx="7" fill="url(#${steel})"/>
+      <ellipse cx="910" cy="223" rx="13" ry="47" fill="#1e2834"/>
+      <ellipse cx="912" cy="223" rx="7" ry="34" fill="#72b0c2"/>`;
+    if (step>=1) svg += `<path d="M78 223L185 159L278 191.7V254.3L185 287Z" fill="#f7d780" opacity=".38"/>
+      <path d="M96 214L185 159L278 191.7M96 232L185 287L278 254.3" stroke="#edb441" stroke-width="2" fill="none"/>
+      <path d="M278 191.7L367 223L278 254.3ZM367 223L472 202V244Z" fill="#ffba05" opacity=".46"/>
+      <path d="M472 205L772 161V285ZM472 241L772 161V285Z" fill="#ffcb18" opacity=".22"/>
+      <path d="M278 223H367L472 205L772 223M367 223L472 241L772 223" fill="none" stroke="#ffc334" stroke-width="4"/>`;
+    for (const [x, name, above, edge] of [[78,'光源',1,178],[185,'透镜',0,295],[278,'滤光片',1,143],
+      [367,'单缝',0,300],[472,'双缝',1,125],[626,'遮光筒',1,125],[781,'毛玻璃屏',1,126],[877,'目镜',0,276]]) {
+      if (above) svg+=`<path d="M${x} 84V${edge}" class="gy"/>`;
+      svg+=tx(x,above?67:447,name,'tx cj',32);
+    }
+    if(step>=2){
+      svg+=dim(472,781,448,it('l'),'acl','tA');
+      svg+=tx(39,574,'目镜视野','tx cj',34,'start');
+      svg+=screen(238,505,666,98,wl(578),x=>fringe(x-333,96));
+      svg+=`<path class="acl" d="M571 611v17h96v-17"/>`+tx(619,666,'Δ'+it('x'),'tA',36);
+    }
+    return {svg};
+  }
+
+  // 分划板与读数共用同一组教材数据。6 条亮纹只跨越 5 个间距。
+  const first=1.13, last=12.68, count=6, pitch=(last-first)/(count-1);
+  const scale=54, pos=mm=>60+mm*scale;
+  function readings({x,step}, analysis) {
+    const start=pos(first), end=pos(last);
+    let svg=screen(60,150,810,246,wl(578),dx=>fringe(dx/scale-first,pitch));
+    for(let j=0;j<count;j++){
+      const center=start+j*scale*pitch;
+      const on=analysis ? j===0||j===count-1 : Math.abs(pos(x)-center)<.1;
+      svg+=tx(center,128,j+1,on?'tA bd':'tg',36);
+    }
+    const mark=(mm)=>{
+      const px=pos(mm);
+      return `<path d="M${px} 150V396M${px-41} 273h82" stroke="#17202c" fill="none" stroke-width="7"/>
+        <path d="M${px} 150V396M${px-41} 273h82" stroke="#fff" fill="none" stroke-width="2"/>
+        <path d="M${px} 146l-12 -13h24z" class="acf"/>`;
+    };
+    if(analysis){
+      svg+=mark(first)+mark(last)+tx(start,62,'1.13 mm','tA',40)+tx(end,62,'12.68 mm','tA',40);
+    } else {
+      svg+=mark(x)+ruler(60,scale,15,415,3);
+      svg+=tx(480,55,'分划板中心刻线','tx cj',35);
+      svg+=`<path class="gy" d="M480 68L${pos(x)} 86"/>`;
+    }
+    const spans=analysis ? step>=2 : step>=3;
+    const y=analysis ? 469 : 550;
+    if(step>=(analysis?1:2)){
+      svg+=dim(start,end,y,analysis?it('a')+' = 11.55 mm':it('a'),'acl','tA');
+      if(spans){
+        for(let j=0;j<count-1;j++){
+          const left=start+j*pitch*scale;
+          svg+=`<path class="gy" d="M${left} ${y+14}v14h${pitch*scale}v-14"/>`;
+          svg+=tx(left+pitch*scale/2,y+74,'Δ'+it('x'),'tx',34);
+        }
+      }
+    }
+    if(analysis&&step>=2)svg+=tx(480,632,'Δ'+it('x')+' = 2.31 mm','tA',42);
+    return {svg, note:!analysis&&spans?'6 条亮纹，5 个间距':''};
+  }
+
+  function compare({choice}) {
+    const original={l:1,d:.2,lambda:540};
+    const changes={far:{l:1.4}, red:{lambda:650}, wide:{d:.3}};
+    function row({l,d,lambda},y) {
+      const mm=l*lambda/(1000*d), spacing=mm*52;
+      const param=(text,x,key)=>tx(x,y,text,changes[choice]?.[key] && y>330?'tA':'tx',36);
+      return param(it('l')+' = '+l.toFixed(1)+' m',166,'l')+param(it('λ')+' = '+lambda+' nm',480,'lambda')
+        +param(it('d')+' = '+d.toFixed(1)+' mm',794,'d')
+        +screen(52,y+27,856,138,wl(lambda),x=>fringe(x-428,spacing))
+        +`<path class="acl" d="M480 ${y+173}v17h${spacing}v-17"/>`
+        +tx(480+spacing/2,y+237,'Δ'+it('x')+' = '+mm.toFixed(2)+' mm','tA',37);
+    }
+    let svg=row(original,choice==='initial'?222:68);
+    if(choice!=='initial') svg+=row({...original,...changes[choice]},393);
+    return {svg};
+  }
+
+  // 单缝菲涅耳衍射。对缝内场作中点积分，保留从宽缝近似直进到窄缝展宽的过渡。
+  // 长度以 mm 计，λ = 650 nm，屏距 1 m。对称取样，位置和亮度均在同一尺度下比较。
+  const lambdaL=.00065*1000;
+  function slitIntensity(width,distance) {
+    let real=0, imaginary=0;
+    const ds=width/128;
+    for(let i=0;i<128;i++) {
+      const r=distance-width/2+(i+.5)*ds;
+      const phase=Math.PI*r*r/lambdaL;
+      real+=Math.cos(phase); imaginary+=Math.sin(phase);
+    }
+    return (real*real+imaginary*imaginary)*ds*ds/lambdaL;
+  }
+  function slit({x}) {
+    const half=x*40;
+    let svg=tx(480,60,'狭缝','tx cj',35);
+    svg+=`<rect x="60" y="95" width="840" height="125" fill="#ff4834"/>
+      <path d="M60 95H${480-half}V220H60ZM900 95H${480+half}V220H900Z" fill="#445062"/>
+      <path d="M60 101H${480-half}M900 101H${480+half}" stroke="#818fa1" stroke-width="9"/>
+      <path d="M${480-half} 220V425M${480+half} 220V425" class="gy dash"/>`;
+    svg+=tx(60,340,'光屏','tx cj',35,'start');
+    svg+=screen(60,365,840,187,'#ff3c25',px=>1-Math.exp(-3*Math.sqrt(slitIntensity(x,Math.abs(px-420)/80))),600);
+    svg+=ruler(80,80,10,573,2);
+    return {svg,note:'红光 650 nm　　屏距 1.00 m'};
+  }
+
+  // 等宽等距的多缝，保留单缝包络。共用曝光曲线，避免各行分别归一化掩盖亮度变化。
+  function grating({step}) {
+    function row(y,n,name) {
+      let svg=tx(118,y-80,name,'tx cj',33);
+      svg+=`<rect x="37" y="${y-56}" width="162" height="118" rx="6" fill="#485466"/>`;
+      for(let j=0;j<n;j++)svg+=`<rect x="${115+(j-(n-1)/2)*19.5}" y="${y-45}" width="6.5" height="96" fill="#ff8572"/>`;
+      return svg+screen(245,y-68,684,145,'#ff4833',x=>{
+        const u=Math.PI*(x-342)/60;
+        const envelope=Math.abs(u)<1e-8?1:Math.sin(u/3)/(u/3);
+        const sum=Math.abs(Math.sin(u))<1e-8?n:Math.sin(n*u)/Math.sin(u);
+        const intensity=(envelope*sum)**2;
+        return (Math.log1p(7*intensity)/Math.log1p(7*64))**.75;
+      },684);
+    }
+    let svg=row(step<3?310:142,1,'单缝');
+    if(step>=3)svg+=row(362,2,'双缝');
+    if(step>=3)svg+=row(582,8,'光栅');
+    return {svg};
+  }
+
+  function lloyd({step}) {
+    // 反射点是虚像到屏上同一点 P 的连线与镜面的交点。
+    const sx=202, sy=234, mirror=350, image=2*mirror-sy, px=823, py=142;
+    const hit=sx+(px-sx)*(image-mirror)/(image-py);
+    let svg=`<path class="gy dash" d="M${sx} 350H305M${sx} ${sy}V350"/>
+      <rect x="305" y="350" width="421" height="26" fill="var(--c2b)"/>
+      <path class="wr" d="M305 350H726"/>
+      <path d="M823 65h20v440h-20z" fill="#94a7b9"/><path d="M823 65v440" class="wr"/>`;
+    for(let x=333;x<726;x+=25)svg+=`<path class="gy" d="M${x} 354l-17 21"/>`;
+    svg+=tx(592,429,'平面镜','tg cj',34)+tx(833,554,'光屏','tg cj',34);
+    svg+=ray(sx,sy,px,py,'I')+ray(sx,sy,hit,mirror,'A')+ray(hit,mirror,px,py,'A');
+    svg+=dot(sx,sy,10)+tx(sx,sy-26,it('S'),'tx',44)+dot(px,py,10,'acf')+tx(px-37,py-22,it('P'),'tA',40);
+    svg+=dim(sx,px,608,it('l'));
+    const measure=y=>`<path d="M128 ${y}h24m-12 0v116m-12 0h24" class="gy"/>`+tx(102,y+69,it('a'),'tx',40);
+    svg+=measure(sy);
+    if(step>=1)svg+=dash(`M${sx} 350V${image}L${n1(hit)} 350`)+dot(sx,image,10,'pring')+tx(sx,image+53,it('S')+'′','tx',44);
+    if(step>=2)svg+=measure(mirror)+tx(344,536,it('d')+' = 2'+it('a'),'tA',42);
+    return {svg};
+  }
+
+  return {
+    apparatus:{label:'双缝干涉测量装置及目镜视野',draw:apparatus},
+    meas:{
+      label:'移动中心刻线，对齐第 1 条和第 6 条亮纹',
+      range:{label:'手轮读数',min:0,max:15,step:.01,value:0,format:x=>x.toFixed(2)+' mm'},
+      preset:step=>({x:step===0?0:step===1?first:last}),
+      draw:state=>readings(state,false)
+    },
+    analysis:{label:'两次读数和五段相等的条纹间距',draw:state=>readings(state,true)},
+    compare:{
+      label:'保持其余条件相同，对照上下两组干涉条纹',
+      choices:[['far','移远光屏'],['red','换红光'],['wide','增大缝距']],
+      preset:step=>({choice:['initial','far','red','wide'][step]}),draw:compare
+    },
+    slit:{
+      label:'同一比例下的单缝与红光衍射图样',
+      range:{label:'缝宽',min:.2,max:4,step:.05,value:3,format:x=>x.toFixed(2)+' mm'},
+      preset:step=>({x:step<2?3:.25}),draw:slit
+    },
+    grating:{label:'相同照明下单缝、双缝和光栅的条纹',draw:grating},
+    lloyd:{label:'直接光与反射光到达屏上同一点，反向延长线经过虚像',draw:lloyd}
+  };
+};
+
+Courseware.light.polarization = function (h) {
+  'use strict';
+  const { tx, it, n1, arr, dash, ray, D2R } = h;
+  const { sin, cos, PI } = Math;
+  const title = (x,y,str,size=34,cls='tx') => tx(x,y,str,cls+' cj',size);
+  const group = (transform,content) => `<g transform="${transform}">${content}</g>`;
+  const path = (d,stroke,width,fill='none') =>
+    `<path d="${d}" stroke="${stroke}" stroke-width="${width}" fill="${fill}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  // 每个实例独立的材质，避免复制页面后引用同名渐变。
+  function paint() {
+    let defs = '';
+    function gradient(colors, radial=false) {
+      const tag = radial ? 'radialGradient' : 'linearGradient';
+      const id = h.uid();
+      const stops = colors.map((stop,i) => {
+        const [color,opacity=1] = stop.split(' ');
+        return `<stop offset="${i/(colors.length-1)}" stop-color="${color}" stop-opacity="${opacity}"/>`;
+      });
+      defs += `<${tag} id="${id}" ${radial?'':'x2="0" y2="1"'}>${stops.join('')}</${tag}>`;
+      return `url(#${id})`;
+    }
+    return {
+      gradient,
+      metal: gradient(['#5e788e','#d7e6ee','#7c94a8','#263949','#627e92']),
+      glow: gradient(['#fffdd7','#ffcb6d .55','#ff9427 0'],true),
+      scene: svg => `<defs>${defs}</defs>` + svg
+    };
+  }
+
+  // 从侧前方观察，传播方向为画面的水平方向，纵深沿斜线投影。
+  function waves({step}) {
+    const p = paint(), spring = step >= 3, boards = step >= 2;
+    const wood = p.gradient(['#f6d39a','#e6af70','#c7864d']);
+    function board(horizontal) {
+      const slit = horizontal ? 'M-82 -20H82V20H-82Z' : 'M-24 -85H24V85H-24Z';
+      return group('matrix(.61 -.25 0 1 485 0)',
+        path('M102 -105L122 -100V110H-82L-102 105H102Z','#925224',3,'#9e5c2b') +
+        `<path d="M-102 -105H102V105H-102Z${slit}" fill="${wood}" stroke="#875326" stroke-width="3" fill-rule="evenodd"/>
+        <path d="${slit}" fill="none" stroke="#83532c" stroke-width="5"/>
+        <path d="M-97 -100H98M-97 -98V102" fill="none" stroke="#fff0c6" stroke-width="4"/>
+        <path d="M-94 -72V72 M-90 -58V26 M93 -60V73 M86 -92V-42 M-74 47V92 M67 36V88" stroke="#ad703b" stroke-width="2" opacity=".55"/>`);
+    }
+
+    function wave(start,end,depth,flat) {
+      if (spring) {
+        // 线圈间距随位置周期变化，疏密波的质点位移平行于传播方向。
+        let d = '';
+        for (let u=start; u<=end; u+=1) {
+          const phase = (u-485)*PI/7;
+          const x = u - 19*sin((u-485)*PI/93) + 6*sin(phase);
+          d += (d?'L':'M') + n1(x) + ' ' + n1(12*cos(phase));
+        }
+        return path(d,'var(--acc)',4);
+      }
+      let d = '';
+      for (let u=start; u<=end; u+=2) {
+        const a = flat ? 0 : sin((u-485)*PI/105);
+        const x = u + (depth ? a*30 : 0);
+        const y = a*(depth ? -42 : -66);
+        d += (d?'L':'M') + n1(x) + ' ' + n1(y);
+      }
+      return path(d,'var(--acc)',12) +
+        group('translate(0 -2)',path(d,'#fff7ff75',3));
+    }
+
+    function row(lower) {
+      const depth = lower && !boards, blocked = lower && boards && !spring;
+      let svg = dash('M92 0H920');
+      if (!boards) {
+        const points = depth ? '24,56 104,-56 945,-56 865,56' : '45,-84 925,-84 925,84 45,84';
+        svg += `<polygon points="${points}" stroke="var(--acc)" stroke-width="1.5" fill="var(--acc-bg)"/>`;
+      }
+      svg += wave(485,905,depth,blocked);
+      if (boards) svg += board(lower);
+      svg += wave(65,485,depth,false);
+      const dx = spring?68:depth?45:0, dy = spring?0:depth?-63:-86;
+      const base = spring ? -58 : 0, anchor = depth ? 380 : 275;
+      for (const s of [-1,1]) svg += arr(anchor,base,anchor+s*dx,base+s*dy,'Z',null,{w:5,hs:12});
+      svg += title(depth?380:275,-105, spring?'沿传播方向振动':depth?'前后振动':'上下振动',32,'tg');
+      if (boards) svg += title(765,-91,blocked?'不能穿过':'能穿过',34,blocked?'tg':'tA');
+      return group(`translate(0 ${lower?526:230})`,svg);
+    }
+    const head = title(130,55,spring?'纵波':'横波',38,'tA') +
+      title(630,55,'传播方向',32,'tg') + arr(718,44,904,44,'Z',null,{w:4});
+    return {svg:p.scene(head + row(false) + row(true))};
+  }
+
+  // 双箭头标透振方向，而不是偏振片上的真实狭缝。
+  function axis(angle,length,color,width=6) {
+    const l = length, t = Math.min(16,l*.23);
+    return group(`rotate(${angle})`,
+      path(`M0 ${t-l}V${l-t}`,color,width) +
+      `<path fill="${color}" d="M0 -${l}l${t*.65} ${t*1.3}h-${t*1.3}Z M0 ${l}l${t*.65} -${t*1.3}h-${t*1.3}Z"/>`);
+  }
+  function polar({x,step}) {
+    const p = paint();
+    const light = p.gradient(['#fff0af .35','#fff8d4','#fff0af .35']);
+    const tint = p.gradient(['#718fad','#294459','#58788e']);
+    const amplitude = Math.abs(cos(x*D2R));
+    const intensity = x===90 ? 0 : amplitude*amplitude;
+    function disc(cx,angle,name) {
+      return group(`translate(${cx} 233)`,
+        `<ellipse cx="9" rx="67" ry="141" fill="${p.metal}"/>
+        <ellipse rx="67" ry="141" stroke="#94acbc" stroke-width="4" fill="#162636"/>
+        <ellipse rx="58" ry="126" stroke="#080f1a" stroke-width="3" fill="${tint}"/>
+        <path d="M-48 -36Q-41 -106 1 -115" stroke="#d5efff" stroke-linecap="round" stroke-width="6" opacity=".65" fill="none"/>` +
+        group('scale(.46 1)',axis(angle,110,'#bff8ff',10)) +
+        `<text fill="#edf8ff" y="-156" font-size="40" text-anchor="middle">${it(name)}</text>`);
+    }
+    function beam(from,to,opacity) {
+      return `<rect x="${from}" y="194" width="${to-from}" height="78" fill="${light}" opacity="${opacity}"/>`;
+    }
+    let svg = `<rect x="16" y="20" width="928" height="404" rx="22" fill="#101f30"/>
+      <circle cx="97" cy="233" r="80" fill="${p.glow}"/>
+      <circle cx="97" cy="233" r="38" fill="#fff5c9"/>
+      <path d="M811 128L910 96V345L811 377Z" fill="#344356" stroke="#98a8b8" stroke-width="3"/>
+      <ellipse cx="859" cy="233" rx="42" ry="82" fill="${p.glow}" opacity="${intensity}"/>
+      <ellipse cx="859" cy="233" rx="21" ry="39" fill="#fff8cc" opacity="${intensity}"/>`;
+    svg += beam(616,859,intensity*.5) + disc(616,x,'Q') + beam(305,616,.5) + disc(305,0,'P') + beam(97,305,1);
+    svg += '<text x="860" y="76" fill="#e1ecf4" text-anchor="middle" font-size="32" class="cj">光屏</text>';
+    const positions = [163,460,766];
+    const labels = [step?'自然光':'入射光',step>=2?'偏振光':'通过 '+it('P'), '通过 '+it('Q')];
+    positions.forEach((cx,i)=>{
+      const active = i===step-1;
+      let vectors = active ? '<circle class="acb" r="68"/>' : '<circle class="gy dash" r="68"/>';
+      if (!i) {
+        for (let a=0; a<180; a+=30) vectors += axis(a,56,'var(--acc)',4);
+      } else if (i===1) vectors += axis(0,56,'var(--acc)');
+      else if (intensity>0) vectors += axis(x,56*amplitude,'var(--acc)',Math.min(6,amplitude*24));
+      svg += group(`translate(${cx} 522)`,vectors) +
+        title(cx,650,i===2 && intensity===0?'无光透过':labels[i],34,active?'tA':'tx');
+    });
+    const state = x===90 ? '透振方向垂直，光屏变暗' :
+      x%180===0 ? '透振方向平行，光屏最亮' : '透过 <i>Q</i> 的光比两片平行时弱';
+    return {svg:p.scene(svg),note:step>=3?state:'双箭头表示偏振片的透振方向'};
+  }
+
+  function surface(p,step) {
+    const water = p.gradient(['#51c7ce .28','#1577c6 .15']);
+    // 空气入水。短线、实点分别表示在入射面内和垂直于入射面的振动。
+    const i = 50*D2R, r = Math.asin(sin(i)/1.33);
+    function segment(angle,length,incident,dots,lines) {
+      const end = [length*cos(angle),length*sin(angle)];
+      const drawRay = incident ? ray(...end,0,0,'I',{at:.9}) : ray(0,0,...end,'A',{at:.1});
+      if (!step) return drawRay;
+      let marks = '';
+      for(let j=0;j<6;j++) {
+        const x = 85+j*(length-137)/5;
+        marks += `<circle cx="${x}" r="${dots}" fill="var(--ink)"/>`;
+        if(lines) marks += path(`M${x+18} -${lines}v${2*lines}`,'var(--ink)',4);
+      }
+      return drawRay + group(`rotate(${angle/D2R})`,marks);
+    }
+    const s = `<rect x="36" y="332" width="888" height="312" rx="8" fill="${water}"/>
+        <path d="M36 332H924" stroke="#429eb5" stroke-width="4"/>` +
+      title(120,300,'空气',34,'tg') + title(120,394,'水',34,'tg') +
+      dash('M480 30V623') + tx(492,67,'法线','tg cj',32,'start') +
+      group('translate(480 332)',segment(-PI/2-i,423,true,6,15) +
+        segment(i-PI/2,423,false,7,4) + segment(PI/2-r,350,false,5,17)) +
+      title(172,188,'自然光') + title(783,188,'反射光',34,'tA') + title(786,581,'折射光',34,'tA');
+    return {svg:p.scene(s),note:step?'短线表示在纸面内振动，圆点表示垂直纸面振动':''};
+  }
+
+  function pond(p) {
+    const water = p.gradient(['#5ea48f','#1d6572','#11445e']);
+    const scales = p.gradient(['#fbcd77','#f77430','#a73323']);
+    const glare = p.gradient(['#fffff7','#e6fbff .84','#def6fd 0'],true);
+    function photo(filtered) {
+      let image = `<rect width="428" height="450" rx="14" fill="${water}"/>
+        <path d="M0 423Q64 381 59 312Q58 400 27 400Q58 355 11 306Q27 355 0 370 M428 262Q352 160 389 88Q373 183 428 201 M428 226Q416 198 414 136Q394 168 428 226" fill="#549e79"/>
+        <path d="M16 371Q92 323 157 397T399 359M27 114Q96 68 163 121T398 98M45 247Q122 198 199 254T393 243" stroke="#9fdad2" stroke-width="3" opacity=".4" fill="none"/>
+        <g transform="translate(215 234) rotate(-34)">
+          <path d="M-64 -6Q-104 -55 -162 -54L-126 -12L-159 43Q-95 27 -64 3M12 -26Q0 -78 -37 -65L-32 -24M12 33Q-20 68 -45 55L-21 25" fill="#ffb55d"/>
+          <path d="M-110 -10Q-79 -8 -32 -32Q62 -76 119 -1Q128 15 93 27Q39 60 -60 16Q-82 6 -110 -10" fill="${scales}"/>
+          <path d="M-57 -20Q-28 -11 -33 26L-12 34Q-20 -13 0 -42 M40 -46Q21 8 42 42L65 37Q44 12 61 -40" fill="#fff4d0"/>
+          <path d="M73 -27Q65 10 76 27" stroke="#aa3a27" stroke-width="4" fill="none"/>
+          <circle cx="94" cy="-8" r="7" fill="#422018"/><circle cx="96" cy="-10" r="3" fill="#fff"/>
+        </g>
+        <path d="M56 33A54 49 0 1 0 103 106L66 81L113 90A54 49 0 0 0 56 33 M147 24A39 33 0 1 0 180 81L153 56L195 68A39 33 0 0 0 147 24" fill="#92bd6f"/>
+        <g opacity="${filtered ? .12 : .96}">
+          <ellipse cx="227" cy="192" rx="215" ry="182" fill="${glare}"/>
+          <path d="M56 126h116m17 9h165M18 170h168m40 -20h164M138 215h258M44 225h70m16 60h135M230 249h123M221 312h158M135 59h180" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        </g>`;
+      return group(`translate(${filtered?496:36} 76)`,image);
+    }
+    return {svg:p.scene(photo(false)+photo(true)+title(250,603,'未加滤光片')+title(710,603,'加偏振滤光片',36,'tA')),
+      note:'转动滤光片，减弱水面反光'};
+  }
+
+  function cinema(p) {
+    const tint = p.gradient(['#c3ddea','#365d7e']);
+    // 同一景物的两个视角，近处物体相对远景的水平位置不同。
+    function view(shift) {
+      return `<path d="M-144 60L-42 -44L18 27L64 -16L144 60Z" fill="#266676"/>
+        <path d="M-76 -9L-42 -44L-17 -14L-33 -17L-43 -6L-54 -18Z" fill="#eafafd"/>
+        <g transform="translate(${shift} -23)">
+          <path d="M-13 22L-6 35H6L13 22M-7 35H7V44H-7Z" fill="#814729" stroke="#814729" stroke-width="3"/>
+          <circle r="27" fill="#f6783b" stroke="#feebc9" stroke-width="4"/>
+          <ellipse rx="13" ry="26" fill="#ffd688"/>
+        </g>`;
+    }
+    let s = title(480,52,'银幕上的两幅图像',34) +
+      `<rect x="287" y="74" width="386" height="170" rx="8" fill="#abcdda" stroke="#425368" stroke-width="10"/>` +
+      group('translate(480 160)',view(12)+'<g opacity=".52">'+view(58)+'</g>') +
+      path('M72 383H367Q475 346 593 383H888M68 403L31 350M892 403L929 350','#26394d',21);
+    for (const side of [-1,1]) {
+      const cx = 480+side*208, ang=side*45;
+      const mirror = `<rect x="-171" y="-95" width="342" height="190" rx="52" stroke="#26394d" stroke-width="20" fill="${tint}"/>`;
+      s += group(`translate(${cx} 464)`,mirror+view(side<0?58:12))+
+        group(`translate(${cx} 305)`,axis(ang,65,'var(--acc)',7))+
+        title(cx,631,side<0?'左眼':'右眼');
+    }
+    return {svg:p.scene(s),note:'左右镜片的透振方向互相垂直'};
+  }
+
+  function filter({step}) {
+    const p = paint();
+    if (step===3) return cinema(p);
+    if (step===2) return pond(p);
+    return surface(p,step);
+  }
+
+
+  function compareSources(p,step) {
+    const frame = '<rect x="20" y="25" width="920" height="616" fill="#102334" rx="20"/>';
+    const bulb = `<g transform="translate(155 184)">
+        <circle r="127" fill="${p.glow}"/>
+        <path d="M-33 52L-34 80Q0 98 34 80L33 52" fill="${p.metal}"/>
+        <path d="M-35 63H35M-35 74H35" stroke="#243c57" stroke-width="5"/>
+        <path d="M-34 54Q-35 42 -49 24A61 61 0 1 1 49 24Q35 42 34 54Z" fill="#ffe9ad" stroke="#fbbe4f" stroke-width="4"/>
+        <path d="M-17 51L-21 -6L-10 4L0 -6L10 4L21 -6L17 51" stroke="#b5752d" stroke-width="5" fill="none"/>
+        <path d="M-44 -27Q-39 -49 -13 -56" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>
+      </g>`;
+    const device = `<g transform="translate(158 480)">
+      <rect x="-108" y="-49" width="190" height="98" rx="16" fill="${p.metal}"/>
+      <rect x="-26" y="-59" width="40" height="11" rx="4" fill="#f44e48"/>
+      <rect x="52" y="-49" width="34" height="98" fill="#384a5d"/>
+      <ellipse cx="86" rx="22" ry="49" stroke="#8cabb7" stroke-width="4" fill="#112133"/>
+      <ellipse cx="86" rx="11" ry="33" fill="#e94035"/>
+    </g>`;
+    let ordinary = '', coherent = '';
+    // 波阵面：普通光各波列的间距和起始相位不一。激光波阵面平行且等间隔。
+    const trains = [['#ffd47f',54,7],['#69ddea',41,23],['#ffa99b',61,18]];
+    trains.forEach(([color,gap,phase],j)=>{
+      let d = '';
+      for(let x=138+phase;x<742;x+=gap) {
+        const y = x*.045;
+        d += `M${x} -${n1(y)}q${n1(y*.12)} ${n1(y)} 0 ${n1(2*y)}`;
+      }
+      ordinary += group(`translate(155 184) rotate(${(j-1)*8})`,
+        path('M74 -3L750 -38V38L74 3Z','none',0,color+'1a') +
+        path(d,color,5));
+    });
+    for (let x=306;x<=905;x+=54) coherent += path(`M${x} 420V540`,'#ff7f6f',6);
+    const label = (x,y,t)=>`<text x="${x}" y="${y}" class="cj" font-size="34" text-anchor="middle" fill="#edf6ff">${t}</text>`;
+    const s = frame+bulb+ordinary+device+
+      '<rect x="243" y="447" width="666" height="66" fill="#ed413d" opacity=".27"/>'+
+      path('M244 480H907','#ff655e',6) +
+      label(152,348,'普通光源') + label(152,598,'激光器') +
+      (step>=1?label(568,348,'波列的频率、相位各异'):'') +
+      (step>=2?coherent+label(568,598,'频率相同，相位差恒定'):'');
+    return {svg:p.scene(s)};
+  }
+
+  function ranging(p) {
+    const devices = `<path d="M35 260L86 207H268L229 260Z" fill="#8ea9bd"/>
+      <path d="M229 260L268 207V411L229 466Z" fill="#354859"/>
+      <rect x="35" y="260" width="194" height="206" rx="12" fill="${p.metal}"/>
+      <rect x="62" y="290" width="138" height="65" rx="8" fill="#163944"/>
+      <path d="M75 338H95V309H111V338H155V309H171V338H187" stroke="#6eecc8" stroke-width="4" fill="none"/>
+      <circle cx="129" cy="406" r="26" fill="#dc4d36" stroke="#373d49" stroke-width="6"/>
+      <ellipse cx="251" cy="283" rx="13" ry="31" fill="#391f22"/>
+      <ellipse cx="251" cy="384" rx="13" ry="31" fill="#132035"/>
+      <path d="M810 167L891 81L926 95V512L846 592L810 574Z" stroke="#476683" stroke-width="4" fill="#acc2d0"/>
+      <path d="M891 81L926 95V512L891 497Z" fill="#546f86"/>
+      <path d="M835 267L880 220V400L835 447Z" fill="#eaf4fa"/>
+      <ellipse cx="855" cy="333" rx="16" ry="36" fill="#ff8370"/>`;
+    return {svg:p.scene(devices +
+      path('M251 283L855 333L251 384','var(--inc)',5) +
+      arr(482,302,555,308,'P') + arr(555,358,482,364,'P') +
+      title(534,249,'发射脉冲',34,'tA') + title(534,442,'接收回波',34,'tA') +
+      title(154,539,'激光测距仪') + title(848,653,'目标')),
+      note:'根据激光脉冲往返的时间测出距离'};
+  }
+
+  function cutting(p) {
+    const hot = p.gradient(['#fff','#ffb533 .65','#ff4900 0'],true);
+    const beam = p.gradient(['#f43538 .4','#ff6144 .85','#ffec72']);
+    const plate = p.gradient(['#668295','#acc4d6']);
+    let s = `<rect x="20" y="24" width="920" height="620" rx="22" fill="#102334"/>
+      <path d="M76 548L279 393H865V450L663 605H76Z" fill="#364d64" stroke="#b5cedd" stroke-width="3"/>
+      <path d="M76 548L279 393H865L663 548Z" fill="${plate}"/>
+      <path d="M76 548H663V605H76Z" fill="#718b9b"/>
+      <path d="M359 604V548L480 455" stroke="#162737" fill="none" stroke-width="12"/>
+      <path d="M404 514L480 455" stroke="#ff5a31" fill="none" stroke-width="8"/>
+      <rect x="351" y="47" width="258" height="85" rx="10" fill="${p.metal}"/>
+      <path d="M394 132H566V239L480 455L394 239Z" fill="${beam}" stroke="#ff7661" stroke-width="4"/>
+      <path d="M359 239Q480 165 601 239Q480 313 359 239Z" stroke="#b9f1ff" fill="#5bb8dc" fill-opacity=".65" stroke-width="4"/>
+      <path d="M389 233Q480 188 571 233" stroke="white" fill="none" opacity=".78" stroke-width="5"/>
+      <circle cx="480" cy="455" r="136" fill="${hot}"/>
+      <circle cx="480" cy="455" r="11" fill="white"/>`;
+    for (let k=1; k<=20; k++) {
+      const dx = (k%2?1:-1)*(42+(k*37)%156), dy = (k*83)%138-108;
+      s += path(`M${480+dx*.2} ${455+dy*.2}L${480+dx} ${455+dy}`,'#ffd572',2+k%3);
+    }
+    s += `<g class="cj" fill="#eaf5fa" font-size="35">
+      <text x="138" y="244">会聚透镜</text><text x="677" y="183">激光束</text>
+      <text x="705" y="368">焦点</text></g>
+      <path d="M294 233H356M660 173H573M692 359H631L498 443" stroke="#eaf5fa" stroke-width="2" fill="none"/>`;
+    return {svg:p.scene(s),note:'激光聚焦后，能量集中在很小的区域'};
+  }
+
+  function laser({step}) {
+    const p = paint();
+    if (step>=4) return cutting(p);
+    if (step===3) return ranging(p);
+    return compareSources(p,step);
+  }
+
+  return {
+    waves: {label:'横波和纵波通过不同取向的狭缝',draw:waves},
+    polar: {
+      label:'旋转偏振片 Q，观察光屏的明暗变化',
+      range:{label:'偏振片 <i>Q</i> 转角',min:0,max:180,step:5,value:0,format:x=>x+'°'},
+      preset:step => ({x:step>=3 ? 90 : 0}),
+      draw:polar
+    },
+    filter: {label:'水面反光、偏振滤光片与立体电影',draw:filter},
+    laser: {label:'普通光与激光的比较、激光测距及切割',draw:laser}
+  };
 };
 
 Courseware.start(Object.assign({"contentSelector":".right","legacyTextSelector":".left","textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {moduleId: "sc1.4-light", createChapter: Courseware.chapters["sc1.4-light"]}));
