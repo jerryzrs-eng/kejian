@@ -17,7 +17,9 @@
     "modules/sc1.2-3-vibration-waves-foundation/src/stadium.js",
     "modules/sc1.2-3-vibration-waves-foundation/src/longitudinal.js",
     "modules/sc1.2-3-vibration-waves-foundation/src/water-waves.js",
-    "modules/sc1.2-3-vibration-waves-foundation/src/wave-summary.js"
+    "modules/sc1.2-3-vibration-waves-foundation/src/wave-summary.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/wavelength.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/wave-example.js"
   ],
   "config": {
     "contentSelector": ".right",

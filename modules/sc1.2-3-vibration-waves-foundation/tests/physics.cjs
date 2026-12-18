@@ -61,3 +61,27 @@ near(pulse(.5,.5,'down'),-1);
 near(pulse(.725,.5,'up'),0);
 near(pulse(.725,.5,'repeat'),1);
 console.log('PASS single pulse, repeated oscillations and all 50 positions in Fig. 3.1-2');
+
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/wave-example.js'),'utf8'),
+  {Courseware,window:{BasicScenes:{}}});
+const {wavelength,elapsed,left,right,crest,height} = Courseware.foundationExample;
+near(wavelength,24);
+near(elapsed,.5);
+for (const [shift,end,speed,T] of [[left,24,.12,2],[right,48,.36,2/3]]) {
+  near(crest(shift,0),30);
+  near(crest(shift,1),end);
+  assert(Math.abs(shift)<wavelength);
+  near(Math.abs(shift)/100/elapsed,speed);
+  near(wavelength/100/speed,T);
+  assert(T>elapsed);
+  for (let frame=0;frame<=100;frame++){
+    const u=frame/100;
+    near(height(crest(shift,u),shift*u),1);
+  }
+}
+for (let x=0;x<=66;x+=.25) {
+  near(height(x,0),Math.sin(Math.PI*x/12));
+  near(height(x,left),Math.cos(Math.PI*x/12));
+  near(height(x,right),height(x,left));
+}
+console.log('PASS Fig. 3.2-5: both crest paths, final waveforms, speeds and periods');

@@ -170,6 +170,58 @@ async function checkFormation(page) {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 }
 
+async function checkWaveforms(page) {
+  const scenes = await page.locator('#slides > .slide[data-section="3.2"] .right').evaluateAll(
+    panels => panels.map(panel => panel.dataset.scene)
+  );
+  assert.deepEqual(scenes, [
+    'snapshot', 'wavelength', 'longLength', 'speed', 'meter', 'compare', 'double',
+    'exampleRead', 'exampleLeft', 'exampleRight'
+  ]);
+  const panel = page.locator('.slide.active .experiment');
+  const range = panel.locator('.movie input[type=range]');
+  const peak = async () => Number(await panel.locator('[data-peak]').getAttribute('data-cm'));
+  const paths = [];
+  // A remote alone should start the slow-motion example and reveal the
+  // calculation at the final position. Rewind before testing manual input.
+  await go(page, 51);
+  await page.keyboard.press('PageDown');
+  await page.waitForFunction(() => +document.querySelector('.slide.active .movie input').value > 0);
+  assert.equal(await panel.locator('.play').textContent(), '暂停');
+  await page.keyboard.press('PageDown');
+  assert.equal(await peak(), 24);
+  await page.keyboard.press('PageUp');
+  await page.keyboard.press('PageUp');
+  assert.equal(await peak(), 30);
+  for (const [number, middle, end] of [[45], [48], [51, 27, 24], [52, 39, 48]]) {
+    await go(page, number);
+    assert.equal(await panel.locator('.movie button').count(), 1);
+    assert(await panel.locator('.movie .play').isVisible());
+    assert.equal(await range.inputValue(), '0');
+    if (number >= 51) assert.equal(await peak(), 30);
+    const figure = panel.locator('.figure');
+    const initial = await figure.innerHTML();
+    await range.evaluate(el => { el.value = '5000'; el.dispatchEvent(new Event('input')); });
+    assert((await figure.innerHTML()) !== initial, scenes[number - 43]);
+    if (number >= 51) {
+      assert.equal(await peak(), middle);
+      await page.keyboard.press('PageDown');
+      assert.equal(await peak(), middle);
+      await range.press('End');
+      assert.equal(await peak(), end);
+      const path = await figure.locator('[data-live]').getAttribute('d');
+      paths.push(path.match(/-?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?/g).map(Number));
+    }
+    await range.press('Home');
+    assert.equal(await range.inputValue(), '0');
+    if (number >= 51) assert.equal(await peak(), 30);
+  }
+  // Two different crest displacements produce the same final waveform.
+  const [left, right] = paths;
+  assert.equal(left.length, right.length);
+  assert(left.every((value, i) => Math.abs(value - right[i]) <= 0.010001));
+}
+
 async function checkEditing(page) {
   await page.locator('#bEdit').click();
   const panel = page.locator('.slide.active .experiment');
@@ -196,8 +248,9 @@ async function checkEditing(page) {
   const errors = [];
   try {
     let page = await open(browser, fs.readFileSync(file, 'utf8'), errors);
-    assert.equal(await page.locator('#slides > .slide').count(), 57);
+    assert.equal(await page.locator('#slides > .slide').count(), 61);
     await checkFormation(page);
+    await checkWaveforms(page);
     await go(page, 32);
     await checkPlayer(page, 'driven');
     await checkEditing(page);
@@ -213,7 +266,7 @@ async function checkEditing(page) {
     await command(page, 'pageMenu');
     await page.locator('[data-p=dupPage]').click();
     page = await saveAndReopen(page, browser, errors);
-    assert.equal(await page.locator('#slides > .slide').count(), 58);
+    assert.equal(await page.locator('#slides > .slide').count(), 62);
     await go(page, 34);
     await checkPlayer(page, 'resonance');
     await page.locator('#bEdit').click();
