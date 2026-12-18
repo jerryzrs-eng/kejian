@@ -12,7 +12,12 @@
   "scripts": [
     "modules/sc1.2-3-vibration-waves-foundation/src/chapter.js",
     "modules/sc1.2-3-vibration-waves-foundation/src/motion-model.js",
-    "modules/sc1.2-3-vibration-waves-foundation/src/forced-motion.js"
+    "modules/sc1.2-3-vibration-waves-foundation/src/forced-motion.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/wave-formation.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/stadium.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/longitudinal.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/water-waves.js",
+    "modules/sc1.2-3-vibration-waves-foundation/src/wave-summary.js"
   ],
   "config": {
     "contentSelector": ".right",

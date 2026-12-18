@@ -12,11 +12,11 @@
 | 闭合电路动态分析 | [打开课件](dist/circuit.html) | 8 |
 | 动量守恒 | [打开课件](dist/sc1.1-momentum-conservation.html) | 47 |
 | 机械振动与机械波（主线） | [打开课件](dist/sc1.2-3-vibration-waves.html) | 47 |
-| 机械振动与机械波（基础支线） | [打开支线课件](dist/sc1.2-3-vibration-waves-foundation.html) | 50 |
+| 机械振动与机械波（基础支线） | [打开支线课件](dist/sc1.2-3-vibration-waves-foundation.html) | 57 |
 | 光 | [打开课件](dist/sc1.4-light.html) | 31 |
 | 电磁感应与电磁波初步 | [打开课件](dist/c3.13-electromagnetism.html) | 37 |
 
-**基础支线**有独立的页面、草稿、批注和阅读位置。第 32 页比较松手后与横杆带动时的振动，第 33 页演示七个摆的自由振动和共振。原课件中的 4 段视频需要另放在 HTML 同目录，详见[支线使用说明和视频文件名](modules/sc1.2-3-vibration-waves-foundation/README.md)。
+**基础支线**有独立的页面、草稿、批注和阅读位置。第 32 页比较松手后与横杆带动时的振动，第 33 页演示七个摆的自由振动和共振。第 34–42 页用绳波、人浪、弹簧、音叉和水波讲解波的形成。原课件中的 4 段视频需要另放在 HTML 同目录，详见[支线使用说明和视频文件名](modules/sc1.2-3-vibration-waves-foundation/README.md)。
 
 基础操作与编辑功能以光学 v1.0 为准。章节布局、教学配色、数值模型、图表和例题各自维护。
 

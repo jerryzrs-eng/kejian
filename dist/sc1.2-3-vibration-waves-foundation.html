@@ -3,9 +3,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="sjbz-doc" content="sc1.2-3-vibration-waves-foundation">
-<meta name="sjbz-rev" content="1">
+<meta name="sjbz-rev" content="2">
 <title>机械振动与机械波 · 基础支线 · 选择性必修第一册</title>
-<meta name="courseware-version" content="sc1.2-3-vibration-waves-foundation-1.0">
+<meta name="courseware-version" content="sc1.2-3-vibration-waves-foundation-1.1">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
@@ -663,6 +663,13 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
 .motion-plot .minor{font-size:27px;font-weight:500;fill:#496574}
 .motion-plot .value{font-size:33px;font-weight:700}
 
+/* Keep the full experiment and its transport on a single editable layer. */
+.right .wave-controls{gap:12px;white-space:nowrap}
+.wave-controls button{padding:0 15px}
+.wave-controls .play{min-width:108px}
+[data-scene=ropeSteps] .play{min-width:154px}
+.wave-controls button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+
 /* 根号：根号符号随内容等高拉伸并与横线相接；分式、根号外的重点框完整包住内容 */
 .sq{display:inline-block;position:relative;padding-left:.58em;line-height:0;white-space:nowrap;vertical-align:baseline}
 .sq .sqs,.sq.tall .sqs{position:absolute;left:0;top:0;bottom:0;width:.6em;padding:0;font-size:inherit;line-height:1;vertical-align:baseline;overflow:hidden;text-indent:-9em;background:currentColor;
@@ -1108,19 +1115,136 @@ g[data-fx]{transform-box:fill-box;transform-origin:center}
   </div>
 </section>
 
-<section class="slide" data-title="06 · 波是怎样形成的？" data-sid="w1" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;o32&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer"><div class="obj" data-kind="text" data-id="o2y" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div><div class="obj" data-kind="text" data-id="o2z" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">波是怎样形成的？</h2></div></div><div class="obj" data-kind="text" data-id="o30" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">左端开始上下振动，远处的小球会同时开始运动吗？</div></div></div><div class="obj" data-kind="text" data-id="o31" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">相邻质点间有相互作用，近处先振动，再依次带动远处的质点。</div></div></div><div class="obj" data-kind="text" data-id="o32" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result"><b>波峰向右传播</b>，橙色小球只在自己的平衡位置附近上下振动。</div></div></div></div>
+<section class="slide" data-title="06 · 抖一下绳子，什么传走了？" data-sid="w1" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;w1-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;w1-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="w1-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="w1-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">抖一下绳子，什么传走了？</h2></div></div>
+  <div class="obj" data-kind="text" data-id="w1-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">在长绳中间系一条红丝带。<br>把左端向上抖一下，丝带会往右走吗？</div></div></div>
+  <div class="obj" data-kind="text" data-id="w1-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">向上抖，凸起向右传。<br>向下抖，凹陷也向右传。</div></div></div>
+  <div class="obj" data-kind="text" data-id="w1-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">红丝带在原处附近上下运动。<br>沿绳传出去的是<b>振动</b>。<br>振动的传播叫作<b>波动</b>，简称<b>波</b>。</div></div></div>
+</div>
+<div class="right lab" data-scene="ropeStart" data-course-embedded="">
+    <div class="experiment" data-name="抖一下绳子，什么传走了？">
+      <div class="figure" role="img" aria-label="手抖动绳端，红丝带随绳上下运动，起伏向右传播。"></div>
+    </div>
+    <div class="caption">换成“连续抖”，再看红丝带和绳上的起伏。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 绳上的点是一起动的吗？" data-sid="rope-sequence" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;rope-sequence-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;rope-sequence-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="rope-sequence-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="rope-sequence-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">绳上的点是一起动的吗？</h2></div></div>
+  <div class="obj" data-kind="text" data-id="rope-sequence-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">把绳子想成一串相连的小点。<br>左端开始向上动，哪个点接着动？</div></div></div>
+  <div class="obj" data-kind="text" data-id="rope-sequence-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">绳子有弹性。左端牵动相邻的点，<br>相邻的点又牵动更远的点。</div></div></div>
+  <div class="obj" data-kind="text" data-id="rope-sequence-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result"><b>近处先动，远处后动。</b><br>每个点都在自己的位置附近振动，<br>振动就这样一步步向右传。</div></div></div>
+</div>
+<div class="right lab" data-scene="ropeSteps" data-course-embedded="">
+    <div class="experiment" data-name="绳上的点是一起动的吗？">
+      <div class="figure" role="img" aria-label="按教材图 3.1-2 观察十个质点依次起振。可分步查看、连续播放或对照五个时刻。"></div>
+    </div>
+    <div class="caption">绳端振动一次用时 <i>T</i>，每一步是四分之一个周期。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 做一做　排出一道人浪" data-sid="human-wave" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;human-wave-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;human-wave-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="human-wave-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="human-wave-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">做一做　排出一道人浪</h2></div></div>
+  <div class="obj" data-kind="text" data-id="human-wave-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">同学们手拉手站成一排。<br>第一位同学反复下蹲、起立。</div></div></div>
+  <div class="obj" data-kind="text" data-id="human-wave-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">从第二位开始，跟着左边的同学做，<br>每个人都晚一点点。</div></div></div>
+  <div class="obj" data-kind="text" data-id="human-wave-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">每个人都在<b>原地</b>下蹲、起立，<br>动作却从队伍左边传到了右边。<br>绳子上各点的运动也有这个特点。</div></div></div>
+</div>
+<div class="right lab" data-scene="stadiumWave" data-course-embedded="">
+    <div class="experiment" data-name="做一做　排出一道人浪">
+      <div class="figure" role="img" aria-label="九位同学依次下蹲、起立，橙衣同学始终站在第五个位置。"></div>
+    </div>
+    <div class="caption">试一试，如果全班同时蹲下、起立，还能看见人浪吗？</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 横波　上下振，向右传" data-sid="transverse" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;transverse-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;transverse-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="transverse-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="transverse-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">横波　上下振，向右传</h2></div></div>
+  <div class="obj" data-kind="text" data-id="transverse-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">用一排小球表示绳上的点。<br>橙球沿什么方向振动？波往哪里传？</div></div></div>
+  <div class="obj" data-kind="text" data-id="transverse-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">橙球沿竖杆上下振动，波向右传播。<br>这两个方向互相垂直。</div></div></div>
+  <div class="obj" data-kind="text" data-id="transverse-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">质点的振动方向与波的传播方向<br><b>互相垂直</b>的波，叫作<b>横波</b>。<br>凸起的最高处叫<b>波峰</b>，<br>凹下的最低处叫<b>波谷</b>。</div></div></div>
+</div>
 <div class="right lab" data-scene="travel" data-course-embedded="">
-    <div class="experiment" data-name="波是怎样形成的？">
-      <div class="figure" role="img" aria-label="波是怎样形成的？"></div>
+    <div class="experiment" data-name="横波　上下振，向右传">
+      <div class="figure" role="img" aria-label="橙球 P 沿固定竖杆上下移动，波峰向右传播。"></div>
     </div>
     <div class="caption">先盯住橙球 P，再追踪向右移动的波峰。</div>
   </div>
 </section>
 
-<section class="slide" data-title="06 · 横波和纵波" data-sid="w2" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;o36&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;o37&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer"><div class="obj" data-kind="text" data-id="o33" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div><div class="obj" data-kind="text" data-id="o34" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">横波和纵波</h2></div></div><div class="obj" data-kind="text" data-id="o35" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">两列波都向右传。<br>比较质点振动方向和波的传播方向。</div></div></div><div class="obj" data-kind="text" data-id="o36" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point"><b>横波</b>　两方向垂直。<br><b>纵波</b>　两方向在同一直线上。</div></div></div><div class="obj" data-kind="text" data-id="o37" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">机械波是机械振动在介质中的传播。它能传递能量，不能在真空中传播。</div></div></div></div>
+<section class="slide" data-title="06 · 纵波　左右振，向右传" data-sid="longitudinal" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;longitudinal-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;longitudinal-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="longitudinal-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="longitudinal-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">纵波　左右振，向右传</h2></div></div>
+  <div class="obj" data-kind="text" data-id="longitudinal-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">沿长弹簧的方向反复推、拉左端。<br>橙色的弹簧圈会跟着密集的部分走吗？</div></div></div>
+  <div class="obj" data-kind="text" data-id="longitudinal-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">橙色圈在原处附近左右振动。<br>一密一疏的变化沿着弹簧向右传。</div></div></div>
+  <div class="obj" data-kind="text" data-id="longitudinal-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">质点的振动方向与波的传播方向<br><b>在同一直线上</b>的波，叫作<b>纵波</b>。<br>弹簧圈最密的地方叫<b>密部</b>，<br>最疏的地方叫<b>疏部</b>。</div></div></div>
+</div>
+<div class="right lab" data-scene="springWave" data-course-embedded="">
+    <div class="experiment" data-name="纵波　左右振，向右传">
+      <div class="figure" role="img" aria-label="沿弹簧推拉，弹簧圈左右振动，疏密变化向右传播。"></div>
+    </div>
+    <div class="caption">暂停后拖动进度条，比较橙色圈和密部的位置。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 声波是怎样传到耳朵的？" data-sid="air-sound" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;air-sound-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;air-sound-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="air-sound-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="air-sound-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">声波是怎样传到耳朵的？</h2></div></div>
+  <div class="obj" data-kind="text" data-id="air-sound-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">敲一下音叉，叉股来回振动。<br>音叉没有碰到耳朵，鼓膜怎么会动？</div></div></div>
+  <div class="obj" data-kind="text" data-id="air-sound-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">看右边的叉股。它向右推，空气变密。<br>它向左退，这部分空气又变疏。</div></div></div>
+  <div class="obj" data-kind="text" data-id="air-sound-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">疏密变化传到耳朵，带动鼓膜振动。<br><b>空气中的声波是纵波。</b><br>声音也能在水中、木头中传播。</div></div></div>
+</div>
+<div class="right lab" data-scene="soundWave" data-course-embedded="">
+    <div class="experiment" data-name="声波是怎样传到耳朵的？">
+      <div class="figure" role="img" aria-label="音叉振动使空气交替变密、变疏，声波传至耳朵后鼓膜开始振动。"></div>
+    </div>
+    <div class="caption">看橙色小点。它代表的空气质点会一路跑到耳朵里吗？</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 怎样分清横波和纵波？" data-sid="w2" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;w2-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;w2-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="w2-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="w2-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">怎样分清横波和纵波？</h2></div></div>
+  <div class="obj" data-kind="text" data-id="w2-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">看右图，绳上传横波，弹簧上传纵波。<br>弹簧上也能有横波吗？</div></div></div>
+  <div class="obj" data-kind="text" data-id="w2-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">把长弹簧水平拉开。先上下抖动左端，<br>再左右推拉左端，分别是什么波？</div></div></div>
+  <div class="obj" data-kind="text" data-id="w2-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">比较<b>振动方向</b>和<b>传播方向</b>。<br>上下抖，方向垂直，形成<b>横波</b>。<br>左右推拉，两个方向在同一直线上，<br>形成的是<b>纵波</b>。</div></div></div>
+</div>
 <div class="right" data-scene="types" data-course-embedded="">
-    <div class="figure" role="img" aria-label="横波和纵波"></div>
-    <div class="caption">绳中有横波，空气中的声波是纵波。</div>
+      <div class="figure" role="img" aria-label="比较绳上横波和弹簧纵波的振动方向与传播方向。"></div>
+    <div class="caption">橙色箭头表示质点的振动方向，蓝色箭头表示波的传播方向。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 做一做　让水面起波纹" data-sid="water-ripples" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;water-ripples-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;water-ripples-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="water-ripples-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="water-ripples-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">做一做　让水面起波纹</h2></div></div>
+  <div class="obj" data-kind="text" data-id="water-ripples-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">在一盆平静的水面上放一小片纸。<br>用笔尖轻点水面，盯住纸片。</div></div></div>
+  <div class="obj" data-kind="text" data-id="water-ripples-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">再有节奏地轻点同一处水面。<br>波纹一圈圈向外传，纸片也漂走了吗？</div></div></div>
+  <div class="obj" data-kind="text" data-id="water-ripples-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">波纹经过时，纸片在<b>原处附近起伏</b>，<br>没有跟着波纹一路向外走。<br>笔尖没碰纸片，纸片却动了起来，<br>说明水波能<b>传递能量</b>。</div></div></div>
+</div>
+<div class="right lab" data-scene="waterTap" data-course-embedded="">
+    <div class="experiment" data-name="做一做　让水面起波纹">
+      <div class="figure" role="img" aria-label="笔尖轻点水面，圆形水波向外传播。侧视图放大了纸片的起伏。"></div>
+    </div>
+    <div class="caption">上图看波纹向哪里传，下图从侧面看纸片怎样动。</div>
+  </div>
+</section>
+
+<section class="slide" data-title="06 · 小结　什么是机械波？" data-sid="mechanical" data-lesson="6" data-section="3.1" style="" data-anim="[{&quot;id&quot;:&quot;mechanical-point&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false},{&quot;id&quot;:&quot;mechanical-result&quot;,&quot;fx&quot;:&quot;fade&quot;,&quot;with&quot;:false}]"><div class="layer">
+  <div class="obj" data-kind="text" data-id="mechanical-kicker" style="left: 56px; top: 38px; width: 872px;"><div class="txt"><div class="kicker">3.1　波的形成</div></div></div>
+  <div class="obj" data-kind="text" data-id="mechanical-title" style="left: 56px; top: 167px; width: 872px;"><div class="txt"><h2 class="title">小结　什么是机械波？</h2></div></div>
+  <div class="obj" data-kind="text" data-id="mechanical-ask" style="left: 56px; top: 281.38px; width: 872px;"><div class="txt"><div class="ask">绳波靠绳子传，水波靠水传。<br>上课铃响了，声音靠什么传到耳朵？</div></div></div>
+  <div class="obj" data-kind="text" data-id="mechanical-point" style="left: 56px; top: 440.84px; width: 872px;"><div class="txt"><div class="point">引起波动的振动物体叫作<b>波源</b>。<br>传播振动的物质叫作<b>介质</b>，如空气。</div></div></div>
+  <div class="obj" data-kind="text" data-id="mechanical-result" style="left: 56px; top: 600.3px; width: 872px;"><div class="txt"><div class="result">机械振动在介质中传播，形成<b>机械波</b>。<br>介质不随波迁移。波传递了<b>能量</b>，<br>也能传递<b>信息</b>，如铃声提醒我们上课。<br>真空中没有介质，机械波无法传播。</div></div></div>
+</div>
+<div class="right lab" data-scene="waveSummary" data-course-embedded="">
+    <div class="experiment" data-name="小结　什么是机械波？">
+      <div class="figure" role="img" aria-label="辨认上课铃、纸杯电话和水下敲石三个例子中的波源和介质。"></div>
+    </div>
+    <div class="caption">先说出波源和介质，再点“看答案”核对。</div>
   </div>
 </section>
 
@@ -3060,11 +3184,17 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
   const films = {
     sample:[22, [0,...Array.from({length:9}, (_,i)=>(1.6+i*2)/22),1], '下一点'],
     count:[12, [0,.23,.46,.69,1], '下次过点'],
+    ropeStart:[8, evenly(8), '下一刻', {up:'向上抖',down:'向下抖',repeat:'连续抖'}],
+    ropeSteps:[10, evenly(4), '下一刻'],
+    stadiumWave:[10, evenly(4), '下一刻'],
+    springWave:[10, evenly(4), '下一刻'],
+    soundWave:[10, evenly(4), '下一刻'],
+    waterTap:[10, [0,.065,.25,.44,.5,.61,.75,1], '下一刻', {once:'点一下',repeat:'连续点'}],
     travel:[14, evenly(7), '下一刻'],
     compare:[12, evenly(6), '前进 0.5 s'],
     doppler:[12, evenly(3), '下一段']
   };
-  function player(container, paint, [duration, stops, label]) {
+  function player(container, paint, [duration, stops, label, modes]) {
     container.classList.add('motion','lab');
     const bar=document.createElement('div');
     bar.className='movie';
@@ -3072,33 +3202,90 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
     container.querySelector('.experiment').appendChild(bar);
     const [play,increment,rewind]=bar.querySelectorAll('button');
     const track=bar.querySelector('input');
-    let u=0, running=false, target=1;
+    const scene=container.dataset.scene, sequence=scene==='ropeSteps';
+    let u=0, running=false, target=1, manual=false, compare=false;
+    let mode, previous, overview;
+    function extra(name, text, anchor){
+      const b=document.createElement('button');
+      b.type='button';
+      b.className=name;
+      b.textContent=text;
+      bar.insertBefore(b,anchor);
+      return b;
+    }
+    if(modes || sequence) bar.classList.add('motion-controls','wave-controls');
+    if(modes){
+      mode=Object.keys(modes)[0];
+      for(const [key,label] of Object.entries(modes)){
+        const b=extra('choice',label,play);
+        b.dataset.mode=key;
+        b.setAttribute('aria-pressed',String(mode===key));
+        b.onclick=()=>{
+          mode=key;
+          bar.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+          reset();
+        };
+      }
+    }
+    if(sequence){
+      previous=extra('previous','上一刻',increment);
+      previous.onclick=()=>{
+        manual=true;
+        running=false;
+        frame(stops.filter(v=>v<u-.00006).pop()??0);
+      };
+      overview=extra('compare','五图对照',rewind);
+      overview.onclick=()=>{
+        manual=true;
+        running=false;
+        compare=!compare;
+        track.step=compare?'2500':'1';
+        frame(compare?Math.round(u*4)/4:u);
+      };
+    }
     function labels(){
       const status=running?'暂停':u>=1?'重播':u>0?'继续':'播放';
-      if(play.textContent!==status)play.textContent=status;
+      const playText=sequence && !running?'连续播放':status;
+      if(play.textContent!==playText)play.textContent=playText;
+      if(sequence){
+        previous.disabled=u<=0;
+        overview.setAttribute('aria-pressed',String(compare));
+        const switchTo=compare?'返回单图':'五图对照';
+        if(overview.textContent!==switchTo)overview.textContent=switchTo;
+      }
       increment.disabled=u>=1;
       const nextLabel=label==='下一点' && u>=stops[stops.length-2]-.00001?'连线':label;
       if(increment.textContent!==nextLabel)increment.textContent=nextLabel;
-      rewind.disabled=u===0 && !running;
+      rewind.disabled=u===0 && !running && !compare;
     }
     function frame(v){
       u=Math.min(1,Math.max(0,v));
-      paint(u);
+      paint(u,mode,compare);
       track.value=Math.round(u*10000);
       if(u>=target) running=false;
       labels();
     }
     function stop(){running=false;labels()}
     play.onclick=()=>{
+      manual=true;
+      if(compare){compare=false;track.step='1';frame(u)}
       target=1;
       if(u===1) frame(0);
       running=!running;
       labels();
     };
-    rewind.onclick=()=>{running=false;frame(0)};
+    function reset(){
+      manual=true;
+      compare=false;
+      track.step='1';
+      running=false;
+      frame(0);
+    }
+    rewind.onclick=reset;
     increment.onclick=()=>{
+      manual=true;
       target=stops.find(k=>k>u+.00006)??1;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (compare || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         running=false;
         frame(target);
       } else {
@@ -3106,16 +3293,33 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
         labels();
       }
     };
-    track.oninput=()=>{running=false;frame(+track.value/10000)};
+    track.oninput=()=>{
+      manual=true;
+      running=false;
+      const v=+track.value/10000;
+      frame(compare?Math.round(v*4)/4:v);
+    };
     track.onpointerup=()=>track.blur();
     frame(0);
     return {
       stop,
-      tick(dt){if(running && !document.hidden && !document.querySelector('#black.show,#thumbs.open,#toc.open'))frame(Math.min(target,u+dt/duration))},
+      tick(dt){
+        if(!running) return;
+        if(bar.parentElement.classList.contains('a-hide')) return stop();
+        if(!document.hidden && !document.querySelector('#black.show,#thumbs.open,#toc.open')){
+          frame(Math.min(target,u+dt/duration));
+        }
+      },
       onStep({editing,step}){
         if(editing) stop();
         // A presenter remote can reveal the result without operating the player.
-        if(!editing && step>0 && !running && u===0){
+        const frames={
+          ropeStart:[0,.5,.75],ropeSteps:[0,.25,.5],stadiumWave:[0,.25,.5],
+          springWave:[0,.35,.65],soundWave:[0,.3,.65],waterTap:[0,.44,.5]
+        }[scene];
+        if(frames){
+          if(!manual && !editing)frame(frames[Math.min(step,2)]);
+        }else if(!editing && step>0 && !running && u===0){
           frame(({compare:1/6, travel:5/7})[container.dataset.scene]??1);
         }
       }
@@ -3132,7 +3336,7 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
     }
     const host=container.querySelector('.figure');
     if(!host) return []; // Removed diagrams stay removed after saving or duplicating.
-    if(id==='driven'||id==='resonance') return [window.BasicScenes[id](host)];
+    if(id==='driven'||id==='resonance'||id==='waveSummary') return [window.BasicScenes[id](host)];
     const draw=window.BasicScenes[id](host);
     if(id==='measureXT'||id==='trace216'||container.classList.contains('osc22'))return [draw];
     // In axis labels, only the quantity symbol is italic. The unit stays upright.
@@ -5794,6 +5998,792 @@ Courseware.foundationMotion = (() => {
   }
   window.BasicScenes.driven=host=>lesson(host,true);
   window.BasicScenes.resonance=host=>lesson(host,false);
+})();
+
+// P. 62–63. The same delayed motion drives the rope, its markers, and the five snapshots.
+;(() => {
+  'use strict';
+  const scenes=window.BasicScenes;
+  const tau=2*Math.PI;
+  const vibration=(time,i)=>Math.sin(tau*Math.max(0,time-i/8));
+  // The disturbance needs 70% of the demonstration to cross the visible length.
+  function pulse(u,x,mode){
+    const t=(u-.7*x)/.3;
+    if(t<=0) return 0;
+    if(mode==='repeat') return Math.sin(tau*t);
+    if(t>=1) return 0;
+    return (mode==='down'?-1:1)*Math.sin(Math.PI*t)**2;
+  }
+  Courseware.foundationWaves={vibration,pulse};
+
+  const sea='#057668', ink='#17364c', blue='#215ca3', orange='#c14b1d';
+  const sequence=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const shift=(node,x,y)=>node.setAttribute('transform','translate('+x+' '+y+')');
+  const arrow=(x,y,w)=>`<g transform="translate(${x} ${y})" fill="${blue}">
+    <path d="M0 0H${w-15}" stroke="${blue}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M${w-20} -10l24 10-24 10z"/></g>`;
+  function line(count,X,Y){
+    return sequence(count+1,i=>(i?'L':'M')+X(i/count).toFixed(2)+' '+Y(i/count).toFixed(2));
+  }
+
+  scenes.ropeStart=function(host){
+    // A cuff, curled fingers and thumb form a grip around the left end.
+    host.innerHTML=`<svg viewBox="0 0 862 550" class="motion-plot" text-anchor="middle">
+      <text data-action x="101" y="58" fill="${sea}"></text>
+      <text x="638" y="58" fill="${blue}">传播方向</text>${arrow(718,47,109)}
+      <path d="M103 270H862" stroke="#c1d0d9" stroke-dasharray="9 8" stroke-width="3"/>
+      <rect x="459" y="101" width="48" height="332" rx="24" fill="#fff0e6"/>
+      <path d="M483 107V424" stroke="${orange}" stroke-width="3" stroke-dasharray="6 7" opacity=".7"/>
+      <g data-palm stroke="#914f35" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M-44 -27H15C40 -27 52 -51 75 -51H105Q130 -50 126 -25L122 22Q119 50 97 51H68C48 50 45 33 14 33H-44Z" fill="#f1b284"/>
+        <path d="M-40 -38H24Q34 -38 34 -30V37Q34 45 24 45H-40Z" fill="#35678a" stroke="#244d6a"/>
+        <path d="M21 -36V42" stroke="#9cc2d5" stroke-width="4"/>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path data-thread stroke="#095956" stroke-width="18"/>
+        <path data-thread stroke="#169b8d" stroke-width="13"/>
+        <path data-thread stroke="#76d5c2" stroke-width="6" stroke-dasharray="2 10" transform="translate(0 -2)"/>
+        <path data-thread stroke="#dbf5ed" stroke-width="2.5" opacity=".8" transform="translate(0 -5)"/>
+      </g>
+      <g data-grip stroke="#995636" stroke-width="2.6" fill="#ffcca0" stroke-linejoin="round">
+        ${sequence(4,i=>`<rect x="${83+Math.min(i,1)*6}" y="${-31+i*20}" rx="11" width="${[53,57,53,45][i]}" height="23"/>`)}
+        <path d="M52 -25L73 -47Q80 -53 93 -49L120 -37C133 -32 129 -13 115 -14L91 -20Q89 -1 75 5" fill="#ffcca0"/>
+        <path d="M114 -35L122 -31L118 -22L110 -25Q110 -31 114 -35Z" fill="#ffe4c4" stroke="none"/>
+      </g>
+      <g data-ribbon stroke="#a22d22" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M-5 6Q-27 35 -15 64L-2 51L10 57Q-4 33 7 5Z" fill="#cb352a"/>
+        <path d="M0 7Q2 40 29 61L31 44L46 44Q20 29 8 3Z" fill="#ef5240"/>
+        <path d="M3 11Q10 32 26 43" stroke="#ff9173" stroke-width="4" fill="none"/>
+        <rect x="-12" y="-15" width="24" height="30" rx="7" fill="#ee4936"/>
+        <path d="M-7 -9H7" stroke="#ffb199" stroke-linecap="round" stroke-width="5"/>
+      </g>
+      <text x="483" y="62" fill="#b13223">红丝带</text>
+      <path d="M483 72v19" stroke="#be483a" stroke-width="3"/>
+      <text data-note x="431" y="519"></text>
+    </svg>`;
+    const q=selector=>host.querySelector(selector);
+    const threads=host.querySelectorAll('[data-thread]'), ribbon=q('[data-ribbon]');
+    const palm=q('[data-palm]'),grip=q('[data-grip]'),action=q('[data-action]'),note=q('[data-note]');
+    return (u,mode)=>{
+      const Y=x=>270-110*pulse(u,x,mode);
+      const d=line(245,x=>104+758*x,Y);
+      for(const p of threads)p.setAttribute('d',d);
+      shift(palm,0,Y(0));
+      shift(grip,0,Y(0));
+      shift(ribbon,483,Y(.5));
+      const text=mode==='repeat'?'连续抖动':mode==='down'?'向下抖':'向上抖';
+      if(text!==action.textContent)action.textContent=text;
+      const msg=u===0?'看准红丝带的位置，再点播放。':
+        u<.35?'绳端已经动了，红丝带还没动。':
+        mode==='repeat'?'绳子连续起伏，红丝带在同一处上下振动。':
+        u<.65?'起伏传到这里，红丝带跟着绳子动了。':
+        '起伏已经过去，红丝带又回到了原处。';
+      if(note.textContent!==msg)note.textContent=msg;
+    };
+  };
+
+  // The orange ring marks the point that is just about to start, not a moving particle.
+  const symbol=n=>`<tspan font-family="Times New Roman,serif" font-style="italic">P</tspan><tspan dy="7" font-size="72%">${n}</tspan><tspan dy="-7">&#8203;</tspan>`;
+  const period='<tspan font-family="Times New Roman,serif" font-style="italic">T</tspan>';
+  function clock(u,x,y){
+    const fraction={.25:[1,4],.5:[1,2],.75:[3,4]}[u];
+    const coeff=u===1?'':String(+u.toFixed(4));
+    return `<g transform="translate(${x} ${y})" fill="${ink}" font-family="Times New Roman,serif" font-size="33">
+      <text x="-35" y="10"><tspan font-style="italic">t</tspan> =</text>
+      ${fraction?`<text x="6" y="-6" font-size="28">${fraction[0]}</text>
+      <path d="M-9 0H21" stroke="${ink}" stroke-width="2"/>
+      <text x="6" y="26" font-size="28">${fraction[1]}</text><text x="39" y="11">${period}</text>`
+      :`<text x="-7" y="10" text-anchor="start">${coeff}${u?period:''}</text>`}
+    </g>`;
+  }
+  const labels=(X,y)=>sequence(10,i=>`<text x="${X(i)}" y="${y}" font-size="30">${symbol(i)}</text>`);
+  function guides(X,mid,A){
+    return `<g fill="none" stroke="#c1d0dc" stroke-width="2" stroke-dasharray="6 6">
+      ${sequence(10,i=>`<path d="M${X(i)} ${mid-A-14}v${2*A+28}"/>`)}
+      <path d="M${X(0)-21} ${mid}H${X(9)+21}" stroke="#829dab" stroke-width="2.5"/>
+    </g>`;
+  }
+  const color=(i,u)=>i<8*u?sea:i===8*u?orange:'#839baa';
+  const wave=(X,Y)=>line(180,p=>X(9*p),p=>Y(9*p));
+  function fiveFrames(){
+    const X=i=>164+73*i;
+    return labels(X,36)+sequence(5,j=>{
+      const u=j/4, A=31, Y=i=>-A*vibration(u,i);
+      return `<g data-row="${j}" transform="translate(0 ${100+98*j})">
+        <rect x="6" y="-47" width="850" height="94" rx="14" fill="#e0f5ef" opacity="0"/>
+        ${clock(u,70,0)}${guides(X,0,A)}
+        <path d="${wave(X,Y)}" stroke="${sea}" fill="none" stroke-width="4"/>
+        ${sequence(10,i=>`<circle cx="${X(i)}" cy="${Y(i)}" r="${i===2*j?10:7}" fill="${color(i,u)}" stroke="white" stroke-width="1.5"/>`)}
+        <circle cx="${X(2*j)}" r="14" fill="none" stroke="${orange}" stroke-width="2.5"/>
+      </g>`;
+    });
+  }
+  scenes.ropeSteps=function(host){
+    const X=i=>84+80*i,mid=257,A=115;
+    host.innerHTML=`<svg viewBox="0 0 862 550" text-anchor="middle" class="motion-plot">
+      <g data-single>
+        <g data-time></g>
+        <text x="405" y="62" font-size="28" fill="${orange}">橙圈标出即将起振的点</text>
+        <text x="657" y="62" font-size="28" fill="${blue}">传播方向</text>${arrow(733,51,92)}
+        ${guides(X,mid,A)}
+        <path d="M64 ${mid-A}H827M64 ${mid+A}H827" stroke="#a0c8c3" stroke-width="2" stroke-dasharray="6 7"/>
+        <g font-family="Times New Roman,serif" font-style="italic" font-size="29">
+          <text x="36" y="${mid-A+9}">A</text><text x="35" y="${mid+A+9}">−A</text>
+          <text x="36" y="${mid+9}" font-style="normal">0</text>
+        </g>
+        ${labels(X,428)}
+        <path data-profile stroke="${sea}" fill="none" stroke-width="6"/>
+        ${sequence(10,i=>`<circle data-knot="${i}" cx="${X(i)}" r="14" stroke="white" stroke-width="2.5"/>`)}
+        <circle data-ring cy="${mid}" r="21" fill="none" stroke="${orange}" stroke-width="4"/>
+        <text data-note x="431" y="512"></text>
+      </g>
+      <g data-five display="none">${fiveFrames()}</g>
+    </svg>`;
+    const q=selector=>host.querySelector(selector);
+    const knots=host.querySelectorAll('[data-knot]'), rows=host.querySelectorAll('[data-row]');
+    const single=q('[data-single]'), five=q('[data-five]'), time=q('[data-time]');
+    const path=q('[data-profile]'), ring=q('[data-ring]'), note=q('[data-note]');
+    const notes=[
+      symbol(0)+' 刚要向上动，右边的点还没动。',
+      symbol(0)+' 到了最高点，'+symbol(2)+' 刚要向上动。',
+      symbol(0)+' 回到平衡位置，'+symbol(2)+' 最高，'+symbol(4)+' 刚要动。',
+      symbol(0)+' 到了最低点，'+symbol(4)+' 最高，'+symbol(6)+' 刚要动。',
+      symbol(0)+' 完成一次振动，'+symbol(8)+' 刚要动，'+symbol(9)+' 还没动。'
+    ];
+    let lastNote;
+    return (u,mode,compare)=>{
+      single.setAttribute('display',compare?'none':'inline');
+      five.setAttribute('display',compare?'inline':'none');
+      if(compare){
+        rows.forEach((row,i)=>row.firstElementChild.setAttribute('opacity',i===4*u?1:0));
+        return;
+      }
+      time.innerHTML=clock(u,78,51);
+      const Y=i=>mid-A*vibration(u,i);
+      path.setAttribute('d',wave(X,Y));
+      knots.forEach((node,i)=>{
+        node.setAttribute('cy',Y(i));
+        node.setAttribute('fill',color(i,u));
+      });
+      const next=Math.ceil(8*u);
+      ring.setAttribute('cx',X(next));
+      const message=notes[u*4]??(Number.isInteger(8*u)?symbol(next)+' 刚要向上动。':
+        '振动正从 '+symbol(next-1)+' 传向 '+symbol(next)+'。');
+      if(message!==lastNote){
+        lastNote=message;
+        note.innerHTML=message;
+      }
+    };
+  };
+})();
+
+// 教材第 63 页，团体操。一个周期内人浪向右传播八个站位，橙衣同学在正中。
+;(() => {
+  'use strict';
+  const scenes=window.BasicScenes ||= {};
+  const ink='#17364c', blue='#235ba2', orange='#c64c19', teal='#047669';
+  const shoulderY=244, drop=82;
+  const students=Array.from({length:9},(_,i)=>({
+    x:71+90*i, hair:[0,1,2,3,1,0,3,2,1][i],
+    kit:i===4?'orange':'teal', trim:i===4?'#a33c12':'#005c58',
+    skin:['#f4b887','#ffcca2','#f8bb8e','#ffd1a7'][i%4]
+  }));
+  const gradient=(id,colors)=>`<linearGradient id="@kit-${id}" x2="0.85" y2="1">${colors.map((color,i)=>
+    `<stop offset="${i/(colors.length-1)}" stop-color="${color}"/>`).join('')}</linearGradient>`;
+  const sides=fn=>[-1,1].map(fn).join('');
+  let serial=0;
+
+  function face({skin,hair}){
+    const fringe=[
+      'M-24 3Q-36 -31 -7 -32L-12 -37Q4 -38 13 -31Q32 -27 24 4L17 -12Q7 -8 -3 -11L-2 -15Q-10 -10 -19 -11Z',
+      'M-24 6C-37 -48 36 -49 24 4Q19 -9 8 -16Q3 -8 -14 -5L-10 -10Q-21 -6 -24 6Z',
+      'M-24 5Q-31 -16 -22 -23L-26 -27Q-20 -26 -13 -30Q-3 -38 13 -34L9 -31Q34 -31 24 4L18 -13Q10 -6 -8 -8L-6 -12L-20 -8Z',
+      'M-24 7C-36 -49 36 -48 24 7L19 -8H3L-1 -15L-2 -8H-19Z'
+    ];
+    return `<g class="student-head" fill="#243948">
+      ${hair===1?'<circle cx="15" cy="-28" r="11"/><path d="M5 -31l14 7" stroke="#56beba" stroke-width="4"/>':''}
+      ${hair===3?'<path d="M-26 -10Q-27 13 -32 19Q-18 28 0 22Q18 28 32 19Q27 13 26 -10Z"/>':''}
+      <g fill="${skin}"><circle cx="-23" cy="5" r="6"/><circle cx="23" cy="5" r="6"/>
+        <rect x="-24" y="-26" width="48" height="53" rx="22"/></g>
+      <path d="${fringe[hair]}"/>
+      <path d="M-17 -20Q-7 -29 4 -27" stroke="#4e6370" fill="none" stroke-width="3"/>
+      ${sides(s=>`<ellipse cx="${s*10}" cy="3" rx="2.3" ry="3.6"/>
+        <ellipse cx="${s*16}" cy="11" rx="4.8" ry="2.6" fill="#ea886c" opacity=".7"/>`)}
+      <path d="M-6 13Q0 19 6 13" stroke="#904329" stroke-width="2.2" fill="none"/>
+    </g>`;
+  }
+
+  function student(p,i){
+    return `<g transform="translate(${p.x} 0)">
+      <ellipse cy="428" rx="40" ry="7" fill="#163e53" opacity=".16"/>
+      ${sides(s=>`<g transform="scale(${s} 1)">
+        <g class="student-leg" fill="none">
+          <path stroke="#243f55" stroke-width="18"/>
+          <path stroke="#558094" stroke-width="3" transform="translate(5 0)"/>
+          <path stroke="#345a71" stroke-width="23"/>
+          <path stroke="#aed0d9" stroke-width="3" transform="translate(6 0)"/>
+        </g>
+        <path d="M12 412L31 412L31 416Q43 419 39 427H12Z" fill="white" stroke="#304f62" stroke-width="2"/>
+        <path d="M13 424H39L38 428H12ZM17 415L26 421L32 417L26 418Z" fill="${p.trim}"/>
+      </g>`)}
+      <g class="student-shirt">
+        <path d="M-22 58H22L24 77Q0 89 -24 77Z" fill="#345a71"/>
+        <path d="M-24 18Q-26 4 -12 -3H12Q26 4 24 18L22 46L25 66Q0 71 -25 66L-22 46Z"
+          fill="url(#@kit-${p.kit})"/>
+        <path d="M-23 11Q-17 47 -23 62L-13 66H-24ZM23 11Q17 47 23 62L13 66H24Z" fill="${p.trim}" opacity=".6"/>
+        <path d="M-13 -3L0 13L13 -3M-24 61Q0 65 24 61" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M-9 -18H9V-2L0 8L-9 -2Z" fill="#db9265"/>
+        <text y="46" fill="white" font-size="29" font-family="Arial,sans-serif" font-weight="bold">${i+1}</text>
+      </g>
+      ${face(p)}
+    </g>`;
+  }
+
+  function arms(p){
+    return sides(()=>`<g class="student-arm" fill="none">
+      <path stroke="${p.skin}" stroke-width="13"/>
+      <path stroke="${p.trim}" stroke-width="18"/>
+      <path stroke="white" stroke-width="18"/>
+      <path stroke="url(#@kit-${p.kit})" stroke-width="19"/>
+      <circle r="8" fill="${p.skin}"/>
+    </g>`);
+  }
+
+  // Each pair shares a hand position. Bend the elbows to reach it as their heights change.
+  function poseArm(group,p,side,shoulder,neighbor){
+    const [arm,cuff,stripe,sleeve,hand]=group.children;
+    const x=p.x+side*17, y=shoulder+8;
+    const reach=neighbor===undefined?55:38+(neighbor-shoulder)/2;
+    const crouch=((neighbor??shoulder)+shoulder-2*shoulderY)/(2*drop);
+    const dx=side*(neighbor===undefined?24:28), dy=reach-11*crouch;
+    // The elbow bends toward the viewer, shortening its projection in the drawing.
+    const ex=side*(15+2*crouch), ey=dy*.36+9;
+    arm.setAttribute('d',`M${x} ${y}l${ex} ${ey}L${x+dx} ${y+dy}`);
+    [cuff,stripe,sleeve].forEach((el,i)=>{
+      const f=.74-.13*i;
+      el.setAttribute('d',`M${x} ${y}l${f*ex} ${f*ey}`);
+    });
+    hand.setAttribute('cx',x+dx);
+    hand.setAttribute('cy',y+dy);
+  }
+
+  scenes.stadiumWave=function(host){
+    const prefix='stadium-'+(++serial)+'-';
+    host.innerHTML=`<svg viewBox="0 0 862 550" role="img" text-anchor="middle" font-size="30" font-weight="bold"
+      aria-label="九位同学手拉手，依次在原地蹲下、站起。人浪向右传播，橙衣同学始终在第五个位置。"
+      stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+        ${gradient('teal',['#31bba6','#098578','#05695f'])}
+        ${gradient('orange',['#ffb561','#ef7029','#be431a'])}
+      </defs>
+      <text x="335" y="58" fill="${blue}">人浪的传播方向</text>
+      <path d="M464 47H605" stroke="${blue}" stroke-width="5"/>
+      <path d="M600 36L630 47L600 58Z" fill="${blue}"/>
+      <path class="student-wave" fill="none" stroke="${teal}" stroke-width="4" stroke-dasharray="8 10"/>
+      ${students.map((p,i)=>`<circle class="student-point" cx="${p.x}" r="${i===4?10:7}" fill="${i===4?orange:teal}" stroke="white" stroke-width="2"/>`).join('')}
+      <path d="M42 396H820L850 454H12Z" fill="#e8f3f4"/>
+      <path d="M37 408H825M20 443H842" stroke="#b9d5dc" stroke-width="2"/>
+      <path d="M390 401H472L475 446H387Z" fill="#ffe1c5" stroke="${orange}" stroke-width="3"/>
+      ${students.map(arms).join('')}
+      ${students.map(student).join('')}
+      <text x="431" y="514" fill="${ink}"><tspan fill="${orange}">橙衣同学</tspan>的双脚离开原位了吗？</text>
+    </svg>`.replaceAll('@kit-',prefix);
+    const all=name=>host.querySelectorAll('.student-'+name);
+    const heads=all('head'), shirts=all('shirt'), legs=all('leg'), hands=all('arm'), points=all('point');
+    const wave=all('wave')[0];
+
+    return function paint(u){
+      // Each student waits 1/8 cycle after their left neighbor, starting upright.
+      const squat=i=>Math.sin(Math.PI*Math.max(0,2*u-i/8))**2;
+      const depths=students.map((_,i)=>squat(i));
+      const shoulders=depths.map(d=>shoulderY+drop*d);
+      students.forEach((p,i)=>{
+        const depth=depths[i], shoulder=shoulders[i];
+        heads[i].setAttribute('transform',`translate(0 ${shoulder-33+depth*6})`);
+        shirts[i].setAttribute('transform',`translate(0 ${shoulder}) scale(1 ${1-.24*depth})`);
+        points[i].setAttribute('cy',144+88*depth);
+        // In a front view, bent thighs foreshorten and knees separate. Shoes stay planted.
+        const kneeX=17+10*depth, kneeY=364+8*depth;
+        [-1,1].forEach((side,j)=>{
+          const k=2*i+j;
+          const [shin,highlight,thigh,stripe]=legs[k].children;
+          const knee=`M${kneeX} ${kneeY}`;
+          for(const el of [shin,highlight]) el.setAttribute('d',knee+'L21 413');
+          for(const el of [thigh,stripe]) el.setAttribute('d',knee+`L12 ${315+65*depth}`);
+          poseArm(hands[k],p,side,shoulder,shoulders[i+side]);
+        });
+      });
+      wave.setAttribute('d',Array.from({length:97},(_,i)=>
+        (i?'L':'M')+(71+7.5*i)+' '+(144+88*squat(i/12)).toFixed(2)).join(''));
+    };
+  };
+})();
+
+// 3.1 • 纵波和声波。时间与粒子位置均由进度决定，拖回起点时全部复位。
+;(()=>{
+  'use strict';
+  const ink='#17364c',teal='#047669',blue='#235ba2',orange='#c64c19';
+  let serial=0;
+  const text=(x,y,s,fill=ink,size=31)=>
+    `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}">${s}</text>`;
+  const gradient=(id,colors,vertical=false)=>
+    `<linearGradient id="@${id}" x2="${vertical?0:1}" y2="${vertical?1:0}">${colors.map((c,i)=>
+      `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const shift=(element,x)=>element.setAttribute('transform',`translate(${x} 0)`);
+  const arrow=(x,y,w,color)=>
+    `<g transform="translate(${x} ${y})" fill="${color}">
+      <path d="M${-w+15} 0H${w-15}" stroke="${color}" stroke-width="4"/>
+      <path d="M${-w} 0l21 -10v20Z M${w} 0l-21 -10v20Z"/>
+    </g>`;
+
+  // d is the equilibrium distance from the source. A parcel waits d/c before
+  // copying the source motion. 2π A < λ keeps neighboring parcels in order.
+  function diagram(host,desc,{origin,lambda,amplitude,start,end,interval=1},body){
+    const uid='longitudinal-'+(++serial)+'-';
+    // Follow alternating pairs of compressions and rarefactions, leaving room
+    // for the advancing labels to enter and exit at the edges of the apparatus.
+    const marks=Array.from({length:5},(_,i)=>i).filter(i=>i%interval===0).flatMap(i=>[i,i+.5]);
+    host.innerHTML=`<svg viewBox="0 0 862 550" role="img" aria-label="${desc}" font-weight="600" text-anchor="middle">
+      <defs>
+        ${gradient('metal',['#48687c','#a7c0d0','#f9fdff','#99b6ca','#3d596f'])}
+        ${gradient('grip',['#004c48','#088e82','#51c6b3','#0a9282','#02524b'],true)}
+        <radialGradient id="@orange" cx=".35" cy=".25" r=".8">
+          <stop stop-color="#fff4b7"/><stop offset=".45" stop-color="#ff923c"/><stop offset="1" stop-color="#b33c0c"/>
+        </radialGradient>
+      </defs>
+      ${text(339,55,'传播方向',blue)}
+      <path d="M425 44H576" stroke="${blue}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M570 33l30 11 -30 11Z" fill="${blue}"/>
+      ${marks.map(phase=>`<g data-density opacity="0">
+        ${text(0,122,phase%1?'疏部':'密部',teal)}
+        <path d="M0 134v19" stroke="${teal}" stroke-width="3.5"/>
+        <path d="M-9 148H9L0 165Z" fill="${teal}"/>
+      </g>`).join('')}
+      ${body}
+      <text data-note x="431" y="516" font-size="31" fill="${ink}"></text>
+    </svg>`.replaceAll('@',uid);
+    const get=s=>host.querySelector(s),note=get('[data-note]');
+    const labels=Array.from(host.querySelectorAll('[data-density]'));
+    function at(u){
+      const front=5*u*lambda;
+      labels.forEach((label,i)=>{
+        // The first compression only has a trailing half at the wavefront.
+        const x=origin+front-(i===0?12:marks[i]*lambda);
+        shift(label,x);
+        label.setAttribute('opacity',Math.max(0,Math.min(1,(x-start)/35,(end-x)/35)));
+      });
+      return d=>amplitude*Math.sin(2*Math.PI*Math.max(0,front-d)/lambda);
+    }
+    return {at,get,say(message){if(note.textContent!==message)note.textContent=message}};
+  }
+
+  window.BasicScenes.springWave=function(host){
+    const origin=104,lambda=280,amplitude=28,pitch=16,count=44,focus=20;
+    const point=(focus+1)*pitch,center=origin+point;
+    const {at,get,say}=diagram(host,'推拉左端，弹簧圈的密部和疏部向右传播。橙色弹簧圈只在原位置附近左右振动。',
+      {origin,lambda,amplitude,start:184,end:784,interval:2},`
+      <defs>
+        ${gradient('table',['#f1f6fa','#acbfcd'],true)}
+        ${gradient('rim',['#3c6179','#203f55','#142f42'],true)}
+        ${gradient('wire',['#24445e','#6389a3','#90b0c3','#375d77','#193d56'],true)}
+        ${gradient('hot',['#b03c0e','#ff8c37','#ffb65c','#ef681a','#b0380b'],true)}
+        <radialGradient id="@shade"><stop stop-color="#254057" stop-opacity=".32"/><stop offset="1" stop-color="#254057" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="431" cy="446" rx="426" ry="24" fill="url(#@shade)"/>
+      <rect x="55" y="428" width="74" height="20" rx="5" fill="#142f42"/>
+      <rect x="733" y="428" width="74" height="20" rx="5" fill="#142f42"/>
+      <path d="M10 382L45 328H817L852 382Z" fill="url(#@table)" stroke="#a5bbca" stroke-width="2"/>
+      <path d="M10 382H852V427Q852 435 844 435H18Q10 435 10 427Z" fill="url(#@rim)"/>
+      <path d="M11 382H851" stroke="white" stroke-width="3"/>
+      <path d="M21 428H841" stroke="#4e7187" stroke-width="1.5"/>
+      <ellipse cx="433" cy="353" rx="415" ry="22" fill="url(#@shade)"/>
+      ${text(101,122,'推拉',teal)}
+      ${arrow(101,150,55,teal)}
+      <g data-driver>
+        <rect x="-62" y="248" width="54" height="34" rx="7" fill="url(#@grip)" stroke="#035551" stroke-width="2"/>
+        <rect x="-67" y="242" width="12" height="46" rx="5" fill="url(#@metal)" stroke="#386077" stroke-width="2"/>
+        <rect x="-29" y="178" width="31" height="174" rx="13" fill="url(#@metal)" stroke="#345367" stroke-width="2"/>
+        <ellipse cy="265" rx="13" ry="86" fill="#087c71" stroke="#025852" stroke-width="3"/>
+        <ellipse cy="265" rx="9" ry="78" fill="#38ad9d"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path data-back stroke="#9cb5c5" stroke-width="5.2"/>
+        <path data-back-focus stroke="#e57930" stroke-width="7"/>
+        <g stroke="url(#@wire)" stroke-width="6"><path data-front id="@front"/></g>
+        <use href="#@front" transform="translate(-1 0)" stroke="#eefaff" opacity=".48" stroke-width="1.1"/>
+        <path data-focus stroke="#ac350d" stroke-width="11"/>
+        <path data-shine stroke="url(#@hot)" stroke-width="8"/>
+      </g>
+      ${text(104,418,'波源','#fff',29)}
+      ${arrow(center,406,75,'#ffcd93')}
+      <path data-guide stroke="#cf5c20" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle data-spot cy="406" r="10" stroke="white" stroke-width="2" fill="url(#@orange)"/>
+      ${text(center+160,417,'振动方向','#ffcd93',29)}
+    `);
+    const driver=get('[data-driver]'),back=get('[data-back]'),front=get('[data-front]');
+    const hotBack=get('[data-back-focus]'),hot=get('[data-focus]'),shine=get('[data-shine]');
+    const spot=get('[data-spot]'),guide=get('[data-guide]');
+    return function paint(u){
+      const move=at(u),x=d=>origin+d+move(d);
+      shift(driver,x(0));
+      // The rear and front halves of one continuous helix have different
+      // lighting. The same winding remains highlighted throughout.
+      let rear='',near='';
+      for(let i=0;i<count;i++){
+        const a=x(i*pitch),b=x((i+.5)*pitch),c=x((i+1)*pitch);
+        const left=`M${a} 350C${a-25} 350 ${b-25} 180 ${b} 180`;
+        const right=`M${b} 180C${b+25} 180 ${c+25} 350 ${c} 350`;
+        if(i===focus){
+          hotBack.setAttribute('d',left);
+          hot.setAttribute('d',right);
+          shine.setAttribute('d',right);
+        }else{rear+=left;near+=right}
+      }
+      back.setAttribute('d',rear);front.setAttribute('d',near);
+      guide.setAttribute('d',`M${x(point)} 355V394`);
+      spot.setAttribute('cx',x(point));
+      say(u===0?'盯住橙色圈，它会跟着密部向右走吗？':
+        u<focus*pitch/(5*lambda)?'左端已经开始推拉，橙色圈还没动。':
+        u<.4?'振动传到这里，橙色圈也开始左右振动。':
+        '疏密变化向右传，橙色圈只在原处附近振动。');
+    };
+  };
+
+  window.BasicScenes.soundWave=function(host){
+    const origin=158,lambda=270,amplitude=23,membrane=793-origin;
+    // Alternate rows are offset by half a pitch. Each column is a group of
+    // parcels at the same distance, not a dot that advances with the wave.
+    // Only the centre row continues into the ear canal. Leave clearance
+    // for the flexing prong and drum at both extremes of the oscillation.
+    const columns=Array.from({length:52},(_,i)=>(i+3)*11).filter(d=>d<=462 || d%22===0);
+    const point=22*11,center=origin+point;
+    const {at,get,say}=diagram(host,'音叉振动，空气中形成疏密相间的声波。橙色空气质点左右振动，声波传到人耳后鼓膜才开始振动。',
+      {origin,lambda,amplitude,start:207,end:626},`
+      <defs>
+        ${gradient('fork',['#2f526b','#93b0c3','#eef7fc','#bfd3df','#466a84'])}
+        ${gradient('skin',['#fff2db','#ffdbb7','#eaa479'])}
+        ${gradient('ear',['#efb791','#ffe7ca','#ffc89f'],true)}
+        ${gradient('canal',['#87442b','#c57c54','#8c462d'],true)}
+        <radialGradient id="@air" cx=".3" cy=".25" r=".85">
+          <stop stop-color="#e6fff8"/><stop offset=".45" stop-color="#49a69f"/><stop offset="1" stop-color="#126c6b"/>
+        </radialGradient>
+      </defs>
+      ${arrow(104,119,52,teal)}
+      <g stroke="#31546d" stroke-width="2">
+        <rect x="92" y="353" width="24" height="55" rx="8" fill="url(#@metal)"/>
+        <rect x="89" y="394" width="30" height="17" rx="8" fill="url(#@metal)"/>
+        <path d="M50 303V320a54 54 0 0 0 108 0V303h-24V320a30 30 0 0 1-60 0V303Z" fill="url(#@fork)"/>
+        <path d="M61 315V320a43 43 0 0 0 86 0V315" stroke="#f2f9fe" stroke-width="4" opacity=".78" fill="none"/>
+        <g fill="url(#@metal)"><path data-prong/><path data-prong/></g>
+      </g>
+      ${text(104,454,'音叉')}
+      <g stroke="#a05a37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M676 235C659 212 652 173 675 146C697 118 744 117 773 130C813 148 826 184 822 218C819 252 801 293 792 325C784 350 782 380 756 390C724 402 699 383 700 350C701 329 683 320 680 305L674 284Z" fill="url(#@skin)"/>
+        <path d="M676 226C666 199 661 170 687 151C708 135 745 137 768 153C804 176 806 211 791 245L767 308C756 339 760 360 737 367C716 372 723 334 716 321C700 297 690 307 683 283Z" stroke="#ce8961" fill="url(#@ear)"/>
+        <path d="M707 233C716 201 750 186 743 163M705 206Q714 175 694 168M754 222C772 215 781 190 763 177M703 309Q721 297 738 315Q746 330 730 340" fill="none" stroke="#cf8e65" stroke-width="9"/>
+        <path d="M704 231Q714 199 733 194M718 202Q731 185 725 164M745 224Q769 216 766 193M704 302Q729 295 739 319" fill="none" stroke="#ffe8c7" stroke-width="8"/>
+        <path d="M677 238Q695 211 720 229Q735 241 757 239L810 238L814 296Q769 298 742 291Q718 285 707 301Q692 316 675 300Q664 284 666 266Z" fill="url(#@canal)" stroke="#b7633e"/>
+        <path d="M665 249C700 242 700 261 738 255L789 249L800 284Q773 286 751 279C707 267 692 298 666 285Z" stroke="none" fill="#633e33"/>
+        <path d="M678 246Q661 232 666 213M677 291Q664 303 677 318" fill="none" stroke="#f5c49c" stroke-width="11"/>
+        <path d="M782 247L822 239V291L799 287Z" fill="#f8dfc8" stroke="#cc8357"/>
+        <path data-drum stroke="#fff4d2" stroke-width="10" fill="none"/>
+        <path data-drum-center stroke="#f26d27" stroke-width="6" fill="none"/>
+      </g>
+      <path d="M803 296L823 355V390L771 416" fill="none" stroke="#496777" stroke-width="2.5"/>
+      ${text(751,454,'鼓膜')}
+      <path data-guide stroke="${orange}" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <g fill="url(#@air)">
+        ${columns.map(d=>`<g data-air>${(d>462?[0]:d%22?[-3,-1,1,3]:[-2,0,2])
+          .filter(j=>d!==point||j!==0)
+          .map(j=>`<circle cy="${267+j*23}" r="${d>462?4.7:5.2}" ${d>462?'fill="#44b6ab"':''}/>`).join('')}</g>`).join('')}
+      </g>
+      ${arrow(center,395,70,orange)}
+      <circle data-parcel cy="267" r="9.5" fill="url(#@orange)" stroke="#fff" stroke-width="2"/>
+      <circle data-spot cy="395" r="9.5" fill="url(#@orange)" stroke="#fff" stroke-width="2"/>
+      ${text(center,454,'空气质点',orange)}
+    `);
+    const prongs=host.querySelectorAll('[data-prong]'),air=host.querySelectorAll('[data-air]');
+    const drum=get('[data-drum]'),membraneLine=get('[data-drum-center]');
+    const parcel=get('[data-parcel]'),spot=get('[data-spot]'),guide=get('[data-guide]');
+    return function paint(u){
+      const move=at(u),tip=move(0);
+      // Equal and opposite flexure. The stem and the curved base stay still.
+      prongs.forEach((p,i)=>{
+        const x=i?134:50,dx=i?tip:-tip;
+        p.setAttribute('d',`M${x} 318C${x} 273 ${x+dx} 229 ${x+dx} 160q0 -6 6 -6h12q6 0 6 6C${x+dx+24} 229 ${x+24} 273 ${x+24} 318`);
+      });
+      air.forEach((g,i)=>{
+        const d=columns[i];
+        const reached=origin+d+move(d);
+        shift(g,reached);
+        if(d>462)g.firstElementChild.setAttribute('fill',reached>665?'#b4f9ee':'#258780');
+      });
+      const x=center+move(point);
+      parcel.setAttribute('cx',x);spot.setAttribute('cx',x);
+      guide.setAttribute('d',`M${x} 281V383`);
+      const curve=`M783 247Q${793+move(membrane)} 267 803 287`;
+      drum.setAttribute('d',curve);membraneLine.setAttribute('d',curve);
+      say(u===0?'音叉开始振动时，鼓膜会立刻振动吗？':
+        u<.21?'右边的叉股一推一退，空气时密时疏。':
+        u<membrane/(5*lambda)?'空气的疏密变化正向右传，鼓膜还没动。':
+        '声波传到耳中，鼓膜也跟着振动起来。');
+    };
+  };
+})();
+
+// 3.1, p. 65. The basin and the magnified side view sample the same water surface.
+;(() => {
+  'use strict';
+  const scenes=window.BasicScenes ||= {};
+  let serial=0;
+  const source=270, paper=540, surface=205, profile=480;
+  const speed=720, interval=.25, dip=.065, rebound=.125;
+  const bump=s=>Math.abs(s)<1 ? .5+.5*Math.cos(Math.PI*s) : 0;
+
+  scenes.waterTap=function(host){
+    const prefix='water-'+(++serial)+'-';
+    const gradient=(id,colors,vertical=false)=>
+      `<linearGradient id="@${id}" x2="${vertical?0:1}" y2="${vertical?1:0}">${colors.map((c,i)=>
+        `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    const steel=['#45677d','#a9c4d3','#f6fcff','#9bb9c9','#425e74'];
+    host.innerHTML=`<svg viewBox="0 0 862 550" class="motion-plot" role="img" aria-label="笔尖轻点水面，圆形水波向外传播。下方从侧面放大观察橙色纸屑的起伏。">
+      <defs>
+        ${gradient('steel',steel)}
+        ${gradient('barrel',['#124852','#009e91','#75e2d0','#068678','#03534f','#0c3b43'])}
+        ${gradient('bowl',['#234e63','#6096a6','#95c3cc','#4a8698','#30667d','#163d56'])}
+        ${gradient('rim',['#fff','#a9c5cf','#d7e8ec'],true)}
+        ${gradient('pool',['#71c5d3','#c3f3f3','#8ddae5'],true)}
+        ${gradient('section',['#6dcfdd','#d4f5f7'],true)}
+        ${gradient('orange',['#ffcf77','#ff9138','#ef6626'],true)}
+        <radialGradient id="@shadow"><stop stop-color="#1a3947" stop-opacity=".3"/><stop offset="1" stop-color="#1a3947" stop-opacity="0"/></radialGradient>
+        <clipPath id="@water"><ellipse cx="431" cy="205" rx="370" ry="105"/></clipPath>
+      </defs>
+      <ellipse cx="431" cy="358" rx="371" ry="35" fill="url(#@shadow)"/>
+      <path d="M39 197L71 270A360 106 0 0 0 791 270L823 197Z" fill="url(#@bowl)" stroke="#204c62" stroke-width="3"/>
+      <ellipse cx="431" cy="197" rx="395" ry="126" fill="#315e71"/>
+      <ellipse cx="431" cy="192" rx="395" ry="126" fill="url(#@rim)" stroke="#80a4b3" stroke-width="2"/>
+      <ellipse cx="431" cy="192" rx="376" ry="116" fill="url(#@bowl)" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="431" cy="205" rx="370" ry="105" fill="url(#@pool)" stroke="#3795a7" stroke-width="2"/>
+      <g clip-path="url(#@water)">
+        <path d="M55 210Q174 60 526 108L206 303L126 287L389 114L97 260Z" opacity=".14" fill="white"/>
+        <path d="M93 221Q118 260 258 281M497 296Q619 292 718 254M746 241l9 -7" fill="none" stroke="white" stroke-linecap="round" stroke-width="5" opacity=".7"/>
+        <g transform="translate(270 205) scale(1 .284)" fill="none">
+          ${Array.from({length:4},()=>`<g data-ripple>
+            <circle stroke="#187a97" stroke-width="14" opacity=".24"/>
+            <circle stroke="#196d8c" stroke-width="5"/>
+            <circle stroke="#f9ffff" stroke-width="15" opacity=".55"/>
+            <circle stroke="#fff" stroke-width="6"/>
+          </g>`).join('')}
+        </g>
+      </g>
+      <ellipse cx="270" cy="208" rx="20" ry="5" fill="#125367" opacity=".2"/>
+      <g data-pen stroke="#164053" stroke-width="2" stroke-linejoin="round">
+        <path d="M-5 -18L0 0L5 -18Z" fill="#17364c"/>
+        <path d="M-15 -53L-4 -10Q0 -8 4 -10L15 -53Z" fill="url(#@steel)"/>
+        <rect x="-16" y="-209" width="32" height="160" rx="6" fill="url(#@barrel)"/>
+        <rect x="-16" y="-58" width="32" height="8" rx="2" fill="url(#@steel)"/>
+        <rect x="-16" y="-122" width="32" height="6" rx="2" fill="url(#@steel)"/>
+        <rect x="-16" y="-212" width="32" height="10" rx="5" fill="url(#@steel)"/>
+        <path d="M11 -203Q23 -204 23 -192V-143Q19 -135 16 -143V-191L11 -193Z" fill="url(#@steel)"/>
+      </g>
+      <g data-float>
+        <ellipse cy="6" rx="46" ry="12" fill="#286576" opacity=".36"/>
+        <path d="M-43 3L-4 -18L40 -5L43 2L7 17Z" fill="url(#@orange)" stroke="#ad4416" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-42 2L-4 -18L23 -10" fill="none" stroke="#fff0b8" stroke-width="3"/>
+        <path d="M22 -1L39 -12L43 2Z" fill="#fff1c7" stroke="#bd491c" stroke-width="2"/>
+      </g>
+      <g text-anchor="middle" font-size="31" font-weight="600" fill="#17364c">
+        <text x="313" y="43" fill="#047669">笔尖</text>
+        <path data-pointer stroke="#047669" stroke-width="2.5" fill="none"/>
+        <text x="646" y="43" fill="#bd491c">小纸片</text>
+        <path data-leader stroke="#bd491c" stroke-width="2.5" fill="none"/>
+        <text x="110" y="431">从侧面看</text>
+        <text x="270" y="431" fill="#047669">轻点处</text>
+        <text x="540" y="431" fill="#bd491c">小纸片</text>
+      </g>
+      <path data-fill fill="url(#@section)"/>
+      <path d="M61 480H801" fill="none" stroke="#476677" stroke-dasharray="8 7" stroke-width="2"/>
+      <path data-line fill="none" stroke="#157c99" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M270 439V530" stroke="#047669" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M540 439V530" stroke="#bd491c" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle data-dot cx="270" r="7" fill="#047669" stroke="white" stroke-width="2"/>
+      <path data-side fill="url(#@orange)" stroke="#ae4015" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>`.replaceAll('@',prefix);
+
+    const get=name=>host.querySelector('[data-'+name+']');
+    const ripples=Array.from(host.querySelectorAll('[data-ripple]'));
+    const pen=get('pen'), pointer=get('pointer'), leader=get('leader');
+    const dot=get('dot'), float=get('float'), side=get('side'), line=get('line'), fill=get('fill');
+    return function paint(u,mode){
+      // A brief depression followed by a crest propagates radially. Ignore reflections.
+      const age=mode==='repeat'? u%interval : u;
+      const tip=surface-43+53*bump((age-dip)/dip);
+      pen.setAttribute('transform',`translate(${source} ${tip}) rotate(-46) scale(.92)`);
+      pointer.setAttribute('d',`M313 52V${tip-55}L${source+7} ${tip-7}`);
+      const pulses=[];
+      ripples.forEach((g,i)=>{
+        const elapsed=u-i*interval;
+        const low=(elapsed-dip)*speed, high=(elapsed-rebound)*speed;
+        const visible=(mode==='repeat'||i===0)&&low>-36&&high<580;
+        g.setAttribute('visibility',visible?'visible':'hidden');
+        if(!visible)return;
+        const strength=1/Math.sqrt(1+Math.max(0,low)/400);
+        pulses.push({low,high,strength});
+        g.setAttribute('opacity',strength);
+        [low,low,high,high].forEach((r,k)=>g.children[k].setAttribute('r',Math.max(0,r)));
+      });
+      function height(x){
+        const r=Math.abs(x-source);
+        let wave=0;
+        for(const {low,high,strength} of pulses)wave+=strength*(bump((r-high)/42)-bump((r-low)/42));
+        return 32*wave;
+      }
+      const lift=height(paper), tilt=(height(paper-15)-height(paper+15))*.36;
+      float.setAttribute('transform',`translate(${paper} ${surface-lift*.65}) rotate(${tilt*.6})`);
+      leader.setAttribute('d',`M646 52L570 131L${paper+7} ${surface-lift*.65-23}`);
+      // A small wet scrap follows the local curve; shorten its projection on steep slopes.
+      const slope=(height(paper-10)-height(paper+10))/20;
+      const halfWidth=22/Math.hypot(1,slope);
+      let top='', bottom='';
+      for(let i=-5;i<=5;i++){
+        const x=paper+i*halfWidth/5, y=profile-height(x);
+        top+=(top?'L':'M')+x+' '+(y-8-i*i*.1);
+        bottom='L'+x+' '+y+bottom;
+      }
+      side.setAttribute('d',top+bottom+'Z');
+      dot.setAttribute('cy',profile-height(source));
+      let path='';
+      for(let x=61;x<=801;x+=4)path+=(path?'L':'M')+x+' '+(profile-height(x)).toFixed(2);
+      line.setAttribute('d',path);
+      fill.setAttribute('d',path+'V530H61Z');
+    };
+  };
+})();
+
+// 3.1. Ask about one stretch of the sound path at a time.
+;(() => {
+  'use strict';
+  const teal='#057364', orange='#ba451d', ink='#17364c';
+  const arcs=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#0e9883" stroke-width="7">
+    ${[0,1,2,3,4].map(i=>{
+      const r=35+13*i;
+      return `<path d="M${i*58} -${r}q${r*.87} ${r} 0 ${2*r}" opacity="${1-i*.12}"/>`;
+    }).join('')}</g>`;
+
+  function bell(){
+    return `
+      <g transform="translate(193 219)" stroke="#284960" stroke-width="4">
+        <rect x="-73" y="-45" width="146" height="166" rx="16" fill="#57748a"/>
+        <rect x="-57" y="44" width="114" height="62" rx="6" fill="#e6eef1"/>
+        <path d="M-29 78H29M-29 92H29" stroke="#8ca2b1" stroke-width="6"/>
+        <path d="M-69 99L-102 47" stroke-width="12"/>
+        <circle cx="-106" cy="42" r="15" fill="#b1c2cb"/>
+        <circle cy="-21" r="96" fill="#ba411c" stroke="#963919"/>
+        <circle cy="-26" r="89" fill="#ed6736" stroke="#ff9a6e"/>
+        <circle cy="-23" r="69" fill="#dc5027" stroke="#c8441f"/>
+        <path d="M-64 -77Q-42 -107 -4 -109" stroke="#ffbe92" stroke-width="9" fill="none"/>
+        <circle cy="-23" r="19" fill="#8c351c" stroke="none"/>
+        <circle cy="-27" r="13" fill="#e6eef1"/>
+        <path d="M-6 -27H6"/>
+        <path d="M-126 -61Q-139 -28 -129 1M-109 -55Q-120 -27 -112 -1" fill="none" stroke="${orange}" stroke-width="6"/>
+      </g>
+      ${arcs(329,216)}
+      <g transform="translate(696 218)" fill="#ffd2aa" stroke="#9f5634" stroke-width="5">
+        <path d="M-51 28C-40 5 -73 -7 -67 -53C-57 -128 59 -128 71 -55C83 8 27 19 19 70C10 125 -51 117 -42 69Q-37 50 -51 28Z"/>
+        <path d="M-39 -34C-45 -91 36 -100 45 -49C54 -5 7 13 5 49Q-14 92 -25 61L-23 42C19 28 8 -24 -27 -22Z" fill="#eaa174" stroke="none"/>
+        <path d="M-40 -34C-46 -93 38 -99 45 -48C52 -4 11 5 4 46M-12 -58Q18 -42 -4 -18M-29 -21C6 -29 16 32 -25 40" fill="none"/>
+        <path d="M-27 -5C-5 -13 0 20 -22 22" fill="#b85e36" stroke="none"/>
+      </g>`;
+  }
+
+  function cups(){
+    const cup=(x,flip,body,rim)=>`<g transform="translate(${x} 222) scale(${flip} 1)" stroke-width="4" stroke="${rim}">
+      <path d="M0 -101L187 -68Q205 0 187 68L0 101Z" fill="${body}"/>
+      <path d="M0 46L194 32L187 68L0 101Z" fill="${rim}" opacity=".5" stroke="none"/>
+      <path d="M22 -64L177 -44M25 -52L178 -34" stroke="white" opacity=".7"/>
+      <path d="M177 -68Q194 0 177 68" fill="none"/>
+      <ellipse rx="26" ry="105" fill="white"/>
+      <ellipse rx="19" ry="95" fill="#e7ecec" stroke="#afbdc2"/>
+      <circle cx="195" r="7" stroke="none" fill="${ink}"/>
+    </g>`;
+    return `
+      <path d="M253 222H609" stroke="${ink}" stroke-width="6"/>
+      <path d="M253 220H609" stroke="#87b4bf" stroke-width="2"/>
+      ${cup(78,1,'#ee8b4f','#b44c22')}
+      ${cup(784,-1,'#29b4a4','#086d65')}
+      <path d="M341 173H513" stroke="${teal}" stroke-width="6"/><path d="M511 160L540 173L511 186Z" fill="${teal}"/>
+      <text x="431" y="280" font-size="30" fill="#4c6979">棉线拉紧</text>`;
+  }
+
+  function stones(){
+    return `
+      <path d="M34 127q40 -16 80 0${'t80 0'.repeat(9)}V336Q834 350 820 350H48Q34 350 34 336Z" fill="#ddf2f6"/>
+      <path d="M34 127q40 -16 80 0${'t80 0'.repeat(9)}" stroke="#79bfce" stroke-width="4" fill="none"/>
+      <g transform="translate(187 237)">
+        <path d="M-11 -21Q-56 -82 -109 -23Q-145 30 -69 53Q-23 63 -6 21Z" fill="#638294" stroke="#405e75" stroke-width="4"/>
+        <path d="M-109 -15Q-65 -69 -23 -19L-46 -16L-62 -24Z" fill="#b7cfd8"/>
+        <path d="M-6 19Q11 78 62 63Q124 52 80 -12Q41 -56 -11 -20Z" fill="#8a6653" stroke="#684b39" stroke-width="4"/>
+        <path d="M0 -19Q43 -46 78 -4L45 -15L27 -8Z" fill="#d9b695"/>
+        <path d="M-30 -75L-15 -47M4 -76L-2 -49M29 -66L15 -46" stroke="#d86728" stroke-width="7"/>
+      </g>
+      ${arcs(314,236)}
+      <g transform="translate(695 238)" stroke="#b85827" stroke-width="4">
+        <path d="M50 0Q81 -36 108 -42Q98 0 108 42Q75 37 50 0ZM-39 -27Q0 -77 45 -50L31 -23M-10 30L22 54Q33 55 32 26" fill="#f08739"/>
+        <path d="M-91 0Q-33 -87 65 0Q-33 87 -91 0Z" fill="#ffa452"/>
+        <path d="M-33 -34Q-6 0 -33 34M-82 9Q-72 13 -66 8" fill="none"/>
+        <path d="M-5 1Q31 -9 23 19Z" fill="#f48135"/>
+        <circle cx="-53" cy="-8" r="8" fill="${ink}" stroke="white" stroke-width="3"/>
+      </g>`;
+  }
+
+  const examples=[
+    {mode:'bell',name:'上课铃',draw:bell,question:'上课铃响了，铃声怎样传到耳朵？',source:'振动的金属铃罩',medium:'空气'},
+    {mode:'cups',name:'纸杯电话',draw:cups,question:'对着左杯说话，振动怎样传到右杯？',source:'振动的左杯杯底',medium:'拉紧的棉线'},
+    {mode:'stones',name:'水下敲石',draw:stones,question:'水下两块石头相碰，声音怎样传到鱼身边？',source:'碰撞后振动的石头',medium:'水'}
+  ];
+
+  window.BasicScenes.waveSummary=function(host){
+    const panel=host.closest('.experiment');
+    const controls=document.createElement('div');
+    controls.className='movie motion-controls';
+    controls.innerHTML=examples.map(({mode,name})=>
+      `<button type="button" style="flex:1" data-mode="${mode}">${name}</button>`).join('')+
+      '<button type="button" style="flex:1" class="play reveal"></button>';
+    panel.append(controls);
+    const modes=controls.querySelectorAll('[data-mode]'), reveal=controls.querySelector('.reveal');
+    let selected=0, open=false, manual=false;
+    function render(){
+      const {question,draw,source,medium}=examples[selected];
+      const pair=open?[source,medium]:['谁在振动？','靠什么传过去？'];
+      modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+      reveal.setAttribute('aria-expanded',String(open));
+      reveal.textContent=open?'收起答案':'看答案';
+      host.setAttribute('aria-label',question+' 波源，'+pair[0]+' 介质，'+pair[1]);
+      host.innerHTML=`<svg class="motion-plot" viewBox="0 0 862 550" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+        <text x="431" y="62" font-size="36">${question}</text>
+        ${draw()}
+        <path d="M36 382H826M431 409V514" stroke="#d1e0e4" stroke-width="2"/>
+        <text x="222" y="437" font-size="30" fill="#496574">波源</text>
+        <text x="640" y="437" font-size="30" fill="#496574">介质</text>
+        <g class="${open?'answer':'prompt'}" font-size="38">
+          <text x="222" y="501" fill="${open?orange:ink}">${pair[0]}</text>
+          <text x="640" y="501" fill="${open?teal:ink}">${pair[1]}</text>
+        </g>
+      </svg>`;
+    }
+    modes.forEach((b,i)=>b.onclick=()=>{
+      selected=i; open=false; manual=true; render();
+    });
+    reveal.onclick=()=>{open=!open;manual=true;render();};
+    render();
+    return {
+      onStep({editing,step}){
+        if(editing||manual||panel.classList.contains('a-hide'))return;
+        if(open!==(step>0)){open=step>0;render();}
+      },
+      stop(){manual=false;}
+    };
+  };
 })();
 
 Courseware.start(Object.assign({"contentSelector":".right","legacyTextSelector":".left","textColors":[["var(--ink)","黑（正文）"],["var(--ink2)","灰"],["var(--inc)","红"],["var(--dec)","蓝"],["var(--self)","紫"],["var(--focus)","绿"],["var(--c1)","橙"]],"fills":[["var(--card)","浅灰"],["var(--paper)","白"],["var(--hly)","黄"],["var(--inc-bg)","浅红"],["var(--dec-bg)","浅蓝"],["var(--self-bg)","浅紫"],["var(--focus-bg)","浅绿"],["var(--c1b)","浅橙"],["var(--ink)","黑"],["var(--inc)","红"],["var(--dec)","蓝"]],"sizes":[38,40,44,48,54,60,72,96]}, {moduleId: "sc1.2-3-vibration-waves-foundation", createChapter: Courseware.chapters["sc1.2-3-vibration-waves-foundation"]}));

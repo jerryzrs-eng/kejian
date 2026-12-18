@@ -34,3 +34,30 @@ for(let i=0;i<7;i++){
 near(peak[0],peak[6]);
 assert(peak[0]>2*Math.max(peak[1],peak[2],peak[4],peak[5]));
 console.log('PASS forced frequency, damping, free periods and resonance of A and G');
+
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/wave-formation.js'),'utf8'),
+  {Courseware,window:{BasicScenes:{}}});
+const {pulse,vibration} = Courseware.foundationWaves;
+// P. 63, Fig. 3.1-2. Rows are a quarter period apart. Columns are P0 through P9.
+const h = Math.SQRT1_2;
+const heights = [
+  [0,0,0,0,0,0,0,0,0,0],
+  [1,h,0,0,0,0,0,0,0,0],
+  [0,h,1,h,0,0,0,0,0,0],
+  [-1,-h,0,h,1,h,0,0,0,0],
+  [0,-h,-1,-h,0,h,1,h,0,0]
+];
+heights.forEach((row,k)=>row.forEach((y,i)=>near(vibration(k/4,i),y)));
+for(let i=0;i<10;i++){
+  near(vibration(i/8-.01,i),0);
+  assert(vibration(i/8+.01,i)>0);
+}
+for(const mode of ['up','down','repeat']){
+  near(pulse(.3,.5,mode),0);
+  for(let i=0;i<60;i++)near(pulse(.35+i/100,.5,mode),pulse(i/100,0,mode));
+}
+near(pulse(.5,.5,'up'),1);
+near(pulse(.5,.5,'down'),-1);
+near(pulse(.725,.5,'up'),0);
+near(pulse(.725,.5,'repeat'),1);
+console.log('PASS single pulse, repeated oscillations and all 50 positions in Fig. 3.1-2');

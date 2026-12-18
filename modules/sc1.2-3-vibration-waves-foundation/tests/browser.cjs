@@ -88,6 +88,88 @@ async function checkPlayer(page, scene) {
   assert.equal(await range.inputValue(), '0');
 }
 
+async function checkFormation(page) {
+  const scenes = await page.locator('#slides > .slide[data-section="3.1"] .right').evaluateAll(
+    panels => panels.map(panel => panel.dataset.scene)
+  );
+  assert.deepEqual(scenes, [
+    'ropeStart', 'ropeSteps', 'stadiumWave', 'travel', 'springWave', 'soundWave', 'types', 'waterTap', 'waveSummary'
+  ]);
+  const panel = page.locator('.slide.active .experiment');
+  const range = panel.locator('.movie input[type=range]');
+  const modes = { ropeStart: ['down', 'repeat', 'up'], waterTap: ['repeat', 'once'] };
+  // Use exact keyframes without waiting for each classroom-speed animation.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const number of [34, 35, 36, 37, 38, 39, 41]) {
+    await go(page, number);
+    const scene = scenes[number - 34];
+    assert.equal(await page.locator('.slide.active .right').getAttribute('data-scene'), scene);
+    assert.equal(await range.inputValue(), '0');
+    const figure = panel.locator('.figure');
+    const start = await figure.innerHTML();
+    const drum = panel.locator('[data-drum]');
+    const rest = scene==='soundWave' ? await drum.getAttribute('d') : null;
+    await panel.locator('.increment').click();
+    assert(Number(await range.inputValue()) > 0, scene);
+    assert((await figure.innerHTML()) !== start, scene);
+    if (scene === 'ropeSteps') {
+      assert.equal(await panel.locator('[data-knot]:visible').count(), 10);
+      assert.equal(await range.inputValue(), '2500');
+      for (const position of ['5000', '7500', '10000']) {
+        await panel.locator('.increment').click();
+        assert.equal(await range.inputValue(), position);
+      }
+      await panel.locator('.previous').click();
+      assert.equal(await range.inputValue(), '7500');
+      const compare = panel.locator('.compare');
+      await compare.click();
+      assert.equal(await compare.getAttribute('aria-pressed'), 'true');
+      assert.equal(await panel.locator('[data-row]:visible').count(), 5);
+      await compare.click();
+      assert.equal(await compare.getAttribute('aria-pressed'), 'false');
+    }
+    if (scene === 'soundWave') {
+      // At 2.5 s the fork is moving but the sound has not arrived yet.
+      assert.equal(await drum.getAttribute('d'), rest);
+      await panel.locator('.increment').click();
+      assert.notEqual(await drum.getAttribute('d'), rest);
+    }
+    if (scene === 'waterTap') {
+      const position = () => panel.locator('[data-float]').evaluate(el => {
+        const {e, f} = el.transform.baseVal.getItem(0).matrix;
+        return [e, f];
+      });
+      const [x, y] = await position();
+      await range.evaluate(el => { el.value = '5000'; el.dispatchEvent(new Event('input')); });
+      const [peakX, peakY] = await position();
+      assert.equal(x, peakX);
+      assert(peakY < y);
+      await range.press('End');
+      assert.deepEqual(await position(), [x, y]);
+    }
+    for (const mode of modes[scene] || []) {
+      const button = panel.locator(`[data-mode="${mode}"]`);
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.equal(await range.inputValue(), '0');
+      await range.press('End');
+      assert.equal(await range.inputValue(), '10000');
+    }
+    await panel.locator('.rewind').click();
+    assert.equal(await range.inputValue(), '0');
+    if (scene === 'soundWave') assert.equal(await drum.getAttribute('d'), rest);
+  }
+  await go(page, 42);
+  const reveal = panel.locator('.reveal');
+  for (const [mode, medium] of [['bell','空气'], ['cups','拉紧的棉线'], ['stones','水']]) {
+    await panel.locator('[data-mode='+mode+']').click();
+    assert.equal(await reveal.getAttribute('aria-expanded'), 'false');
+    await reveal.press('Enter');
+    assert.equal(await panel.locator('.answer text').last().textContent(), medium);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}
+
 async function checkEditing(page) {
   await page.locator('#bEdit').click();
   const panel = page.locator('.slide.active .experiment');
@@ -114,7 +196,8 @@ async function checkEditing(page) {
   const errors = [];
   try {
     let page = await open(browser, fs.readFileSync(file, 'utf8'), errors);
-    assert.equal(await page.locator('#slides > .slide').count(), 50);
+    assert.equal(await page.locator('#slides > .slide').count(), 57);
+    await checkFormation(page);
     await go(page, 32);
     await checkPlayer(page, 'driven');
     await checkEditing(page);
@@ -130,7 +213,7 @@ async function checkEditing(page) {
     await command(page, 'pageMenu');
     await page.locator('[data-p=dupPage]').click();
     page = await saveAndReopen(page, browser, errors);
-    assert.equal(await page.locator('#slides > .slide').count(), 51);
+    assert.equal(await page.locator('#slides > .slide').count(), 58);
     await go(page, 34);
     await checkPlayer(page, 'resonance');
     await page.locator('#bEdit').click();
@@ -144,6 +227,11 @@ async function checkEditing(page) {
     await checkPlayer(page, 'resonance');
     await page.keyboard.press('PageDown');
     assert(await page.locator('.slide.active .length-guide').isVisible());
+    await go(page, 36); // The duplicate on page 34 shifted the rope demonstration.
+    await page.locator('.slide.active [data-scene=ropeSteps] .play').click();
+    await page.waitForFunction(() => +document.querySelector('.slide.active .movie input').value > 0);
+    await page.locator('.slide.active .rewind').click();
+    assert.equal(await page.locator('.slide.active .movie input').inputValue(), '0');
     assert.deepEqual(errors, []);
     console.log('PASS foundation scenes, grouped editing, page copy, repeated save/reopen and MP4 paths');
   } finally { await browser.close(); }

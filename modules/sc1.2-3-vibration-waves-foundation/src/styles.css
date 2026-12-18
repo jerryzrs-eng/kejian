@@ -308,3 +308,10 @@
 .motion-plot{font-variant-numeric:tabular-nums;font-size:31px;font-weight:600;fill:#17364c}
 .motion-plot .minor{font-size:27px;font-weight:500;fill:#496574}
 .motion-plot .value{font-size:33px;font-weight:700}
+
+/* Keep the full experiment and its transport on a single editable layer. */
+.right .wave-controls{gap:12px;white-space:nowrap}
+.wave-controls button{padding:0 15px}
+.wave-controls .play{min-width:108px}
+[data-scene=ropeSteps] .play{min-width:154px}
+.wave-controls button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}

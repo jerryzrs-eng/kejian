@@ -6,11 +6,17 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
   const films = {
     sample:[22, [0,...Array.from({length:9}, (_,i)=>(1.6+i*2)/22),1], '下一点'],
     count:[12, [0,.23,.46,.69,1], '下次过点'],
+    ropeStart:[8, evenly(8), '下一刻', {up:'向上抖',down:'向下抖',repeat:'连续抖'}],
+    ropeSteps:[10, evenly(4), '下一刻'],
+    stadiumWave:[10, evenly(4), '下一刻'],
+    springWave:[10, evenly(4), '下一刻'],
+    soundWave:[10, evenly(4), '下一刻'],
+    waterTap:[10, [0,.065,.25,.44,.5,.61,.75,1], '下一刻', {once:'点一下',repeat:'连续点'}],
     travel:[14, evenly(7), '下一刻'],
     compare:[12, evenly(6), '前进 0.5 s'],
     doppler:[12, evenly(3), '下一段']
   };
-  function player(container, paint, [duration, stops, label]) {
+  function player(container, paint, [duration, stops, label, modes]) {
     container.classList.add('motion','lab');
     const bar=document.createElement('div');
     bar.className='movie';
@@ -18,33 +24,90 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
     container.querySelector('.experiment').appendChild(bar);
     const [play,increment,rewind]=bar.querySelectorAll('button');
     const track=bar.querySelector('input');
-    let u=0, running=false, target=1;
+    const scene=container.dataset.scene, sequence=scene==='ropeSteps';
+    let u=0, running=false, target=1, manual=false, compare=false;
+    let mode, previous, overview;
+    function extra(name, text, anchor){
+      const b=document.createElement('button');
+      b.type='button';
+      b.className=name;
+      b.textContent=text;
+      bar.insertBefore(b,anchor);
+      return b;
+    }
+    if(modes || sequence) bar.classList.add('motion-controls','wave-controls');
+    if(modes){
+      mode=Object.keys(modes)[0];
+      for(const [key,label] of Object.entries(modes)){
+        const b=extra('choice',label,play);
+        b.dataset.mode=key;
+        b.setAttribute('aria-pressed',String(mode===key));
+        b.onclick=()=>{
+          mode=key;
+          bar.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+          reset();
+        };
+      }
+    }
+    if(sequence){
+      previous=extra('previous','上一刻',increment);
+      previous.onclick=()=>{
+        manual=true;
+        running=false;
+        frame(stops.filter(v=>v<u-.00006).pop()??0);
+      };
+      overview=extra('compare','五图对照',rewind);
+      overview.onclick=()=>{
+        manual=true;
+        running=false;
+        compare=!compare;
+        track.step=compare?'2500':'1';
+        frame(compare?Math.round(u*4)/4:u);
+      };
+    }
     function labels(){
       const status=running?'暂停':u>=1?'重播':u>0?'继续':'播放';
-      if(play.textContent!==status)play.textContent=status;
+      const playText=sequence && !running?'连续播放':status;
+      if(play.textContent!==playText)play.textContent=playText;
+      if(sequence){
+        previous.disabled=u<=0;
+        overview.setAttribute('aria-pressed',String(compare));
+        const switchTo=compare?'返回单图':'五图对照';
+        if(overview.textContent!==switchTo)overview.textContent=switchTo;
+      }
       increment.disabled=u>=1;
       const nextLabel=label==='下一点' && u>=stops[stops.length-2]-.00001?'连线':label;
       if(increment.textContent!==nextLabel)increment.textContent=nextLabel;
-      rewind.disabled=u===0 && !running;
+      rewind.disabled=u===0 && !running && !compare;
     }
     function frame(v){
       u=Math.min(1,Math.max(0,v));
-      paint(u);
+      paint(u,mode,compare);
       track.value=Math.round(u*10000);
       if(u>=target) running=false;
       labels();
     }
     function stop(){running=false;labels()}
     play.onclick=()=>{
+      manual=true;
+      if(compare){compare=false;track.step='1';frame(u)}
       target=1;
       if(u===1) frame(0);
       running=!running;
       labels();
     };
-    rewind.onclick=()=>{running=false;frame(0)};
+    function reset(){
+      manual=true;
+      compare=false;
+      track.step='1';
+      running=false;
+      frame(0);
+    }
+    rewind.onclick=reset;
     increment.onclick=()=>{
+      manual=true;
       target=stops.find(k=>k>u+.00006)??1;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (compare || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         running=false;
         frame(target);
       } else {
@@ -52,16 +115,33 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
         labels();
       }
     };
-    track.oninput=()=>{running=false;frame(+track.value/10000)};
+    track.oninput=()=>{
+      manual=true;
+      running=false;
+      const v=+track.value/10000;
+      frame(compare?Math.round(v*4)/4:v);
+    };
     track.onpointerup=()=>track.blur();
     frame(0);
     return {
       stop,
-      tick(dt){if(running && !document.hidden && !document.querySelector('#black.show,#thumbs.open,#toc.open'))frame(Math.min(target,u+dt/duration))},
+      tick(dt){
+        if(!running) return;
+        if(bar.parentElement.classList.contains('a-hide')) return stop();
+        if(!document.hidden && !document.querySelector('#black.show,#thumbs.open,#toc.open')){
+          frame(Math.min(target,u+dt/duration));
+        }
+      },
       onStep({editing,step}){
         if(editing) stop();
         // A presenter remote can reveal the result without operating the player.
-        if(!editing && step>0 && !running && u===0){
+        const frames={
+          ropeStart:[0,.5,.75],ropeSteps:[0,.25,.5],stadiumWave:[0,.25,.5],
+          springWave:[0,.35,.65],soundWave:[0,.3,.65],waterTap:[0,.44,.5]
+        }[scene];
+        if(frames){
+          if(!manual && !editing)frame(frames[Math.min(step,2)]);
+        }else if(!editing && step>0 && !running && u===0){
           frame(({compare:1/6, travel:5/7})[container.dataset.scene]??1);
         }
       }
@@ -78,7 +158,7 @@ Courseware.chapters['sc1.2-3-vibration-waves-foundation'] = function(api) {
     }
     const host=container.querySelector('.figure');
     if(!host) return []; // Removed diagrams stay removed after saving or duplicating.
-    if(id==='driven'||id==='resonance') return [window.BasicScenes[id](host)];
+    if(id==='driven'||id==='resonance'||id==='waveSummary') return [window.BasicScenes[id](host)];
     const draw=window.BasicScenes[id](host);
     if(id==='measureXT'||id==='trace216'||container.classList.contains('osc22'))return [draw];
     // In axis labels, only the quantity symbol is italic. The unit stays upright.
