@@ -3,20 +3,17 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
-const {pathToFileURL}=require('node:url');
+const {lessonURL,routeDocuments}=require('./offline-editor.cjs');
 const {chromium}=require('playwright');
 const {manifests}=require('../scripts/build.cjs');
-const documents=new Map(),protocol=process.env.COURSEWARE_PROTOCOL||'file';
-function lessonURL(file){if(protocol==='file')return pathToFileURL(file).href;const url='http://courseware.invalid/'+encodeURIComponent(file);documents.set(url,file);return url;}
-async function routeDocuments(context){await context.setOffline(true);if(protocol==='http')await context.route('http://courseware.invalid/**',route=>route.fulfill({contentType:'text/html;charset=utf-8',body:fs.readFileSync(documents.get(route.request().url()))}));}
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
  const output=fs.mkdtempSync(path.join(os.tmpdir(),'kejian-ribbon-'));
  try{for(const manifest of manifests()){
   const context=await browser.newContext({viewport:{width:1920,height:1080},acceptDownloads:true,hasTouch:true});
-  await routeDocuments(context);await context.addInitScript(()=>{window.showSaveFilePicker=undefined;});
-  const page=await context.newPage(),errors=[],requests=[];
-  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!documents.has(r.url()))requests.push(r.url());});
+  const requests=[];await routeDocuments(context,requests);await context.addInitScript(()=>{window.showSaveFilePicker=undefined;});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
   page.on('dialog',d=>d.accept());
   await page.goto(lessonURL(path.resolve('dist',manifest.id+'.html')));
   await page.locator('#bEdit').click();
@@ -75,7 +72,7 @@ async function routeDocuments(context){await context.setOffline(true);if(protoco
   // Save/reopen in a fresh context: no menu DOM or layout mutation is serialized.
   const download=page.waitForEvent('download');await page.locator('#ribbon [data-c="save"]').click();
   const saved=path.join(output,manifest.id+'.html');await (await download).saveAs(saved);
-  const fresh=await browser.newContext();await routeDocuments(fresh);const copy=await fresh.newPage();await copy.goto(lessonURL(saved));await copy.locator('#bEdit').click();
+  const fresh=await browser.newContext();await routeDocuments(fresh,requests);const copy=await fresh.newPage();await copy.goto(lessonURL(saved));await copy.locator('#bEdit').click();
   assert.equal(await copy.locator('.slide.active .obj').filter({hasText:'颜色验证'}).locator('[style*="color"]').last().evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)','White text survives saving and reopening');
   assert.equal(await copy.locator('#rMore1').count(),1);assert.equal(await copy.locator('.slide.active .obj').filter({hasText:'更多菜单持久化验证'}).count(),1);
   await copy.locator('#ribbon').evaluate(el=>{el.style.width='1200px';});await copy.waitForTimeout(80);await copy.locator('#rMore1').click();assert(await copy.locator('#rOverflow button').count()>0);await fresh.close();
