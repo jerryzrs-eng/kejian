@@ -11,7 +11,7 @@ const legacy = [
 const migrated = [
   ['momentum-regression.cjs', 'sc1.1-momentum-conservation'],
   ['vibration-waves-regression.cjs', 'sc1.2-3-vibration-waves'],
-  ['light-regression.cjs', 'sc1.4-light'],
+  ['light-scenes.cjs', 'sc1.4-light'],
   ['electromagnetism-examples-regression.cjs', 'c3.13-electromagnetism']
 ];
 function run(file, extra = {}) {
