@@ -1,0 +1,57 @@
+/* 第一节的讲解与实验共用一套角标和重点色。其余各节沿用主线样式。 */
+.refraction .kicker {font-size:34px; margin:10px 0 20px; color:var(--ink2)}
+.refraction .title {font-size:56px; margin-bottom:38px; letter-spacing:0}
+.refraction .left > p {margin:0 0 .8em}
+.refraction .lead {font-weight:500}
+.refraction .item > .no {width:1.92em}
+.refraction .no b {font-size:30px; font-weight:600; margin-top:.21em}
+.refraction .item {margin-bottom:.65em}
+.refraction .card.key {border-left:6px solid var(--acc);background:var(--card);padding:.46em .68em}
+.refraction [data-lab^=oil] .opt-note:empty {display:none}
+.refraction [data-lab=fish] .lab {gap:26px}
+.refraction [data-lab=fish] .opt-note {font-size:34px}
+.refraction [data-lab=fish] .opt-note:empty {display:block;min-height:58px}
+.refraction .lab .opt-options button {padding-inline:32px}
+.refraction .lab .opt-options button svg, .refraction .opt-reset svg {display:block}
+.refraction .lab .opt-options button {display:flex;align-items:center;justify-content:center;gap:15px}
+.refraction .lab .opt-options button:focus-visible {outline-offset:4px}
+
+.bench {gap:16px}
+.bench .optic {touch-action:none;overflow:visible}
+.bench .optic [data-emitter] {cursor:grab}
+.bench .optic.dragging, .bench .optic.dragging [data-emitter] {cursor:grabbing}
+.bench .opt-note {display:flex;align-items:center;justify-content:center;gap:26px;min-height:70px}
+[data-lab=law] .bench .opt-note {min-height:98px}
+.bench .opt-note span+span.reading {border-left:2px solid var(--line);padding-left:26px}
+.bench .opt-note .live-output {font-family:"Times New Roman",serif}
+.bench .opt-note .reading {white-space:nowrap}
+.bench .opt-controls {display:flex;align-items:center;justify-content:center;gap:20px;width:100%}
+.bench .opt-control {width:78%;gap:16px;font-size:34px}
+.bench .opt-control output {width:3em}
+.bench .opt-control input {margin-inline:6px}
+.bench button.opt-reset {background:none;border:0;display:grid;place-items:center;width:76px;height:76px;
+  border-radius:50%;color:var(--ink2)}
+.bench .opt-options button {height:76px}
+.bench .optic .wr,.bench .optic .acl {stroke-width:5}
+.bench .optic .dial-type {font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.bench .optic .read-degrees {font-family:"Times New Roman",serif;font-weight:600}
+[data-lab=samples] .bench .optic {width:100%;height:548px}
+[data-lab=samples] .bench .opt-note {width:95%;min-height:286px;align-items:center}
+.bench table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:34px;line-height:1.15;
+  text-align:center;font-variant-numeric:tabular-nums}
+.bench th {height:80px;font-size:32px;font-weight:500;border-bottom:2px solid var(--line)}
+.bench th .fr {font-size:29px}
+.bench td {height:50px;border-bottom:1px solid var(--line)}
+.bench .sample-live {background:var(--acc-bg)}
+.bench .sample-live > td {border-color:transparent}
+.bench .constant {color:var(--acc);font-weight:700}
+@media (forced-colors:active) {
+  .bench .sample-live {outline:3px solid}
+}
+
+/* 35 页支线的缩略图目录，每屏完整显示 9 页。 */
+#thumbs {width:252px;max-height:884px;padding:0 8px}
+#thumbs>.ti {height:98px;margin:0;padding:0}
+#thumbs .tn {width:42px;font-size:22px}
+#thumbs .tv {box-sizing:content-box;width:172.8px;height:90.72px}
+#thumbs .tv .slide {transform:scale(.09)}
