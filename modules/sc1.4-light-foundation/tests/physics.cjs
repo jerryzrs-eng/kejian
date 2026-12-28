@@ -39,6 +39,20 @@ assert.equal(measure(60,materials.glass.n).y.toFixed(1),'35.3');
 assert.equal(measure(60,materials.water.n).y.toFixed(1),'40.6');
 assert(measure(20,1.33).angleRatio < measure(75,1.33).angleRatio);
 
+// 练习中的两条可逆光路。
+const pairAngle = Math.asin(.8)/rad;
+const pair = measure(pairAngle,.8/.6);
+near(Math.sin(pair.second*rad),.6);
+near(pair.sineRatio,4/3);
+near(measure(pairAngle,.8/.6,true).sineRatio,3/4);
+near(1.5*pair.sineRatio,2);
+const toVacuum = measure(45,Math.SQRT2,true);
+near(toVacuum.first,30);
+near(toVacuum.second,45);
+near(1/toVacuum.sineRatio,Math.SQRT2);
+near(toVacuum.sineRatio,Math.SQRT2/2);
+near(measure(45,Math.SQRT2).sineRatio,Math.SQRT2);
+
 // 教材图 4.1-4 的 O 在桶中心线上，CN′ 为直径的四分之一。
 const oil = Math.sin(45*rad)/Math.sin(Math.atan(.25/.5));
 near(measure(45,oil).second, Math.atan(.5)/rad);
@@ -48,4 +62,4 @@ assert(content.includes('>'+(3/oil).toFixed(1)+'×10<sup>8</sup> m/s'));
 const limit = Math.asin(1.52*12/Math.hypot(12,20))/rad;
 assert(content.includes(limit.toFixed(1)+'°'));
 assert(content.includes('>'+Math.round(2*limit)+'°</span>'));
-console.log('PASS 正反向光路、垂直入射、三种介质、玻璃测角及教材两题');
+console.log('PASS 正反向光路、垂直入射、三种介质、折射率练习、玻璃测角及教材两题');

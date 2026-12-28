@@ -9,7 +9,7 @@ Courseware.light.refraction = function(h) {
   const sineRatio = FR('sin '+theta(1),'sin '+theta(2));
   const degrees = v => +v.toFixed(1)+'°';
 
-  function vessel({name,tint},vacuum) {
+  function vessel({name,tint},upper) {
     const fluid = h.uid(), edge = h.uid();
     let glass = gradient(fluid,[[0,tint,.16],[.22,tint,.07],[.93,tint,.22],[1,tint,.32]],true) +
       gradient(edge,[[0,tint,.7],[.018,'#fff',.7],[.035,tint,.08],[.95,tint,.12],[.982,'#fff',.7],[1,tint,.62]]) +
@@ -24,7 +24,7 @@ Courseware.light.refraction = function(h) {
     } else {
       glass += '<path d="M37 607L139 349H175L61 637H37ZM84 637L198 349H210L96 637ZM783 637L896 349H923L810 637Z" fill="white" opacity=".22"/>';
     }
-    return glass + tx(837,120,vacuum?'真空':'空气','tg cj',36) + tx(119,425,name,'tx cj',36);
+    return glass + tx(837,120,upper,'tg cj',36) + tx(119,425,name,'tx cj',36);
   }
 
   // 以法线为零刻度。指示器落在刻度环上，背面短刻线在玻璃中仍可见。
@@ -60,16 +60,16 @@ Courseware.light.refraction = function(h) {
     return svg;
   }
 
-  function laser(deg,under) {
+  function laser(deg,under,fixed) {
     const body = h.uid(), grip = h.uid();
     const a = (under?180:0)-deg;
     return gradient(body,[[0,'#18293e'],[.12,'#40556a'],[.34,'#889aab'],[.46,'#4c6579'],[.84,'#1b2a3c'],[1,'#122033']]) +
       gradient(grip,[[0,'#526070'],[.23,'#d9e4e6'],[.4,'#f7fbff'],[.64,'#9eafb9'],[1,'#334657']]) +
-      `<g transform="translate(480 340) rotate(${a})" data-emitter="">
-        <g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      `<g transform="translate(480 340) rotate(${a})" ${fixed?'':'data-emitter=""'}>
+        ${fixed?'':`<g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           ${deg>1 ? '<path d="M39 -290L47 -282L37 -276"/>' : ''}
           ${deg<(under?47:80) ? '<path d="M-39 -290L-47 -282L-37 -276"/>' : ''}
-        </g>
+        </g>`}
         <rect x="-40" y="-335" width="80" height="148" rx="32" fill="transparent"/>
         <rect x="-23" y="-320" width="52" height="111" rx="14" fill="#16334c" opacity=".17"/>
         <rect x="-26" y="-325" width="52" height="113" rx="12" fill="url(#${body})" stroke="#132a40" stroke-width="2"/>
@@ -84,18 +84,21 @@ Courseware.light.refraction = function(h) {
       </g>`;
   }
 
-  function apparatus(state,optics,background) {
+  function apparatus(state,optics,background,exercise) {
     const {x,y}=optics;
     const reverse=state.choice==='reverse', compare=state.lab==='nidx';
     const labels=state.lab!=='angles' || state.step>=2;
     const showNormal=labels || state.step===1;
-    const medium=materials[compare ? state.choice : 'water'];
+    const medium=exercise?.lower ?? materials[compare ? state.choice : 'water'];
     const a=x*D2R,b=y*D2R;
     const ax=cx-200*sin(a),ay=cy-200*cos(a), bx=cx+200*sin(b),by=cy+200*cos(b);
     const key=[medium.name,labels,showNormal].join();
     if(background.key!==key) {
       background.key=key;
-      background.svg=vessel(medium,compare) + dial(labels,showNormal,medium.tint);
+      background.svg=vessel(medium,exercise?.upper ?? (compare?'真空':'空气')) + dial(labels,showNormal,medium.tint);
+      if(exercise?.upper==='甲') {
+        background.svg += '<path d="M22 340V45Q22 29 40 29H920Q938 29 938 45V340Z" fill="#4699d1" opacity=".09"/>';
+      }
     }
     let svg = background.svg;
     if(labels && x) {
@@ -108,9 +111,15 @@ Courseware.light.refraction = function(h) {
     }
     svg+=reverse ? ray(bx,by,cx,cy,'I',{at:.26})+ray(cx,cy,ax,ay,'A',{at:.77}) :
       ray(ax,ay,cx,cy,'I',{at:.26})+ray(cx,cy,bx,by,'A',{at:.77});
-    svg+=laser(reverse?y:x,reverse)+dot(cx,cy,7);
+    svg+=laser(reverse?y:x,reverse,!!exercise)+dot(cx,cy,7);
     if(showNormal) svg+=tx(cx+20,cy-17,it('O'),'tx',32,'start');
-    if(labels) {
+    if(exercise) {
+      // 两侧角标固定在各自的圆弧旁，不随光线方向交换。
+      const angleLabel=(angle,sign,label,accent)=>tx(
+        cx+sign*166*sin(angle/2),cy+sign*166*cos(angle/2)+13,
+        label,accent?'tA':'tx',40);
+      svg+=angleLabel(a,-1,exercise.alpha ?? degrees(x),reverse)+angleLabel(b,1,exercise.beta ?? degrees(y),!reverse);
+    } else if(labels) {
       const readout=(x0,y0,idx,value)=>tx(x0,y0,sb('θ',idx),idx===1?'tx':'tA',39)+
         tx(x0,y0+61,degrees(value),(idx===1?'tx':'tA')+' read-degrees',45);
       svg+=readout(107,116,reverse?2:1,x)+readout(850,529,reverse?1:2,y);
@@ -249,5 +258,30 @@ Courseware.light.refraction = function(h) {
     show(0);
     return {stop,onStep({step,editing}) {show(editing?last:Math.min(step,last));}};
   }
-  return {angles:{mount},samples:{mount},law:{mount},nidx:{mount}};
+  // 固定题设，翻页笔切换到相应方向，也可手动切换比较同一条光路。
+  function exercise(spec) {
+    return {
+      label:spec.label,
+      choices:spec.choices,
+      preset:step=>({choice:spec.choices[step>=spec.turnAt?1:0][0]}),
+      draw(state) {
+        const optics=measure(spec.angle,spec.ratio,state.choice==='reverse');
+        return {svg:apparatus(state,optics,{},spec),note:spec.note};
+      }
+    };
+  }
+  return {
+    angles:{mount},samples:{mount},law:{mount},nidx:{mount},
+    indexPair:exercise({
+      label:'单色光在甲、乙两种介质间的光路',
+      upper:'甲',lower:{name:'乙',tint:'#30a698'},angle:asin(.8)/D2R,ratio:.8/.6,
+      alpha:it('α'),beta:it('β'),note:'sin <i>α</i> = 0.80　　sin <i>β</i> = 0.60',
+      choices:[['forward','甲 → 乙'],['reverse','乙 → 甲']],turnAt:1
+    }),
+    indexVacuum:exercise({
+      label:'单色光在介质 M 与真空间的光路',
+      upper:'真空',lower:{name:'介质 '+it('M'),tint:'#219dbd'},angle:45,ratio:Math.SQRT2,
+      choices:[['reverse','M → 真空'],['forward','真空 → M']],turnAt:2
+    })
+  };
 };

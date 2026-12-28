@@ -10,7 +10,9 @@ const file = path.join(dist, 'sc1.4-light-foundation.html');
 const url = 'http://courseware.invalid/light-foundation.html';
 const lesson = [
   ['r1', 'fish', 3], ['r-angles', 'angles', 3], ['r-data', 'samples', 3],
-  ['r-law', 'law', 3], ['r2', 'nidx', 3], ['r3', 'pins', 3], ['r-measure', 'slab', 3],
+  ['r-law', 'law', 3], ['r2', 'nidx', 3],
+  ['ex-index-pair', 'indexPair', 3], ['ex-index-vacuum', 'indexVacuum', 3],
+  ['r3', 'pins', 3], ['r-measure', 'slab', 3],
   ['ex-oil-a', 'oil', 2], ['ex-oil-b', 'oilCalc', 4], ['ex-tank', 'tank', 3]
 ];
 
@@ -26,11 +28,11 @@ async function checkDeck(page) {
   assert.match(await page.title(), /基础支线/);
   assert.match(await page.locator('meta[name=sjbz-doc]').getAttribute('content'), /light-foundation/);
   const slides = page.locator('#slides > .slide');
-  assert.equal(await slides.count(), 35);
-  const labs = await slides.evaluateAll(nodes => nodes.slice(1, 11).map(s => {
+  assert.equal(await slides.count(), 37);
+  const labs = await slides.evaluateAll((nodes, count) => nodes.slice(1, 1 + count).map(s => {
     const host = s.querySelector('.labhost');
     return [s.dataset.sid, host.dataset.lab, Number(host.dataset.steps)];
-  }));
+  }), lesson.length);
   assert.deepEqual(labs, lesson);
 }
 
@@ -203,6 +205,39 @@ async function interactions(page) {
     assert((await read()).includes((3 / n).toFixed(2) + '×108m/s'), material);
   }
 
+  for (const [sid, directions, sines, answers] of [
+    ['ex-index-pair', ['forward','reverse','reverse','reverse'], [.8,.6], ['4/3','3/4','2.00']],
+    ['ex-index-vacuum', ['reverse','reverse','forward','forward'], [Math.SQRT1_2,.5], ['√2','√2/2','√2']]
+  ]) {
+    await go(sid);
+    const visible = slide.locator('.obj:not(.a-hide)');
+    const results = visible.locator('.results');
+    assert.equal(await lab.locator('[data-emitter]').count(), 0);
+    for (const [step, direction] of directions.entries()) {
+      if (step) await next();
+      assert.equal(await visible.locator('.item').count(), Math.min(step+1,3));
+      assert.equal(await results.count(), step===3 ? 1 : 0);
+      assert.equal(await lab.locator('[aria-pressed=true]').getAttribute('data-choice'), direction);
+      // 由入射光线的实际起点核对光源一侧和角度。
+      const start = await lab.locator('svg.optic > g > path.wr').evaluate(p => {
+        const {x,y} = p.getPointAtLength(0);
+        return {below:y>340, sine:Math.abs(x-480)/p.getTotalLength()};
+      });
+      assert.equal(start.below, direction==='reverse');
+      assert(Math.abs(start.sine-sines[Number(start.below)])<.001);
+    }
+    const values = await results.locator(':scope > span').evaluateAll(rows => rows.map(row => {
+      const fraction = row.querySelector('.fr');
+      return fraction ? Array.from(fraction.children, part => part.textContent).join('/')
+        : row.lastChild.textContent;
+    }));
+    assert.deepEqual(values, answers);
+    await page.keyboard.press('PageUp');
+    await choose(directions[0]);
+    await choose(directions[3]);
+    assert.equal(await results.count(),0);
+  }
+
   await go('r3');
   for (const count of [2, 3, 4]) {
     await next();
@@ -223,7 +258,7 @@ async function interactions(page) {
   assert.doesNotMatch(await read(), /1\.50/);
   await next();
   assert.match(await read(), /1\.50/);
-  assert(await paperFont(), '第 8 页纸上的标注和读数应使用手写体');
+  assert(await paperFont(), '第 10 页纸上的标注和读数应使用手写体');
   assert(await page.evaluate(async () => {
     const faces = await document.fonts.load('38px "Lab Notes"', 'θ = 28.1°');
     return faces.length === 1 && faces[0].status === 'loaded';
@@ -269,7 +304,7 @@ async function interactions(page) {
     await walk(page);
     await interactions(page);
     assert.deepEqual(errors, []);
-    console.log('PASS 35 页、后 24 页与主线一致、折射全步骤双向放映、布局、触控、激光笔和四针拖动及离线 HTTP 拦截验证');
+    console.log('PASS 37 页、后 24 页与主线一致、折射全步骤双向放映、布局、触控、激光笔和四针拖动及离线 HTTP 拦截验证');
   } finally {
     await browser.close();
   }
