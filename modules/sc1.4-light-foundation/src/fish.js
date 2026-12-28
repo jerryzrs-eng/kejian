@@ -270,7 +270,7 @@ Courseware.light.fish = function (h) {
     if (!step) return '';
     let overlay = beam(bug,surface,ink) + beam(surface,eye,purple) +
       label(214,280,'入射光线') + label(558,386,'折射光线',purple);
-    if (step === 1) overlay += beam(surface,reflected,ink) + label(646,209,'反射光线');
+    if (step === 1 || step === 2) overlay += beam(surface,reflected,ink) + label(646,209,'反射光线');
     if (step >= 2) overlay += `<path d="M381 103V514" stroke="#51667a" stroke-width="3" stroke-dasharray="11 8"/>` +
       label(437,127,'法线','#394e61');
     if (step >= 3) overlay += `<path d="M${surface}L${image}" fill="none" stroke="${purple}" stroke-width="4" stroke-dasharray="12 8"/>

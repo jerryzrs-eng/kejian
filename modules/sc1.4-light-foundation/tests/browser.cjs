@@ -72,8 +72,9 @@ async function walk(page) {
   for (const expected of frames) {
     assert.deepEqual(await slide.evaluate(inspectFrame), expected);
     const read = await slide.locator('.lab').textContent();
-    if (expected.sid === 'r1' && expected.step === 1) {
+    if (expected.sid === 'r1' && [1, 2].includes(expected.step)) {
       assert.match(read, /反射光线/);
+      if (expected.step === 2) assert.match(read, /法线/);
       assert.match(read, /折射光线/);
     } else {
       assert.doesNotMatch(read, /反射/, expected.sid + ' ' + expected.step);
