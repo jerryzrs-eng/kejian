@@ -208,6 +208,9 @@ async function interactions(page) {
     await next();
     assert.equal(await lab.locator('[data-pin]').count(), count);
   }
+  const paperFont = async () => lab.locator('.optic text').evaluateAll(labels =>
+    labels.every(el => getComputedStyle(el).fontFamily.includes('Lab Notes')));
+  assert.equal(await paperFont(), false, '插针页沿用原字体');
   await dragPins(page, lab, slider);
   for (const angle of [10, 70, 60]) await adjust(angle);
   await next();
@@ -220,6 +223,11 @@ async function interactions(page) {
   assert.doesNotMatch(await read(), /1\.50/);
   await next();
   assert.match(await read(), /1\.50/);
+  assert(await paperFont(), '第 8 页纸上的标注和读数应使用手写体');
+  assert(await page.evaluate(async () => {
+    const faces = await document.fonts.load('38px "Lab Notes"', 'θ = 28.1°');
+    return faces.length === 1 && faces[0].status === 'loaded';
+  }), '断网时应能加载内嵌手写字形');
   for (const angle of [10, 70]) await adjust(angle);
   await lab.locator('button[data-reset]').tap();
   assert.equal(await slider.inputValue(), '45');
