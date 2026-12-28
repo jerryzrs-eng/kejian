@@ -49,7 +49,19 @@
   .bench .sample-live {outline:3px solid}
 }
 
-/* 35 页支线的缩略图目录，每屏完整显示 9 页。 */
+/* 随题目转换光路，最后一次翻页才显示本组结果。 */
+.index-practice .lead {margin-bottom:1.35em}
+.index-practice .item {margin-bottom:1em}
+.index-practice .results {display:flex;align-items:center;justify-content:space-around;
+  font-size:46px;color:var(--acc);font-weight:600}
+.index-practice .results > span {display:flex;align-items:center;gap:18px}
+.index-practice .results .no b {display:grid;place-items:center;margin:0}
+.index-practice .results .fr {margin:0}
+.index-practice .results .sq {font-family:"Times New Roman",serif}
+.index-practice .optic :is(.acl,.wr) {stroke-width:5}
+.index-practice .opt-note {font-size:40px}
+
+/* 37 页支线的缩略图目录，每屏完整显示 9 页。 */
 #thumbs {width:252px;max-height:884px;padding:0 8px}
 #thumbs>.ti {height:98px;margin:0;padding:0}
 #thumbs .tn {width:42px;font-size:22px}

@@ -1,4 +1,4 @@
-// 入射光来自折射率近似为 1 的一侧，x 以度为单位。
+// 量角盘上方为介质 1，下方为介质 2。角度以度为单位。
 Courseware.refractionModel = (() => {
   'use strict';
   const D2R = Math.PI/180;
@@ -8,7 +8,7 @@ Courseware.refractionModel = (() => {
     glass:   {name:'玻璃',   n:1.50, tint:'#36afa0'},
     diamond: {name:'金刚石', n:2.42, tint:'#8e86dc'}
   };
-  // x 始终为空气或真空一侧的角度。逆向时互换两角，保证恰好沿原路返回。
+  // x 是介质 1 一侧的角度，n 是介质 2 相对介质 1 的折射率。逆向时互换两角。
   function measure(x,n,reverse=false) {
     const y = asin(sin(x*D2R)/n)/D2R;
     const first = reverse ? y : x, second = reverse ? x : y;

@@ -609,7 +609,19 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
   .bench .sample-live {outline:3px solid}
 }
 
-/* 35 页支线的缩略图目录，每屏完整显示 9 页。 */
+/* 随题目转换光路，最后一次翻页才显示本组结果。 */
+.index-practice .lead {margin-bottom:1.35em}
+.index-practice .item {margin-bottom:1em}
+.index-practice .results {display:flex;align-items:center;justify-content:space-around;
+  font-size:46px;color:var(--acc);font-weight:600}
+.index-practice .results > span {display:flex;align-items:center;gap:18px}
+.index-practice .results .no b {display:grid;place-items:center;margin:0}
+.index-practice .results .fr {margin:0}
+.index-practice .results .sq {font-family:"Times New Roman",serif}
+.index-practice .optic :is(.acl,.wr) {stroke-width:5}
+.index-practice .opt-note {font-size:40px}
+
+/* 37 页支线的缩略图目录，每屏完整显示 9 页。 */
 #thumbs {width:252px;max-height:884px;padding:0 8px}
 #thumbs>.ti {height:98px;margin:0;padding:0}
 #thumbs .tn {width:42px;font-size:22px}
@@ -724,7 +736,7 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
 @media (prefers-reduced-motion:reduce){#stage button{transition:none}}
 
 </style>
-<meta name="courseware-version" content="sc1.4-light-foundation-1.0">
+<meta name="courseware-version" content="sc1.4-light-foundation-1.0.1">
 </head>
 <body>
 <div id="stage">
@@ -803,6 +815,40 @@ div.sec.s6{height:auto;min-height:136px;margin-bottom:14px;padding-top:10px;padd
     <div class="card key step" data-step="3">光在介质中的速度 <i>v</i> 小于真空中的光速 <i>c</i>，所以折射率大于 1。<span class="eq"><span class="chip"><i>n</i> = <span class="fr"><span>sin <i>θ</i><sub>1</sub></span><span>sin <i>θ</i><sub>2</sub></span></span> = <span class="fr"><span><i>c</i></span><span><i>v</i></span></span></span></span></div>
   </div>
   <div class="right"><div class="labhost" data-lab="nidx" data-steps="3"></div></div>
+</section>
+
+<section class="slide refraction index-practice" data-title="练习：甲、乙两种介质" data-sid="ex-index-pair">
+  <div class="left">
+    <div class="kicker">第 1 节　光的折射　·　练习 1</div>
+    <h2 class="title">甲、乙两种介质</h2>
+    <p class="lead">一束单色光从介质甲射入介质乙，甲的折射率为 1.50。</p>
+    <div class="item"><span class="no"><b>1</b></span><div>乙相对甲的折射率是多少？</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>2</b></span><div>光沿原路返回，甲相对乙的折射率是多少？</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>3</b></span><div>乙的折射率是多少？</div></div>
+    <div class="card key results step" data-step="3">
+      <span><span class="no"><b>1</b></span><span class="fr"><span>4</span><span>3</span></span></span>
+      <span><span class="no"><b>2</b></span><span class="fr"><span>3</span><span>4</span></span></span>
+      <span><span class="no"><b>3</b></span>2.00</span>
+    </div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="indexPair" data-steps="3"></div></div>
+</section>
+
+<section class="slide refraction index-practice" data-title="练习：介质与真空" data-sid="ex-index-vacuum">
+  <div class="left">
+    <div class="kicker">第 1 节　光的折射　·　练习 2</div>
+    <h2 class="title">介质与真空</h2>
+    <p class="lead">一束单色光从介质 <i>M</i> 射入真空，入射角为 30°，折射角为 45°。</p>
+    <div class="item"><span class="no"><b>1</b></span><div>介质 <i>M</i> 的折射率是多少？</div></div>
+    <div class="item step" data-step="1"><span class="no"><b>2</b></span><div>真空相对介质 <i>M</i> 的折射率是多少？</div></div>
+    <div class="item step" data-step="2"><span class="no"><b>3</b></span><div>光沿原路返回，介质 <i>M</i> 相对真空的折射率是多少？</div></div>
+    <div class="card key results step" data-step="3">
+      <span><span class="no"><b>1</b></span><span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span></span>
+      <span><span class="no"><b>2</b></span><span class="fr"><span><span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span></span><span>2</span></span></span>
+      <span><span class="no"><b>3</b></span><span class="sq"><span class="sqs">√</span><span class="sqb">2</span></span></span>
+    </div>
+  </div>
+  <div class="right"><div class="labhost" data-lab="indexVacuum" data-steps="3"></div></div>
 </section>
 
 <section class="slide refraction" data-title="插针法确定光路" data-sid="r3">
@@ -3122,7 +3168,7 @@ return {mount(slide) {
 }};
 };
 
-// 入射光来自折射率近似为 1 的一侧，x 以度为单位。
+// 量角盘上方为介质 1，下方为介质 2。角度以度为单位。
 Courseware.refractionModel = (() => {
   'use strict';
   const D2R = Math.PI/180;
@@ -3132,7 +3178,7 @@ Courseware.refractionModel = (() => {
     glass:   {name:'玻璃',   n:1.50, tint:'#36afa0'},
     diamond: {name:'金刚石', n:2.42, tint:'#8e86dc'}
   };
-  // x 始终为空气或真空一侧的角度。逆向时互换两角，保证恰好沿原路返回。
+  // x 是介质 1 一侧的角度，n 是介质 2 相对介质 1 的折射率。逆向时互换两角。
   function measure(x,n,reverse=false) {
     const y = asin(sin(x*D2R)/n)/D2R;
     const first = reverse ? y : x, second = reverse ? x : y;
@@ -3155,7 +3201,7 @@ Courseware.light.refraction = function(h) {
   const sineRatio = FR('sin '+theta(1),'sin '+theta(2));
   const degrees = v => +v.toFixed(1)+'°';
 
-  function vessel({name,tint},vacuum) {
+  function vessel({name,tint},upper) {
     const fluid = h.uid(), edge = h.uid();
     let glass = gradient(fluid,[[0,tint,.16],[.22,tint,.07],[.93,tint,.22],[1,tint,.32]],true) +
       gradient(edge,[[0,tint,.7],[.018,'#fff',.7],[.035,tint,.08],[.95,tint,.12],[.982,'#fff',.7],[1,tint,.62]]) +
@@ -3170,7 +3216,7 @@ Courseware.light.refraction = function(h) {
     } else {
       glass += '<path d="M37 607L139 349H175L61 637H37ZM84 637L198 349H210L96 637ZM783 637L896 349H923L810 637Z" fill="white" opacity=".22"/>';
     }
-    return glass + tx(837,120,vacuum?'真空':'空气','tg cj',36) + tx(119,425,name,'tx cj',36);
+    return glass + tx(837,120,upper,'tg cj',36) + tx(119,425,name,'tx cj',36);
   }
 
   // 以法线为零刻度。指示器落在刻度环上，背面短刻线在玻璃中仍可见。
@@ -3206,16 +3252,16 @@ Courseware.light.refraction = function(h) {
     return svg;
   }
 
-  function laser(deg,under) {
+  function laser(deg,under,fixed) {
     const body = h.uid(), grip = h.uid();
     const a = (under?180:0)-deg;
     return gradient(body,[[0,'#18293e'],[.12,'#40556a'],[.34,'#889aab'],[.46,'#4c6579'],[.84,'#1b2a3c'],[1,'#122033']]) +
       gradient(grip,[[0,'#526070'],[.23,'#d9e4e6'],[.4,'#f7fbff'],[.64,'#9eafb9'],[1,'#334657']]) +
-      `<g transform="translate(480 340) rotate(${a})" data-emitter="">
-        <g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      `<g transform="translate(480 340) rotate(${a})" ${fixed?'':'data-emitter=""'}>
+        ${fixed?'':`<g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           ${deg>1 ? '<path d="M39 -290L47 -282L37 -276"/>' : ''}
           ${deg<(under?47:80) ? '<path d="M-39 -290L-47 -282L-37 -276"/>' : ''}
-        </g>
+        </g>`}
         <rect x="-40" y="-335" width="80" height="148" rx="32" fill="transparent"/>
         <rect x="-23" y="-320" width="52" height="111" rx="14" fill="#16334c" opacity=".17"/>
         <rect x="-26" y="-325" width="52" height="113" rx="12" fill="url(#${body})" stroke="#132a40" stroke-width="2"/>
@@ -3230,18 +3276,21 @@ Courseware.light.refraction = function(h) {
       </g>`;
   }
 
-  function apparatus(state,optics,background) {
+  function apparatus(state,optics,background,exercise) {
     const {x,y}=optics;
     const reverse=state.choice==='reverse', compare=state.lab==='nidx';
     const labels=state.lab!=='angles' || state.step>=2;
     const showNormal=labels || state.step===1;
-    const medium=materials[compare ? state.choice : 'water'];
+    const medium=exercise?.lower ?? materials[compare ? state.choice : 'water'];
     const a=x*D2R,b=y*D2R;
     const ax=cx-200*sin(a),ay=cy-200*cos(a), bx=cx+200*sin(b),by=cy+200*cos(b);
     const key=[medium.name,labels,showNormal].join();
     if(background.key!==key) {
       background.key=key;
-      background.svg=vessel(medium,compare) + dial(labels,showNormal,medium.tint);
+      background.svg=vessel(medium,exercise?.upper ?? (compare?'真空':'空气')) + dial(labels,showNormal,medium.tint);
+      if(exercise?.upper==='甲') {
+        background.svg += '<path d="M22 340V45Q22 29 40 29H920Q938 29 938 45V340Z" fill="#4699d1" opacity=".09"/>';
+      }
     }
     let svg = background.svg;
     if(labels && x) {
@@ -3254,9 +3303,15 @@ Courseware.light.refraction = function(h) {
     }
     svg+=reverse ? ray(bx,by,cx,cy,'I',{at:.26})+ray(cx,cy,ax,ay,'A',{at:.77}) :
       ray(ax,ay,cx,cy,'I',{at:.26})+ray(cx,cy,bx,by,'A',{at:.77});
-    svg+=laser(reverse?y:x,reverse)+dot(cx,cy,7);
+    svg+=laser(reverse?y:x,reverse,!!exercise)+dot(cx,cy,7);
     if(showNormal) svg+=tx(cx+20,cy-17,it('O'),'tx',32,'start');
-    if(labels) {
+    if(exercise) {
+      // 两侧角标固定在各自的圆弧旁，不随光线方向交换。
+      const angleLabel=(angle,sign,label,accent)=>tx(
+        cx+sign*166*sin(angle/2),cy+sign*166*cos(angle/2)+13,
+        label,accent?'tA':'tx',40);
+      svg+=angleLabel(a,-1,exercise.alpha ?? degrees(x),reverse)+angleLabel(b,1,exercise.beta ?? degrees(y),!reverse);
+    } else if(labels) {
       const readout=(x0,y0,idx,value)=>tx(x0,y0,sb('θ',idx),idx===1?'tx':'tA',39)+
         tx(x0,y0+61,degrees(value),(idx===1?'tx':'tA')+' read-degrees',45);
       svg+=readout(107,116,reverse?2:1,x)+readout(850,529,reverse?1:2,y);
@@ -3395,7 +3450,32 @@ Courseware.light.refraction = function(h) {
     show(0);
     return {stop,onStep({step,editing}) {show(editing?last:Math.min(step,last));}};
   }
-  return {angles:{mount},samples:{mount},law:{mount},nidx:{mount}};
+  // 固定题设，翻页笔切换到相应方向，也可手动切换比较同一条光路。
+  function exercise(spec) {
+    return {
+      label:spec.label,
+      choices:spec.choices,
+      preset:step=>({choice:spec.choices[step>=spec.turnAt?1:0][0]}),
+      draw(state) {
+        const optics=measure(spec.angle,spec.ratio,state.choice==='reverse');
+        return {svg:apparatus(state,optics,{},spec),note:spec.note};
+      }
+    };
+  }
+  return {
+    angles:{mount},samples:{mount},law:{mount},nidx:{mount},
+    indexPair:exercise({
+      label:'单色光在甲、乙两种介质间的光路',
+      upper:'甲',lower:{name:'乙',tint:'#30a698'},angle:asin(.8)/D2R,ratio:.8/.6,
+      alpha:it('α'),beta:it('β'),note:'sin <i>α</i> = 0.80　　sin <i>β</i> = 0.60',
+      choices:[['forward','甲 → 乙'],['reverse','乙 → 甲']],turnAt:1
+    }),
+    indexVacuum:exercise({
+      label:'单色光在介质 M 与真空间的光路',
+      upper:'真空',lower:{name:'介质 '+it('M'),tint:'#219dbd'},angle:45,ratio:Math.SQRT2,
+      choices:[['reverse','M → 真空'],['forward','真空 → M']],turnAt:2
+    })
+  };
 };
 
 // 射水鱼从水下观察岸边叶尖的昆虫。所有位置均以水平方向向右、竖直方向向下为正。
