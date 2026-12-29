@@ -50,6 +50,68 @@ async function fullscreenState(page, expected, trigger) {
   assert.match(await page.locator('#tFull').getAttribute('aria-label'), expected ? /退出全屏/ : /进入全屏/);
 }
 
+async function checkInk(page) {
+  await page.locator('#bPen').click();
+  const result = await page.locator('#ink').evaluate(async canvas => {
+    const box = canvas.getBoundingClientRect(), ctx = canvas.getContext('2d');
+    function send(type, [x, y], id = 1, batch) {
+      const event = new PointerEvent(type, {pointerId: id, pointerType: id === 1 ? 'touch' : 'pen',
+        clientX: box.left + x, clientY: box.top + y, bubbles: true, cancelable: true});
+      if (batch) event.getCoalescedEvents = () => batch.map(([x, y]) => ({clientX: box.left + x, clientY: box.top + y}));
+      canvas.dispatchEvent(event);
+    }
+    // Repeatable slow stroke in screen pixels, with quantisation noise and a single bad reading.
+    send('pointerdown', [100, 100]);
+    const samples = Array.from({length: 100}, (_, i) => [101 + i, 100 + (i === 49 ? 16 : [1, -2, 2, -1][i % 4])]);
+    samples.push([202, 100]);
+    send('pointermove', samples.at(-1), 1, samples);
+    await new Promise(requestAnimationFrame);
+    const preview = canvas.toDataURL();
+    const tipVisible = ctx.getImageData(199, 100, 1, 1).data[3] > 0;
+    send('pointerup', samples.at(-1));
+    const samePath = canvas.toDataURL() === preview;
+
+    send('pointerdown', [100, 180]);
+    for (const dx of [0, 1, -1, 1, 0]) send('pointermove', [100 + dx, 180]);
+    send('pointerup', [100, 180]);
+
+    // Interleave a fast right-angle pen stroke and a short touch stroke.
+    send('pointerdown', [100, 220], 2);
+    send('pointermove', [150, 220], 2);
+    send('pointerdown', [100, 300]);
+    send('pointermove', [150, 260], 2);
+    send('pointermove', [104, 300]);
+    await new Promise(requestAnimationFrame);
+    const historyVisible = ctx.getImageData(130, 100, 1, 1).data[3] > 0;
+    const multiPreview = canvas.toDataURL();
+    send('pointerup', [150, 260], 2);
+    send('pointerup', [104, 300]);
+    const stableTips = canvas.toDataURL() === multiPreview;
+
+    // A spike can span a paint frame and return only on release.
+    send('pointerdown', [100, 340]);
+    send('pointermove', [100, 370]);
+    await new Promise(requestAnimationFrame);
+    const flash = ctx.getImageData(100, 360, 1, 1).data[3] > 0;
+    send('pointerup', [101, 340]);
+    const doc = document.querySelector('meta[name="sjbz-doc"]').content;
+    const sid = document.querySelector('.slide.active').dataset.sid;
+    const strokes = JSON.parse(localStorage.getItem('sjbz_ink_' + doc)).pages['s' + sid];
+    const points = strokes.map(s => s.pts.map(([x,y]) => [x * box.width / 1920, y * box.height / 1008]));
+    return {tipVisible, samePath, historyVisible, stableTips, flash, points};
+  });
+  const [line, dot, corner, short, lift] = result.points;
+  const maxError = Math.max(...line.map(([,y]) => Math.abs(y - 100)));
+  assert(maxError < 1.5, 'isolated spike and jitter filtered, max deviation ' + maxError);
+  assert(result.tipVisible && result.samePath, 'live curve reaches the pen and matches the released stroke');
+  assert.equal(dot.length, 1, 'stationary touch stays a dot');
+  assert(result.historyVisible, 'previous ink remains visible during multi-pointer input');
+  assert(result.stableTips, 'short strokes and corners do not shift on release');
+  assert(!result.flash && lift.length === 1, 'no stray line on screen or in storage when lifting');
+  assert(corner.some(([x,y]) => Math.hypot(x - 150, y - 220) < 1), 'preserve fast corner');
+  assert(Math.abs(corner.at(-1)[1] - 260) < 1 && Math.abs(short.at(-1)[0] - 104) < 1, 'independent tips');
+}
+
 async function checkFullscreen(page) {
   await page.locator('#tFull').click();
   await fullscreenState(page, true, 'Fullscreen button');
@@ -190,6 +252,11 @@ async function checkFlow(page) {
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   try {
     for (const [module, label, check] of [
+      ['sc1.4-light', 'touch and pen ink at 1920×1080', checkInk],
+      ['circuit', 'touch and pen ink at 960×540', async page => {
+        await page.setViewportSize({width: 960, height: 540});
+        await checkInk(page);
+      }],
       ['sc1.4-light', 'real fullscreen button and F11 enter/exit', checkFullscreen],
       ['sc1.4-light', 'pointer-drawn rectangular spotlight and close', checkSpotlight],
       ['sc1.4-light', 'text size, bold toggle and rendered formula insertion', checkEditor],
