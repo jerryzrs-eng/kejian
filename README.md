@@ -14,10 +14,10 @@
 | 机械振动与机械波（主线） | [打开课件](dist/sc1.2-3-vibration-waves.html) | 47 |
 | 机械振动与机械波（基础支线） | [打开支线课件](dist/sc1.2-3-vibration-waves-foundation.html) | 61 |
 | 光（主线） | [打开课件](dist/sc1.4-light.html) | 31 |
-| 光（基础支线） | [打开支线课件](dist/sc1.4-light-foundation.html) | 35 |
+| 光（基础支线） | [打开支线课件](dist/sc1.4-light-foundation.html) | 43 |
 | 电磁感应与电磁波初步 | [打开课件](dist/c3.13-electromagnetism.html) | 37 |
 
-**光的基础支线**在第 2–11 页讲《光的折射》。翻页笔可走完整个实验，也可直接拖动光源和大头针。[教学页序与操作](modules/sc1.4-light-foundation/README.md)
+**光的基础支线**在第 2–11 页讲《光的折射》，第 12–25 页讲《全反射》，含第 94 页全部四道练习。翻页笔可走完整个实验，也可直接拖动光源和大头针。[教学页序与操作](modules/sc1.4-light-foundation/README.md)
 
 **机械振动与机械波的基础支线**有独立的页面、草稿、批注和阅读位置。第 32 页比较松手后与横杆带动时的振动，第 33 页演示七个摆的自由振动和共振。第 34–42 页用绳波、人浪、弹簧、音叉和水波讲解波的形成。第 43–52 页讲解波的描述，包含教材第 69 页例题的双向传播演示。原课件中的 4 段视频需要另放在 HTML 同目录，详见[支线使用说明和视频文件名](modules/sc1.2-3-vibration-waves-foundation/README.md)。
 

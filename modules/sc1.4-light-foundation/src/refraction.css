@@ -1,4 +1,4 @@
-/* 第一节的讲解与实验共用一套角标和重点色。其余各节沿用主线样式。 */
+/* 前两节的讲解与实验共用一套角标和重点色。其余各节沿用主线样式。 */
 .refraction .kicker {font-size:34px; margin:10px 0 20px; color:var(--ink2)}
 .refraction .title {font-size:56px; margin-bottom:38px; letter-spacing:0}
 .refraction .left > p {margin:0 0 .8em}
@@ -49,12 +49,12 @@
   .bench .sample-live {outline:3px solid}
 }
 
-/* 35 页支线的缩略图目录，每屏完整显示 9 页。 */
-#thumbs {width:252px;max-height:884px;padding:0 8px}
-#thumbs>.ti {height:98px;margin:0;padding:0}
-#thumbs .tn {width:42px;font-size:22px}
-#thumbs .tv {box-sizing:content-box;width:172.8px;height:90.72px}
-#thumbs .tv .slide {transform:scale(.09)}
+/* 43 页支线，缩略图目录每屏完整显示 11 页。 */
+#thumbs {width:212px;max-height:882px;padding:0 8px}
+#thumbs>.ti {height:80px;margin:0;padding:0}
+#thumbs .tn {width:38px;font-size:21px}
+#thumbs .tv {box-sizing:content-box;width:138.24px;height:72.58px}
+#thumbs .tv .slide {transform:scale(.072)}
 
 /* 实验记录纸专用的自绘手写字形，仅含图中的字母、数字和数学符号。 */
 @font-face {

@@ -12,73 +12,156 @@ Courseware.light.reflection = function(h) {
     return glassGradient(id, [[0,'#4db8d3',.28],[.14,'#89dcef',.16],[.55,'#66cfe3',.10],[1,'#279abd',.32]]);
   }
 
-  // 非偏振光从介质射向空气，返回垂直、平行两个分量的平均反射率。
-  function reflectance(n, incident, refracted) {
-    const ci = cos(incident), cr = cos(refracted);
-    const rs = (n*ci - cr) / (n*ci + cr);
-    const rp = (ci - n*cr) / (ci + n*cr);
-    return (rs*rs + rp*rp)/2;
+  const {tick,critical,reflectance,interfaceRay,filament} = Courseware.reflectionModel;
+  const {materials} = Courseware.refractionModel;
+  function photo(key) {
+    const clip=h.uid();
+    return `<defs><clipPath id="${clip}"><rect x="8" y="25" width="944" height="630" rx="22"/></clipPath></defs>
+      <image href="${Courseware.opticsImages[key]}" x="8" y="25" width="944" height="630" clip-path="url(#${clip})"/>`;
+  }
+  function bubbles({step}) {
+    let svg=photo('bubbles');
+    if (step>0) {
+      svg+=tx(190,426,'水','scene-label cj',42)+tx(571,345,'空气','scene-label cj',42)+
+        tx(190,483,it('n')+' ≈ 1.33','scene-label',39)+tx(571,402,it('n')+' ≈ 1','scene-label',39);
+    }
+    return {svg,note:['','','水是光密介质，空气是光疏介质','空气（1.00）＜ 水（1.33）＜ 玻璃（1.50）'][step]};
   }
 
-  // 半圆玻璃砖，滑杆的临界刻度对应精确的反正弦值。
-  const index = 1.5, C = asin(1 / index);
-  const criticalTick = Number((C / D2R).toFixed(1));
-  function semicircle(critical) {
+  // 正视半圆砖，按真实半径布置入射光和刻度。角度读数置于刻度盘外。
+  function protractor(n,check) {
+    const rim=h.uid(), face=h.uid(), side=h.uid();
+    let ticks='', numbers='';
+    for(let j=0;j<360;j++) {
+      const t=j*D2R, major=j%10===0;
+      const point=r=>n1(480+r*sin(t))+' '+n1(340-r*cos(t));
+      ticks+='M'+point(major?246:j%5===0?255:265)+'L'+point(275);
+      if (j%15===0 && j>270) numbers+=tx(480+219*sin(t),349-219*cos(t),360-j,'tg dial-type',25);
+    }
+    return h.gradient(rim,[[0,'#4e6779'],[.16,'#e2edf3'],[.42,'#aabec7'],[.84,'#668592'],[1,'#d2e6ed']],true)+
+      glass(face)+h.gradient(side,[[0,'#31617d'],[.12,'#98e9fa'],[.35,'#3b8ca2'],[.53,'#e2fbff'],[.92,'#4495ae'],[1,'#215968']])+`
+      <circle cx="480" cy="348" r="300" fill="#132d4b" opacity=".11"/>
+      <circle cx="480" cy="340" r="300" fill="url(#${rim})" stroke="#7190a3" stroke-width="2"/>
+      <circle cx="480" cy="340" r="292" stroke="#fff" stroke-width="5" fill="none" opacity=".66"/>
+      <circle cx="480" cy="340" r="281" fill="var(--paper)" stroke="#8097a1" stroke-width="3"/>
+      <path d="${ticks}" stroke="var(--ink2)" fill="none" stroke-width="1.6"/>${numbers}
+      <path d="M24 340H936" stroke="#5692a8" stroke-width="3"/>
+      <path d="M295 340a185 185 0 0 0 370 0v13a185 185 0 0 1-370 0Z" fill="url(#${side})"/>
+      <path d="M295 340a185 185 0 0 0 370 0Z" fill="url(#${face})" class="glass-edge"/>
+      <path d="M301 344a179 179 0 0 0 358 0H301Z" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/>
+      <path d="M317 349h35l-25 62q-7-13-10-29Z M364 349h12l-34 91-8-10Z" fill="white" opacity=".28"/>
+      `+dash('M480 56V624')+tx(452,183,'法线','tg cj',30,'end')+
+      tx(95,162,'空气','tx cj',37)+tx(95,523,check?'介质':'玻璃','tx cj',37)+
+      (check?'':tx(95,578,it('n')+' = '+n.toFixed(2),'tg',35));
+  }
+  function semicircle(check) {
+    const n=check?Math.SQRT2:materials.glass.n;
+    const limit=tick(critical(n));
+    const backgrounds=new WeakMap();
     return {
-      label: critical ? '玻璃射向空气时的临界角' : '沿半圆形玻璃砖的半径入射，观察反射光与折射光',
-      range: angleRange('入射角', 24),
-      preset: step => ({x: (critical ? [36, criticalTick, criticalTick, 55] : [24, 24, 40, criticalTick])[step]}),
-      draw({step, x}) {
-        const a = x === criticalTick ? C : x * D2R;
-        const sx = sin(a), cy = cos(a);
-        const id = h.uid();
-        const media = !critical && step >= 1;
-        let svg = glass(id) + `
-          <path d="M197 276a283 283 0 0 0 566 0v12a283 283 0 0 1-566 0Z" fill="#378da7" opacity=".38"/>
-          <path d="M197 276a283 283 0 0 0 566 0Z" fill="url(#${id})" stroke="#4796ad" stroke-width="3"/>
-          <path d="M206 284a274 274 0 0 0 548 0" stroke="#fff" opacity=".5" fill="none" stroke-width="4"/>
-          <path class="gy" d="M44 276H916"/>`;
-        for (let k = -85; k <= 85; k += 5) {
-          svg += `<path transform="rotate(${k} 480 276)" class="gy" opacity=".48" d="M480 555v-${k % 15 ? 9 : 18}"/>`;
-        }
-        svg += dash('M480 34V584') + tx(458, 56, '法线', 'tg cj', 30, 'end') +
-          tx(44, 84, '空气', 'tx cj', 36, 'start') + tx(44, 550, '玻璃', 'tx cj', 36, 'start') +
-          tx(44, media ? 642 : 598, it('n') + ' = 1.50', 'tg', 34, 'start');
-        if (media) svg += tx(44, 134, '光疏介质', 'tg cj', 34, 'start') + tx(44, 598, '光密介质', 'tg cj', 34, 'start');
-        // 调节线条亮度时保留可辨认的最小对比度。
-        let R = 1;
-        if (a < C) {
-          const b = asin(index * sx), cb = cos(b);
-          R = reflectance(index,a,b);
-          svg += ray(480,276,480 + 244*sin(b),276 - 244*cb,'A',{op:1 - R, at:.87});
-          svg += angle(b, false);
-        } else if (a === C) {
-          // 切线虚线只表示折射方向的极限，临界时没有透射能流。
-          svg += '<path class="acl dash thick" d="M480 276H808"/>' + angle(DN, false);
-        } else {
-          svg += tx(722,158,'没有折射光','tg cj',34);
-        }
-        svg += ray(480 - 315*sx,276 + 315*cy,480,276,'I',{at:.32}) +
-          ray(480,276,480 + 328*sx,276 + 328*cy,'A',{at:.78, op:.16 + .84*sqrt(R)}) +
-          `<g transform="rotate(${a/D2R} 480 276)">
-            <rect x="462" y="589" rx="6" width="36" height="61" fill="#405469"/>
-            <rect x="470" y="590" width="6" height="58" fill="#bad3e3" opacity=".47"/>
-            <path d="M462 601h36M462 639h36" stroke="#142f45" stroke-width="5"/>
-          </g>` + angle(a, true);
-        function angle(v, incident) {
-          const dir = incident ? 1 : -1;
-          const from = incident ? DN : UP;
-          const inside = v > 42 * D2R;
-          const dx = (inside ? 173*sin(v/2) : 137*sin(v)+26) * dir;
-          const dy = (inside ? 173*cos(v/2) : 137*cos(v)) * dir;
-          return arcA(480,276,81,from,from+v,incident ? 'gy' : 'acl') +
-            tx(480-dx,288+dy,degrees(v),incident ? 'tx' : 'tA',36,inside ? 'middle' : incident ? 'end' : 'start');
-        }
-        const note = critical && step >= 1 ? '临界角 <i>C</i> ≈ ' + degrees(C) :
-          a === C ? '紫色虚线表示折射光的极限方向' : '';
-        return {svg, note};
+      label:check?'光从介质射向空气，判断能否全反射':'沿半圆形玻璃砖的半径入射，观察反射光和折射光',
+      range:angleRange('入射角',check?40:20),
+      drag:p=>Math.min(85,+(Math.atan2(Math.max(0,480-p.x),Math.max(0,p.y-340))/D2R).toFixed(1)),
+      preset:step=>({x:check ? 40 : [20,28,41,limit,limit][step]}),
+      draw(state) {
+        const {step,x}=state;
+        const {i,r,R,atLimit}=interfaceRay(n,x);
+        const reveal=check ? step>=3 : step>=1;
+        const a=sin(i), b=cos(i);
+        if(!backgrounds.has(state)) backgrounds.set(state,protractor(n,check));
+        let svg=backgrounds.get(state);
+        if(i>0) svg+=arcA(480,340,81,DN,DN+i);
+        svg+=ray(480-199*a,340+199*b,480,340,'I',{at:.30})+
+          `<g transform="translate(960 0) scale(-1 1)">${h.laser(i/D2R,true,85)}</g>`;
+        let note='';
+        if (reveal) {
+          // 临界时虚线只表示折射方向的极限，超过临界角不再画折射光。
+          if(r!==null) {
+            svg+=ray(480,340,480+257*sin(r),340-257*cos(r),'A',{op:1-R,at:.78});
+            if(r) svg+=arcA(480,340,88,UP,UP+r,'acl');
+            svg+=tx(864,121,'折射角','tg cj',34)+tx(864,181,degrees(r),'tA read-degrees',43);
+            note=check ? '仍有折射光进入空气' : '折射光进入空气，反射光回到玻璃';
+          } else if(atLimit) {
+            svg+='<path class="acl dash thick" d="M480 340H795"/>'+arcA(480,340,88,UP,0,'acl')+
+              tx(864,121,'折射角','tg cj',34)+tx(864,181,'90°','tA read-degrees',43);
+            note='虚线表示折射光的极限方向';
+          } else {
+            note='没有光透入空气';
+          }
+          const length=i===0?190:246;
+          svg+=ray(480,340,480+length*a,340+length*b,'A',{at:i===0?.40:.59,op:.18+.82*sqrt(R)})+
+            tx(864,516,'反射角','tg cj',34)+tx(864,576,degrees(i),'tA read-degrees',43);
+          if (check || step===4) {
+            const result=atLimit?'恰好全反射':r===null?'全反射':'有折射光';
+            note=`<span>临界角 <i>C</i> ${check?"=":"≈"} ${limit}°</span><b>${result}</b>`;
+          }
+        } else if(check && step>=2) note='临界角 <i>C</i> = 45°';
+        svg+=h.dot(480,340,6)+tx(448,318,it('O'),'tx',33);
+        return {svg,note};
       }
     };
+  }
+
+  // 取气泡顶部的入射点，球心与入射点的连线就是该处法线。
+  function bubbleRay({choice,step}) {
+    const water=h.uid(),bubble=h.uid();
+    const {i,r,R}=interfaceRay(materials.water.n,+choice);
+    let svg=h.gradient(water,[[0,'#8edcea',.17],[.65,'#35afc5',.33],[1,'#1680ac',.45]],true)+`
+      <defs><radialGradient id="${bubble}" cx="47%" cy="45%" r="56%">
+        <stop stop-color="#d9fcff" stop-opacity=".16"/>
+        <stop offset=".67" stop-color="#b6f3ff" stop-opacity=".31"/>
+        <stop offset=".78" stop-color="#23729a" stop-opacity=".48"/>
+        <stop offset=".85" stop-color="#093e5d" stop-opacity=".68"/>
+        <stop offset=".91" stop-color="#d5f6ff" stop-opacity=".78"/>
+        <stop offset=".96" stop-color="#faffff"/><stop offset="1" stop-color="#4a9cbe"/>
+      </radialGradient></defs>
+      <rect x="10" y="16" width="940" height="648" rx="22" fill="url(#${water})"/>
+      <g fill="url(#${bubble})" stroke="#67b0c3" stroke-width="2">
+        <circle cx="480" cy="466" r="172"/>
+        <circle cx="134" cy="514" r="34"/><circle cx="171" cy="436" r="18"/>
+        <circle cx="124" cy="384" r="11"/><circle cx="784" cy="453" r="26"/>
+        <circle cx="845" cy="361" r="12"/>
+      </g>
+      <path d="M347 388Q367 343 419 333Q380 355 347 388M553 606Q611 575 632 502Q615 588 553 606" fill="white"/>
+      <path class="gy" opacity=".58" d="M270 294H690"/>`+
+      dash('M480 34V467')+h.dot(480,466,5)+tx(503,483,'球心','tx cj',30,'start')+
+      tx(497,70,'法线','tg cj',30,'start')+tx(104,104,'水','tx cj',40)+tx(477,550,'空气','tx cj',38)+
+      ray(480-263*sin(i),294-263*cos(i),480,294,'I',{at:.48})+
+      arcA(480,294,86,UP-i,UP)+tx(480-169*sin(i/2),306-169*cos(i/2),degrees(i),'tx',34);
+    if(step!==0) {
+      if (r!==null) svg+=ray(480,294,480+152*sin(r),294+152*cos(r),'A');
+      svg+=ray(480,294,480+263*sin(i),294-263*cos(i),'A',{op:.25+.75*sqrt(R)});
+    }
+    svg+=h.dot(480,294,6);
+    return {svg,note:step===0?'':r===null?'光全部反射回水中':'一部分光进入气泡'};
+  }
+
+  function criticalDiagram({step,choice}) {
+    const m=materials[choice], c=critical(m.n);
+    const angle=[50,87,90,90][step]*D2R;
+    const b=asin(sin(angle)/m.n), rev=step>=2;
+    const ox=480,oy=310,dx=331*sin(b),dy=331*cos(b);
+    const side=h.uid(),front=h.uid();
+    let svg=h.gradient(front,[[0,m.tint,.28],[.18,m.tint,.09],[.92,m.tint,.22],[1,m.tint,.43]],true)+
+      h.gradient(side,[[0,m.tint,.72],[.4,'#e8ffff',.45],[1,m.tint,.63]])+`
+      <path d="M42 310H875V646H42Z" fill="url(#${front})" stroke="${m.tint}" stroke-width="3"/>
+      <path d="M875 310l48-32v336l-48 32Z" fill="url(#${side})" stroke="${m.tint}" stroke-width="3"/>
+      <path d="M42 310l48-32h833l-48 32Z" fill="${m.tint}" fill-opacity=".13" stroke="${m.tint}" stroke-width="2"/>
+      <path d="M51 320v316h813M866 636V320H54" stroke="#fff" opacity=".55" stroke-width="4" fill="none"/>`+
+      tx(113,110,'空气','tx cj',38)+tx(142,435,m.name,'tx cj',38)+tx(142,492,it('n')+' = '+m.n.toFixed(2),'tg',38)+
+      dash('M480 37V630')+tx(509,83,'法线','tg cj',31,'start')+tx(510,267,it('O'),'tx',34)+
+      arcA(ox,oy,90,UP-angle,UP,'acl')+tx(ox-152*sin(angle/2),oy-152*cos(angle/2)+9,degrees(angle),'tA',38)+
+      arcA(ox,oy,95,DN-b,DN)+tx(ox+173*sin(b/2),oy+173*cos(b/2)+8,rev?it('C'):sb('θ',2),'tx',38);
+    if (!rev) {
+      svg+=ray(ox-357*sin(angle),oy-357*cos(angle),ox,oy,'I',{at:.32})+ray(ox,oy,ox+dx,oy+dy,'A');
+      if(step===1) svg+=`<path class="acl dash" d="M480 310l${331*sin(c)} ${331*cos(c)}"/>`;
+    } else {
+      svg+='<path class="acl dash thick" d="M110 310H480"/>'+ray(ox+dx,oy+dy,ox,oy,'I')+
+        ray(ox,oy,ox-dx,oy+dy,'A');
+    }
+    const note=rev ? (step===2?'虚线表示空气一侧的极限方向':'临界角 <i>C</i> ≈ <b>'+degrees(c)+'</b>') :
+      '折射角 <i>θ</i><sub>2</sub> ≈ '+degrees(b);
+    return {svg:svg+h.dot(ox,oy,6),note};
   }
 
   // 水面圆形视窗作透视投影，入射、折射和顶角在过眼睛的竖直截面中量取。
@@ -161,6 +244,7 @@ Courseware.light.reflection = function(h) {
   }
 
   function prism({step}) {
+    if(!step) return {svg:photo('prism'),note:'等腰直角棱镜与双筒望远镜'};
     const id = h.uid();
     let svg = glass(id) + `
       <g stroke="#4e96b4" stroke-width="3" stroke-linejoin="round">
@@ -182,7 +266,7 @@ Courseware.light.reflection = function(h) {
         arcA(305,302,53,Math.PI,3*Math.PI/4,'acl') + tx(216,351,'45°','tA',34) +
         arcA(753,201,50,Math.PI,3*Math.PI/4,'acl') + tx(668,249,'45°','tA',34) +
         arcA(753,459,53,UP,5*Math.PI/4,'acl') + tx(715,379,'45°','tA',34) +
-        tx(269,651,'方向改变 90°','tx cj',36) + tx(722,651,'方向改变 180°','tx cj',36);
+        (step===3 ? tx(269,651,'方向改变 90°','tx cj',36) + tx(722,651,'方向改变 180°','tx cj',36) : '');
     }
     const note = step >= 2 ? '入射角 45° &gt; 临界角 41.8°（<i>n</i> = 1.50）' : '';
     return {svg, note};
@@ -210,6 +294,7 @@ Courseware.light.reflection = function(h) {
     return svg + tx(480,641,'传像束','tx cj',36);
   }
   function fiber({step}) {
+    if(!step) return {svg:photo('fiber'),note:'光纤束的端面'};
     const outer = h.uid(), core = h.uid();
     let svg = glassGradient(outer, [[0,'#2b829f',.53],[.18,'#86d4e0',.23],[.5,'#73baca',.1],[1,'#165e87',.56]]) +
       glassGradient(core, [[0,'#9f89df',.42],[.3,'#beb2e6',.12],[.67,'#6743ad',.1],[1,'#816cbc',.4]]) + `
@@ -230,24 +315,27 @@ Courseware.light.reflection = function(h) {
       const i = asin(1.5*sin(Math.atan(52/116)));
       svg += ray(38,226+94*tan(i),132,226,'I') + ray(132,226,248,174,'A') +
         ray(248,174,480,278,'A') + ray(480,278,712,174,'A',{at:.31}) +
-        ray(712,174,828,226,'A') + ray(828,226,922,226-94*tan(i),'A');
+        ray(712,174,828,226,'A') + ray(828,226,922,226+94*tan(i),'A');
     }
     svg += '</g>';
     if (step >= 3) svg += bundle();
+    if (step >= 4) return {svg,note:'光信号从光纤的一端传到另一端'};
     return {svg};
   }
 
-  // 本题的侧面外部是空气，不能沿用上一页的外套。示例取 n < √2。
-  const silkIndex = 1.30, sideC = asin(1/silkIndex);
-  const endLimit = asin(sqrt(silkIndex*silkIndex-1));
-  const endTick = Number((endLimit / D2R).toFixed(1));
+  // 本题的侧面外部是空气，区别于实际光纤中的外套。示例取 n < √2。
+  const silkIndex = 1.30, endTick = tick(asin(sqrt(silkIndex*silkIndex-1)));
   function fiberCalc({step,x}) {
-    const i = x === endTick ? endLimit : x*D2R, r = asin(sin(i)/silkIndex);
-    const theta = DN-r, slope = tan(r), first = 224+120/slope;
+    const {i,r,theta,guided,C:sideC} = filament(silkIndex,x);
+    const slope = tan(r), first = 224+120/slope;
     const id = h.uid();
-    let svg = glass(id) + `
-      <rect x="224" y="224" width="600" height="240" fill="url(#${id})" stroke="#4e96b4" stroke-width="3"/>
-      <path d="M234 234H814M234 454H814" stroke="white" stroke-width="5" opacity=".5"/>` +
+    const edge=h.uid();
+    let svg = glass(id) + h.gradient(edge,[[0,'#429bbb',.5],[.17,'#c5f7ff',.27],[.27,'#8bcde1',.06],[.62,'#edfaff',.08],[1,'#1f86a6',.55]],true) + `
+      <ellipse cx="824" cy="344" rx="28" ry="120" fill="#8ccadb" fill-opacity=".18" class="glass-edge"/>
+      <path d="M224 224H824A28 120 0 0 1 824 464H224Z" fill="url(#${edge})" class="glass-edge"/>
+      <ellipse cx="224" cy="344" rx="28" ry="120" fill="url(#${id})" class="glass-edge"/>
+      <path d="M224 224V464" class="gy"/>
+      <path d="M249 235H817M253 452H815" stroke="white" stroke-width="5" opacity=".6"/>` +
       dim(224,824,83,it('l')) + tx(81,177,'空气','tg cj',34) +
       tx(206,204,it('A'),'tx',38) + tx(248,509,it('B'),'tx',38) +
       tx(512,615,'玻璃丝（以 '+it('n')+' = 1.30 为例）','tx cj',35) +
@@ -256,15 +344,17 @@ Courseware.light.reflection = function(h) {
       tx(224-107*cos(i/2),354+107*sin(i/2),it('i'),'tx',37);
     let note = '';
     if (step >= 1) {
-      svg += dash('M'+first+' 118V396') +
-        ray(224,344,first,224,'A',{noh:true}) + arcA(224,344,50,0,-r,'acl') +
-        `<path class="acl" d="M${224+63*cos(r/2)} ${344-63*sin(r/2)}L306 365"/>` +
-        tx(316,394,it('r'),'tA',35) + arcA(first,224,50,DN,DN+theta,'acl') +
+      svg += ray(224,344,first,224,'A',{noh:true}) + arcA(224,344,50,0,-r,'acl') +
+        `<path class="acl" d="M${224+63*cos(r/2)} ${344-63*sin(r/2)}L293 365"/>` +
+        tx(300,398,it('r'),'tA',35);
+      note = '端面折射角 <i>r</i> = '+degrees(r);
+    }
+    if (step >= 2) {
+      svg += dash('M'+first+' 118V396') + arcA(first,224,50,DN,DN+theta,'acl') +
         tx(first-86*sin(theta/2),235+86*cos(theta/2),it('θ'),'tA',35);
       note = '<i>r</i> = '+degrees(r)+'　　 <i>θ</i> = '+degrees(theta);
     }
-    if (step >= 2) {
-      const guided = i <= endLimit;
+    if (step >= 3) {
       // 未达全反射条件时仍有一部分光反射回玻璃丝。
       const b = guided ? DN : asin(silkIndex*sin(theta));
       const R = guided ? 1 : reflectance(silkIndex,theta,b);
@@ -278,7 +368,9 @@ Courseware.light.reflection = function(h) {
         const nx = Math.min(824,px+240/slope);
         const ny = py+dir*(nx-px)*slope;
         svg += ray(px,py,nx,ny,'A',{noh:nx-px<65,op:sqrt(power)});
-        px = nx; py = ny; dir *= -1;
+        px = nx; py = ny;
+        // 只有碰到侧面才反转竖直分量。到达右端面时，出射光与最后一段同向偏上或偏下。
+        if (px < 824) dir *= -1;
       }
       svg += ray(px,py,px+108*cos(i),py+dir*108*sin(i),'A',{op:sqrt(power)});
       // 相邻刻度的 θ 与 C 在一位小数下可能相同，避免显示相同数值却标出不等号。
@@ -291,8 +383,15 @@ Courseware.light.reflection = function(h) {
   }
 
   return {
+    bubbles: {label:'阳光下水中明亮的空气泡',draw:bubbles},
+    bubbleRay: {label:'不同入射角下水中气泡表面的光路',
+      choices:[['30','入射角 30°'],['60','入射角 60°']],
+      preset:step=>({choice:step<2?'30':'60'}),draw:bubbleRay},
     tir: semicircle(false),
-    critical: semicircle(true),
+    tirCheck: semicircle(true),
+    critical: {label:'光从空气近乎贴着界面射入介质，再沿原路反向观察',
+      choices:Object.entries(materials).map(([key,m])=>[key,m.name]),
+      preset:()=>({choice:'water'}),draw:criticalDiagram},
     diver: {label:'潜水员眼中的倒立圆锥及其顶角', draw:diver},
     prism: {label:'等腰直角棱镜改变光的传播方向', draw:prism},
     fiber: {label:'光纤内芯、外套与传像束的结构', draw:fiber},

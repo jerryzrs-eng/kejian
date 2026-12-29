@@ -60,30 +60,6 @@ Courseware.light.refraction = function(h) {
     return svg;
   }
 
-  function laser(deg,under) {
-    const body = h.uid(), grip = h.uid();
-    const a = (under?180:0)-deg;
-    return gradient(body,[[0,'#18293e'],[.12,'#40556a'],[.34,'#889aab'],[.46,'#4c6579'],[.84,'#1b2a3c'],[1,'#122033']]) +
-      gradient(grip,[[0,'#526070'],[.23,'#d9e4e6'],[.4,'#f7fbff'],[.64,'#9eafb9'],[1,'#334657']]) +
-      `<g transform="translate(480 340) rotate(${a})" data-emitter="">
-        <g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          ${deg>1 ? '<path d="M39 -290L47 -282L37 -276"/>' : ''}
-          ${deg<(under?47:80) ? '<path d="M-39 -290L-47 -282L-37 -276"/>' : ''}
-        </g>
-        <rect x="-40" y="-335" width="80" height="148" rx="32" fill="transparent"/>
-        <rect x="-23" y="-320" width="52" height="111" rx="14" fill="#16334c" opacity=".17"/>
-        <rect x="-26" y="-325" width="52" height="113" rx="12" fill="url(#${body})" stroke="#132a40" stroke-width="2"/>
-        <rect x="-20" y="-224" width="40" height="24" rx="5" fill="url(#${grip})"/>
-        <rect x="-27" y="-238" width="54" height="22" rx="4" fill="url(#${body})" stroke="#101f33" stroke-width="2"/>
-        <path d="M-25-233H25M-25-227H25M-25-221H25" stroke="#d2dde3" opacity=".4" stroke-width="2"/>
-        <rect x="-26" y="-310" width="52" height="8" fill="url(#${grip})"/>
-        <circle cx="0" cy="-271" r="15" fill="#102436" stroke="#91a7b8" stroke-width="2"/>
-        <circle cx="0" cy="-271" r="9" fill="#30cba4"/>
-        <circle cx="-2" cy="-274" r="3" fill="#d3fff4"/>
-        <rect x="-10" y="-203" width="20" height="6" rx="3" fill="var(--ink)"/>
-      </g>`;
-  }
-
   function apparatus(state,optics,background) {
     const {x,y}=optics;
     const reverse=state.choice==='reverse', compare=state.lab==='nidx';
@@ -108,7 +84,7 @@ Courseware.light.refraction = function(h) {
     }
     svg+=reverse ? ray(bx,by,cx,cy,'I',{at:.26})+ray(cx,cy,ax,ay,'A',{at:.77}) :
       ray(ax,ay,cx,cy,'I',{at:.26})+ray(cx,cy,bx,by,'A',{at:.77});
-    svg+=laser(reverse?y:x,reverse)+dot(cx,cy,7);
+    svg+=h.laser(reverse?y:x,reverse)+dot(cx,cy,7);
     if(showNormal) svg+=tx(cx+20,cy-17,it('O'),'tx',32,'start');
     if(labels) {
       const readout=(x0,y0,idx,value)=>tx(x0,y0,sb('θ',idx),idx===1?'tx':'tA',39)+
@@ -138,6 +114,10 @@ Courseware.light.refraction = function(h) {
       if(step<2) return '';
       return angles.x ? '<span>入射角 '+theta(1)+'</span><span class="hl">折射角 '+theta(2)+'</span>' : '<span>垂直入射　'+theta(1)+' = '+theta(2)+' = 0°</span>';
     }
+    if(lab==='direction') {
+      if(!step) return '';
+      return '<span>入射角 '+degrees(angles.first)+'</span><span class="hl">折射角 '+degrees(angles.second)+'</span>';
+    }
     if(lab==='law') {
       if(step<2) return '';
       const ratio=angles.sineRatio;
@@ -153,6 +133,7 @@ Courseware.light.refraction = function(h) {
     law:[['forward','空气 → 水'],['reverse','水 → 空气']],
     nidx:Object.entries(materials).map(([key,m])=>[key,m.name])
   };
+  buttons.direction=buttons.law;
   function materialIcon(key) {
     const drawing={
       water:'<path d="M16 3C13 9 6.5 15 6.5 20a9.5 9.5 0 0 0 19 0C25.5 15 19 9 16 3ZM11 20q0 4 4 5"/>',
@@ -163,6 +144,7 @@ Courseware.light.refraction = function(h) {
   }
   const labels = {
     angles:'从法线量起的入射角和折射角',samples:'测量从空气射入水中的光线方向',
+    direction:'比较正向、反向折射时两角的大小',
     law:'沿相同的光路正向、反向入射',nidx:'光从真空射入不同介质'
   };
   function mount(host) {
@@ -176,10 +158,7 @@ Courseware.light.refraction = function(h) {
       <svg class="optic" viewBox="0 0 960 680" role="img" aria-label="${labels[lab]}"></svg>
       <div class="opt-note"></div>
       <div class="opt-controls">${select}
-      <button class="opt-reset" data-reset type="button" title="复位" aria-label="复位">
-        <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 5v8h8M5 13A11.5 11.5 0 1 1 6 22"/></svg>
-      </button></div></div>`;
+      ${h.resetButton}</div></div>`;
     const svg=host.querySelector('.optic'), note=host.querySelector('.opt-note');
     const input=host.querySelector('input'), output=host.querySelector('output');
     const options=host.querySelectorAll('[data-choice]'), background={};
@@ -199,6 +178,7 @@ Courseware.light.refraction = function(h) {
     function defaults(step) {
       if(lab==='angles') return {x:step===3?0:45};
       if(lab==='samples') return {x:step?75:20};
+      if(lab==='direction') return {x:step===3?80:55,choice:step>=2?'reverse':'forward'};
       if(lab==='law') return {x:50,choice:step===3?'reverse':'forward'};
       return {x:60,choice:['water','water','glass','glass'][step]};
     }
@@ -215,29 +195,13 @@ Courseware.light.refraction = function(h) {
       render();
     });
     // 取 SVG 本地坐标，适配缩放和留白。反向拖动只沿能还原的原光路移动。
-    let active=null;
-    svg.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary || e.button!==0 || !e.target.closest('[data-emitter]')) return;
-      e.preventDefault();
-      svg.setPointerCapture(e.pointerId);
-      active=e.pointerId;
-      svg.classList.add('dragging');
-    });
-    svg.addEventListener('pointermove',e=>{
-      if(e.pointerId!==active) return;
-      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const stop=h.trackEmitter(svg,p=>{
       const reverse=state.choice==='reverse', d=reverse?1:-1;
       const a=atan2(Math.max(0,d*(p.x-cx)),Math.max(0,d*(p.y-cy)));
       const max=80*D2R;
       const x=Math.round((reverse?asin(Math.min(sin(max),sin(a)*materials.water.n)):Math.min(a,max))/D2R);
       if(x!==state.x) {state.x=x;render();}
     });
-    function stop() {
-      if(active!==null && svg.hasPointerCapture(active)) svg.releasePointerCapture(active);
-      active=null;
-      svg.classList.remove('dragging');
-    }
-    svg.addEventListener('lostpointercapture',stop);
     function show(step) {
       if(step===state.step && step!==0) return;
       // 探索过程中保留当前角度，只有演示条件发生改变的步骤才切换预设。
@@ -249,5 +213,5 @@ Courseware.light.refraction = function(h) {
     show(0);
     return {stop,onStep({step,editing}) {show(editing?last:Math.min(step,last));}};
   }
-  return {angles:{mount},samples:{mount},law:{mount},nidx:{mount}};
+  return {angles:{mount},samples:{mount},law:{mount},direction:{mount},nidx:{mount}};
 };

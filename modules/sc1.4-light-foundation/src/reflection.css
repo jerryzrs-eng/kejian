@@ -1,0 +1,24 @@
+/* 与第一节相同的正文样式。两道纯计算题横向展开，分步保留前一步的式子。 */
+.tir.wide::after {display:none}
+.tir.wide .left {width:auto;right:76px;padding-right:0}
+.tir.wide .lead {margin-bottom:1.2em}
+.tir.wide .item {margin-bottom:1.05em}
+.tir.wide .item > .no {vertical-align:middle}
+.tir.wide .card.key {padding:.6em .8em}
+#slides .slide.tir .item > div > .eq {display:block;text-align:center;text-align-last:center}
+.tir.path-task {--fs:36px}
+.tir.path-task .kicker {margin-bottom:12px}
+.tir.path-task .title {margin-bottom:20px}
+.tir.path-task .item,.tir.path-task .lead {margin-bottom:.36em}
+.tir.path-task :is(.item,.lead,.card) {line-height:1.38}
+.tir .bench .opt-control output {width:3.6em}
+.tir .bench .opt-note {font-size:34px}
+.tir [data-lab=prismPath] .opt-note {font-size:34px}
+.tir .optic .glass-edge {stroke:#4f9ab3;stroke-width:3}
+.tir .optic .scene-label {fill:#fff;paint-order:stroke;stroke:#103f57;stroke-width:7px;stroke-linejoin:round}
+.tir .keep {white-space:nowrap}
+.tir [data-lab=critical] .opt-note,.tir [data-lab=fiberCalc] .opt-note {display:block;line-height:70px}
+/* 分式较高，给结论框与底栏留足距离。 */
+.tir.compact .title {margin-bottom:26px}
+.tir.compact .item {margin-bottom:.45em}
+.tir.compact .lead {margin-bottom:.55em}

@@ -8,7 +8,8 @@
     "shared/ui/editor.css",
     "modules/sc1.4-light-foundation/src/styles.css",
     "shared/ui/formula-modern.css",
-    "modules/sc1.4-light-foundation/src/refraction.css"
+    "modules/sc1.4-light-foundation/src/refraction.css",
+    "modules/sc1.4-light-foundation/src/reflection.css"
   ],
   "scripts": [
     "shared/graphics/primitives.js",
@@ -18,7 +19,11 @@
     "modules/sc1.4-light-foundation/src/fish.js",
     "modules/sc1.4-light-foundation/src/pins.js",
     "modules/sc1.4-light-foundation/src/applications.js",
+    "modules/sc1.4-light-foundation/src/optics-images.js",
+    "modules/sc1.4-light-foundation/src/reflection-model.js",
     "modules/sc1.4-light-foundation/src/reflection.js",
+    "modules/sc1.4-light-foundation/src/guides.js",
+    "modules/sc1.4-light-foundation/src/prism-path.js",
     "modules/sc1.4-light-foundation/src/interference.js",
     "modules/sc1.4-light-foundation/src/experiments.js",
     "modules/sc1.4-light-foundation/src/polarization.js"
