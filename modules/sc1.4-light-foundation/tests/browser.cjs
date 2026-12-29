@@ -8,27 +8,36 @@ const { chromium } = require('playwright');
 const dist = path.resolve(__dirname, '../../../dist');
 const file = path.join(dist, 'sc1.4-light-foundation.html');
 const url = 'http://courseware.invalid/light-foundation.html';
-const lesson = [
+const refraction = [
   ['r1', 'fish', 3], ['r-angles', 'angles', 3], ['r-data', 'samples', 3],
   ['r-law', 'law', 3], ['r2', 'nidx', 3], ['r3', 'pins', 3], ['r-measure', 'slab', 3],
   ['ex-oil-a', 'oil', 2], ['ex-oil-b', 'oilCalc', 4], ['ex-tank', 'tank', 3]
 ];
+const reflection = [
+  ['t1', 'bubbles', 3], ['t-direction', 'direction', 3], ['t-observe', 'tir', 4],
+  ['t-conditions', 'bubbleRay', 3], ['t2', 'critical', 3], ['ex-diver', 'diver', 3],
+  ['t3', 'prism', 3], ['t-guides', 'guides', 3], ['t4', 'fiber', 4],
+  ['ex-critical', null, 4], ['ex-check', 'tirCheck', 3], ['ex-prism', 'prismPath', 5],
+  ['ex-fiber', 'fiberCalc', 3], ['ex-fiber-limit', null, 4]
+];
+const lesson = [...refraction, ...reflection];
 
 async function checkDeck(page) {
   // 比较挂载前的原始页面。编辑器启动时会改写正文，SVG 也会生成新的渐变 ID。
   const [main, branch] = await page.evaluate(files => files.map(html => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const slides = [...doc.querySelectorAll('#slides > .slide')];
-    return slides.slice(slides.findIndex(s => s.dataset.sid === 't1')).map(s => s.outerHTML);
+    return slides.slice(slides.findIndex(s => s.dataset.sid === 'i1')).map(s => s.outerHTML);
   }), [path.join(dist, 'sc1.4-light.html'), file].map(f => fs.readFileSync(f, 'utf8')));
-  assert.equal(main.length, 24);
-  assert.deepEqual(branch, main, '第 2 节至本章小结应与主线相同');
+  assert.equal(main.length, 18);
+  assert.deepEqual(branch, main, '第 3 节至本章小结应与主线相同');
   assert.match(await page.title(), /基础支线/);
   assert.match(await page.locator('meta[name=sjbz-doc]').getAttribute('content'), /light-foundation/);
   const slides = page.locator('#slides > .slide');
-  assert.equal(await slides.count(), 35);
-  const labs = await slides.evaluateAll(nodes => nodes.slice(1, 11).map(s => {
+  assert.equal(await slides.count(), 43);
+  const labs = await slides.evaluateAll(nodes => nodes.slice(1, 25).map(s => {
     const host = s.querySelector('.labhost');
+    if (s.matches('.wide') && !host) return [s.dataset.sid, null, s.querySelectorAll('.item,.card').length];
     return [s.dataset.sid, host.dataset.lab, Number(host.dataset.steps)];
   }));
   assert.deepEqual(labs, lesson);
@@ -37,25 +46,32 @@ async function checkDeck(page) {
 function inspectFrame(slide) {
   const svg = slide.querySelector('svg.optic');
   const issues = [];
-  if (!svg?.childElementCount || /NaN|Infinity|undefined/.test(slide.innerHTML)) issues.push('图示或数值异常');
+  const wide = slide.matches('.wide');
+  // 离线照片的 Base64 数据可能恰好含有 NaN，数值检查只看其余标记。
+  const markup = slide.innerHTML.replace(/data:image\/[^;]+;base64,[A-Za-z0-9+/=]+/g, '');
+  if ((wide ? !!svg : !svg?.childElementCount) || /NaN|Infinity|undefined/.test(markup)) issues.push('图示或数值异常');
+  const step = document.querySelectorAll('#dots .dot.on').length;
+  if (wide && slide.querySelectorAll('.obj:not(.a-hide) :is(.item,.card)').length !== step)
+    issues.push('整页讲解区的解答步骤应逐项出现');
   const screen = slide.getBoundingClientRect();
-  const parts = '.obj:not(.a-hide), .opt-control, .opt-options, .opt-note, .lab button, svg.optic, svg.optic text';
+  const right = slide.querySelector('.right')?.getBoundingClientRect();
+  const parts = '.obj:not(.a-hide), .obj:not(.a-hide) :is(.chip,.fr,.sq), .opt-control, .opt-options, .opt-note, .lab button, svg.optic, svg.optic text';
   for (const el of slide.querySelectorAll(parts)) {
     const frame = el.matches('text') ? svg.getBoundingClientRect() : screen;
     const box = el.getBoundingClientRect();
     if (box.width && (box.left < frame.left - 1 || box.top < frame.top - 1 ||
-        box.right > frame.right + 1 || box.bottom > frame.bottom + 1)) {
+        box.right > frame.right + 1 || box.bottom > frame.bottom + 1 ||
+        (right && el.closest('.obj') && box.right > right.left + 1))) {
       issues.push(el.textContent.trim().slice(0, 48) || el.tagName);
     }
   }
   return {
-    sid: slide.dataset.sid, step: document.querySelectorAll('#dots .dot.on').length,
+    sid: slide.dataset.sid, step,
     last: document.querySelectorAll('#dots .dot').length, issues
   };
 }
 
 async function walk(page) {
-  const slide = page.locator('#slides > .slide.active');
   await page.locator('#bThumbs').tap();
   const visible = await page.locator('#thumbs').evaluate(panel => {
     const frame=panel.getBoundingClientRect();
@@ -64,25 +80,46 @@ async function walk(page) {
       return r.top>=frame.top && r.bottom<=frame.bottom;
     }).length;
   });
-  assert.equal(visible, 9);
+  assert.equal(visible, 11);
+  assert.equal(await page.locator('#thumbs > .ti').count(), 43);
   await page.locator('#bThumbs').tap();
-  await slide.locator('.secMap [data-sid=r1]').tap();
-  const frames = lesson.flatMap(([sid, , last]) =>
+  await walkSection(page, refraction, 't1');
+  await walkSection(page, reflection, 'i1');
+}
+
+async function walkSection(page, section, following) {
+  const slide = page.locator('#slides > .slide.active');
+  await slide.locator(`.secMap [data-sid="${section[0][0]}"]`).tap();
+  const frames = section.flatMap(([sid, , last]) =>
     Array.from({length: last + 1}, (_, step) => ({sid, step, last, issues: []})));
   for (const expected of frames) {
     assert.deepEqual(await slide.evaluate(inspectFrame), expected);
-    const read = await slide.locator('.lab').textContent();
+    const read = (await slide.locator('.lab').allTextContents()).join('');
     if (expected.sid === 'r1' && [1, 2].includes(expected.step)) {
       assert.match(read, /反射光线/);
       if (expected.step === 2) assert.match(read, /法线/);
       assert.match(read, /折射光线/);
-    } else {
+    } else if (section === refraction) {
       assert.doesNotMatch(read, /反射/, expected.sid + ' ' + expected.step);
     }
     if (expected.sid === 'r1' && expected.step === 3) assert.match(read, /视位置|虚像|看到的位置/);
+    if (['t1','t3','t4'].includes(expected.sid) && expected.step === 0) {
+      assert(await slide.evaluate(async el => {
+        const source = el.querySelector('svg.optic image')?.getAttribute('href');
+        if (!source?.startsWith('data:image/')) return false;
+        const img = new Image();
+        img.src = source;
+        await img.decode();
+        return img.naturalWidth > 0 && img.naturalHeight > 0;
+      }), expected.sid + ' 实物图应可离线解码');
+    }
+    if (expected.sid === 'ex-diver') assert.equal(read.includes('97.6°'), expected.step === 3);
+    if (expected.sid === 'ex-prism') {
+      assert.equal((read.match(/出射光/g) || []).length, expected.step === 5 ? 2 : 0);
+    }
     await page.keyboard.press('PageDown');
   }
-  assert.equal(await slide.getAttribute('data-sid'), 't1');
+  assert.equal(await slide.getAttribute('data-sid'), following);
   for (const expected of frames.reverse()) {
     await page.keyboard.press('PageUp');
     assert.deepEqual(await slide.evaluate(inspectFrame), expected);
@@ -143,6 +180,7 @@ async function interactions(page) {
     const index = lesson.findIndex(row => row[0] === sid) + 1;
     await page.locator('#bMore').tap();
     await page.locator('#tToc').tap();
+    assert.equal(await page.locator('#tocList button').count(), 43);
     await page.locator(`#tocList [data-i="${index}"]`).tap();
     assert.equal(await slide.getAttribute('data-sid'), sid);
     for (let i = 0; i < step; i++) await next();
@@ -246,6 +284,71 @@ async function interactions(page) {
   assert.doesNotMatch(await read(), /103°/);
   await next();
   assert.match(await read(), /103°/);
+
+  await go('t-direction', 2);
+  const anglePair = () => lab.locator('.opt-note span').evaluateAll(spans =>
+    spans.map(span => Number(span.textContent.match(/[\d.]+/)[0])));
+  await choose('forward');
+  const [incident, refracted] = await anglePair();
+  assert(incident > refracted, '从空气斜射入水，折射角应减小');
+  await choose('reverse');
+  assert.deepEqual(await anglePair(), [refracted, incident]);
+
+  await go('t-observe', 1);
+  const initial = await slider.inputValue();
+  await drag(page, lab.locator('[data-emitter]'), -64);
+  assert(Number(await slider.inputValue()) > Number(initial), '向左拖动玻璃砖外的激光笔应增大入射角');
+  const reset = () => lab.locator('button[data-reset]').tap();
+  await reset();
+  assert.equal(await slider.inputValue(), initial);
+  const diagram = async () => (await lab.locator('svg.optic,.opt-note').allTextContents()).join('').replace(/\s/g, '');
+  for (const angle of [0, 41.7, 41.8, 41.9, 85]) {
+    await adjust(angle);
+    if (angle < 41.8) assert.match(await diagram(), /折射角/);
+    else if (angle === 41.8) assert.match(await diagram(), /90(?:\.0)?°/);
+    else assert.match(await diagram(), /没有光透入空气/);
+  }
+  await reset();
+  assert.equal(await slider.inputValue(), initial);
+
+  await go('t-conditions', 3);
+  await choose('30');
+  assert.match(await diagram(), /一部分光进入气泡/);
+  await choose('60');
+  assert.match(await diagram(), /全部反射/);
+
+  await go('t2', 3);
+  for (const [material, n] of [['water', 1.33], ['glass', 1.5], ['diamond', 2.42]]) {
+    await choose(material);
+    assert((await diagram()).includes((Math.asin(1 / n) * 180 / Math.PI).toFixed(1) + '°'), material);
+  }
+  await go('t-guides', 2);
+  assert.equal(await selected.getAttribute('data-choice'), 'rod');
+  await next();
+  assert.equal(await selected.getAttribute('data-choice'), 'jet');
+  await choose('rod');
+  assert.match(await diagram(), /棒/);
+  await choose('jet');
+  assert.match(await diagram(), /水流/);
+
+  await go('ex-check', 3);
+  assert.equal(await slider.inputValue(), '40');
+  for (const [angle, result] of [[40, '有折射光'], [45, '恰好全反射'], [50, '全反射']]) {
+    await adjust(angle);
+    assert.equal(await lab.locator('.opt-note b').textContent(), result);
+    if (angle === 45) assert.match(await diagram(), /90(?:\.0)?°/);
+  }
+  await reset();
+  assert.equal(await slider.inputValue(), '40');
+
+  await go('ex-fiber', 3);
+  const endLimit = +(Math.asin(Math.sqrt(1.30 ** 2 - 1)) * 180 / Math.PI).toFixed(1);
+  for (const angle of [20, 56.1, endLimit, 56.3, 80]) {
+    await adjust(angle);
+    const note = (await lab.locator('.opt-note').textContent()).replace(/\s/g, '');
+    if (angle === endLimit) assert.match(note, /θ=C/);
+    assert.match(note, angle <= endLimit ? /全反射/ : /射出|漏出/);
+  }
 }
 
 (async () => {
@@ -269,7 +372,7 @@ async function interactions(page) {
     await walk(page);
     await interactions(page);
     assert.deepEqual(errors, []);
-    console.log('PASS 35 页、后 24 页与主线一致、折射全步骤双向放映、布局、触控、激光笔和四针拖动及离线 HTTP 拦截验证');
+    console.log('PASS 43 页、后 18 页与主线一致、前两节全步骤双向放映、明暗布局、临界角、导光、触控、拖动及离线 HTTP 拦截验证');
   } finally {
     await browser.close();
   }

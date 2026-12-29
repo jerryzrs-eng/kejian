@@ -45,8 +45,59 @@ function gradient(id, stops, vertical = false) {
     ).join('') + '</linearGradient></defs>';
 }
 
+// 两节光学实验共用同一支激光笔、拖动手势与复位按钮。
+function laser(deg,under,max=under?47:80) {
+  const body = helpers.uid(), grip = helpers.uid();
+  const a = (under?180:0)-deg;
+  return gradient(body,[[0,'#18293e'],[.12,'#40556a'],[.34,'#889aab'],[.46,'#4c6579'],[.84,'#1b2a3c'],[1,'#122033']]) +
+    gradient(grip,[[0,'#526070'],[.23,'#d9e4e6'],[.4,'#f7fbff'],[.64,'#9eafb9'],[1,'#334657']]) +
+    `<g transform="translate(480 340) rotate(${a})" data-emitter="">
+      <g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        ${deg>1 ? '<path d="M39 -290L47 -282L37 -276"/>' : ''}
+        ${deg<max ? '<path d="M-39 -290L-47 -282L-37 -276"/>' : ''}
+      </g>
+      <rect x="-40" y="-335" width="80" height="148" rx="32" fill="transparent"/>
+      <rect x="-23" y="-320" width="52" height="111" rx="14" fill="#16334c" opacity=".17"/>
+      <rect x="-26" y="-325" width="52" height="113" rx="12" fill="url(#${body})" stroke="#132a40" stroke-width="2"/>
+      <rect x="-20" y="-224" width="40" height="24" rx="5" fill="url(#${grip})"/>
+      <rect x="-27" y="-238" width="54" height="22" rx="4" fill="url(#${body})" stroke="#101f33" stroke-width="2"/>
+      <path d="M-25-233H25M-25-227H25M-25-221H25" stroke="#d2dde3" opacity=".4" stroke-width="2"/>
+      <rect x="-26" y="-310" width="52" height="8" fill="url(#${grip})"/>
+      <circle cx="0" cy="-271" r="15" fill="#102436" stroke="#91a7b8" stroke-width="2"/>
+      <circle cx="0" cy="-271" r="9" fill="#30cba4"/>
+      <circle cx="-2" cy="-274" r="3" fill="#d3fff4"/>
+      <rect x="-10" y="-203" width="20" height="6" rx="3" fill="var(--ink)"/>
+    </g>`;
+}
+
+function trackEmitter(svg,move) {
+  let active=null;
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0 || !e.target.closest('[data-emitter]')) return;
+    e.preventDefault();
+    svg.setPointerCapture(e.pointerId);
+    active=e.pointerId;
+    svg.classList.add('dragging');
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(e.pointerId!==active) return;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    move(p);
+  });
+  function stop() {
+    if(active!==null && svg.hasPointerCapture(active)) svg.releasePointerCapture(active);
+    active=null;
+    svg.classList.remove('dragging');
+  }
+  svg.addEventListener('lostpointercapture',stop);
+  return stop;
+}
+const resetButton=`<button class="opt-reset" data-reset type="button" title="复位" aria-label="复位">
+        <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 5v8h8M5 13A11.5 11.5 0 1 1 6 22"/></svg>
+      </button>`;
 let serial = 0;
-const helpers = {tx,it,sb,n1,ah,arr,dot,dash,dim,ray,arcA,wl,ruler,D2R,UP,DN,FR,gradient,
+const helpers = {laser,trackEmitter,resetButton,tx,it,sb,n1,ah,arr,dot,dash,dim,ray,arcA,wl,ruler,D2R,UP,DN,FR,gradient,
   uid:()=> 'optics-' + (++serial)};
 const scenes = Object.assign({}, ...Object.values(Courseware.light).map(build => build(helpers)));
 
@@ -74,12 +125,14 @@ function mountScene(host) {
     control = '<div class="opt-options" role="group">' + choices.map(([value, text]) =>
       `<button type="button" data-choice="${value}">${text}</button>`).join('') + '</div>';
   }
-  host.innerHTML = `<div class="lab">
+  const bench = control && host.closest('.tir');
+  if (bench) control = `<div class="opt-controls">${control}${resetButton}</div>`;
+  host.innerHTML = `<div class="lab${bench?' bench':''}">
     <svg class="optic" viewBox="0 0 960 680" role="img"></svg>
     <div class="opt-note"></div>${control}</div>`;
   const svg = $('svg',host), note = $('.opt-note',host);
   const slider = $('input',host), output = $('output',host);
-  const buttons = $$('button',host);
+  const buttons = $$('[data-choice]',host);
   svg.setAttribute('aria-label', label);
   if (choices) $('.opt-options',host).setAttribute('aria-label',label);
   if (slider) slider.setAttribute('aria-label',$('.opt-control span',host).textContent);
@@ -110,8 +163,13 @@ function mountScene(host) {
     if (scene.preset) Object.assign(state,scene.preset(step));
     render();
   }
+  $('[data-reset]',host)?.addEventListener('click',()=>show(state.step));
+  const stop = scene.drag ? trackEmitter(svg,p=>{
+    const x=scene.drag(p);
+    if (x!==state.x) { state.x=x; render(); }
+  }) : undefined;
   show(0);
-  return {onStep({step,editing}) {
+  return {stop,onStep({step,editing}) {
     const last = Number(host.dataset.steps || 3);
     const next = editing ? last : Math.min(step,last);
     if (state.step !== next) show(next);
